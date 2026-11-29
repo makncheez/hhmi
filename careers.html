@@ -425,18 +425,17 @@
   .ep-row { align-items: stretch; }
   .ep-card {
     list-style: none; margin: 0; height: 100%; min-height: 185px;
-    padding: 36px 32px; border-radius: 4px;
+    padding: 10px; border-radius: 4px;
     background: #a5f300; color: #000d42;
     font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
   }
   .ep-stack { display: flex; flex-direction: column; gap: 10px; }
-  .ep-card--half { flex: 1; min-height: 0; height: auto; display: flex; align-items: center; padding: 20px 28px; }
+  .ep-card--half { flex: 1; min-height: 0; height: auto; display: flex; align-items: center; padding: 10px; }
   .ep-bg { margin: calc(-1 * var(--ep-overlap)) 20px 0; height: clamp(480px, 45vw, 900px); }   /* 45% of the width, 20px in from each side */
   @media (max-width: 767.98px) {
     .ep { --ep-overlap: 60px; }
     .ep-title { margin-bottom: 32px; }
-    .ep-card { min-height: 0; padding: 28px 24px; }
-    .ep-card--half { padding: 22px 24px; }
+    .ep-card { min-height: 0; }
   }
 
   /* ---------- Footer (from studies/footer.html) ----------
