@@ -420,11 +420,11 @@
      (Build 2's Q&A crosshair, top-right, no transition) and pushes the row below
      down when open. Open: a thin rule, the paragraphs (14px / 1.35) and a
      "Browse our open roles" pill. Behind the cards: the full-width WebGL block
-     (20px in from each side), starting halfway down the first row; at least
-     45% of the width tall (200-900px) and growing with the cards. */
+     (20px in from each side), starting 70px down the first row and ending
+     90px below the last card. */
   .ep { position: relative; padding: 0; color: #000d42; }
   .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
-  .ep-stage { --ep-overlap: 80px; position: relative; padding-bottom: 90px; min-height: calc(var(--ep-overlap) + clamp(200px, 45vw, 900px)); }
+  .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
   .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
   .ep-front { position: relative; z-index: 1; }
   .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
