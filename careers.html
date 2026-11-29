@@ -485,13 +485,34 @@
     .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
   }
 
-  /* Benefits (.jn--benefits, the second lime box): subheads at paragraph size
-     with extra space above, a plain bulleted list, and an underlined link. */
-  .jn--benefits .jn-copy .jn-sub { margin: 36px 0 8px; }
-  .jn--benefits .jn-list { margin: 0 0 22px; padding-left: 1.2em; font-size: 17px; line-height: 1.35; }
-  .jn--benefits .jn-list li + li { margin-top: 4px; }
-  .jn--benefits .jn-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .jn--benefits .jn-link:hover, .jn--benefits .jn-link:focus-visible { color: #006b2a; }
+  /* ---------- Benefits ----------
+     Measured from the 1316px comp: gray #D4D4D4 box in the container; labels
+     right-aligned in the first 35.9% (ABC Diatype Bold), text 28px to their
+     right with 40px on the right. Spacing kept as drawn: 64px top, 270px after
+     Life in Janelia, ~80px and ~100px between the next rows, 300px at the
+     bottom (room for elements to come). Phones: label above text, gaps halved. */
+  .benefits { padding: 0 0 120px; color: #000d42; }
+  .benefits-box { padding: 64px 40px 300px 0; background: #d4d4d4; }
+  .benefits-row { display: grid; grid-template-columns: 35.9% 1fr; column-gap: 28px; }
+  .benefits-row--life   { margin-bottom: 270px; }
+  .benefits-row--intl   { margin-bottom: 80px; }
+  .benefits-row--access { margin-bottom: 100px; }
+  .benefits-label { margin: 0; text-align: right; font: 700 17px/1.35 var(--font-sans); }
+  .benefits-text p { margin: 0 0 22px; font-size: 17px; line-height: 1.35; }
+  .benefits-text p:last-child { margin-bottom: 0; }
+  .benefits-text .benefits-intro { margin-bottom: 0; }   /* the list follows straight on */
+  .benefits-list { margin: 0 0 22px; padding-left: 30px; font-size: 17px; line-height: 1.35; }
+  .benefits-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .benefits-link:hover, .benefits-link:focus-visible { color: #006b2a; }
+  @media (max-width: 767.98px) {
+    .benefits { padding-bottom: 80px; }
+    .benefits-box { padding: 40px 24px 150px; }
+    .benefits-row { grid-template-columns: 1fr; row-gap: 12px; }
+    .benefits-label { text-align: left; }
+    .benefits-row--life   { margin-bottom: 135px; }
+    .benefits-row--intl   { margin-bottom: 40px; }
+    .benefits-row--access { margin-bottom: 50px; }
+  }
 
   /* ---------- Footer (from studies/footer.html) ----------
      Black mega footer: one column per site section, then "Back to top".
@@ -950,32 +971,44 @@
     </div>
   </section>
 
-  <!-- Benefits: campus life, support and benefits (same lime box as Join Janelia) -->
-  <section class="jn jn--benefits" aria-labelledby="jnTitle2">
+  <!-- Benefits: gray box in the container; label | text rows. The large gaps
+       after "Life in Janelia" and at the bottom are kept for elements to come. -->
+  <section class="benefits" aria-labelledby="benefitsTitle">
     <div class="container">
-      <div class="row">
-        <div class="col-12 col-lg-10 offset-lg-1">
-          <div class="jn-box">
-            <h2 class="jn-title" id="jnTitle2">Find your place in our community.</h2>
-            <div class="jn-copy">
-              <p>Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables.</p>
-              <p>Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
-              <p>Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
-              <h3 class="jn-sub">International candidates</h3>
-              <p>Janelia welcomes scientists from around the world. Our on-campus Visa Administration team provides personalized guidance on visa and work authorization needs.</p>
-              <h3 class="jn-sub">Accessibility</h3>
-              <p>Janelia is committed to equal opportunity and to supporting employees with disabilities and pregnancy-related conditions. Applicants who need accommodation can contact their recruiter.</p>
-              <h3 class="jn-sub">Benefits</h3>
-              <p>Janelia offers competitive pay and a broad benefits package. Coverage includes:</p>
-              <ul class="jn-list">
-                <li>Health, dental, and vision insurance</li>
-                <li>403(b) retirement plans</li>
-                <li>Flexible spending accounts</li>
-                <li>Paid time off and holidays</li>
-                <li>Commuter benefits, tuition reimbursement, and professional development programs.</li>
-              </ul>
-              <p><a class="jn-link" href="#">Explore our benefits</a></p>
-            </div>
+      <h2 class="visually-hidden" id="benefitsTitle">Life at Janelia and benefits</h2>
+      <div class="benefits-box">
+        <div class="benefits-row benefits-row--life">
+          <h3 class="benefits-label">Life in Janelia</h3>
+          <div class="benefits-text">
+            <p>Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables.</p>
+            <p>Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
+            <p>Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
+          </div>
+        </div>
+        <div class="benefits-row benefits-row--intl">
+          <h3 class="benefits-label">International Candidates</h3>
+          <div class="benefits-text">
+            <p>Janelia welcomes scientists from around the world. Our on-campus Visa Administration team provides personalized guidance on visa and work authorization needs.</p>
+          </div>
+        </div>
+        <div class="benefits-row benefits-row--access">
+          <h3 class="benefits-label">Accessibility</h3>
+          <div class="benefits-text">
+            <p>Janelia is committed to equal opportunity and to supporting employees with disabilities and pregnancy-related conditions. Applicants who need accommodation can contact their recruiter.</p>
+          </div>
+        </div>
+        <div class="benefits-row benefits-row--benefits">
+          <h3 class="benefits-label">Benefits</h3>
+          <div class="benefits-text">
+            <p class="benefits-intro">Janelia offers competitive pay and a broad benefits package. Coverage includes:</p>
+            <ul class="benefits-list">
+              <li>Health, dental, and vision insurance</li>
+              <li>403(b) retirement plans</li>
+              <li>Flexible spending accounts</li>
+              <li>Paid time off and holidays</li>
+              <li>Commuter benefits, tuition reimbursement, and professional development programs.</li>
+            </ul>
+            <p><a class="benefits-link" href="#">Explore our benefits</a></p>
           </div>
         </div>
       </div>
