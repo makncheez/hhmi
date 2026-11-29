@@ -6,7 +6,7 @@
 <title>HHMI Studies · Pulse Aura</title>
 <style>
 /* VOICE: quiet, scientific, luminous
-   IDEA: a "20": a still Diatype 2 in the same HHMI letter grid beside a halftone aura of perfect O rings, built from thousands of tiny HHMI letters
+   IDEA: a "20": a still Diatype italic 2 in the same HHMI letter grid beside a halftone aura of perfect O rings, built from thousands of tiny HHMI letters
    PICTURE: a 12px grid of tiny HHMI letters whose size and colour follow a travelling ring wave
    COLOUR and TYPE: off-white #F7F7F5 ground; HHMI green #00AC1D letters in ABC Diatype Bold
    LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
@@ -23,10 +23,10 @@ const GREEN = '#00AC1D';    // HHMI green: every letter
 const CELL  = 12;           // grid spacing in screen px
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
-// The "2": ABC Diatype Bold outline (HHMI repo, assets/ABCDiatype-Bold.woff), font units, y up.
-const TWO = {d: 'M248 306 289 335Q354 381 386.0 419.5Q418 458 418 506Q418 555 388.5 583.0Q359 611 307 611Q244 611 211.5 571.0Q179 531 179 461V454H45V460Q45 537 76.5 595.5Q108 654 167.0 686.0Q226 718 307 718Q381 718 434.5 690.5Q488 663 516.5 614.5Q545 566 545 505Q545 444 519.5 396.5Q494 349 454.0 312.5Q414 276 352 232L305 199Q250 159 232.5 144.5Q215 130 209 117H545V0H36Q38 74 65.0 126.5Q92 179 133.0 216.0Q174 253 248 306Z', adv: 593, cap: 718};
+// The "2": ABC Diatype Regular Italic outline (HHMI repo, assets/ABCDiatype-RegularItalic.woff), font units, y up.
+const TWO = {d: 'M187 236 311 314Q391 366 434.0 413.5Q477 461 477 525Q477 579 441.5 611.5Q406 644 350 644Q287 644 244.0 608.0Q201 572 191 490L190 474H98L100 497Q114 605 184.5 660.5Q255 716 353 716Q415 716 463.0 692.5Q511 669 538.5 625.5Q566 582 566 524Q566 462 536.0 412.5Q506 363 455.5 322.0Q405 281 326 232L258 189Q200 152 168.5 126.0Q137 100 130 80H492L475 0H5Q17 71 57.0 125.0Q97 179 187 236Z', adv: 560, cap: 716};
 const RING_D = 0.84;        // the "2" is as tall as the main ring's diameter (share of the layout unit)
-const GAP_2  = -0.04;       // space between the "2" and the ring (share of the layout unit)
+const GAP_2  = -0.09;       // space between the "2" and the ring (share of the layout unit)
 // The grid's elements are the letters H H M I, repeated along every row, in ABC Diatype Bold, upright.
 const LETTERS = {"H": {"d": "M77 700H208V414H531V700H662V0H531V303H208V0H77Z", "adv": 739}, "M": {"d": "M77 700H286L464 194Q477 155 482 130Q483 136 488.0 155.5Q493 175 500 194L671 700H878V0H752V471Q752 541 754 571L562 0H402L199 571Q202 525 202 471V0H77Z", "adv": 955}, "I": {"d": "M77 700H208V0H77Z", "adv": 285}};
 const LETTER_CAP = 700;     // Diatype Bold cap height, font units
