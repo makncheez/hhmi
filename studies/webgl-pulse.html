@@ -6,7 +6,7 @@
 <title>HHMI Studies · Pulse Aura</title>
 <style>
 /* VOICE: quiet, scientific, luminous
-   IDEA: a "20": a still Diatype italic 2 in the same dot grid beside a halftone aura of perfect O rings, built from thousands of small dots
+   IDEA: a "20": a still Diatype 2 in the same dot grid beside a halftone aura of perfect O rings, built from thousands of small dots
    PICTURE: a 12px grid of small dots whose size and colour follow a travelling ring wave
    COLOUR and TYPE: off-white #F7F7F5 ground; HHMI blue #0086A4 dots in the 2, HHMI green #00AC1D in the rings
    LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
@@ -21,11 +21,12 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 const BG    = '#F7F7F5';
 const GREEN = '#00AC1D';    // HHMI green: the dots of the rings (the "0")
 const BLUE  = '#0086A4';    // HHMI blue: the dots of the "2"
+const LIME  = '#A5F300';    // HHMI lime: dots where the "2" and a ring collide
 const CELL  = 12;           // grid spacing in screen px
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
-// The "2": ABC Diatype Regular Italic outline (HHMI repo, assets/ABCDiatype-RegularItalic.woff), font units, y up.
-const TWO = {d: 'M187 236 311 314Q391 366 434.0 413.5Q477 461 477 525Q477 579 441.5 611.5Q406 644 350 644Q287 644 244.0 608.0Q201 572 191 490L190 474H98L100 497Q114 605 184.5 660.5Q255 716 353 716Q415 716 463.0 692.5Q511 669 538.5 625.5Q566 582 566 524Q566 462 536.0 412.5Q506 363 455.5 322.0Q405 281 326 232L258 189Q200 152 168.5 126.0Q137 100 130 80H492L475 0H5Q17 71 57.0 125.0Q97 179 187 236Z', adv: 560, cap: 716};
+// The "2": ABC Diatype Regular outline (HHMI repo, assets/ABCDiatype-Regular.woff), font units, y up.
+const TWO = {d: 'M192 232 287 305Q346 351 382.5 398.0Q419 445 419 504Q419 566 383.5 605.0Q348 644 286 644Q221 644 182.0 598.5Q143 553 143 469V456H53V479Q53 552 83.5 605.5Q114 659 167.0 687.5Q220 716 286 716Q351 716 402.0 690.0Q453 664 481.5 616.5Q510 569 510 505Q510 429 464.5 366.5Q419 304 315 225L266 188Q212 148 186.0 123.0Q160 98 155 80H522V0H46Q46 68 78.0 119.0Q110 170 192 232Z', adv: 567, cap: 716};
 const RING_D = 0.84;        // the "2" is as tall as the main ring's diameter (share of the layout unit)
 const GAP_2  = -0.09;       // space between the "2" and the ring (share of the layout unit)
 // The grid's elements are small solid dots, at most DOT_MAX of a cell across, so gaps always show.
@@ -45,7 +46,7 @@ uniform float uDotMax;           // largest dot diameter, as a share of a cell
 uniform vec2 uRes, uCenter;
 uniform float uS;              // layout unit, px
 uniform float uCell, uTime, uWave, uPulse, uReach;
-uniform vec3 uBg, uGreen, uBlue;
+uniform vec3 uBg, uGreen, uBlue, uLime;
 
 void main(){
   // Which grid cell this pixel is in, and where in it.
@@ -65,13 +66,15 @@ void main(){
   // The "2": the same half-circle grid, full size and still, wherever the cell centre is inside the glyph.
   float two = texture2D(uTwo, ctr / uRes).a;
   float in2 = smoothstep(.3, .7, two);
+  float hit = in2 * smoothstep(.25, .6, I);               // a ring passing through the "2"
   I = max(I, in2);
 
   // Element: a small solid dot, its radius following the strength.
   float rad = uCell * .5 * uDotMax * smoothstep(.06, 1., I);
   float a = 1. - smoothstep(-.6, .6, length(local) - rad);   // ~1px anti-aliased edge
 
-  vec3 col = mix(uBg, mix(uGreen, uBlue, in2), a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
+  vec3 ink = mix(mix(uGreen, uBlue, in2), uLime, hit);
+  vec3 col = mix(uBg, ink, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
   gl_FragColor = vec4(col, 1.);
 }`;
 
@@ -84,7 +87,7 @@ gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_
 const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
 const U = n => gl.getUniformLocation(pr, n);
 const hex = c => [1,3,5].map(i => parseInt(c.slice(i, i+2), 16)/255);
-gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uGreen'), hex(GREEN)); gl.uniform3fv(U('uBlue'), hex(BLUE));
+gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uGreen'), hex(GREEN)); gl.uniform3fv(U('uBlue'), hex(BLUE)); gl.uniform3fv(U('uLime'), hex(LIME));
 gl.uniform1f(U('uWave'), WAVE); gl.uniform1f(U('uPulse'), PULSE); gl.uniform1f(U('uReach'), REACH);
 
 function resize(){
