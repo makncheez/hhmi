@@ -418,7 +418,7 @@
      Measured from the 1620px comp: title ~36px, 3 equal cards (4 cols each,
      24px gutters), third column = two stacked half cards 10px apart, cards
      ~185px tall. The WebGL block is full width, ~52% of the width tall, and
-     starts ~100px into the cards so they overlap its top. */
+     starts ~100px into the cards so they overlap its top. (Now 45vw tall, 20px side margins.) */
   .ep { --ep-overlap: 100px; position: relative; padding: 0; }
   .ep-front { position: relative; z-index: 1; }
   .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); color: #000d42; }
@@ -431,7 +431,7 @@
   }
   .ep-stack { display: flex; flex-direction: column; gap: 10px; }
   .ep-card--half { flex: 1; min-height: 0; height: auto; display: flex; align-items: center; padding: 20px 28px; }
-  .ep-bg { margin-top: calc(-1 * var(--ep-overlap)); height: clamp(480px, 52vw, 900px); }
+  .ep-bg { margin: calc(-1 * var(--ep-overlap)) 20px 0; height: clamp(480px, 45vw, 900px); }   /* 45% of the width, 20px in from each side */
   @media (max-width: 767.98px) {
     .ep { --ep-overlap: 60px; }
     .ep-title { margin-bottom: 32px; }
