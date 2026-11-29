@@ -8,9 +8,9 @@
 /* VOICE: quiet, systematic, editorial
    IDEA: a type specimen set on a dot grid: the "20" as dots on 1,200 cells
    PICTURE: a 40 x 30 grid of 75px cells; dots near the cursor grow; a dot sits in each cell under ABC Diatype Bold "20"
-   COLOUR and TYPE: HHMI blue #0086A4 "2", HHMI green #00AC1D "0", rings blending between, on near-black, with a ringed aura on white, near-black at night; no grid lines
+   COLOUR and TYPE: all white on pure black, on near-black, with a ringed aura on white, near-black at night; no grid lines
    LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh, grid scaled to fit and centred */
-:root{color-scheme:dark;--bg:#0b0b0b}
+:root{color-scheme:dark;--bg:#000}
 html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
 canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;cursor:pointer}
 </style>
@@ -58,18 +58,17 @@ const GRID = [
   "........................................"
 ];
 const COLS = 40, ROWS = 30, CELL = 75;
-const GREEN = '#00AC1D';  // HHMI green: the "0"
-const BLUE  = '#0086A4';  // HHMI blue: the "2"
-const SPLIT = 19;         // columns left of this belong to the "2" (it ends at 17, the "0" starts at 20)
+const INK = '#FFFFFF';    // everything is white: the lines and the rings, on pure black
 const DOT = 70;        // dot diameter in px; 75 would touch, 70 leaves a 5px gap
 
 // Hover: dots near the cursor grow, like a magnifier. (Lines still point at the cursor.)
 // Breathing: every dot's diameter eases down 30% and back on a 30s loop (70px → 49px → 70px),
 // and as it shrinks it stretches into a thin line pointing at the cursor (vertical until the cursor appears).
-const LINE_W = 4;         // line thickness at the smallest point, screen px
+const LINE_W_MIN = 4, LINE_W_MAX = 8;   // line thickness, screen px: breathes between these
 const LINE_LEN = CELL;    // line length: the full 75px cell
-const BREATH_S = 30, BREATH_MIN = 0.7;
-const breath = t => 1 - (1-BREATH_MIN) * (1 - Math.cos(2*Math.PI*t/BREATH_S)) / 2;
+// Breathing: every line swells from 4px to 8px wide and back on a 30s loop. Always lines, never circles.
+const BREATH_S = 30;
+const breath = t => (1 - Math.cos(2*Math.PI*t/BREATH_S)) / 2;   // 0 → 1 → 0
 
 const HOVER_R = 4*CELL;   // reach of the effect, px (about 4 dots)
 const HOVER_GROW = 0.6;   // extra size right under the cursor (60%)
@@ -112,15 +111,15 @@ const fxAttr = new THREE.InstancedBufferAttribute(fx, 3);
 const dotGeo = new THREE.PlaneGeometry(LINE_LEN + 8, LINE_LEN + 8);   // hover growth comes from the instance scale
 dotGeo.setAttribute('aFx', fxAttr);
 {
-  const cb = new THREE.Color(BLUE), cg = new THREE.Color(GREEN), cols = new Float32Array(on.length*3);
-  on.forEach(({c}, i) => (c < SPLIT ? cb : cg).toArray(cols, i*3));
+  const ci = new THREE.Color(INK), cols = new Float32Array(on.length*3);
+  on.forEach((_, i) => ci.toArray(cols, i*3));
   dotGeo.setAttribute('aColor', new THREE.InstancedBufferAttribute(cols, 3));
 }
 const mesh = new THREE.InstancedMesh(
   dotGeo,
   new THREE.ShaderMaterial({
     transparent: true,
-    uniforms: { uR:{value:R}, uB:{value:1}, uL:{value:0}, uHalfLen:{value:LINE_LEN/2}, uLineW:{value:LINE_W}, uScale:{value:1} },
+    uniforms: { uR:{value:R}, uB:{value:1}, uL:{value:1}, uHalfLen:{value:LINE_LEN/2}, uLineW:{value:LINE_W_MIN}, uScale:{value:1} },
     vertexShader: `
       attribute vec3 aFx, aColor;
       varying vec2 vLocal; varying vec3 vFx, vColor;
@@ -173,7 +172,7 @@ const aura = new THREE.Mesh(
   new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
     uniforms: {
-      uSdf:{value:sdfTex}, uBlue:{value:new THREE.Color(BLUE)}, uGreen:{value:new THREE.Color(GREEN)},
+      uSdf:{value:sdfTex}, uBlue:{value:new THREE.Color(INK)}, uGreen:{value:new THREE.Color(INK)},
       uX0:{value:-W/2 + 3*CELL}, uShrink:{value:0}, uX1:{value:-W/2 + 37*CELL}, uTime:{value:0}, uOn:{value:0},
       uGap:{value:RING_GAP}, uSpeed:{value:RING_SPEED}, uWidth:{value:RING_WIDTH}, uThin:{value:RING_THIN}, uMinW:{value:RING_MIN}, uScale:{value:1}, uDpr:{value:1},
       uArea:{value:new THREE.Vector2(AW, AH)}
@@ -244,9 +243,8 @@ let lastT = 0;
 function layout(t){
   const dt = Math.min(Math.max(t - lastT, 0), 0.1); lastT = t;
   const ease = still ? 1 : 1 - Math.exp(-dt / HOVER_EASE);
-  const b = still ? 1 : breath(t);
-  mesh.material.uniforms.uB.value = b;
-  mesh.material.uniforms.uL.value = (1 - b) / (1 - BREATH_MIN);   // 0 = circle, 1 = line
+  const b = still ? 0 : breath(t);
+  mesh.material.uniforms.uLineW.value = LINE_W_MIN + (LINE_W_MAX - LINE_W_MIN) * b;   // always a line (uL = 1)
   on.forEach((cell, i) => {
     const k = still ? 1 : easeOut(clamp01((t - delay(cell)) / GROW));
     centre(cell);
@@ -271,7 +269,7 @@ function layout(t){
   // Aura: rings run continuously and fade in after the fill-in.
   const au = aura.material.uniforms;
   au.uTime.value = still ? 0 : t;
-  au.uShrink.value = R * (1 - b);
+  au.uShrink.value = 0;   // the lines don't change length, so the rings hold still around them
   au.uOn.value = still ? 1 : clamp01((t - FILL_END + AFTER_FILL) / 1.2);
 }
 
