@@ -87,6 +87,8 @@ const RING_SPEED = 38;    // px per second, outward
 const RING_WIDTH = 4;     // first ring's stroke in screen px: the same on every screen size
 const RING_THIN  = 0.5;   // each ring further out is this much thinner (screen px)...
 const RING_MIN   = 0.5;   // ...down to this
+const RING_NEAR = '#4A4A4A', RING_FAR = '#161616';   // ring colour: dark grey next to the 20, darker going out
+const RING_FADE = 8;      // rings until RING_FAR is reached
 
 const on = [];
 GRID.forEach((row, r) => [...row].forEach((ch, c) => { if(ch === '#') on.push({c, r}); }));
@@ -172,7 +174,7 @@ const aura = new THREE.Mesh(
   new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
     uniforms: {
-      uSdf:{value:sdfTex}, uBlue:{value:new THREE.Color(INK)}, uGreen:{value:new THREE.Color(INK)},
+      uSdf:{value:sdfTex}, uNear:{value:new THREE.Color(RING_NEAR)}, uFar:{value:new THREE.Color(RING_FAR)}, uFadeD:{value:RING_FADE*RING_GAP},
       uX0:{value:-W/2 + 3*CELL}, uShrink:{value:0}, uX1:{value:-W/2 + 37*CELL}, uTime:{value:0}, uOn:{value:0},
       uGap:{value:RING_GAP}, uSpeed:{value:RING_SPEED}, uWidth:{value:RING_WIDTH}, uThin:{value:RING_THIN}, uMinW:{value:RING_MIN}, uScale:{value:1}, uDpr:{value:1},
       uArea:{value:new THREE.Vector2(AW, AH)}
@@ -181,7 +183,7 @@ const aura = new THREE.Mesh(
       varying vec2 vPos;
       void main(){ vPos = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `
-      uniform sampler2D uSdf; uniform vec3 uBlue, uGreen; uniform float uX0, uX1, uShrink;
+      uniform sampler2D uSdf; uniform vec3 uNear, uFar; uniform float uFadeD, uX0, uX1, uShrink;
       uniform float uTime, uOn, uGap, uSpeed, uWidth, uThin, uMinW, uScale, uDpr;
       uniform vec2 uArea;
       varying vec2 vPos;
@@ -209,8 +211,8 @@ const aura = new THREE.Mesh(
         // Every ring at full opacity, all the way to the edges of the screen.
         // No rings in the gaps between dots inside the "20": only outside the block of lit cells.
         float op = smoothstep(0., 8., d) * smoothstep(0., 6., dCell);
-        // Ring colour blends from blue at the left edge of the "2" to green at the right edge of the "0".
-        vec3 col = mix(uBlue, uGreen, smoothstep(uX0, uX1, vPos.x));
+        // Dark grey next to the 20, getting darker ring by ring going out.
+        vec3 col = mix(uNear, uFar, smoothstep(0., uFadeD, d));
         gl_FragColor = vec4(col, ring * op * uOn);
         #include <colorspace_fragment>
       }`
