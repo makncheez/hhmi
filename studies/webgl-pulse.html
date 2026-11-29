@@ -21,7 +21,7 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 const BG    = '#F7F7F5';
 const GREEN = '#00AC1D';    // HHMI green: the dots of the rings (the "0")
 const BLUE  = '#0086A4';    // HHMI blue: the dots of the "2"
-const LIME  = '#A5F300';    // HHMI lime: dots where the "2" and a ring collide
+const LIME  = '#0B2F5B';    // dark blue: dots where the "2" and a ring collide
 const CELL  = 12;           // grid spacing in screen px
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
@@ -31,7 +31,7 @@ const RING_D = 0.84;        // the "2" is as tall as the main ring's diameter (s
 const GAP_2  = -0.09;       // space between the "2" and the ring (share of the layout unit)
 // The grid's elements are small solid dots, at most DOT_MAX of a cell across, so gaps always show.
 const DOT_MAX = 0.70;
-const REACH = 0.95;         // the aura fades out by about this far (share of the shorter side) from the centre
+const REACH = 1.6;          // the aura fades out by about this far (share of the shorter side) from the centre
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const cv = document.getElementById('c');
