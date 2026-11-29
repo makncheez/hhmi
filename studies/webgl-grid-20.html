@@ -64,9 +64,9 @@ const DOT = 70;        // dot diameter in px; 75 would touch, 70 leaves a 5px ga
 // Hover: dots near the cursor grow, like a magnifier. (Lines still point at the cursor.)
 // Breathing: every dot's diameter eases down 30% and back on a 30s loop (70px → 49px → 70px),
 // and as it shrinks it stretches into a thin line pointing at the cursor (vertical until the cursor appears).
-const LINE_W_MIN = 4, LINE_W_MAX = 8;   // line thickness, screen px: breathes between these
+const LINE_W_MIN = 1, LINE_W_MAX = 5;   // line thickness, screen px: breathes between these
 const LINE_LEN = CELL;    // line length: the full 75px cell
-// Breathing: every line swells from 4px to 8px wide and back on a 30s loop. Always lines, never circles.
+// Breathing: every line swells from 1px to 5px wide and back on a 30s loop. Always lines, never circles.
 const BREATH_S = 30;
 const breath = t => (1 - Math.cos(2*Math.PI*t/BREATH_S)) / 2;   // 0 → 1 → 0
 
