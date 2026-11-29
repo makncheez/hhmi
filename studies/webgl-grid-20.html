@@ -84,9 +84,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Aura: rings radiate outward from the edge of the dot "20" to every edge of the screen, drawn in a fragment shader.
 const RING_GAP   = 72;    // px between rings
 const RING_SPEED = 38;    // px per second, outward
-const RING_WIDTH = 4;     // first ring's stroke in screen px: the same on every screen size
-const RING_THIN  = 0.5;   // each ring further out is this much thinner (screen px)...
-const RING_MIN   = 0.5;   // ...down to this
+const RING_WIDTH = 2;     // first ring's stroke in screen px: the same on every screen size
+const RING_THIN  = 0.25;  // each ring further out is this much thinner (screen px)...
+const RING_MIN   = 0.15;  // ...down to this: a very faint hairline
 const RING_NEAR = '#4A4A4A', RING_FAR = '#161616';   // ring colour: dark grey next to the 20, darker going out
 const RING_FADE = 8;      // rings until RING_FAR is reached
 
