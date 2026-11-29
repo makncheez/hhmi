@@ -485,13 +485,13 @@
     .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
   }
 
-  /* Campus life copy (second Join Janelia box): subheads at paragraph size with
-     extra space above, a plain bulleted list, and an underlined link. */
-  .jn-copy .jn-sub { margin: 36px 0 8px; }
-  .jn-list { margin: 0 0 22px; padding-left: 1.2em; font-size: 17px; line-height: 1.35; }
-  .jn-list li + li { margin-top: 4px; }
-  .jn-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .jn-link:hover, .jn-link:focus-visible { color: #006b2a; }
+  /* Benefits (.jn--benefits, the second lime box): subheads at paragraph size
+     with extra space above, a plain bulleted list, and an underlined link. */
+  .jn--benefits .jn-copy .jn-sub { margin: 36px 0 8px; }
+  .jn--benefits .jn-list { margin: 0 0 22px; padding-left: 1.2em; font-size: 17px; line-height: 1.35; }
+  .jn--benefits .jn-list li + li { margin-top: 4px; }
+  .jn--benefits .jn-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .jn--benefits .jn-link:hover, .jn--benefits .jn-link:focus-visible { color: #006b2a; }
 
   /* ---------- Footer (from studies/footer.html) ----------
      Black mega footer: one column per site section, then "Back to top".
@@ -950,8 +950,8 @@
     </div>
   </section>
 
-  <!-- Duplicate of the Join Janelia section, for new content -->
-  <section class="jn" aria-labelledby="jnTitle2">
+  <!-- Benefits: campus life, support and benefits (same lime box as Join Janelia) -->
+  <section class="jn jn--benefits" aria-labelledby="jnTitle2">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-10 offset-lg-1">
