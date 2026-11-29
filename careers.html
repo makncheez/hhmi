@@ -424,7 +424,7 @@
      45% of the width tall (200-900px) and growing with the cards. */
   .ep { position: relative; padding: 0; color: #000d42; }
   .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
-  .ep-stage { --ep-overlap: 100px; position: relative; padding-bottom: 90px; min-height: calc(var(--ep-overlap) + clamp(200px, 45vw, 900px)); }
+  .ep-stage { --ep-overlap: 80px; position: relative; padding-bottom: 90px; min-height: calc(var(--ep-overlap) + clamp(200px, 45vw, 900px)); }
   .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
   .ep-front { position: relative; z-index: 1; }
   .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
@@ -1447,23 +1447,31 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
 });
 </script>
 <script>
-/* Entry points: every card opens and closes. Each button is the control
-   (keyboard, screen readers); a click anywhere else on its card toggles it
-   too, unless it's on the Browse link or the visitor is selecting text.
-   The slideshow behind the cards grows with them on its own. */
+/* Entry points: one card open at a time. Opening a card closes any other
+   open card. Each button is the control (keyboard, screen readers); a click
+   anywhere else on its card toggles it too, unless it's on the Browse link or
+   the visitor is selecting text. The slideshow behind grows on its own. */
 (function () {
-  document.querySelectorAll('.ep-acc').forEach(function (card) {
-    var btn = card.querySelector('.ep-acc-btn'), body = document.getElementById(btn.getAttribute('aria-controls'));
+  var items = [].map.call(document.querySelectorAll('.ep-acc'), function (card) {
+    var btn = card.querySelector('.ep-acc-btn');
+    var body = document.getElementById(btn.getAttribute('aria-controls'));
     body.inert = true;
+    return { card: card, btn: btn, body: body };
+  });
+  function set(it, open) {
+    it.btn.setAttribute('aria-expanded', String(open));
+    it.body.classList.toggle('is-open', open);
+    it.body.inert = !open;
+  }
+  items.forEach(function (it) {
     function toggle() {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      body.classList.toggle('is-open', open);
-      body.inert = !open;
+      var open = it.btn.getAttribute('aria-expanded') !== 'true';
+      if (open) items.forEach(function (o) { if (o !== it) set(o, false); });
+      set(it, open);
     }
-    btn.addEventListener('click', toggle);
-    card.addEventListener('click', function (e) {
-      if (btn.contains(e.target) || e.target.closest('a')) return;
+    it.btn.addEventListener('click', toggle);
+    it.card.addEventListener('click', function (e) {
+      if (it.btn.contains(e.target) || e.target.closest('a')) return;
       if (String(window.getSelection && getSelection())) return;
       toggle();
     });
