@@ -82,6 +82,8 @@ const AFTER_FILL = 0.6; // pause after the fill-in before the aura fades in
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Aura: rings radiate outward from the edge of the dot "20" to every edge of the screen, drawn in a fragment shader.
+// Aura rings: switched off for now. Set to true to bring them back (their settings below are kept).
+const SHOW_RINGS = false;
 const RING_GAP   = 72;    // px between rings
 const RING_SPEED = 38;    // px per second, outward
 const RING_WIDTH = 2;     // first ring's stroke in screen px: the same on every screen size
@@ -155,7 +157,7 @@ const mesh = new THREE.InstancedMesh(
 const GLYPHS = {"2": {"d": "M248 306 289 335Q354 381 386.0 419.5Q418 458 418 506Q418 555 388.5 583.0Q359 611 307 611Q244 611 211.5 571.0Q179 531 179 461V454H45V460Q45 537 76.5 595.5Q108 654 167.0 686.0Q226 718 307 718Q381 718 434.5 690.5Q488 663 516.5 614.5Q545 566 545 505Q545 444 519.5 396.5Q494 349 454.0 312.5Q414 276 352 232L305 199Q250 159 232.5 144.5Q215 130 209 117H545V0H36Q38 74 65.0 126.5Q92 179 133.0 216.0Q174 253 248 306Z", "adv": 593}, "0": {"d": "M42 352Q42 465 75.5 547.5Q109 630 171.5 674.0Q234 718 318 718Q402 718 464.0 674.0Q526 630 559.5 546.5Q593 463 593 346Q593 233 560.5 151.5Q528 70 466.0 26.0Q404 -18 318 -18Q187 -18 114.5 79.5Q42 177 42 352ZM319 89Q388 89 427.0 153.5Q466 218 466 344Q466 478 427.0 544.5Q388 611 319 611Q248 611 209.0 544.5Q170 478 170 342Q170 217 210.0 153.0Q250 89 319 89Z", "adv": 635}};
 const AW = W*1.7, AH = H*1.7, TW = 1024, TH = Math.round(TW*AH/AW), PX = TW/AW;   // texels per px
 const sdf = new Float32Array(TW*TH*4);
-{
+if(SHOW_RINGS){   // skipped while the rings are off: no load-time cost
   const k = 22*CELL/736, track = -30;                     // font units → px
   const w = (GLYPHS['2'].adv + track + GLYPHS['0'].adv)*k;
   const base = H/2 - (4*CELL + 718*k);                    // baseline, y up
@@ -241,6 +243,7 @@ const aura = new THREE.Mesh(
   })
 );
 aura.position.z = -1;
+aura.visible = SHOW_RINGS;
 scene.add(aura);
 scene.add(mesh);
 
