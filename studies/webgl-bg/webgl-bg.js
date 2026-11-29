@@ -180,8 +180,17 @@
 
     // ---- wiring ----
     if (!setup()) return;
-    if (window.ResizeObserver) new ResizeObserver(function () { size(); kick(); }).observe(el);
-    else window.addEventListener('resize', function () { size(); kick(); });
+    // Resizing a canvas wipes it. Redraw straight away, inside the resize
+    // callback (before the browser paints), so a changing height never shows
+    // a blank frame; then carry on with the normal schedule.
+    function resized() {
+      size();
+      if (pausedAt || gl.isContextLost()) return;
+      cancelAnimationFrame(raf); raf = 0; clearTimeout(timer);
+      frame();
+    }
+    if (window.ResizeObserver) new ResizeObserver(resized).observe(el);
+    else window.addEventListener('resize', resized);
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible && !document.hidden ? resume() : pause(); }).observe(el);
     }
