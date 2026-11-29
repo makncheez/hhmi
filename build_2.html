@@ -805,14 +805,14 @@
     --step: 1;
     --xhair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23000' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -10V-2.25M0 2.25V10M-10 0H-2.25M2.25 0H10'/%3E%3C/svg%3E%3C/svg%3E");
     position: relative;
-    height: 450px;
+    min-height: 450px;               /* grows when the text is opened */
     overflow-x: clip;
     background: #000;
     color: var(--grid-ink);
   }
   .fw-video { position: absolute; top: 0; left: 0; display: block; width: 50%; height: 100%; object-fit: cover; filter: brightness(.5); }   /* darker so the card text reads */
-  .fwimg > .container { position: relative; height: 100%; }
-  .fw-area { --col: calc(100cqw / 12); container-type: inline-size; position: relative; height: 100%; }
+  .fwimg > .container { position: relative; display: flex; min-height: 450px; }
+  .fw-area { --col: calc(100cqw / 12); container-type: inline-size; position: relative; display: flex; align-items: center; width: 100%; padding-block: 48px; }
   .fw-area::before {
     content: "";
     position: absolute;
@@ -835,12 +835,10 @@
   .fw-area > * { position: relative; }
   /* Card: heading cell over a text cell (broken lines as in the Schema), then a
      Learn More link under its right edge. Right 7 columns, centred in the band. */
-  .fw-card {
-    position: absolute;
-    top: 50%;
-    left: calc(100% * 5 / 12);       /* column line 5: overlaps the video by one column */
-    right: 0;
-    transform: translateY(-50%);
+  .fw-card {                         /* vertically centred in the band; the band grows if it opens */
+    position: relative;
+    width: calc(100% * 7 / 12);
+    margin-left: calc(100% * 5 / 12);  /* column line 5: overlaps the video by one column */
   }
   .fw-cell { position: relative; padding: 28px 48px; }
   .fw-cell::before, .fw-cell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--grid-line); }
@@ -861,6 +859,10 @@
     letter-spacing: -0.005em;
   }
   .fw-text { margin: 0; max-width: 600px; }   /* paragraph font, 17px / 1.35 */
+  .fw-card .mj-extra .fw-text { margin-top: 1.35em; }
+  .fw-more, .fw-more:focus-visible { color: #fff; }   /* Read More on the dark band */
+  .fw-more:hover, .fw-more:focus-visible { color: #7DE050; }
+  .fw-more:focus-visible { outline-color: #7DE050; }
   .fw-cta { margin-top: 24px; text-align: right; }
   .cta.cta--light, .cta.cta--light:hover, .cta.cta--light:focus-visible { color: #fff; }   /* white on dark */
   .cta--light .cta-arrow path { stroke: #fff; }
@@ -868,9 +870,9 @@
   @media (max-width: 767.98px) {
     .fwimg { --step: 3; }
     .fwimg { height: auto; }                       /* phones: video on top, card below in the flow */
-    .fwimg > .container, .fw-area { height: auto; }
+    .fwimg > .container, .fw-area { height: auto; min-height: 0; display: block; padding-block: 0; }
     .fw-video { position: relative; width: 100%; height: 300px; }
-    .fw-card { position: static; transform: none; padding: 40px 0 56px; }
+    .fw-card { position: static; width: auto; margin-left: 0; padding: 40px 0 56px; }
     .fw-cell { padding: 20px 24px; }
     .fw-cell--body { padding-block: 28px; }
   }
@@ -2221,14 +2223,21 @@
     <div class="container">
       <div class="fw-area">
         <div class="fw-card">
-          <div class="fw-cell fw-cell--head"><h2 class="fw-title" id="fwTitle">Project Teams</h2></div>
+          <div class="fw-cell fw-cell--head"><h2 class="fw-title" id="fwTitle">Collaboration among labs and Project Teams</h2></div>
           <div class="fw-cell fw-cell--body">
-            <p class="fw-text">Some scientific projects are too big for one lab to accomplish on its own, but have the potential to transform science. For these projects, Janelia created Project Teams: dedicated groups of scientists who come together to pursue a specialized goal.</p>
+            <p class="fw-text">Collaboration is built into the fabric of Janelia.</p>
+            <div class="mj-extra" id="fwMore"><div>
+              <p class="fw-text">Answering bold, ambitious questions requires Janelia scientists to work together, collaborating with other research teams and shared expert support teams. Many projects span the research campus, drawing on multidisciplinary expertise to do groundbreaking research. Janelia was designed to foster these partnerships, with collaborations forming organically from a conversation in the hallway or a chat after an in-house seminar.</p>
+              <p class="fw-text">Some scientific projects are too big for one lab to accomplish on its own, but they have the potential to transform science, both at Janelia and in the larger scientific community. For these projects, Janelia created Project Teams: dedicated groups of scientists who come together to pursue a specialized goal.</p>
+              <p class="fw-text">Project Teams are like small start-up companies. The projects they work on grow out of research from the labs of Group Leaders, Principal Scientists, and AI Scientists. Project Teams draw on the rich expertise of Janelia’s multidisciplinary labs and support teams, along with dedicated project scientists, to produce transformative tools, techniques, and datasets that are shared with the entire scientific community.</p>
+              <p class="fw-text">Janelia’s Project Teams have developed tools and resources used in biology labs worldwide to accelerate scientific discovery, including state-of-the-art calcium indicators that allow researchers to see neuronal activity and a wiring diagram of the central nervous system of a fruit fly that enables scientists to probe how cells work together to give rise to behavior.</p>
+            </div></div>
+            <button class="mj-inline-more fw-more" type="button" aria-expanded="false" aria-controls="fwMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about collaboration and Project Teams</span></button>
           </div>
           <div class="fw-cta">
             <a class="cta cta--light">
               <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-              <span>Learn more<span class="visually-hidden"> about Project Teams</span></span>
+              <span>Learn more<span class="visually-hidden"> about collaboration and Project Teams</span></span>
               <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
             </a>
           </div>
