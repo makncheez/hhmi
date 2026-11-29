@@ -60,7 +60,7 @@ void main(){
   vec2 toC = uCenter - ctr;
   float r = length(toC) / S;                              // distance from centre, in screen-short-sides
   float ring = .5 + .5*cos(6.2831853 * (r/uWave - uTime/uPulse));
-  ring = pow(ring, mix(2.6, 1.5, smoothstep(0., uReach, r)));   // bands widen slightly as rings travel outward
+  ring = pow(ring, mix(2.6, 2.1, smoothstep(0., uReach, r)));   // bands widen just a little as rings travel outward
   float env = 1. - smoothstep(uReach*.35, uReach, r);
   float I = ring * env;
   // The "2": the same half-circle grid, full size and still, wherever the cell centre is inside the glyph.
