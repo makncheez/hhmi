@@ -8,7 +8,7 @@
 /* VOICE: quiet, scientific, luminous
    IDEA: a "20": a still Diatype 2 in the same dot grid beside a halftone aura of perfect O rings, built from thousands of small dots
    PICTURE: a 12px grid of small dots whose size and colour follow a travelling ring wave
-   COLOUR and TYPE: HHMI green #00AC1D ground; lime #A5F300 plus signs; cyan #3FC2CD where the 2 and a ring collide
+   COLOUR and TYPE: HHMI green #00AC1D ground; lime #A5F300 plus signs; deep green #006B2A where the 2 and a ring collide
    LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
 html,body{margin:0;height:100%;background:#00AC1D;overflow:hidden}
 canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
@@ -21,7 +21,7 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 const BG    = '#00AC1D';    // HHMI green ground
 const GREEN = '#A5F300';    // HHMI lime: the plus signs of the rings (the "0")
 const BLUE  = '#A5F300';    // HHMI lime: the plus signs of the "2"
-const LIME  = '#3FC2CD';    // cyan: plus signs where the "2" and a ring collide
+const LIME  = '#006B2A';    // deep green: plus signs where the "2" and a ring collide
 const CELL  = 12;           // grid spacing in screen px
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 3.5;          // seconds for a ring to travel one ring spacing outward
