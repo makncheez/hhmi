@@ -462,13 +462,12 @@
   .ep-browse {
     display: flex; align-items: center; justify-content: center;
     min-height: 56px; margin-top: 28px; padding: 0 24px; border-radius: 999px;
-    background: linear-gradient(90deg, #3fc2cd, #7de050);
-    background-size: 200% 100%; background-position: 0 0;
+    background: linear-gradient(90deg, #7de050, #3fc2cd);   /* the full gradient, green to cyan */
     color: #000d42; text-decoration: none; text-transform: uppercase;
     font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
-    transition: background-position .35s ease;
+    transition: filter .2s ease;
   }
-  .ep-browse:hover, .ep-browse:focus-visible { background-position: 100% 0; color: #000d42; }
+  .ep-browse:hover, .ep-browse:focus-visible { filter: brightness(.93); color: #000d42; }   /* hover: a touch darker */
   .ep-browse:focus-visible { outline: 2px solid #000d42; outline-offset: 3px; }
   @media (max-width: 767.98px) {
     .ep-title { margin-bottom: 32px; }
