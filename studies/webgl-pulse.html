@@ -22,8 +22,8 @@ const BG    = '#000000';    // black ground
 const GREEN = '#A5F300';    // HHMI lime: the plus signs of the rings (the "0")
 const BLUE  = '#FFFFFF';    // white: the plus signs of the "2"
 const LIME  = '#A5F300';    // lime: plus signs where the "2" and a ring collide
-const WHITE = '#FFFFFF';    // the ring passing through the 0's size (as tall as the "2") turns white
-const ZERO_BAND = 0.07;     // half-width of that white zone (share of the layout unit)
+const WHITE = '#FFFFFF';    // rings are white from the centre out to the 0's size (as tall as the "2"), then lime
+const ZERO_BAND = 0.07;     // how gradually white turns to lime past the 0 (share of the layout unit)
 const CELL  = 12;           // grid spacing in screen px
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 3.5;          // seconds for a ring to travel one ring spacing outward
@@ -77,7 +77,8 @@ void main(){
   vec2 q = abs(local); float arm = rad*1.15, w = max(rad*.32, .6);
   float a = 1. - smoothstep(-.6, .6, min(max(q.x - arm, q.y - w), max(q.y - arm, q.x - w)));
 
-  float inZero = 1. - smoothstep(uZeroBand*.6, uZeroBand, abs(r - uZeroR));   // ring dots at the 0's size
+  // Each ring is born white and stays white out to the 0's size, then turns lime as it travels on.
+  float inZero = 1. - smoothstep(uZeroR + uZeroBand*.3, uZeroR + uZeroBand*1.6, r);
   vec3 ringInk = mix(uGreen, uWhite, inZero);
   vec3 ink = mix(mix(ringInk, uBlue, in2), uLime, hit);
   vec3 col = mix(uBg, ink, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
