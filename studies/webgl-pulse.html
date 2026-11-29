@@ -132,8 +132,9 @@ function layout(d){
   const lab = document.getElementById('label');
   lab.style.setProperty('--h', th + 'px');
   lab.style.width = (tw + 2*padX) + 'px'; lab.style.height = (th + 2*padY) + 'px';
-  lab.style.left = Math.min(cx - D/2 - .06*D, w - (tw + 2*padX) - 8) + 'px';
-  lab.style.top = (cy + D/2 - (th + 2*padY)) + 'px';   // bottom of the box on the 2's baseline
+  // Tuned so a 1280x720 window gives left 590px, top 580px; scales with the 0 on other screens.
+  lab.style.left = Math.min(cx - D/2 + .00289*D, w - (tw + 2*padX) - 8) + 'px';
+  lab.style.top = (cy + D/2 - (th + 2*padY) + .01481*D) + 'px';
   mask.width = cv.width; mask.height = cv.height;
   mctx.setTransform(k*d, 0, 0, -k*d, x*d, (cy + D/2)*d);
   mctx.fillStyle = '#fff'; mctx.fill(new Path2D(TWO.d));
