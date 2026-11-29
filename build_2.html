@@ -863,7 +863,8 @@
   .fw-more, .fw-more:focus-visible { color: #fff; }   /* Read More on the dark band */
   .fw-more:hover, .fw-more:focus-visible { color: #7DE050; }
   .fw-more:focus-visible { outline-color: #7DE050; }
-  .fw-cta { margin-top: 24px; text-align: right; }
+  .fw-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-top: 16px; }
+  .fw-actions .fw-more { margin: 0; align-self: center; }
   .cta.cta--light, .cta.cta--light:hover, .cta.cta--light:focus-visible { color: #fff; }   /* white on dark */
   .cta--light .cta-arrow path { stroke: #fff; }
   .cta.cta--light:focus-visible { outline-color: #fff; }
@@ -2232,14 +2233,14 @@
               <p class="fw-text">Project Teams are like small start-up companies. The projects they work on grow out of research from the labs of Group Leaders, Principal Scientists, and AI Scientists. Project Teams draw on the rich expertise of Janelia’s multidisciplinary labs and support teams, along with dedicated project scientists, to produce transformative tools, techniques, and datasets that are shared with the entire scientific community.</p>
               <p class="fw-text">Janelia’s Project Teams have developed tools and resources used in biology labs worldwide to accelerate scientific discovery, including state-of-the-art calcium indicators that allow researchers to see neuronal activity and a wiring diagram of the central nervous system of a fruit fly that enables scientists to probe how cells work together to give rise to behavior.</p>
             </div></div>
-            <button class="mj-inline-more fw-more" type="button" aria-expanded="false" aria-controls="fwMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about collaboration and Project Teams</span></button>
-          </div>
-          <div class="fw-cta">
-            <a class="cta cta--light">
-              <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-              <span>Learn more<span class="visually-hidden"> about collaboration and Project Teams</span></span>
-              <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
-            </a>
+            <div class="fw-actions">   <!-- Read More left, Learn More right, one line -->
+              <button class="mj-inline-more fw-more" type="button" aria-expanded="false" aria-controls="fwMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about collaboration and Project Teams</span></button>
+                <a class="cta cta--light">
+                  <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                  <span>Learn more<span class="visually-hidden"> about collaboration and Project Teams</span></span>
+                  <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
+                </a>
+            </div>
           </div>
         </div>
       </div>
