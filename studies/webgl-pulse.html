@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies · Pulse Aura</title>
+<style>
+/* VOICE: quiet, scientific, luminous
+   IDEA: a halftone aura: concentric rings pulsing out from the centre, built from thousands of tiny half circles
+   PICTURE: a fine 9px grid of half circles whose size and colour follow a travelling ring wave
+   COLOUR and TYPE: off-white #F7F7F5 ground; HHMI blue #0086A4 where the aura is strong, HHMI green #00AC1D where it thins
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
+html,body{margin:0;height:100%;background:#F7F7F5;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Concentric rings of tiny blue and green half circles pulsing out from the centre"></canvas>
+<script>
+{
+const BG    = '#F7F7F5';
+const BLUE  = '#0086A4';    // where the aura is strongest
+const GREEN = '#00AC1D';    // where it thins out
+const CELL  = 9;            // grid spacing in screen px
+const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
+const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
+const REACH = 0.95;         // the aura fades out by about this far (share of the shorter side) from the centre
+const SPECK = 0.06;         // share of cells that flicker as faint specks in the empty areas
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl', {antialias:false, alpha:false, powerPreference:'low-power'});
+if(!gl){ document.body.style.background = BG; }
+
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS = `
+precision mediump float;
+uniform vec2 uRes;
+uniform float uCell, uTime, uWave, uPulse, uReach, uSpeck;
+uniform vec3 uBg, uBlue, uGreen;
+
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+
+void main(){
+  // Which grid cell this pixel is in, and where in it.
+  vec2 cell = floor(gl_FragCoord.xy / uCell);
+  vec2 ctr  = (cell + .5) * uCell;                        // cell centre, px
+  vec2 local = gl_FragCoord.xy - ctr;                     // px from the cell centre
+
+  // Aura strength at the cell centre: rings travelling outward from the screen centre,
+  // under an envelope that fades toward the edges, plus a soft core.
+  float S = min(uRes.x, uRes.y);
+  vec2 toC = uRes*.5 - ctr;
+  float r = length(toC) / S;                              // distance from centre, in screen-short-sides
+  // Gentle, slowly shifting wobble so the rings feel organic rather than drawn with a compass.
+  float th = atan(toC.y, toC.x);
+  r *= 1. + .035*sin(3.*th + uTime*.35) + .022*sin(5.*th - uTime*.27 + 1.3) + .02*sin(2.*th + uTime*.19 + 2.1);   // scales with distance: small rings stay round
+  float ring = .5 + .5*cos(6.2831853 * (r/uWave - uTime/uPulse));
+  ring = pow(ring, 2.2);                                   // narrower rings, wider gaps
+  float env = 1. - smoothstep(uReach*.35, uReach, r);
+  float I = ring * env;
+  // Faint specks flickering in the quiet areas, like the reference's dust.
+  float h = hash(cell + floor(uTime*1.5));
+  I = max(I, step(1. - uSpeck, h) * .28 * (1. - I));
+
+  // Element: a half circle, radius following the strength, flat side facing the centre.
+  float rad = uCell * .5 * smoothstep(.06, 1., I);
+  vec2 n = length(toC) > .5 ? normalize(toC) : vec2(0., 1.);
+  float dCircle = length(local) - rad;
+  float dCut = dot(local, n);                              // positive on the centre-facing side
+  float d = max(dCircle, dCut);
+  float a = 1. - smoothstep(-.6, .6, d);                   // ~1px anti-aliased edge
+
+  vec3 ink = mix(uGreen, uBlue, smoothstep(.25, .85, I));
+  vec3 col = mix(uBg, ink, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+const hex = c => [1,3,5].map(i => parseInt(c.slice(i, i+2), 16)/255);
+gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uBlue'), hex(BLUE)); gl.uniform3fv(U('uGreen'), hex(GREEN));
+gl.uniform1f(U('uWave'), WAVE); gl.uniform1f(U('uPulse'), PULSE); gl.uniform1f(U('uReach'), REACH); gl.uniform1f(U('uSpeck'), SPECK);
+
+function resize(){
+  const d = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
+  cv.width = Math.round(innerWidth*d); cv.height = Math.round(innerHeight*d);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.uniform2f(U('uRes'), cv.width, cv.height);
+  gl.uniform1f(U('uCell'), CELL*d);
+}
+addEventListener('resize', resize); resize();
+
+const t0 = performance.now();
+function frame(now){
+  gl.uniform1f(U('uTime'), still ? 1.5 : (now - t0)/1000);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if(!still) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+<a class="study-tag" href="webgl.html">Studies / WebGL / Pulse Aura</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>
