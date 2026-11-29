@@ -599,16 +599,16 @@
   .mf-box--links::after { bottom: 0; }
   .mf-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; }
   .mfoot .mf-legal a { color: inherit; text-decoration: none; }
-  .mfoot .mf-legal a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .mfoot .mf-legal li a:hover, .mfoot .mf-legal li a:focus-visible { color: #A5F300; text-decoration: none; }   /* hover: lime, no underline */
   .mf-copy { margin: 0; font-size: 15px; color: var(--dim); }
   .mf-col .mf-pair .t { display: block; }
   .mf-col li + li > .mf-pair { margin-top: 6px; }
   .mf-col { min-width: 0; }
   .mf-col h3 { font: 400 15px/1.3 var(--font-sans); color: var(--dim); margin: 0 0 16px; }   /* regular Diatype, 15px like everything in the footer */
-  .mf-col h3 a:hover { color: #fff; }
+  .mfoot .mf-col h3 a:hover, .mfoot .mf-col h3 a:focus-visible { color: #A5F300; }
   .mf-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
   .mf-col li > a { display: block; padding: 5px 0; line-height: 1.3; font-size: 15px; }
-  .mf-col a:hover .t { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .mfoot .mf-col li > a:hover, .mfoot .mf-col li > a:focus-visible { color: #A5F300; }   /* hover: lime, no underline (beats Bootstrap's placeholder-link rule) */
   .mf-col .sub { margin-top: 14px; padding-bottom: 2px; font: 400 15px/1.3 var(--font-sans); color: var(--dim); }
   .mf-col .sub:first-child { margin-top: 0; }
   .mf-col .sel .t { text-decoration: underline; text-underline-offset: 4px; }
