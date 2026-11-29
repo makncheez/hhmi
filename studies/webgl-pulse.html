@@ -6,27 +6,30 @@
 <title>HHMI Studies · Pulse Aura</title>
 <style>
 /* VOICE: quiet, scientific, luminous
-   IDEA: a "20": a still Diatype 2 in the same half-circle grid beside a halftone aura of perfect O rings, built from thousands of tiny half circles
-   PICTURE: a fine 9px grid of half circles whose size and colour follow a travelling ring wave
-   COLOUR and TYPE: off-white #F7F7F5 ground; HHMI green #00AC1D half circles
+   IDEA: a "20": a still Diatype 2 in the same HHMI letter grid beside a halftone aura of perfect O rings, built from thousands of tiny HHMI letters
+   PICTURE: a 12px grid of tiny HHMI letters whose size and colour follow a travelling ring wave
+   COLOUR and TYPE: off-white #F7F7F5 ground; HHMI green #00AC1D letters in ABC Diatype Bold
    LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
 html,body{margin:0;height:100%;background:#F7F7F5;overflow:hidden}
 canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 </style>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="20: a 2 made of tiny green half circles beside concentric rings of tiny green half circles pulsing like a 0"></canvas>
+<canvas id="c" role="img" aria-label="20: a 2 made of tiny green HHMI letters beside concentric rings of tiny green HHMI letters pulsing like a 0"></canvas>
 <script>
 {
 const BG    = '#F7F7F5';
-const GREEN = '#00AC1D';    // HHMI green: every half circle
-const CELL  = 9;            // grid spacing in screen px
+const GREEN = '#00AC1D';    // HHMI green: every letter
+const CELL  = 12;           // grid spacing in screen px
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
 // The "2": ABC Diatype Bold outline (HHMI repo, assets/ABCDiatype-Bold.woff), font units, y up.
 const TWO = {d: 'M248 306 289 335Q354 381 386.0 419.5Q418 458 418 506Q418 555 388.5 583.0Q359 611 307 611Q244 611 211.5 571.0Q179 531 179 461V454H45V460Q45 537 76.5 595.5Q108 654 167.0 686.0Q226 718 307 718Q381 718 434.5 690.5Q488 663 516.5 614.5Q545 566 545 505Q545 444 519.5 396.5Q494 349 454.0 312.5Q414 276 352 232L305 199Q250 159 232.5 144.5Q215 130 209 117H545V0H36Q38 74 65.0 126.5Q92 179 133.0 216.0Q174 253 248 306Z', adv: 593, cap: 718};
 const RING_D = 0.84;        // the "2" is as tall as the main ring's diameter (share of the layout unit)
 const GAP_2  = -0.04;       // space between the "2" and the ring (share of the layout unit)
+// The grid's elements are the letters H H M I, repeated along every row, in ABC Diatype Bold, upright.
+const LETTERS = {"H": {"d": "M77 700H208V414H531V700H662V0H531V303H208V0H77Z", "adv": 739}, "M": {"d": "M77 700H286L464 194Q477 155 482 130Q483 136 488.0 155.5Q493 175 500 194L671 700H878V0H752V471Q752 541 754 571L562 0H402L199 571Q202 525 202 471V0H77Z", "adv": 955}, "I": {"d": "M77 700H208V0H77Z", "adv": 285}};
+const LETTER_CAP = 700;     // Diatype Bold cap height, font units
 const REACH = 0.95;         // the aura fades out by about this far (share of the shorter side) from the centre
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,6 +41,7 @@ const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `
 precision mediump float;
 uniform sampler2D uTwo;          // the "2" mask, drawn at canvas resolution
+uniform sampler2D uAtlas;        // H, M, I in 128px slots
 uniform vec2 uRes, uCenter;
 uniform float uS;              // layout unit, px
 uniform float uCell, uTime, uWave, uPulse, uReach;
@@ -62,13 +66,14 @@ void main(){
   float two = texture2D(uTwo, ctr / uRes).a;
   I = max(I, smoothstep(.3, .7, two));
 
-  // Element: a half circle, radius following the strength, flat side facing the centre.
-  float rad = uCell * .5 * smoothstep(.06, 1., I);
-  vec2 n = length(toC) > .5 ? normalize(toC) : vec2(0., 1.);
-  float dCircle = length(local) - rad;
-  float dCut = dot(local, n);                              // positive on the centre-facing side
-  float d = max(dCircle, dCut);
-  float a = 1. - smoothstep(-.6, .6, d);                   // ~1px anti-aliased edge
+  // Element: a letter, H H M I along the row, scaled with the strength.
+  float sc = smoothstep(.06, 1., I);
+  vec2 uv = local / max(uCell * sc, .001) + .5;
+  float k = mod(cell.x, 4.);
+  float slot = k < 1.5 ? 0. : (k < 2.5 ? 1. : 2.);         // H, H, M, I
+  float a = 0.;
+  if(sc > 0. && uv.x >= 0. && uv.x <= 1. && uv.y >= 0. && uv.y <= 1.)
+    a = texture2D(uAtlas, vec2((slot + uv.x) * .25, uv.y)).a;
 
   vec3 col = mix(uBg, uGreen, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
   gl_FragColor = vec4(col, 1.);
@@ -95,10 +100,31 @@ function resize(){
   layout(d);
 }
 // Centre the "2" + ring pair as "20"; the layout unit shrinks on narrow screens so the pair always fits.
-// The "2" is drawn once per resize into a mask texture; the shader fills it with half circles.
+// The "2" is drawn once per resize into a mask texture; the shader fills it with letters.
 const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
 const twoTex = gl.createTexture();
 gl.uniform1i(U('uTwo'), 0);
+// Letter atlas: H, M, I in 128px square slots (power of two, so it can be mipmapped for small sizes).
+{
+  const at = document.createElement('canvas'); at.width = 512; at.height = 128;
+  const x = at.getContext('2d'); x.fillStyle = '#fff';
+  const k = 128 * .7 / LETTER_CAP;    // M (the widest) just fits its slot
+  ['H','M','I'].forEach((ch, i) => {
+    const g = LETTERS[ch];
+    x.setTransform(k, 0, 0, -k, i*128 + 64 - g.adv*k/2, 64 + LETTER_CAP*k/2);
+    x.fill(new Path2D(g.d));
+  });
+  const t = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, at);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U('uAtlas'), 1);
+}
 function layout(d){
   const w = innerWidth, h = innerHeight;
   const k0 = (RING_D * TWO.adv / TWO.cap);                    // width of the "2" per unit
