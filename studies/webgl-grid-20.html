@@ -71,7 +71,7 @@ const BREATH_S = 30;
 const breath = t => (1 - Math.cos(2*Math.PI*t/BREATH_S)) / 2;   // 0 → 1 → 0
 
 const HOVER_R = 4*CELL;   // reach of the effect, px (about 4 dots)
-const HOVER_GROW = 0.6;   // extra size right under the cursor (60%)
+const HOVER_GROW = 0.9;   // extra size right under the cursor (90%)
 const HOVER_EASE = 0.12;  // seconds to ease most of the way toward the target
 
 // Fill-in wave: dots grow from their centre, sweeping from the bottom-left corner.
