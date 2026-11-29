@@ -492,7 +492,7 @@
      Life in Janelia, ~80px and ~100px between the next rows, 300px at the
      bottom (room for elements to come). Phones: label above text, gaps halved. */
   .benefits { padding: 0 0 120px; color: #000d42; overflow-x: clip; }   /* the carousel runs edge to edge */
-  .benefits-box { padding: 64px 40px 300px 0; background: #d4d4d4; }
+  .benefits-box { padding: 64px 40px 64px 0; background: #d4d4d4; }
   .benefits-row { display: grid; grid-template-columns: 27% 1fr; column-gap: 28px; }
   .benefits-row--life   { margin-bottom: 84px; }   /* then the carousel */
   .benefits-row--intl   { margin-bottom: 80px; }
@@ -505,7 +505,7 @@
   .benefits-cta { margin-top: 6px; }   /* Build 2's Learn More CTA: 4 squares + label + arrow */
   @media (max-width: 767.98px) {
     .benefits { padding-bottom: 80px; }
-    .benefits-box { padding: 40px 24px 150px; }
+    .benefits-box { padding: 40px 24px; }
     .benefits-row { grid-template-columns: 1fr; row-gap: 12px; }
     .benefits-label { text-align: left; }
     .benefits-row--life   { margin-bottom: 48px; }
@@ -1033,12 +1033,12 @@
              has no seam; the copy is hidden from screen readers and the keyboard. -->
         <div class="lc" role="region" aria-label="Photos of life at Janelia">
           <ul class="lc-track">
-            <li class="lc-item" style="--ar:1.45; --gap:74"><button class="lc-open" type="button" data-i="0" aria-label="Open photo 1 of 6: The main building’s atrium and its glass-walled corridor."><img src="assets/careers/life/01-atrium.webp" alt="" loading="lazy" decoding="async"></button></li>
-            <li class="lc-item" style="--ar:1.56; --gap:61"><button class="lc-open" type="button" data-i="1" aria-label="Open photo 2 of 6: Lunch on the terrace, overlooking the pond."><img src="assets/careers/life/02-lunch-terrace.webp" alt="" loading="lazy" decoding="async"></button></li>
-            <li class="lc-item" style="--ar:0.62; --gap:99"><button class="lc-open" type="button" data-i="2" aria-label="Open photo 3 of 6: Scientists working at an optics setup in the lab."><img src="assets/careers/life/03-optics-lab.webp" alt="" loading="lazy" decoding="async"></button></li>
-            <li class="lc-item" style="--ar:1.0; --gap:70"><button class="lc-open" type="button" data-i="3" aria-label="Open photo 4 of 6: Preparing samples at the lab bench."><img src="assets/careers/life/04-lab-bench.webp" alt="" loading="lazy" decoding="async"></button></li>
-            <li class="lc-item" style="--ar:1.3; --gap:86"><button class="lc-open" type="button" data-i="4" aria-label="Open photo 5 of 6: Walking through a glass corridor between labs."><img src="assets/careers/life/05-glass-walkway.webp" alt="" loading="lazy" decoding="async"></button></li>
-            <li class="lc-item" style="--ar:0.8; --gap:64"><button class="lc-open" type="button" data-i="5" aria-label="Open photo 6 of 6: Coffee at Bob’s Pub."><img src="assets/careers/life/06-bobs-pub.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.45; --gap:74"><button class="lc-open" type="button" data-i="0" aria-label="Open photo 1 of 6"><img src="assets/careers/life/01-atrium.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.56; --gap:61"><button class="lc-open" type="button" data-i="1" aria-label="Open photo 2 of 6"><img src="assets/careers/life/02-lunch-terrace.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:0.62; --gap:99"><button class="lc-open" type="button" data-i="2" aria-label="Open photo 3 of 6"><img src="assets/careers/life/03-optics-lab.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.0; --gap:70"><button class="lc-open" type="button" data-i="3" aria-label="Open photo 4 of 6"><img src="assets/careers/life/04-lab-bench.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.3; --gap:86"><button class="lc-open" type="button" data-i="4" aria-label="Open photo 5 of 6"><img src="assets/careers/life/05-glass-walkway.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:0.8; --gap:64"><button class="lc-open" type="button" data-i="5" aria-label="Open photo 6 of 6"><img src="assets/careers/life/06-bobs-pub.webp" alt="" loading="lazy" decoding="async"></button></li>
             <li class="lc-item" style="--ar:1.45; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/01-atrium.webp" alt="" loading="lazy" decoding="async"></button></li>
             <li class="lc-item" style="--ar:1.56; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/02-lunch-terrace.webp" alt="" loading="lazy" decoding="async"></button></li>
             <li class="lc-item" style="--ar:0.62; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/03-optics-lab.webp" alt="" loading="lazy" decoding="async"></button></li>
@@ -1639,14 +1639,14 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
    previous / next, Esc or click outside to close). The carousel pauses
    while the viewer is open. */
 (function () {
-  var PHOTOS = [{src:"assets/careers/life/01-atrium.webp",cap:"The main building’s atrium and its glass-walled corridor."},{src:"assets/careers/life/02-lunch-terrace.webp",cap:"Lunch on the terrace, overlooking the pond."},{src:"assets/careers/life/03-optics-lab.webp",cap:"Scientists working at an optics setup in the lab."},{src:"assets/careers/life/04-lab-bench.webp",cap:"Preparing samples at the lab bench."},{src:"assets/careers/life/05-glass-walkway.webp",cap:"Walking through a glass corridor between labs."},{src:"assets/careers/life/06-bobs-pub.webp",cap:"Coffee at Bob’s Pub."}];
+  var PHOTOS = [{src:"assets/careers/life/01-atrium.webp",cap:"Captions go here", alt:"The main building’s atrium and its glass-walled corridor."},{src:"assets/careers/life/02-lunch-terrace.webp",cap:"Captions go here", alt:"Lunch on the terrace, overlooking the pond."},{src:"assets/careers/life/03-optics-lab.webp",cap:"Captions go here", alt:"Scientists working at an optics setup in the lab."},{src:"assets/careers/life/04-lab-bench.webp",cap:"Captions go here", alt:"Preparing samples at the lab bench."},{src:"assets/careers/life/05-glass-walkway.webp",cap:"Captions go here", alt:"Walking through a glass corridor between labs."},{src:"assets/careers/life/06-bobs-pub.webp",cap:"Captions go here", alt:"Coffee at Bob’s Pub."}];
   var lc = document.querySelector('.lc'), dlg = document.getElementById('lcModal');
   if (!lc || !dlg || !dlg.showModal) return;
   var big = dlg.querySelector('.lc-big'), text = dlg.querySelector('.lc-text'), count = dlg.querySelector('.lc-count');
   var cur = 0, opener = null;
   function show(i) {
     cur = (i + PHOTOS.length) % PHOTOS.length;
-    big.src = PHOTOS[cur].src; big.alt = PHOTOS[cur].cap;
+    big.src = PHOTOS[cur].src; big.alt = PHOTOS[cur].alt;   // caption is a placeholder; alt keeps a description
     text.textContent = PHOTOS[cur].cap;
     count.textContent = (cur + 1) + ' / ' + PHOTOS.length;
   }
