@@ -431,11 +431,60 @@
   }
   .ep-stack { display: flex; flex-direction: column; gap: 10px; }
   .ep-card--half { flex: 1; min-height: 0; height: auto; display: flex; align-items: center; padding: 10px; }
-  .ep-bg { margin: calc(-1 * var(--ep-overlap)) 20px 0; height: clamp(480px, 45vw, 900px); }   /* 45% of the width, 20px in from each side */
+  .ep-bg { margin: calc(-1 * var(--ep-overlap)) 20px 0; height: clamp(480px, 45vw, 900px); transition: height .45s ease; }   /* 45% of the width, 20px in from each side */
   @media (max-width: 767.98px) {
     .ep { --ep-overlap: 60px; }
     .ep-title { margin-bottom: 32px; }
     .ep-card { min-height: 0; }
+  }
+
+  /* Collapsible Entry points card (first card).
+     Closed: three lines + a plus in the bottom-right corner. Open: grows to show
+     the paragraphs (17px / 1.35, indented 20px) and the plus becomes a minus.
+     From 768px it opens over the slideshow without moving the page; on phones
+     it pushes the cards below down. Hover: lime darkens to #97E000 and the plus
+     turns a quarter turn. */
+  .ep-acc {
+    position: relative;
+    min-height: 185px;
+    border-radius: 4px;
+    background: #a5f300;
+    color: #000d42;
+    cursor: pointer;
+    transition: background-color .2s ease;
+  }
+  .ep-acc:hover { background: #97e000; }
+  .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #000d42; outline-offset: 3px; }
+  .ep-acc-btn {
+    display: flex; flex-direction: column; justify-content: flex-start; width: 100%; min-height: 185px;   /* text at the top, not centred */
+    padding: 10px 10px 40px; border: 0; background: none; color: inherit;
+    text-align: left; cursor: pointer;
+    font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
+  }
+  .ep-acc-btn:focus-visible { outline: none; }
+  .ep-lines > span { display: block; }
+  .ep-pm { position: absolute; right: 10px; bottom: 10px; width: 20px; height: 20px; overflow: visible; }
+  .ep-pm path { stroke: #000d42; stroke-width: 1.5; fill: none; }
+  .ep-pm-v { transform-origin: 10px 10px; transition: transform .3s ease, opacity .3s ease; }
+  .ep-pm { transition: transform .3s ease; }
+  .ep-acc:hover .ep-acc-btn[aria-expanded="false"] .ep-pm { transform: rotate(90deg); }
+  .ep-acc-btn[aria-expanded="true"] .ep-pm-v { transform: scaleY(0); opacity: 0; }
+  .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; margin-top: -30px; }
+  .ep-acc-body > div { overflow: hidden; padding: 0 10px 0 30px; }
+  .ep-acc-body.is-open { grid-template-rows: 1fr; }
+  .ep-acc-body.is-open > div { padding-bottom: 44px; }
+  .ep-acc-body p { margin: 0 0 1.35em; font: 400 17px/1.35 var(--font-sans); max-width: 60ch; }
+  .ep-acc-body p:first-child { margin-top: 24px; }
+  .ep-acc-body p:last-child { margin-bottom: 0; }
+  @media (min-width: 768px) {
+    .ep-col-acc { position: relative; min-height: 185px; }
+    .ep-acc { position: absolute; top: 0; left: calc(var(--bs-gutter-x) * .5); right: calc(var(--bs-gutter-x) * .5); z-index: 2; }
+  }
+  @media (max-width: 767.98px) {
+    .ep-acc, .ep-acc-btn { min-height: 90px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ep-acc-body, .ep-pm, .ep-pm-v, .ep-acc, .ep-bg { transition: none; }
   }
 
   /* ---------- Footer (from studies/footer.html) ----------
@@ -901,8 +950,21 @@
     <div class="container ep-front">
       <h2 class="ep-title" id="epTitle">Explore where you could contribute</h2>
       <div class="row g-4 ep-row">
-        <div class="col-12 col-md-4">
-          <ul class="ep-card"><li>AI scientists</li><li>Machine Learning Researchers</li><li>Software &amp; Data Engineers</li></ul>
+        <div class="col-12 col-md-4 ep-col-acc">
+          <!-- Collapsible card: the whole card toggles; on desktop it opens over the slideshow -->
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epAi">
+              <span class="ep-lines"><span>AI scientists</span><span>Machine Learning Researchers</span><span>Software &amp; Data Engineers</span></span>
+              <svg class="ep-pm" viewBox="0 0 20 20" aria-hidden="true"><path class="ep-pm-h" d="M0 10H20"/><path class="ep-pm-v" d="M10 0V20"/></svg>
+            </button>
+            <div class="ep-acc-body" id="epAi"><div>
+              <p>At Janelia, we want to use AI to change how science is done.<br>We are working on one of neuroscience’s most critical and fundamental questions — how a vertebrate brain generates behavior. To address this problem, we are building AI-in-the-Loop, a new mode of discovery where scientists partner with AI as part of the biological discovery process.</p>
+              <p>Today, Janelia scientists use AI to analyze complex data, turn measurements into models, and help design molecules and instruments. AI@HHMI is building and testing systems that will also help plan and run experiments.</p>
+              <p>Open questions include: Can AI help build the tools our science depends on? How do we learn and verify mechanisms from measurement? How do we build AI agents that can advance open-ended research? No one has answered these questions yet, and Janelia is one of the few places that has the data, expertise, and computing power to try.</p>
+              <p>At Janelia, you could work alongside biologists, tool builders, and theorists to train the models you build on real data and test them in real experiments.</p>
+              <p>If you want to use AI to change how science is done, we want to hear from you. We have roles for all career stages, including AI Scientists, Group Leaders, AI and machine learning researchers, and data and software engineers.</p>
+            </div></div>
+          </div>
         </div>
         <div class="col-12 col-md-4">
           <ul class="ep-card"><li>Physicists</li><li>Engineers</li><li>Roboticists</li></ul>
@@ -1334,6 +1396,42 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
     btn.querySelector('.mj-more-label').textContent = open ? 'Read Less' : 'Read More';
   });
 });
+</script>
+<script>
+/* Entry points: the first card opens and closes. The button is the control
+   (keyboard, screen readers); a click anywhere else on the card toggles it too,
+   unless the visitor is selecting text. */
+(function () {
+  var card = document.querySelector('.ep-acc');
+  if (!card) return;
+  var btn = card.querySelector('.ep-acc-btn'), body = document.getElementById(btn.getAttribute('aria-controls'));
+  body.inert = true;
+  function toggle() {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    body.classList.toggle('is-open', open);
+    body.inert = !open;
+  }
+  // From 768px the open card sits over the slideshow; if it's taller than the
+  // slideshow, the slideshow grows just enough to hold it (plus 40px), then
+  // shrinks back when the card closes.
+  var bg = document.querySelector('.ep-bg'), wide = matchMedia('(min-width: 768px)');
+  function fit() {
+    bg.style.height = '';
+    if (!wide.matches || btn.getAttribute('aria-expanded') !== 'true') return;
+    var inner = body.firstElementChild;
+    var cardBottom = card.getBoundingClientRect().top + btn.offsetHeight - 30 + inner.scrollHeight;
+    var need = cardBottom + 40 - bg.getBoundingClientRect().top;
+    if (need > bg.offsetHeight) bg.style.height = Math.ceil(need) + 'px';
+  }
+  btn.addEventListener('click', function () { toggle(); fit(); });
+  addEventListener('resize', fit);
+  card.addEventListener('click', function (e) {
+    if (btn.contains(e.target)) return;
+    if (String(window.getSelection && getSelection())) return;
+    toggle(); fit();
+  });
+})();
 </script>
 <script src="studies/webgl-bg/webgl-bg.js" defer></script>
 </body>
