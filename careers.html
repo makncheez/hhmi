@@ -462,11 +462,18 @@
   .ep-browse {
     display: flex; align-items: center; justify-content: center;
     min-height: 56px; margin-top: 28px; padding: 0 24px; border-radius: 999px;
-    background: linear-gradient(90deg, #7de050, #3fc2cd);   /* the full gradient, green to cyan */
+    background: linear-gradient(90deg, #7de050 var(--ep-g1), #3fc2cd var(--ep-g2));   /* green to cyan; stops animate on hover */
     color: #000d42; text-decoration: none; text-transform: uppercase;
     font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
+    transition: --ep-g1 .45s ease, --ep-g2 .45s ease;
   }
-  .ep-browse:hover, .ep-browse:focus-visible { background: #7def50; color: #000d42; }   /* hover: solid green */
+  /* Rest: green at the left edge, full cyan from 63%. Hover: green holds to 77%,
+     then a short blend to cyan by 88% (from the comp). Stops are typed custom
+     properties so the change animates. */
+  @property --ep-g1 { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+  @property --ep-g2 { syntax: '<percentage>'; inherits: false; initial-value: 63%; }
+  .ep-browse { --ep-g1: 0%; --ep-g2: 63%; }
+  .ep-browse:hover, .ep-browse:focus-visible { --ep-g1: 77%; --ep-g2: 88%; color: #000d42; }
   .ep-browse:focus-visible { outline: 2px solid #000d42; outline-offset: 3px; }
   @media (max-width: 767.98px) {
     .ep-title { margin-bottom: 32px; }
