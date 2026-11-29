@@ -487,13 +487,13 @@
 
   /* ---------- Benefits ----------
      Measured from the 1316px comp: gray #D4D4D4 box in the container; labels
-     right-aligned in the first 35.9% (ABC Diatype Bold), text 28px to their
+     right-aligned in the first 27% (ABC Diatype Bold), text 28px to their
      right with 40px on the right. Spacing kept as drawn: 64px top, 270px after
      Life in Janelia, ~80px and ~100px between the next rows, 300px at the
      bottom (room for elements to come). Phones: label above text, gaps halved. */
   .benefits { padding: 0 0 120px; color: #000d42; overflow-x: clip; }   /* the carousel runs edge to edge */
   .benefits-box { padding: 64px 40px 300px 0; background: #d4d4d4; }
-  .benefits-row { display: grid; grid-template-columns: 35.9% 1fr; column-gap: 28px; }
+  .benefits-row { display: grid; grid-template-columns: 27% 1fr; column-gap: 28px; }
   .benefits-row--life   { margin-bottom: 84px; }   /* then the carousel */
   .benefits-row--intl   { margin-bottom: 80px; }
   .benefits-row--access { margin-bottom: 100px; }
@@ -1013,7 +1013,7 @@
   <section class="benefits" aria-labelledby="benefitsTitle">
     <div class="container">
       <h2 class="visually-hidden" id="benefitsTitle">Life at Janelia and benefits</h2>
-      <div class="row"><div class="col-12 col-lg-8 offset-lg-2">   <!-- middle 8 of 12 columns -->
+      <div class="row"><div class="col-12 col-lg-10 offset-lg-1">   <!-- middle 10 of 12 columns -->
       <div class="benefits-box">
         <div class="benefits-row benefits-row--life">
           <h3 class="benefits-label">Life in Janelia</h3>
