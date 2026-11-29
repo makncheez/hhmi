@@ -485,6 +485,14 @@
     .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
   }
 
+  /* Campus life copy (second Join Janelia box): subheads at paragraph size with
+     extra space above, a plain bulleted list, and an underlined link. */
+  .jn-copy .jn-sub { margin: 36px 0 8px; }
+  .jn-list { margin: 0 0 22px; padding-left: 1.2em; font-size: 17px; line-height: 1.35; }
+  .jn-list li + li { margin-top: 4px; }
+  .jn-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .jn-link:hover, .jn-link:focus-visible { color: #006b2a; }
+
   /* ---------- Footer (from studies/footer.html) ----------
      Black mega footer: one column per site section, then "Back to top".
      The page lifts away like a curtain to uncover a particle HHMI wordmark
@@ -950,10 +958,23 @@
           <div class="jn-box">
             <h2 class="jn-title" id="jnTitle2">Find your place in our community.</h2>
             <div class="jn-copy">
-              <h3>Join Janelia.</h3>
-              <p>HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
-              <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
-              <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
+              <p>Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables.</p>
+              <p>Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
+              <p>Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
+              <h3 class="jn-sub">International candidates</h3>
+              <p>Janelia welcomes scientists from around the world. Our on-campus Visa Administration team provides personalized guidance on visa and work authorization needs.</p>
+              <h3 class="jn-sub">Accessibility</h3>
+              <p>Janelia is committed to equal opportunity and to supporting employees with disabilities and pregnancy-related conditions. Applicants who need accommodation can contact their recruiter.</p>
+              <h3 class="jn-sub">Benefits</h3>
+              <p>Janelia offers competitive pay and a broad benefits package. Coverage includes:</p>
+              <ul class="jn-list">
+                <li>Health, dental, and vision insurance</li>
+                <li>403(b) retirement plans</li>
+                <li>Flexible spending accounts</li>
+                <li>Paid time off and holidays</li>
+                <li>Commuter benefits, tuition reimbursement, and professional development programs.</li>
+              </ul>
+              <p><a class="jn-link" href="#">Explore our benefits</a></p>
             </div>
           </div>
         </div>
