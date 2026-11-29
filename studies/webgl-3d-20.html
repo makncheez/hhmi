@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies · 3D 20</title>
+<style>
+/* VOICE: quiet, architectural, editorial
+   IDEA: a draughtsman's isometric line drawing of a numeral
+   PICTURE: a wireframe "20" cut from ABC Diatype Bold, filling the viewport
+   COLOUR and TYPE: HHMI green front, lime back, on white; near-black at night
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh, nothing else */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#000000,#f4f4f4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
+import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+
+// Glyph outlines extracted from ABC Diatype (HHMI repo, assets/*.woff), font units, y up.
+const FONT = {"bold": {"upm": 1000, "g": {"2": {"d": "M248 306 289 335Q354 381 386.0 419.5Q418 458 418 506Q418 555 388.5 583.0Q359 611 307 611Q244 611 211.5 571.0Q179 531 179 461V454H45V460Q45 537 76.5 595.5Q108 654 167.0 686.0Q226 718 307 718Q381 718 434.5 690.5Q488 663 516.5 614.5Q545 566 545 505Q545 444 519.5 396.5Q494 349 454.0 312.5Q414 276 352 232L305 199Q250 159 232.5 144.5Q215 130 209 117H545V0H36Q38 74 65.0 126.5Q92 179 133.0 216.0Q174 253 248 306Z", "adv": 593}, "0": {"d": "M42 352Q42 465 75.5 547.5Q109 630 171.5 674.0Q234 718 318 718Q402 718 464.0 674.0Q526 630 559.5 546.5Q593 463 593 346Q593 233 560.5 151.5Q528 70 466.0 26.0Q404 -18 318 -18Q187 -18 114.5 79.5Q42 177 42 352ZM319 89Q388 89 427.0 153.5Q466 218 466 344Q466 478 427.0 544.5Q388 611 319 611Q248 611 209.0 544.5Q170 478 170 342Q170 217 210.0 153.0Q250 89 319 89Z", "adv": 635}}}, "regular": {"upm": 1000, "g": {"2": {"d": "M192 232 287 305Q346 351 382.5 398.0Q419 445 419 504Q419 566 383.5 605.0Q348 644 286 644Q221 644 182.0 598.5Q143 553 143 469V456H53V479Q53 552 83.5 605.5Q114 659 167.0 687.5Q220 716 286 716Q351 716 402.0 690.0Q453 664 481.5 616.5Q510 569 510 505Q510 429 464.5 366.5Q419 304 315 225L266 188Q212 148 186.0 123.0Q160 98 155 80H522V0H46Q46 68 78.0 119.0Q110 170 192 232Z", "adv": 567}, "0": {"d": "M53 349Q53 463 83.5 545.5Q114 628 171.5 672.0Q229 716 307 716Q384 716 441.5 672.5Q499 629 530.0 546.5Q561 464 561 349Q561 175 494.0 80.0Q427 -15 307 -15Q186 -15 119.5 80.5Q53 176 53 349ZM307 56Q385 56 427.0 128.5Q469 201 469 349Q469 498 427.5 571.0Q386 644 307 644Q144 644 144 349Q144 202 186.5 129.0Q229 56 307 56Z", "adv": 613}}}}
+;
+const WEIGHT = 'bold';
+const TEXT = '20';
+const DEPTH = 190;         // extrusion depth, font units
+const TRACK = -30;         // letter spacing, font units
+const LINE_PX = 1.25;      // hairline width in CSS px
+const FRONT_COL = '#00AC1D'; // HHMI green (front outline)
+const BACK_COL  = '#A5F300'; // HHMI lime (back outline); depth edges blend between
+
+// Parse an SVG path (M L H V Q C Z, implicit repeats) into a THREE.ShapePath.
+function toShapePath(d, ox){
+  const sp = new THREE.ShapePath();
+  const tok = d.match(/[MLHVQCZmlhvqcz]|-?\d*\.?\d+(?:e[-+]?\d+)?/g);
+  let i=0, cmd='', x=0, y=0;
+  const n=()=>parseFloat(tok[i++]);
+  while(i<tok.length){
+    if(/[A-Za-z]/.test(tok[i])) cmd=tok[i++];
+    switch(cmd){
+      case 'M': x=n(); y=n(); sp.moveTo(x+ox,y); cmd='L'; break;
+      case 'L': x=n(); y=n(); sp.lineTo(x+ox,y); break;
+      case 'H': x=n(); sp.lineTo(x+ox,y); break;
+      case 'V': y=n(); sp.lineTo(x+ox,y); break;
+      case 'Q': { const a=n(),b=n(); x=n(); y=n(); sp.quadraticCurveTo(a+ox,b,x+ox,y); break; }
+      case 'C': { const a=n(),b=n(),c=n(),e=n(); x=n(); y=n(); sp.bezierCurveTo(a+ox,b,c+ox,e,x+ox,y); break; }
+      case 'Z': case 'z': cmd=''; break;
+      default: i++;
+    }
+  }
+  return sp;
+}
+
+const f = FONT[WEIGHT];
+const shapes = [];
+let pen = 0;
+for(const ch of TEXT){
+  const g = f.g[ch];
+  // TrueType (glyf) outlines: outer contours run clockwise in y-up font units
+  shapes.push(...toShapePath(g.d, pen).toShapes(false));
+  pen += g.adv + TRACK;
+}
+
+const geo = new THREE.ExtrudeGeometry(shapes, {depth:DEPTH, bevelEnabled:false, curveSegments:10});
+geo.computeBoundingBox();
+const c = new THREE.Vector3(); geo.boundingBox.getCenter(c);
+geo.translate(-c.x,-c.y,-c.z);
+
+// Skeleton: only edges where faces meet at a real angle (contours + depth corners).
+const edges = new THREE.EdgesGeometry(geo, 25);
+const lg = new LineSegmentsGeometry().fromEdgesGeometry(edges);
+// Colour each vertex by depth: front face green, back face lime, edges between blend.
+{
+  const pos = edges.attributes.position.array, col = new Float32Array(pos.length);
+  const fc = new THREE.Color(FRONT_COL), bc = new THREE.Color(BACK_COL), t = new THREE.Color();
+  for(let i=0;i<pos.length;i+=3){
+    t.copy(bc).lerp(fc, (pos[i+2]+DEPTH/2)/DEPTH);
+    col[i]=t.r; col[i+1]=t.g; col[i+2]=t.b;
+  }
+  lg.setColors(col);
+}
+const mat = new LineMaterial({color:0xffffff, vertexColors:true, linewidth:LINE_PX, worldUnits:false});
+const skel = new LineSegments2(lg, mat);
+
+
+
+const scene = new THREE.Scene();
+const root = new THREE.Group(); root.add(skel); scene.add(root);
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.appendChild(renderer.domElement);
+
+// Camera: one smooth side-to-side swing.
+// Azimuth runs +45° (isometric) → 0° (frontal) → -45° (mirrored isometric) and back.
+// Elevation follows azimuth, so the view is frontal at 0° and true isometric (35.264°) at ±45°.
+const ISO_AZ = Math.PI/4, ISO_EL = Math.atan(1/Math.SQRT2);
+const PERIOD = 20;                                  // seconds for a full swing there and back
+const ISO_P = [ISO_AZ, ISO_EL];
+
+const cam = new THREE.OrthographicCamera(-1,1,1,-1,-1e5,1e5);
+function pose(t){
+  const az = ISO_AZ*Math.cos(2*Math.PI*t/PERIOD);
+  return [az, ISO_EL*(az/ISO_AZ)**2];
+}
+function place([az,el]){
+  cam.position.set(Math.sin(az)*Math.cos(el), Math.sin(el), Math.cos(az)*Math.cos(el)).multiplyScalar(5000);
+  cam.lookAt(0,0,0);
+  cam.updateMatrixWorld();
+}
+
+// Fit: largest projected extent over the whole path, so the frame never jumps or clips.
+geo.computeBoundingBox(); const bb = geo.boundingBox;
+const corners=[];
+for(const X of [bb.min.x,bb.max.x])for(const Y of [bb.min.y,bb.max.y])for(const Z of [bb.min.z,bb.max.z])corners.push(new THREE.Vector3(X,Y,Z));
+let hw=0, hh=0;
+for(let i=0;i<=120;i++){
+  place(pose(i/120*PERIOD));
+  for(const p of corners){ const q=p.clone().applyMatrix4(cam.matrixWorldInverse); hw=Math.max(hw,Math.abs(q.x)); hh=Math.max(hh,Math.abs(q.y)); }
+}
+place(ISO_P);
+
+function resize(){
+  const W=innerWidth, H=innerHeight, a=W/H, fill=W<600?0.86:0.72;
+  // fit the drawing inside `fill` of the viewport on both axes
+  const half = Math.max(hw/(fill*a), hh/fill);
+  cam.left=-half*a; cam.right=half*a; cam.top=half; cam.bottom=-half;
+  cam.updateProjectionMatrix();
+  renderer.setSize(W,H,false);
+  mat.resolution.set(W,H);
+}
+addEventListener('resize',resize); resize();
+
+// Motion: the swing only. Reduced motion rests at the isometric angle.
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clock = new THREE.Clock();
+function tick(){
+  if(!still) place(pose(clock.getElapsedTime()));
+  renderer.render(scene,cam);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+<a class="study-tag" href="webgl.html">Studies / WebGL / 3D 20</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>
