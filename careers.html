@@ -491,10 +491,10 @@
      right with 40px on the right. Spacing kept as drawn: 64px top, 270px after
      Life in Janelia, ~80px and ~100px between the next rows, 300px at the
      bottom (room for elements to come). Phones: label above text, gaps halved. */
-  .benefits { padding: 0 0 120px; color: #000d42; }
+  .benefits { padding: 0 0 120px; color: #000d42; overflow-x: clip; }   /* the carousel runs edge to edge */
   .benefits-box { padding: 64px 40px 300px 0; background: #d4d4d4; }
   .benefits-row { display: grid; grid-template-columns: 35.9% 1fr; column-gap: 28px; }
-  .benefits-row--life   { margin-bottom: 270px; }
+  .benefits-row--life   { margin-bottom: 84px; }   /* then the carousel */
   .benefits-row--intl   { margin-bottom: 80px; }
   .benefits-row--access { margin-bottom: 100px; }
   .benefits-label { margin: 0; text-align: right; font: 700 17px/1.35 var(--font-sans); }
@@ -509,10 +509,47 @@
     .benefits-box { padding: 40px 24px 150px; }
     .benefits-row { grid-template-columns: 1fr; row-gap: 12px; }
     .benefits-label { text-align: left; }
-    .benefits-row--life   { margin-bottom: 135px; }
+    .benefits-row--life   { margin-bottom: 48px; }
     .benefits-row--intl   { margin-bottom: 40px; }
     .benefits-row--access { margin-bottom: 50px; }
   }
+
+  /* ---------- Life at Janelia carousel ----------
+     From the 1680px comp: photos 18.6% of the window width tall (200-360px),
+     mixed widths (each photo's --ar), uneven gaps (--gap, px at 1680 wide).
+     Runs the full window width out of the gray box; loops left at a slow, even
+     speed; pauses on hover or keyboard focus. Reduced motion: still, and
+     scrollable sideways instead. */
+  .lc { position: relative; width: 100vw; margin: 0 0 90px calc(50% + 20px - 50vw); overflow: hidden; }   /* +20px: the box has 40px padding on the right only */
+  @media (max-width: 767.98px) { .lc { margin-left: calc(50% - 50vw); } }
+  .lc-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: lc-loop 70s linear infinite; }
+  .lc:hover .lc-track, .lc:focus-within .lc-track, .lc.is-paused .lc-track { animation-play-state: paused; }
+  @keyframes lc-loop { to { transform: translateX(-50%); } }
+  .lc-item { --h: clamp(200px, 18.6vw, 360px); flex: none; height: var(--h); width: calc(var(--h) * var(--ar)); margin-right: calc(var(--gap) / 1680 * 100vw); }
+  .lc-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; }
+  .lc-open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s ease; }
+  .lc-open:hover img { opacity: .85; }
+  .lc-open:focus-visible { outline: 2px solid #000d42; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .lc { overflow-x: auto; }
+    .lc-track { animation: none; }
+  }
+  @media (max-width: 767.98px) { .lc { margin-bottom: 48px; } }
+
+  /* Photo viewer */
+  .lc-modal { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
+  .lc-modal::backdrop { background: rgba(0, 0, 0, .88); }
+  .lc-modal[open] { display: grid; place-items: center; }
+  .lc-fig { margin: 0; max-width: min(1200px, 88vw); }
+  .lc-big { display: block; max-width: 100%; max-height: 76vh; margin: 0 auto; object-fit: contain; }
+  .lc-cap { display: flex; gap: 16px; align-items: baseline; margin-top: 16px; font: 400 17px/1.35 var(--font-sans); }
+  .lc-count { flex: none; font: 400 13px/1 var(--font-mono); letter-spacing: .12em; opacity: .7; }
+  .lc-nav, .lc-close { position: fixed; border: 0; background: none; color: #fff; cursor: pointer; }
+  .lc-nav { top: 50%; transform: translateY(-50%); width: 56px; height: 56px; font-size: 28px; }
+  .lc-prev { left: 12px; } .lc-next { right: 12px; }
+  .lc-close { top: 16px; right: 20px; font: 400 15px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding: 8px; }
+  .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #7de050; }
+  .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #7de050; outline-offset: 2px; }
 
   /* ---------- Footer (from studies/footer.html) ----------
      Black mega footer: one column per site section, then "Back to top".
@@ -986,6 +1023,25 @@
             <p>Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
           </div>
         </div>
+        <!-- Life at Janelia carousel: full window width, loops slowly; click a photo
+             for a larger view with its caption. The list is repeated once so the loop
+             has no seam; the copy is hidden from screen readers and the keyboard. -->
+        <div class="lc" role="region" aria-label="Photos of life at Janelia">
+          <ul class="lc-track">
+            <li class="lc-item" style="--ar:1.45; --gap:74"><button class="lc-open" type="button" data-i="0" aria-label="Open photo 1 of 6: The main building’s atrium and its glass-walled corridor."><img src="assets/careers/life/01-atrium.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.56; --gap:61"><button class="lc-open" type="button" data-i="1" aria-label="Open photo 2 of 6: Lunch on the terrace, overlooking the pond."><img src="assets/careers/life/02-lunch-terrace.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:0.62; --gap:99"><button class="lc-open" type="button" data-i="2" aria-label="Open photo 3 of 6: Scientists working at an optics setup in the lab."><img src="assets/careers/life/03-optics-lab.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.0; --gap:70"><button class="lc-open" type="button" data-i="3" aria-label="Open photo 4 of 6: Preparing samples at the lab bench."><img src="assets/careers/life/04-lab-bench.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.3; --gap:86"><button class="lc-open" type="button" data-i="4" aria-label="Open photo 5 of 6: Walking through a glass corridor between labs."><img src="assets/careers/life/05-glass-walkway.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:0.8; --gap:64"><button class="lc-open" type="button" data-i="5" aria-label="Open photo 6 of 6: Coffee at Bob’s Pub."><img src="assets/careers/life/06-bobs-pub.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.45; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/01-atrium.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.56; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/02-lunch-terrace.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:0.62; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/03-optics-lab.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.0; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/04-lab-bench.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:1.3; --gap:86"><button class="lc-open" type="button" data-i="4" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/05-glass-walkway.webp" alt="" loading="lazy" decoding="async"></button></li>
+            <li class="lc-item" style="--ar:0.8; --gap:64"><button class="lc-open" type="button" data-i="5" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/06-bobs-pub.webp" alt="" loading="lazy" decoding="async"></button></li>
+          </ul>
+        </div>
         <div class="benefits-row benefits-row--intl">
           <h3 class="benefits-label">International Candidates</h3>
           <div class="benefits-text">
@@ -1016,6 +1072,17 @@
       </div></div>
     </div>
   </section>
+
+  <!-- Photo viewer for the Life at Janelia carousel -->
+  <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
+    <figure class="lc-fig">
+      <img class="lc-big" src="" alt="">
+      <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
+    </figure>
+    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo">&larr;</button>
+    <button class="lc-nav lc-next" type="button" aria-label="Next photo">&rarr;</button>
+    <button class="lc-close" type="button" aria-label="Close" autofocus>Close</button>
+  </dialog>
 
   <!-- Entry points: 2 x 2 collapsible lime cards in the 12-column container, over a
        full-width WebGL duotone slideshow (studies/webgl-bg) that starts halfway down
@@ -1555,6 +1622,41 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
       if (String(window.getSelection && getSelection())) return;
       toggle();
     });
+  });
+})();
+</script>
+<script>
+/* Life at Janelia carousel: click a photo to open the viewer (caption,
+   previous / next, Esc or click outside to close). The carousel pauses
+   while the viewer is open. */
+(function () {
+  var PHOTOS = [{src:"assets/careers/life/01-atrium.webp",cap:"The main building’s atrium and its glass-walled corridor."},{src:"assets/careers/life/02-lunch-terrace.webp",cap:"Lunch on the terrace, overlooking the pond."},{src:"assets/careers/life/03-optics-lab.webp",cap:"Scientists working at an optics setup in the lab."},{src:"assets/careers/life/04-lab-bench.webp",cap:"Preparing samples at the lab bench."},{src:"assets/careers/life/05-glass-walkway.webp",cap:"Walking through a glass corridor between labs."},{src:"assets/careers/life/06-bobs-pub.webp",cap:"Coffee at Bob’s Pub."}];
+  var lc = document.querySelector('.lc'), dlg = document.getElementById('lcModal');
+  if (!lc || !dlg || !dlg.showModal) return;
+  var big = dlg.querySelector('.lc-big'), text = dlg.querySelector('.lc-text'), count = dlg.querySelector('.lc-count');
+  var cur = 0, opener = null;
+  function show(i) {
+    cur = (i + PHOTOS.length) % PHOTOS.length;
+    big.src = PHOTOS[cur].src; big.alt = PHOTOS[cur].cap;
+    text.textContent = PHOTOS[cur].cap;
+    count.textContent = (cur + 1) + ' / ' + PHOTOS.length;
+  }
+  lc.addEventListener('click', function (e) {
+    var b = e.target.closest('.lc-open'); if (!b) return;
+    opener = b; show(+b.dataset.i);
+    lc.classList.add('is-paused'); dlg.showModal();
+  });
+  dlg.querySelector('.lc-prev').addEventListener('click', function () { show(cur - 1); });
+  dlg.querySelector('.lc-next').addEventListener('click', function () { show(cur + 1); });
+  dlg.querySelector('.lc-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // backdrop
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  dlg.addEventListener('close', function () {
+    lc.classList.remove('is-paused');
+    if (opener && opener.getAttribute('tabindex') !== '-1') opener.focus();
   });
 })();
 </script>
