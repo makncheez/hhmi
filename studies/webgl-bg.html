@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebGL BG · HHMI Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Space+Mono&display=swap">
+<link rel="preload" href="webgl-bg/img/fallback.jpg" as="image">
+<style>
+  :root {
+    --bg: #000; --fg: #fff; --dim: #8a8a8a; --line: #262626;
+    --green: #00AC1D; --blue: #0086A4;
+    --font-label: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-head: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: dark;
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 14px/1.5 var(--font-label); }
+
+  /* The study: the component filling the first screen */
+  .hero { height: 100vh; height: 100svh; }
+  .tag {
+    position: absolute; z-index: 1;
+    left: max(24px, env(safe-area-inset-left, 0px)); bottom: 24px;
+    margin: 0; padding: 6px 10px; background: rgba(0,0,0,.6); color: #fff; letter-spacing: .04em;
+  }
+  .tag a { color: inherit; }
+
+  /* Notes below */
+  main {
+    max-width: 960px; margin: 0 auto; padding-block: 64px;
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  h1 { margin: 0 0 24px; font: 500 clamp(40px, 6vw, 64px)/1 var(--font-head); letter-spacing: -0.02em; }
+  h2 { margin: 48px 0 12px; font: 500 24px/1.2 var(--font-head); }
+  .rule { height: 2px; background: linear-gradient(90deg, var(--blue), var(--green)); margin-bottom: 32px; }
+  p, li { color: #cfcfcf; max-width: 70ch; }
+  code { color: #fff; }
+  pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); background: #0a0a0a; color: #fff; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 400; }
+</style>
+</head>
+<body>
+
+<section class="hero" data-webgl-bg
+  data-images="webgl-bg/img/01.jpg, webgl-bg/img/02.jpg, webgl-bg/img/03.jpg,
+               webgl-bg/img/04.jpg, webgl-bg/img/05.jpg, webgl-bg/img/06.jpg,
+               webgl-bg/img/07.jpg, webgl-bg/img/08.jpg, webgl-bg/img/09.jpg">
+  <img src="webgl-bg/img/fallback.jpg" alt="" fetchpriority="high">
+  <p class="tag"><a href="./">Studies</a> / WebGL BG</p>
+</section>
+
+<main>
+  <h1>WebGL BG</h1>
+  <div class="rule"></div>
+  <p>A slow duotone slideshow for page backgrounds: nine HHMI images in cyan and green, each holding 8 seconds and dissolving into the next over 4. Built for careers.html; it works in any element.</p>
+
+  <h2>Use it</h2>
+<pre><code>&lt;div class="your-section" data-webgl-bg
+     data-images="webgl-bg/img/01.jpg, webgl-bg/img/02.jpg, …"&gt;
+  &lt;img src="webgl-bg/img/fallback.jpg" alt=""&gt;
+&lt;/div&gt;
+&lt;script src="webgl-bg/webgl-bg.js" defer&gt;&lt;/script&gt;</code></pre>
+  <p>Give the element a height (it fills it). Put content on top with <code>position: relative; z-index: 1</code>. The script adds its own few lines of CSS.</p>
+
+  <h2>Options</h2>
+  <table>
+    <tr><th>Attribute</th><th>Default</th><th>What it does</th></tr>
+    <tr><td><code>data-images</code></td><td>(required)</td><td>Comma-separated image URLs, in order.</td></tr>
+    <tr><td><code>data-colors</code></td><td>#3FC2CD,#7DE050</td><td>Shadow colour, highlight colour.</td></tr>
+    <tr><td><code>data-hold</code></td><td>8</td><td>Seconds each image holds.</td></tr>
+    <tr><td><code>data-fade</code></td><td>4</td><td>Seconds of each dissolve.</td></tr>
+    <tr><td><code>data-soft</code></td><td>0.08</td><td>Softens contrast (0 = none).</td></tr>
+  </table>
+
+  <h2>Built to be light</h2>
+  <ul>
+    <li>One 5 KB script, no libraries, WebGL 1: every current browser, iOS Safari included.</li>
+    <li>Images load one at a time, just ahead of when they're needed; only two are on the GPU at once.</li>
+    <li>Draws only during dissolves; sleeps while an image holds, while scrolled off-screen and while the tab is hidden.</li>
+    <li>Pixel density capped at 1.5× on phones, 2× elsewhere; medium shader precision for older phones.</li>
+    <li>No WebGL, or the context is lost: the pre-tinted fallback image shows instead. Reduced motion: plain cuts, no dissolves.</li>
+  </ul>
+  <p>Image preparation and swapping images: see <code>webgl-bg/README.md</code>.</p>
+</main>
+
+<script src="webgl-bg/webgl-bg.js" defer></script>
+</body>
+</html>
