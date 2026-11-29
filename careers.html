@@ -491,8 +491,9 @@
      right with 40px on the right. Spacing kept as drawn: 64px top, 270px after
      Life in Janelia, ~80px and ~100px between the next rows, 300px at the
      bottom (room for elements to come). Phones: label above text, gaps halved. */
-  .benefits { padding: 0 0 120px; color: #000d42; overflow-x: clip; }   /* the carousel runs edge to edge */
-  .benefits-box { padding: 64px 40px 64px 0; background: #d4d4d4; }
+  .benefits { padding: 120px 0; color: #000d42; overflow-x: clip; }   /* on the collage's grid background; the carousel runs edge to edge */
+  .benefits > .container { position: relative; }   /* above the grid's crosshair layer */
+  .benefits-box { padding: 64px 40px 64px 0; background: #fbfbfb; }
   .benefits-row { display: grid; grid-template-columns: 27% 1fr; column-gap: 28px; }
   .benefits-row--life   { margin-bottom: 84px; }   /* then the carousel */
   .benefits-row--intl   { margin-bottom: 80px; }
@@ -504,7 +505,7 @@
   .benefits-list { margin: 0 0 22px; padding-left: 30px; font-size: 17px; line-height: 1.35; }
   .benefits-cta { margin-top: 6px; }   /* Build 2's Learn More CTA: 4 squares + label + arrow */
   @media (max-width: 767.98px) {
-    .benefits { padding-bottom: 80px; }
+    .benefits { padding: 80px 0; }
     .benefits-box { padding: 40px 24px; }
     .benefits-row { grid-template-columns: 1fr; row-gap: 12px; }
     .benefits-label { text-align: left; }
@@ -1018,7 +1019,7 @@
 
   <!-- Benefits: gray box in the container; label | text rows. The large gaps
        after "Life in Janelia" and at the bottom are kept for elements to come. -->
-  <section class="benefits" aria-labelledby="benefitsTitle">
+  <section class="benefits cgrid" aria-labelledby="benefitsTitle">   <!-- same crosshair grid as the collage -->
     <div class="container">
       <h2 class="visually-hidden" id="benefitsTitle">Life at Janelia and benefits</h2>
       <div class="row"><div class="col-12 col-lg-10 offset-lg-1">   <!-- middle 10 of 12 columns -->
