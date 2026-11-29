@@ -6,18 +6,16 @@
 <title>HHMI Studies · Pulse Aura</title>
 <style>
 /* VOICE: quiet, scientific, luminous
-   IDEA: a "20": a solid green Diatype 2 beside a halftone aura of perfect O rings, built from thousands of tiny half circles
+   IDEA: a "20": a still Diatype 2 in the same half-circle grid beside a halftone aura of perfect O rings, built from thousands of tiny half circles
    PICTURE: a fine 9px grid of half circles whose size and colour follow a travelling ring wave
    COLOUR and TYPE: off-white #F7F7F5 ground; HHMI green #00AC1D half circles
    LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
 html,body{margin:0;height:100%;background:#F7F7F5;overflow:hidden}
-canvas,svg{display:block;position:fixed;inset:0;width:100vw;height:100vh}
-svg{pointer-events:none;overflow:visible}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 </style>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="20: a solid green 2 beside concentric rings of tiny green half circles pulsing like a 0"></canvas>
-<svg id="two" aria-hidden="true"><path fill="#00AC1D"/></svg>
+<canvas id="c" role="img" aria-label="20: a 2 made of tiny green half circles beside concentric rings of tiny green half circles pulsing like a 0"></canvas>
 <script>
 {
 const BG    = '#F7F7F5';
@@ -39,6 +37,7 @@ if(!gl){ document.body.style.background = BG; }
 const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `
 precision mediump float;
+uniform sampler2D uTwo;          // the "2" mask, drawn at canvas resolution
 uniform vec2 uRes, uCenter;
 uniform float uS;              // layout unit, px
 uniform float uCell, uTime, uWave, uPulse, uReach;
@@ -59,6 +58,9 @@ void main(){
   ring = pow(ring, mix(2.6, 1.5, smoothstep(0., uReach, r)));   // bands widen slightly as rings travel outward
   float env = 1. - smoothstep(uReach*.35, uReach, r);
   float I = ring * env;
+  // The "2": the same half-circle grid, full size and still, wherever the cell centre is inside the glyph.
+  float two = texture2D(uTwo, ctr / uRes).a;
+  I = max(I, smoothstep(.3, .7, two));
 
   // Element: a half circle, radius following the strength, flat side facing the centre.
   float rad = uCell * .5 * smoothstep(.06, 1., I);
@@ -93,7 +95,10 @@ function resize(){
   layout(d);
 }
 // Centre the "2" + ring pair as "20"; the layout unit shrinks on narrow screens so the pair always fits.
-const twoPath = document.querySelector('#two path');
+// The "2" is drawn once per resize into a mask texture; the shader fills it with half circles.
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const twoTex = gl.createTexture();
+gl.uniform1i(U('uTwo'), 0);
 function layout(d){
   const w = innerWidth, h = innerHeight;
   const k0 = (RING_D * TWO.adv / TWO.cap);                    // width of the "2" per unit
@@ -103,8 +108,15 @@ function layout(d){
   gl.uniform2f(U('uCenter'), cx*d, (h - cy)*d);
   gl.uniform1f(U('uS'), S*d);
   const k = D / TWO.cap, x = cx - D/2 - gap - w2;
-  twoPath.setAttribute('d', TWO.d);
-  twoPath.setAttribute('transform', `translate(${x} ${cy + D/2}) scale(${k} ${-k})`);
+  mask.width = cv.width; mask.height = cv.height;
+  mctx.setTransform(k*d, 0, 0, -k*d, x*d, (cy + D/2)*d);
+  mctx.fillStyle = '#fff'; mctx.fill(new Path2D(TWO.d));
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, twoTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 }
 addEventListener('resize', resize); resize();
 
