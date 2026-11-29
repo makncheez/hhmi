@@ -8,19 +8,18 @@
 /* VOICE: quiet, scientific, luminous
    IDEA: a halftone aura: perfect concentric O rings pulsing out from the centre, built from thousands of tiny half circles
    PICTURE: a fine 9px grid of half circles whose size and colour follow a travelling ring wave
-   COLOUR and TYPE: off-white #F7F7F5 ground; HHMI blue #0086A4 where the aura is strong, HHMI green #00AC1D where it thins
+   COLOUR and TYPE: off-white #F7F7F5 ground; HHMI green #00AC1D half circles
    LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
 html,body{margin:0;height:100%;background:#F7F7F5;overflow:hidden}
 canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 </style>
 </head>
 <body>
-<canvas id="c" role="img" aria-label="Concentric rings of tiny blue and green half circles pulsing out from the centre"></canvas>
+<canvas id="c" role="img" aria-label="Concentric rings of tiny green half circles pulsing out from the centre"></canvas>
 <script>
 {
 const BG    = '#F7F7F5';
-const BLUE  = '#0086A4';    // where the aura is strongest
-const GREEN = '#00AC1D';    // where it thins out
+const GREEN = '#00AC1D';    // HHMI green: every half circle
 const CELL  = 9;            // grid spacing in screen px
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
@@ -36,7 +35,7 @@ const FS = `
 precision mediump float;
 uniform vec2 uRes;
 uniform float uCell, uTime, uWave, uPulse, uReach;
-uniform vec3 uBg, uBlue, uGreen;
+uniform vec3 uBg, uGreen;
 
 void main(){
   // Which grid cell this pixel is in, and where in it.
@@ -50,7 +49,7 @@ void main(){
   vec2 toC = uRes*.5 - ctr;
   float r = length(toC) / S;                              // distance from centre, in screen-short-sides
   float ring = .5 + .5*cos(6.2831853 * (r/uWave - uTime/uPulse));
-  ring = pow(ring, 2.2);                                   // narrower rings, wider gaps
+  ring = pow(ring, mix(2.6, 1.5, smoothstep(0., uReach, r)));   // bands widen slightly as rings travel outward
   float env = 1. - smoothstep(uReach*.35, uReach, r);
   float I = ring * env;
 
@@ -62,8 +61,7 @@ void main(){
   float d = max(dCircle, dCut);
   float a = 1. - smoothstep(-.6, .6, d);                   // ~1px anti-aliased edge
 
-  vec3 ink = mix(uGreen, uBlue, smoothstep(.25, .85, I));
-  vec3 col = mix(uBg, ink, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
+  vec3 col = mix(uBg, uGreen, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
   gl_FragColor = vec4(col, 1.);
 }`;
 
@@ -76,7 +74,7 @@ gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_
 const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
 const U = n => gl.getUniformLocation(pr, n);
 const hex = c => [1,3,5].map(i => parseInt(c.slice(i, i+2), 16)/255);
-gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uBlue'), hex(BLUE)); gl.uniform3fv(U('uGreen'), hex(GREEN));
+gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uGreen'), hex(GREEN));
 gl.uniform1f(U('uWave'), WAVE); gl.uniform1f(U('uPulse'), PULSE); gl.uniform1f(U('uReach'), REACH);
 
 function resize(){
