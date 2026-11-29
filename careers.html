@@ -438,12 +438,12 @@
     .ep-card { min-height: 0; }
   }
 
-  /* Collapsible Entry points card (first card).
+  /* Collapsible Entry points cards (AI, and Physicists / Engineers / Roboticists).
      Build 2's Q&A plus/minus (.qa-x crosshair) sits top-right, beside the first
      title, and never moves; open, its vertical bar hides (minus) and the
      paragraphs (14px / 1.35, aligned with the titles) slide open. From 768px it opens over the slideshow
      without moving the page; on phones it pushes the cards below down.
-     Hover: lime darkens to #97E000 and the plus turns a quarter turn. */
+     Hover: lime darkens to #97E000. The crosshair switches instantly (no transition). */
   .ep-acc {
     position: relative;
     min-height: 185px;
@@ -464,9 +464,8 @@
   }
   .ep-acc-btn:focus-visible { outline: none; }
   .ep-lines > span { display: block; }
-  .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; transition: transform .3s ease; }   /* top-right, beside the first title */
+  .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right, beside the first title; no transition */
   .ep-pm path { stroke: #000d42; stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .ep-acc:hover .ep-acc-btn[aria-expanded="false"] .ep-pm { transform: rotate(90deg); }
   .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
   .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }   /* starts right under the titles */
   .ep-acc-body > div { overflow: hidden; padding: 0 10px; }   /* aligned with the titles */
@@ -483,7 +482,7 @@
     .ep-acc { min-height: 90px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ep-acc-body, .ep-pm, .ep-acc, .ep-bg { transition: none; }
+    .ep-acc-body, .ep-acc, .ep-bg { transition: none; }
   }
 
   /* ---------- Footer (from studies/footer.html) ----------
@@ -965,8 +964,18 @@
             </div></div>
           </div>
         </div>
-        <div class="col-12 col-md-4">
-          <ul class="ep-card"><li>Physicists</li><li>Engineers</li><li>Roboticists</li></ul>
+        <div class="col-12 col-md-4 ep-col-acc">
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTools">
+              <span class="ep-lines"><span>Physicists</span><span>Engineers</span><span>Roboticists</span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="epTools"><div>
+              <p>At Janelia, we want to build the tools that empower scientific discovery.<br>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it requires tools that don’t yet exist — from new microscopes to robotic systems.</p>
+              <p>With the development of techniques such as lattice light-sheet microscopy and FIB-SEM for connectomics, Janelia is known for pushing the limits on imaging technology. As we confront our new challenge, open questions for our Tools@HHMI team include: What instruments do we need? Can we map a whole brain at every scale at once? Can we combine optics with computation to improve imaging? How do we measure a brain in motion? Can AI help build the tools our science depends on?</p>
+              <p>If you want to develop instruments that are tested in real experiments, working with other tool builders, biologists, and AI researchers, we want to hear from you. We have roles for all career stages, including Principal Scientists, Group Leaders, and researchers and experts in microscopy, engineering, and robotics.</p>
+            </div></div>
+          </div>
         </div>
         <div class="col-12 col-md-4 ep-stack">
           <ul class="ep-card ep-card--half"><li>Chemists</li></ul>
@@ -1397,39 +1406,47 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
 });
 </script>
 <script>
-/* Entry points: the first card opens and closes. The button is the control
-   (keyboard, screen readers); a click anywhere else on the card toggles it too,
-   unless the visitor is selecting text. */
+/* Entry points: collapsible cards. Each button is the control (keyboard,
+   screen readers); a click anywhere else on its card toggles it too, unless the
+   visitor is selecting text. From 768px open cards sit over the slideshow; if
+   the tallest open card is taller than the slideshow, the slideshow grows just
+   enough to hold it (plus 40px), then shrinks back. */
 (function () {
-  var card = document.querySelector('.ep-acc');
-  if (!card) return;
-  var btn = card.querySelector('.ep-acc-btn'), body = document.getElementById(btn.getAttribute('aria-controls'));
-  body.inert = true;
-  function toggle() {
-    var open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    body.classList.toggle('is-open', open);
-    body.inert = !open;
-  }
-  // From 768px the open card sits over the slideshow; if it's taller than the
-  // slideshow, the slideshow grows just enough to hold it (plus 40px), then
-  // shrinks back when the card closes.
+  var cards = [].slice.call(document.querySelectorAll('.ep-acc'));
+  if (!cards.length) return;
   var bg = document.querySelector('.ep-bg'), wide = matchMedia('(min-width: 768px)');
+  var items = cards.map(function (card) {
+    var btn = card.querySelector('.ep-acc-btn'), body = document.getElementById(btn.getAttribute('aria-controls'));
+    body.inert = true;
+    return { card: card, btn: btn, body: body };
+  });
   function fit() {
     bg.style.height = '';
-    if (!wide.matches || btn.getAttribute('aria-expanded') !== 'true') return;
-    var inner = body.firstElementChild;
-    var cardBottom = body.getBoundingClientRect().top + inner.scrollHeight;
-    var need = cardBottom + 40 - bg.getBoundingClientRect().top;
+    if (!wide.matches) return;
+    var need = 0, top = bg.getBoundingClientRect().top;
+    items.forEach(function (it) {
+      if (it.btn.getAttribute('aria-expanded') !== 'true') return;
+      var bottom = it.body.getBoundingClientRect().top + it.body.firstElementChild.scrollHeight;
+      need = Math.max(need, bottom + 40 - top);
+    });
     if (need > bg.offsetHeight) bg.style.height = Math.ceil(need) + 'px';
   }
-  btn.addEventListener('click', function () { toggle(); fit(); });
-  addEventListener('resize', fit);
-  card.addEventListener('click', function (e) {
-    if (btn.contains(e.target)) return;
-    if (String(window.getSelection && getSelection())) return;
-    toggle(); fit();
+  items.forEach(function (it) {
+    function toggle() {
+      var open = it.btn.getAttribute('aria-expanded') !== 'true';
+      it.btn.setAttribute('aria-expanded', String(open));
+      it.body.classList.toggle('is-open', open);
+      it.body.inert = !open;
+      fit();
+    }
+    it.btn.addEventListener('click', toggle);
+    it.card.addEventListener('click', function (e) {
+      if (it.btn.contains(e.target)) return;
+      if (String(window.getSelection && getSelection())) return;
+      toggle();
+    });
   });
+  addEventListener('resize', fit);
 })();
 </script>
 <script src="studies/webgl-bg/webgl-bg.js" defer></script>
