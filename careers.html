@@ -1126,11 +1126,11 @@
             </div></div>
           </div>
           <div class="ep-acc">
-            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTools">
+            <button class="ep-acc-btn" type="button" aria-expanded="true" aria-controls="epTools">   <!-- open on load -->
               <span class="ep-lines"><span>Physicists</span><span>Engineers</span><span>Roboticists</span></span>
               <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
             </button>
-            <div class="ep-acc-body" id="epTools"><div>
+            <div class="ep-acc-body is-open" id="epTools"><div>
               <hr class="ep-rule">
                 <p>At Janelia, we want to build the tools that empower scientific discovery.<br>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it requires tools that don’t yet exist — from new microscopes to robotic systems.</p>
                 <p>With the development of techniques such as lattice light-sheet microscopy and FIB-SEM for connectomics, Janelia is known for pushing the limits on imaging technology. As we confront our new challenge, open questions for our Tools@HHMI team include: What instruments do we need? Can we map a whole brain at every scale at once? Can we combine optics with computation to improve imaging? How do we measure a brain in motion? Can AI help build the tools our science depends on?</p>
@@ -1615,7 +1615,7 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
   var items = [].map.call(document.querySelectorAll('.ep-acc'), function (card) {
     var btn = card.querySelector('.ep-acc-btn');
     var body = document.getElementById(btn.getAttribute('aria-controls'));
-    body.inert = true;
+    body.inert = btn.getAttribute('aria-expanded') !== 'true';   // a card can start open in the HTML
     return { card: card, btn: btn, body: body };
   });
   function set(it, open) {
