@@ -502,8 +502,7 @@
   .benefits-text p:last-child { margin-bottom: 0; }
   .benefits-text .benefits-intro { margin-bottom: 0; }   /* the list follows straight on */
   .benefits-list { margin: 0 0 22px; padding-left: 30px; font-size: 17px; line-height: 1.35; }
-  .benefits-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .benefits-link:hover, .benefits-link:focus-visible { color: #006b2a; }
+  .benefits-cta { margin-top: 6px; }   /* Build 2's Learn More CTA: 4 squares + label + arrow */
   @media (max-width: 767.98px) {
     .benefits { padding-bottom: 80px; }
     .benefits-box { padding: 40px 24px 150px; }
@@ -540,14 +539,20 @@
   .lc-modal { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
   .lc-modal::backdrop { background: rgba(0, 0, 0, .88); }
   .lc-modal[open] { display: grid; place-items: center; }
-  .lc-fig { margin: 0; max-width: min(1200px, 88vw); }
+  .lc-fig { margin: 0; max-width: min(1200px, 88vw); outline: none; }
   .lc-big { display: block; max-width: 100%; max-height: 76vh; margin: 0 auto; object-fit: contain; }
   .lc-cap { display: flex; gap: 16px; align-items: baseline; margin-top: 16px; font: 400 17px/1.35 var(--font-sans); }
   .lc-count { flex: none; font: 400 13px/1 var(--font-mono); letter-spacing: .12em; opacity: .7; }
   .lc-nav, .lc-close { position: fixed; border: 0; background: none; color: #fff; cursor: pointer; }
-  .lc-nav { top: 50%; transform: translateY(-50%); width: 56px; height: 56px; font-size: 28px; }
+  .lc-nav { top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 56px; height: 56px; padding: 0; }
   .lc-prev { left: 12px; } .lc-next { right: 12px; }
-  .lc-close { top: 16px; right: 20px; font: 400 15px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; padding: 8px; }
+  .lc-close { top: 14px; right: 14px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; }
+  /* Build 2's arrow (next; turned round for previous) and crosshair (turned 45 degrees into an X) */
+  .lc-ico { width: 30px; height: 31px; overflow: visible; }
+  .lc-ico path { stroke: currentColor; }
+  .lc-prev .lc-ico { transform: rotate(180deg); }
+  .lc-close .lc-ico { width: 26px; height: 26px; transform: rotate(45deg); }
+  .lc-close .lc-ico path { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #7de050; }
   .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #7de050; outline-offset: 2px; }
 
@@ -1065,7 +1070,11 @@
               <li>Paid time off and holidays</li>
               <li>Commuter benefits, tuition reimbursement, and professional development programs.</li>
             </ul>
-            <p><a class="benefits-link" href="#">Explore our benefits</a></p>
+            <a class="cta benefits-cta" href="#">
+              <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+              <span>Explore our benefits</span>
+              <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -1075,13 +1084,13 @@
 
   <!-- Photo viewer for the Life at Janelia carousel -->
   <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
-    <figure class="lc-fig">
+    <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
       <img class="lc-big" src="" alt="">
       <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
     </figure>
-    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo">&larr;</button>
-    <button class="lc-nav lc-next" type="button" aria-label="Next photo">&rarr;</button>
-    <button class="lc-close" type="button" aria-label="Close" autofocus>Close</button>
+    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-nav lc-next" type="button" aria-label="Next photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
   </dialog>
 
   <!-- Entry points: 2 x 2 collapsible lime cards in the 12-column container, over a
