@@ -392,7 +392,7 @@
   /* Careers: 4 across on desktop, 2 on tablets, 1 on phones */
   .roles { position: relative; padding: 0 0 160px; }
   .roles .roles-intro { padding: 56px 0 72px; }
-  .roles .roles-title { max-width: 900px; margin-bottom: 0; }
+  .roles .roles-title { max-width: 900px; margin: 0 auto; text-align: center; }
   .roles-row { row-gap: 48px; }   /* 4 across on desktop; 2 x 2 on tablets, 1 per row on phones */
 
 
@@ -438,7 +438,7 @@
     transition: background-color .2s ease;
   }
   .ep-acc--half { min-height: calc((185px - 12px) / 2); }
-  .ep-acc:hover { background: #97e000; }
+  .ep-acc:hover, .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #dadada; }   /* open or hovered: gray */
   .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #000d42; outline-offset: 3px; }
   .ep-acc-btn {
     display: flex; align-items: flex-start; gap: 10px; width: 100%;
@@ -555,6 +555,9 @@
   .lc-close .lc-ico path { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #7de050; }
   .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #7de050; outline-offset: 2px; }
+
+  .ep-after { height: 120px; background: #dadada; }
+  @media (max-width: 767.98px) { .ep-after { height: 80px; } }
 
   /* ---------- Footer (from studies/footer.html) ----------
      Black mega footer: one column per site section, then "Back to top".
@@ -840,7 +843,7 @@
     color: #000d42;
     font: 400 clamp(18px, 2.64cqw, 64px)/1.18 var(--font-sans);   /* 44px at 1668px */
     letter-spacing: -0.005em;
-    padding: .68em 1.6em .62em .5em;
+    padding: 10px;
     white-space: nowrap;
     height: 100%;
   }
@@ -1185,6 +1188,7 @@
       </div>
     </div>
   </section>
+  <div class="ep-after" aria-hidden="true"></div>   <!-- #DADADA space before Stay Connected -->
 </div>
 
   <section class="nl" aria-label="Stay connected">
