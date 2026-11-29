@@ -431,7 +431,7 @@
   }
   .ep-stack { display: flex; flex-direction: column; gap: 10px; }
   .ep-card--half { flex: 1; min-height: 0; height: auto; display: flex; align-items: center; padding: 10px; }
-  .ep-bg { margin: calc(-1 * var(--ep-overlap)) 20px 0; height: clamp(20vw, 45vw, 900px); transition: height .45s ease; }   /* 45% of the width, 20px in from each side */
+  .ep-bg { margin: calc(-1 * var(--ep-overlap)) 20px 0; height: clamp(200px, 45vw, 900px); transition: height .45s ease; }   /* 45% of the width, 20px in from each side */
   @media (max-width: 767.98px) {
     .ep { --ep-overlap: 60px; }
     .ep-title { margin-bottom: 32px; }
@@ -439,9 +439,9 @@
   }
 
   /* Collapsible Entry points card (first card).
-     Build 2's Q&A plus/minus (.qa-x crosshair) sits left of the titles and never
-     moves; open, its vertical bar hides (minus) and the paragraphs (17px / 1.35,
-     aligned with the titles) slide open. From 768px it opens over the slideshow
+     Build 2's Q&A plus/minus (.qa-x crosshair) sits top-right, beside the first
+     title, and never moves; open, its vertical bar hides (minus) and the
+     paragraphs (14px / 1.35, aligned with the titles) slide open. From 768px it opens over the slideshow
      without moving the page; on phones it pushes the cards below down.
      Hover: lime darkens to #97E000 and the plus turns a quarter turn. */
   .ep-acc {
@@ -464,15 +464,15 @@
   }
   .ep-acc-btn:focus-visible { outline: none; }
   .ep-lines > span { display: block; }
-  .ep-pm { flex: none; width: 20px; height: 20px; margin-top: calc((1.3em - 20px) / 2); overflow: visible; transition: transform .3s ease; }
+  .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; transition: transform .3s ease; }   /* top-right, beside the first title */
   .ep-pm path { stroke: #000d42; stroke-width: 1; vector-effect: non-scaling-stroke; }
   .ep-acc:hover .ep-acc-btn[aria-expanded="false"] .ep-pm { transform: rotate(90deg); }
   .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
   .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }   /* starts right under the titles */
-  .ep-acc-body > div { overflow: hidden; padding: 0 10px 0 40px; }   /* aligned with the titles */
+  .ep-acc-body > div { overflow: hidden; padding: 0 10px; }   /* aligned with the titles */
   .ep-acc-body.is-open { grid-template-rows: 1fr; }
   .ep-acc-body.is-open > div { padding-bottom: 24px; }
-  .ep-acc-body p { margin: 0 0 1.35em; font: 400 17px/1.35 var(--font-sans); max-width: 60ch; }
+  .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
   .ep-acc-body p:first-child { margin-top: 24px; }
   .ep-acc-body p:last-child { margin-bottom: 0; }
   @media (min-width: 768px) {
@@ -953,8 +953,8 @@
           <!-- Collapsible card: the whole card toggles; on desktop it opens over the slideshow -->
           <div class="ep-acc">
             <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epAi">
-              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
               <span class="ep-lines"><span>AI scientists</span><span>Machine Learning Researchers</span><span>Software &amp; Data Engineers</span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
             </button>
             <div class="ep-acc-body" id="epAi"><div>
               <p>At Janelia, we want to use AI to change how science is done.<br>We are working on one of neuroscience’s most critical and fundamental questions — how a vertebrate brain generates behavior. To address this problem, we are building AI-in-the-Loop, a new mode of discovery where scientists partner with AI as part of the biological discovery process.</p>
