@@ -121,20 +121,19 @@ gl.uniform1f(U('uDotMax'), DOT_MAX);
 function layout(d){
   const w = innerWidth, h = innerHeight;
   const k0 = (RING_D * TWO.adv / TWO.cap);                    // width of the "2" per unit
-  // Leave room under the 0 for the label: the 20 plus label (about 1.21 x its height) fills at most 92% of the height.
-  const S = Math.min(w, .92*h/(1.21*RING_D), w / (k0 + GAP_2 + RING_D + .12));  // layout unit, css px
+  const S = Math.min(w, h, w / (k0 + GAP_2 + RING_D + .12));  // layout unit, css px
   const D = RING_D * S, w2 = k0 * S, gap = GAP_2 * S;
-  const cx = w/2 + (w2 + gap)/2, cy = h/2 - .1*D;              // ring centre (css px, y down), lifted to centre 20 + label
+  const cx = w/2 + (w2 + gap)/2, cy = h/2;                     // ring centre (css px, y down)
   gl.uniform2f(U('uCenter'), cx*d, (h - cy)*d);
   gl.uniform1f(U('uS'), S*d);
   const k = D / TWO.cap, x = cx - D/2 - gap - w2;
-  // "Years of Janelia" (ABC Diatype Regular outlines): cap height 7% of the 0, in a box tucked under its lower left.
+  // "Years of Janelia" (ABC Diatype Regular outlines): cap height 7% of the 0, in a box whose bottom sits on the 2's baseline, at the 0's lower left.
   const cap = .07*D, th = cap*950/700, tw = th*6793/950, padX = .06*D, padY = .028*D;
   const lab = document.getElementById('label');
   lab.style.setProperty('--h', th + 'px');
   lab.style.width = (tw + 2*padX) + 'px'; lab.style.height = (th + 2*padY) + 'px';
   lab.style.left = Math.min(cx - D/2 - .06*D, w - (tw + 2*padX) - 8) + 'px';
-  lab.style.top = (cy + D/2 + .08*D) + 'px';
+  lab.style.top = (cy + D/2 - (th + 2*padY)) + 'px';   // bottom of the box on the 2's baseline
   mask.width = cv.width; mask.height = cv.height;
   mctx.setTransform(k*d, 0, 0, -k*d, x*d, (cy + D/2)*d);
   mctx.fillStyle = '#fff'; mctx.fill(new Path2D(TWO.d));
