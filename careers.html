@@ -518,23 +518,22 @@
   /* ---------- Life at Janelia carousel ----------
      From the 1680px comp: photos 18.6% of the window width tall (200-360px),
      mixed widths (each photo's --ar), uneven gaps (--gap, px at 1680 wide).
-     Runs the full window width out of the gray box; loops left at a slow, even
-     speed; pauses on hover or keyboard focus. Reduced motion: still, and
-     scrollable sideways instead. */
+     Runs the full window width out of the box; drifts left at a slow, even
+     speed and can be dragged or swiped either way; pauses on hover, keyboard
+     focus or while the viewer is open. Reduced motion: no drift, drag still works. */
   .lc { position: relative; width: 100vw; margin: 0 0 90px calc(50% + 20px - 50vw); overflow: hidden; }   /* +20px: the box has 40px padding on the right only */
   @media (max-width: 767.98px) { .lc { margin-left: calc(50% - 50vw); } }
-  .lc-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: lc-loop 70s linear infinite; }
-  .lc:hover .lc-track, .lc:focus-within .lc-track, .lc.is-paused .lc-track { animation-play-state: paused; }
-  @keyframes lc-loop { to { transform: translateX(-50%); } }
+  /* Moved by script: a slow drift left, plus drag / swipe (with a little glide on release). */
+  .lc { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .lc.is-dragging { cursor: grabbing; }
+  .lc.is-dragging .lc-open { cursor: grabbing; }
+  .lc-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform; }
+  .lc-open img { -webkit-user-drag: none; pointer-events: none; }
   .lc-item { --h: clamp(200px, 18.6vw, 360px); flex: none; height: var(--h); width: calc(var(--h) * var(--ar)); margin-right: calc(var(--gap) / 1680 * 100vw); }
   .lc-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; }
   .lc-open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s ease; }
   .lc-open:hover img { opacity: .85; }
   .lc-open:focus-visible { outline: 2px solid #000d42; outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) {
-    .lc { overflow-x: auto; }
-    .lc-track { animation: none; }
-  }
   @media (max-width: 767.98px) { .lc { margin-bottom: 48px; } }
 
   /* Photo viewer */
@@ -1639,6 +1638,76 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
       toggle();
     });
   });
+})();
+</script>
+<script>
+/* Life at Janelia carousel motion. The track holds the photos twice, so
+   shifting it by half its width looks identical; the position wraps within
+   that range forever. It drifts left (one loop per 70s), and can be dragged
+   with a mouse or swiped on touch, gliding briefly on release. A drag never
+   counts as a click on a photo. Paused on hover, keyboard focus, while the
+   viewer is open, off screen, or with reduced motion (drag still works). */
+(function () {
+  var lc = document.querySelector('.lc'), track = lc && lc.querySelector('.lc-track');
+  if (!track) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LOOP_S = 70, x = 0, half = 1, v = 0, last = 0, hover = false, visible = true;
+  var down = null, dragging = false, moved = 0, lastMove = 0, lastX = 0, swallowClick = false;
+  function measure() { half = track.scrollWidth / 2 || 1; }
+  function wrap() { while (x <= -half) x += half; while (x > 0) x -= half; }
+  function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function paused() { return still || hover || lc.matches(':focus-within') || lc.classList.contains('is-paused') || !visible || document.hidden; }
+  function tick(t) {
+    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+    if (!dragging) {
+      if (Math.abs(v) > 0.02) { x += v * dt * 60; v *= Math.pow(0.92, dt * 60); }   // glide after a fling
+      else { v = 0; if (!paused()) x -= half / LOOP_S * dt; }
+      wrap(); paint();
+    }
+    requestAnimationFrame(tick);
+  }
+  lc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY, pos: x, id: e.pointerId };
+    moved = 0; v = 0; lastX = e.clientX; lastMove = performance.now();
+  });
+  lc.addEventListener('pointermove', function (e) {
+    if (!down || e.pointerId !== down.id) return;
+    var dx = e.clientX - down.x;
+    if (!dragging) {
+      if (Math.abs(dx) < 5) return;                      // small wobble: still a click
+      if (Math.abs(e.clientY - down.y) > Math.abs(dx)) { down = null; return; }   // vertical: let the page scroll
+      dragging = true; lc.classList.add('is-dragging');
+      try { lc.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var now = performance.now(), step = e.clientX - lastX;
+    v = step / Math.max(now - lastMove, 1) * 16.7;      // px per frame, for the glide
+    lastX = e.clientX; lastMove = now;
+    moved = Math.abs(dx);
+    x = down.pos + dx; wrap(); paint();
+  });
+  function end(e) {
+    if (!down) return;
+    if (dragging) { swallowClick = moved > 5; if (performance.now() - lastMove > 80) v = 0; }
+    dragging = false; down = null; lc.classList.remove('is-dragging');
+  }
+  lc.addEventListener('pointerup', end);
+  lc.addEventListener('pointercancel', end);
+  lc.addEventListener('click', function (e) {             // a drag isn't a click on a photo
+    if (swallowClick) { e.preventDefault(); e.stopImmediatePropagation(); swallowClick = false; }
+  }, true);
+  lc.addEventListener('mouseenter', function () { hover = true; });
+  lc.addEventListener('mouseleave', function () { hover = false; });
+  // keep a keyboard-focused photo on screen
+  lc.addEventListener('focusin', function (e) {
+    var r = e.target.getBoundingClientRect(), box = lc.getBoundingClientRect();
+    if (r.left < box.left + 20) x += box.left + 20 - r.left;
+    else if (r.right > box.right - 20) x -= r.right - (box.right - 20);
+    wrap(); paint();
+  });
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(lc);
+  addEventListener('resize', function () { var f = x / half; measure(); x = f * half; wrap(); paint(); });
+  measure(); requestAnimationFrame(tick);
 })();
 </script>
 <script>
