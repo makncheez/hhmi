@@ -414,6 +414,31 @@
   .mj-extra--cont p:first-child { margin-top: 0; }
   @media (prefers-reduced-motion: reduce) { .mj-extra { transition: none; } }
 
+  /* ---------- Entry points ----------
+     Measured from the 1620px comp: title ~36px, 3 equal cards (4 cols each,
+     24px gutters), third column = two stacked half cards 10px apart, cards
+     ~185px tall. The WebGL block is full width, ~52% of the width tall, and
+     starts ~100px into the cards so they overlap its top. */
+  .ep { --ep-overlap: 100px; position: relative; padding: 0; }
+  .ep-front { position: relative; z-index: 1; }
+  .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); color: #000d42; }
+  .ep-row { align-items: stretch; }
+  .ep-card {
+    list-style: none; margin: 0; height: 100%; min-height: 185px;
+    padding: 36px 32px; border-radius: 4px;
+    background: #a5f300; color: #000d42;
+    font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
+  }
+  .ep-stack { display: flex; flex-direction: column; gap: 10px; }
+  .ep-card--half { flex: 1; min-height: 0; height: auto; display: flex; align-items: center; padding: 20px 28px; }
+  .ep-bg { margin-top: calc(-1 * var(--ep-overlap)); height: clamp(480px, 52vw, 900px); }
+  @media (max-width: 767.98px) {
+    .ep { --ep-overlap: 60px; }
+    .ep-title { margin-bottom: 32px; }
+    .ep-card { min-height: 0; padding: 28px 24px; }
+    .ep-card--half { padding: 22px 24px; }
+  }
+
   /* ---------- Footer (from studies/footer.html) ----------
      Black mega footer: one column per site section, then "Back to top".
      The page lifts away like a curtain to uncover a particle HHMI wordmark
@@ -870,6 +895,30 @@
     </div>
     </div>
   </section>
+
+  <!-- Entry points: lime cards in the 12-column container, over a full-width
+       WebGL duotone slideshow (studies/webgl-bg) that starts halfway down the cards. -->
+  <section class="ep" aria-labelledby="epTitle">
+    <div class="container ep-front">
+      <h2 class="ep-title" id="epTitle">Explore where you could contribute</h2>
+      <div class="row g-4 ep-row">
+        <div class="col-12 col-md-4">
+          <ul class="ep-card"><li>AI scientists</li><li>Machine Learning Researchers</li><li>Software &amp; Data Engineers</li></ul>
+        </div>
+        <div class="col-12 col-md-4">
+          <ul class="ep-card"><li>Physicists</li><li>Engineers</li><li>Roboticists</li></ul>
+        </div>
+        <div class="col-12 col-md-4 ep-stack">
+          <ul class="ep-card ep-card--half"><li>Chemists</li></ul>
+          <ul class="ep-card ep-card--half"><li>Experimental Biologists</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="ep-bg" data-webgl-bg aria-hidden="true"
+         data-images="studies/webgl-bg/img/01.jpg, studies/webgl-bg/img/02.jpg, studies/webgl-bg/img/03.jpg, studies/webgl-bg/img/04.jpg, studies/webgl-bg/img/05.jpg, studies/webgl-bg/img/06.jpg, studies/webgl-bg/img/07.jpg, studies/webgl-bg/img/08.jpg, studies/webgl-bg/img/09.jpg">
+      <img src="studies/webgl-bg/img/fallback.jpg" alt="">
+    </div>
+  </section>
 </div>
 
   <section class="nl" aria-label="Stay connected">
@@ -1287,5 +1336,6 @@ document.querySelectorAll('button.ul-more').forEach(function (btn) {
   });
 });
 </script>
+<script src="studies/webgl-bg/webgl-bg.js" defer></script>
 </body>
 </html>
