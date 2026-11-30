@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies Archive · 1,200 dots</title>
+<style>
+/* VOICE: quiet, systematic, editorial
+   IDEA: a type specimen set on a dot grid: the "20" as dots on 1,200 cells
+   PICTURE: a 40 x 30 grid of 75px cells; a dot sits in each cell under ABC Diatype Bold "20"
+   COLOUR and TYPE: HHMI green #00AC1D dots on white, near-black at night; no grid lines
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh, grid scaled to fit and centred */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;cursor:pointer}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// 1,200 cells: 40 columns x 30 rows, each 75 x 75 px at full size.
+// "#" marks a cell at least half covered by ABC Diatype Bold "20"
+// (HHMI repo, assets/ABCDiatype-Bold.woff; 22 rows tall, -30 tracking, centred).
+const GRID = [
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........######............#####.........",
+  "......##########........#########.......",
+  ".....############......###########......",
+  "....######...#####....#####...#####.....",
+  "....####......####...#####.....####.....",
+  "....####......####...####.......####....",
+  "....####.......###...####.......####....",
+  "....###.......####..####.........###....",
+  "..............####..####.........###....",
+  ".............#####..####.........####...",
+  "............#####...####.........####...",
+  "...........#####....####.........####...",
+  ".........######.....####.........####...",
+  "........######......####.........####...",
+  ".......######.......####.........###....",
+  "......#####..........####.......####....",
+  ".....#####...........####.......####....",
+  "....#####............#####.....####.....",
+  "....##############....#####...#####.....",
+  "...###############.....###########......",
+  "...###############......#########.......",
+  ".........................######.........",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................"
+];
+const COLS = 40, ROWS = 30, CELL = 75;
+const GREEN = '#00AC1D';
+const DOT = 75;        // dot diameter in px; 75 = neighbouring dots just touch
+
+// Fill-in wave: dots grow from their centre, sweeping from the bottom-left corner.
+const STEP = 0.0175;   // seconds of delay per diagonal step
+const GROW = 0.3;      // seconds for one cell to grow
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const on = [];
+GRID.forEach((row, r) => [...row].forEach((ch, c) => { if(ch === '#') on.push({c, r}); }));
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+
+// World units are px of the full-size grid; (0,0) is its centre, y up.
+const W = COLS*CELL, H = ROWS*CELL;
+const cam = new THREE.OrthographicCamera(-W/2, W/2, H/2, -H/2, -10, 10);
+const scene = new THREE.Scene();
+
+const mesh = new THREE.InstancedMesh(
+  new THREE.CircleGeometry(DOT/2, 64),
+  new THREE.MeshBasicMaterial({color: GREEN}),
+  on.length
+);
+scene.add(mesh);
+
+const m = new THREE.Matrix4(), pos = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+const centre = ({c, r}) => pos.set(-W/2 + (c+.5)*CELL, H/2 - (r+.5)*CELL, 0);
+const delay = ({c, r}) => (c + (ROWS-1-r)) * STEP;
+const easeOut = t => 1 - (1-t)**3;
+const last = Math.max(...on.map(delay)) + GROW;
+
+function layout(t){
+  on.forEach((cell, i) => {
+    const k = still ? 1 : easeOut(Math.min(Math.max((t - delay(cell)) / GROW, 0), 1));
+    centre(cell); sc.set(k || 1e-4, k || 1e-4, 1);
+    mesh.setMatrixAt(i, m.compose(pos, q, sc));
+  });
+  mesh.instanceMatrix.needsUpdate = true;
+}
+
+// Fit the whole 40 x 30 grid in the viewport; the spare margin is plain background.
+function resize(){
+  const w = innerWidth, h = innerHeight, a = w/h;
+  if(a > W/H){ cam.top = H/2; cam.bottom = -H/2; cam.left = -H/2*a; cam.right = H/2*a; }
+  else       { cam.left = -W/2; cam.right = W/2; cam.top = W/2/a; cam.bottom = -W/2/a; }
+  cam.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+}
+addEventListener('resize', resize); resize();
+
+// Play once, then hold. Click or tap to replay.
+let t0 = performance.now(), running = true;
+addEventListener('pointerdown', () => { if(!still){ t0 = performance.now(); running = true; } });
+function tick(){
+  if(running){
+    const t = (performance.now() - t0) / 1000;
+    layout(t);
+    if(t > last) running = false;
+  }
+  renderer.render(scene, cam);
+  requestAnimationFrame(tick);
+}
+layout(still ? last : 0);
+tick();
+</script>
+<a class="study-tag" href="../20years.html">Studies / Archive / 1,200 dots</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>

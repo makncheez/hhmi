@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies Archive · Diatype contour rings</title>
+<style>
+/* VOICE: quiet, systematic, editorial
+   IDEA: a type specimen set on a dot grid: the "20" as dots on 1,200 cells
+   PICTURE: a 40 x 30 grid of 75px cells; dots near the cursor grow; a dot sits in each cell under ABC Diatype Bold "20"
+   COLOUR and TYPE: all white on pure black, on near-black, with a ringed aura on white, near-black at night; no grid lines
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh, grid scaled to fit and centred */
+:root{color-scheme:dark;--bg:#000}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;cursor:pointer}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// 1,200 cells: 40 columns x 30 rows, each 75 x 75 px at full size.
+// "#" marks a cell at least half covered by ABC Diatype Bold "20"
+// (HHMI repo, assets/ABCDiatype-Bold.woff; 22 rows tall, -30 tracking, centred).
+const GRID = [
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........######............#####.........",
+  "......##########........#########.......",
+  ".....############......###########......",
+  "....######...#####....#####...#####.....",
+  "....####......####...#####.....####.....",
+  "....####......####...####.......####....",
+  "....####.......###...####.......####....",
+  "....###.......####..####.........###....",
+  "..............####..####.........###....",
+  ".............#####..####.........####...",
+  "............#####...####.........####...",
+  "...........#####....####.........####...",
+  ".........######.....####.........####...",
+  "........######......####.........####...",
+  ".......######.......####.........###....",
+  "......#####..........####.......####....",
+  ".....#####...........####.......####....",
+  "....#####............#####.....####.....",
+  "....##############....#####...#####.....",
+  "...###############.....###########......",
+  "...###############......#########.......",
+  ".........................######.........",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................"
+];
+const COLS = 40, ROWS = 30, CELL = 75;
+const INK = '#FFFFFF';    // everything is white: the lines and the rings, on pure black
+const DOT = 70;        // dot diameter in px; 75 would touch, 70 leaves a 5px gap
+
+// Hover: dots near the cursor grow, like a magnifier. (Lines still point at the cursor.)
+// Breathing: every dot's diameter eases down 30% and back on a 30s loop (70px → 49px → 70px),
+// and as it shrinks it stretches into a thin line pointing at the cursor (vertical until the cursor appears).
+const LINE_W_MIN = 1, LINE_W_MAX = 5;   // line thickness, screen px: breathes between these
+const LINE_LEN = CELL;    // line length: the full 75px cell
+// Breathing: every line swells from 1px to 5px wide and back on a 30s loop. Always lines, never circles.
+const BREATH_S = 30;
+const breath = t => (1 - Math.cos(2*Math.PI*t/BREATH_S)) / 2;   // 0 → 1 → 0
+
+const HOVER_R = 4*CELL;   // reach of the effect, px (about 4 dots)
+const HOVER_GROW = 0.9;   // extra size right under the cursor (90%)
+const HOVER_EASE = 0.12;  // seconds to ease most of the way toward the target
+
+// Fill-in wave: dots grow from their centre, sweeping from the bottom-left corner.
+const STEP = 0.0175;   // seconds of delay per diagonal step
+const GROW = 0.3;      // seconds for one cell to grow
+
+const AFTER_FILL = 0.6; // pause after the fill-in before the aura fades in
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Aura: rings radiate outward from the edge of the dot "20" to every edge of the screen, drawn in a fragment shader.
+const RING_GAP   = 72;    // px between rings
+const RING_SPEED = 38;    // px per second, outward
+const RING_WIDTH = 2;     // first ring's stroke in screen px: the same on every screen size
+const RING_THIN  = 0.25;  // each ring further out is this much thinner (screen px)...
+const RING_MIN   = 0.15;  // ...down to this: a very faint hairline
+const RING_NEAR = '#4A4A4A', RING_FAR = '#161616';   // ring colour: dark grey next to the 20, darker going out
+const RING_FADE = 8;      // rings until RING_FAR is reached
+
+const on = [];
+GRID.forEach((row, r) => [...row].forEach((ch, c) => { if(ch === '#') on.push({c, r}); }));
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+
+// World units are px of the full-size grid; (0,0) is its centre, y up.
+const W = COLS*CELL, H = ROWS*CELL;
+// A narrow perspective camera, looking straight at the grid.
+const FOV = 18;
+const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 1e5);
+const scene = new THREE.Scene();
+
+const R = DOT/2;
+
+// Per dot: yz = unit direction to the cursor (eased), for the line morph. x is unused.
+const fx = new Float32Array(on.length*3);
+for(let i=0;i<on.length;i++) fx[i*3+2] = 1;      // start pointing straight up
+const fxAttr = new THREE.InstancedBufferAttribute(fx, 3);
+const dotGeo = new THREE.PlaneGeometry(LINE_LEN + 8, LINE_LEN + 8);   // hover growth comes from the instance scale
+dotGeo.setAttribute('aFx', fxAttr);
+{
+  const ci = new THREE.Color(INK), cols = new Float32Array(on.length*3);
+  on.forEach((_, i) => ci.toArray(cols, i*3));
+  dotGeo.setAttribute('aColor', new THREE.InstancedBufferAttribute(cols, 3));
+}
+const mesh = new THREE.InstancedMesh(
+  dotGeo,
+  new THREE.ShaderMaterial({
+    transparent: true,
+    uniforms: { uR:{value:R}, uB:{value:1}, uL:{value:1}, uHalfLen:{value:LINE_LEN/2}, uLineW:{value:LINE_W_MIN}, uScale:{value:1} },
+    vertexShader: `
+      attribute vec3 aFx, aColor;
+      varying vec2 vLocal; varying vec3 vFx, vColor;
+      void main(){ vLocal = position.xy; vFx = aFx; vColor = aColor; gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }`,
+    fragmentShader: `
+      uniform float uR, uB, uL, uHalfLen, uLineW, uScale;
+      varying vec2 vLocal; varying vec3 vFx, vColor;
+      void main(){
+        // Work along the cursor direction (x) and across it (y).
+        vec2 dir = normalize(vFx.yz), q = vec2(dot(vLocal, dir), dot(vLocal, vec2(-dir.y, dir.x)));
+        // Rounded box: a circle of radius uR*uB at uL = 0, a 4px-wide capsule a full cell long at uL = 1.
+        float r = uR * uB;
+        float hx = mix(r, uHalfLen, uL), hy = mix(r, uLineW * .5 * uScale, uL);
+        vec2 e = abs(q) - vec2(hx, hy) + hy;
+        float shape = length(max(e, 0.)) + min(max(e.x, e.y), 0.) - hy;
+        float d = shape;
+        float aa = fwidth(d);
+        float a = 1. - smoothstep(-aa, aa, d);
+        if(a <= 0.) discard;
+        gl_FragColor = vec4(vColor, a);
+        #include <colorspace_fragment>
+      }`
+  }),
+  on.length
+);
+
+// Distance field of the real ABC Diatype Bold "20" outline (R: distance in px to the glyph edge,
+// -1 inside), so the rings follow the typeface's smooth contour rather than the stepped grid cells.
+// Built once on load: the outline is filled into a canvas, then a Euclidean distance transform runs on it.
+// Layout matches the lit cells: 22 rows tall, -30 tracking, centred, top of the figures on row 4.
+const GLYPHS = {"2": {"d": "M248 306 289 335Q354 381 386.0 419.5Q418 458 418 506Q418 555 388.5 583.0Q359 611 307 611Q244 611 211.5 571.0Q179 531 179 461V454H45V460Q45 537 76.5 595.5Q108 654 167.0 686.0Q226 718 307 718Q381 718 434.5 690.5Q488 663 516.5 614.5Q545 566 545 505Q545 444 519.5 396.5Q494 349 454.0 312.5Q414 276 352 232L305 199Q250 159 232.5 144.5Q215 130 209 117H545V0H36Q38 74 65.0 126.5Q92 179 133.0 216.0Q174 253 248 306Z", "adv": 593}, "0": {"d": "M42 352Q42 465 75.5 547.5Q109 630 171.5 674.0Q234 718 318 718Q402 718 464.0 674.0Q526 630 559.5 546.5Q593 463 593 346Q593 233 560.5 151.5Q528 70 466.0 26.0Q404 -18 318 -18Q187 -18 114.5 79.5Q42 177 42 352ZM319 89Q388 89 427.0 153.5Q466 218 466 344Q466 478 427.0 544.5Q388 611 319 611Q248 611 209.0 544.5Q170 478 170 342Q170 217 210.0 153.0Q250 89 319 89Z", "adv": 635}};
+const AW = W*1.7, AH = H*1.7, TW = 1024, TH = Math.round(TW*AH/AW), PX = TW/AW;   // texels per px
+const sdf = new Float32Array(TW*TH*4);
+{
+  const k = 22*CELL/736, track = -30;                     // font units → px
+  const w = (GLYPHS['2'].adv + track + GLYPHS['0'].adv)*k;
+  const base = H/2 - (4*CELL + 718*k);                    // baseline, y up
+  const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+  const ctx = cv.getContext('2d');
+  let pen = -w/2;
+  for(const ch of '20'){
+    ctx.setTransform(PX*k, 0, 0, -PX*k, (pen + AW/2)*PX, (AH/2 - base)*PX);
+    ctx.fill(new Path2D(GLYPHS[ch].d));
+    pen += (GLYPHS[ch].adv + track)*k;
+  }
+  const cov = ctx.getImageData(0, 0, TW, TH).data;
+  // Exact squared Euclidean distance transform (Felzenszwalb & Huttenlocher), outward from inside texels.
+  const INF = 1e20, M = Math.max(TW, TH);
+  const f = new Float64Array(M), dd = new Float64Array(M), v = new Int32Array(M), z = new Float64Array(M + 1);
+  const edt1 = n => {
+    let q, kk = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+    for(q = 1; q < n; q++){
+      let sx; do { const p = v[kk]; sx = ((f[q] + q*q) - (f[p] + p*p)) / (2*q - 2*p); } while(sx <= z[kk] && --kk >= 0);
+      kk++; v[kk] = q; z[kk] = sx; z[kk+1] = INF;
+    }
+    kk = 0;
+    for(q = 0; q < n; q++){ while(z[kk+1] < q) kk++; const p = v[kk]; dd[q] = (q-p)*(q-p) + f[p]; }
+  };
+  const grid = new Float64Array(TW*TH);
+  for(let i = 0; i < TW*TH; i++) grid[i] = cov[i*4+3] > 127 ? 0 : INF;
+  for(let x = 0; x < TW; x++){ for(let y = 0; y < TH; y++) f[y] = grid[y*TW+x]; edt1(TH); for(let y = 0; y < TH; y++) grid[y*TW+x] = dd[y]; }
+  for(let y = 0; y < TH; y++){ for(let x = 0; x < TW; x++) f[x] = grid[y*TW+x]; edt1(TW); for(let x = 0; x < TW; x++) grid[y*TW+x] = dd[x]; }
+  // Texture rows run bottom-up (y up), canvas rows top-down; texels → px, with a sub-texel edge from the coverage.
+  for(let y = 0; y < TH; y++) for(let x = 0; x < TW; x++){
+    const i = y*TW + x, a = cov[i*4+3]/255, o = ((TH-1-y)*TW + x)*4;
+    sdf[o] = a > .5 ? -1 : Math.max(Math.sqrt(grid[i]) - .5 + (.5 - a), 0) / PX;
+  }
+}
+const sdfTex = new THREE.DataTexture(sdf, TW, TH, THREE.RGBAFormat, THREE.FloatType);
+sdfTex.magFilter = sdfTex.minFilter = THREE.LinearFilter; sdfTex.needsUpdate = true;
+const aura = new THREE.Mesh(
+  new THREE.PlaneGeometry(W*40, H*40),   // far larger than any viewport: rings reach every edge
+  new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: {
+      uSdf:{value:sdfTex}, uNear:{value:new THREE.Color(RING_NEAR)}, uFar:{value:new THREE.Color(RING_FAR)}, uFadeD:{value:RING_FADE*RING_GAP},
+      uX0:{value:-W/2 + 3*CELL}, uShrink:{value:0}, uX1:{value:-W/2 + 37*CELL}, uTime:{value:0}, uOn:{value:0},
+      uGap:{value:RING_GAP}, uSpeed:{value:RING_SPEED}, uWidth:{value:RING_WIDTH}, uThin:{value:RING_THIN}, uMinW:{value:RING_MIN}, uScale:{value:1}, uDpr:{value:1},
+      uArea:{value:new THREE.Vector2(AW, AH)}
+    },
+    vertexShader: `
+      varying vec2 vPos;
+      void main(){ vPos = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `
+      uniform sampler2D uSdf; uniform vec3 uNear, uFar; uniform float uFadeD, uX0, uX1, uShrink;
+      uniform float uTime, uOn, uGap, uSpeed, uWidth, uThin, uMinW, uScale, uDpr;
+      uniform vec2 uArea;
+      varying vec2 vPos;
+      void main(){
+        // Inside the distance texture, read it; beyond it, add the straight-line
+        // distance back to the texture's edge (exact enough that far from the letters).
+        vec2 half_ = uArea*.5 - 1.;
+        vec2 cp = clamp(vPos, -half_, half_);
+        vec4 t4 = texture2D(uSdf, cp/uArea + .5);
+        float ext = length(vPos - cp);
+        float d = t4.r + ext;             // distance to the Diatype outline
+        if(d <= 0.) discard;
+        // rings travel outward: phase grows with distance, shrinks with time
+        float p = (d - uTime*uSpeed) / uGap;
+        float f = abs(fract(p) - .5) * uGap;              // px from the nearest ring centre
+        // Stroke thins layer by layer going outward, smoothly as each ring travels:
+        // 4px for the first ring, then 0.5px less per ring, never below uMinW.
+        float layer = max(d / uGap - .5, 0.);
+        float w = clamp(uWidth - uThin*layer, uMinW, uWidth);
+        // uScale = grid px per screen px, so the stroke is w screen px at any window size
+        float hw = w * .5 * uScale;
+        float aa = .5 * uScale / uDpr;                    // half a device pixel of soft edge
+        float ring = 1. - smoothstep(hw - aa, hw + aa, f);
+        // Every ring at full opacity, all the way to the edges of the screen.
+        // Rings start just outside the letterform.
+        float op = smoothstep(0., 8., d);
+        // Dark grey next to the 20, getting darker ring by ring going out.
+        vec3 col = mix(uNear, uFar, smoothstep(0., uFadeD, d));
+        gl_FragColor = vec4(col, ring * op * uOn);
+        #include <colorspace_fragment>
+      }`
+  })
+);
+aura.position.z = -1;
+scene.add(aura);
+scene.add(mesh);
+
+const m = new THREE.Matrix4(), pos = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+const centre = ({c, r}) => pos.set(-W/2 + (c+.5)*CELL, H/2 - (r+.5)*CELL, 0);
+const delay = ({c, r}) => (c + (ROWS-1-r)) * STEP;
+const easeOut = t => 1 - (1-t)**3;
+const clamp01 = x => Math.min(Math.max(x,0),1);
+const FILL_END = Math.max(...on.map(delay)) + GROW + AFTER_FILL;
+// Cursor on the grid's plane (px, y up), or null when it's off the page.
+let cursor = null;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(new THREE.Vector3(0,0,1), 0), hit = new THREE.Vector3();
+addEventListener('pointermove', e => {
+  ndc.set(e.clientX/innerWidth*2-1, -(e.clientY/innerHeight)*2+1);
+  ray.setFromCamera(ndc, cam);
+  cursor = ray.ray.intersectPlane(plane, hit) ? {x:hit.x, y:hit.y} : null;
+});
+document.addEventListener('pointerleave', () => cursor = null);
+addEventListener('blur', () => cursor = null);
+const infl = new Float32Array(on.length);   // eased hover strength per dot
+const smooth01 = x => x*x*(3-2*x);
+
+let lastT = 0;
+function layout(t){
+  const dt = Math.min(Math.max(t - lastT, 0), 0.1); lastT = t;
+  const ease = still ? 1 : 1 - Math.exp(-dt / HOVER_EASE);
+  const b = still ? 0 : breath(t);
+  mesh.material.uniforms.uLineW.value = LINE_W_MIN + (LINE_W_MAX - LINE_W_MIN) * b;   // always a line (uL = 1)
+  on.forEach((cell, i) => {
+    const k = still ? 1 : easeOut(clamp01((t - delay(cell)) / GROW));
+    centre(cell);
+    // Hover: strength falls off smoothly with distance from the cursor, eased over time.
+    let target = 0, nx = 1, ny = 0;
+    if(cursor){
+      const dx = cursor.x - pos.x, dy = cursor.y - pos.y, dist = Math.hypot(dx, dy);
+      target = smooth01(clamp01(1 - dist/HOVER_R));
+      if(dist > 1e-3){ nx = dx/dist; ny = dy/dist; } else { nx = fx[i*3+1]; ny = fx[i*3+2]; }
+    } else { nx = fx[i*3+1]; ny = fx[i*3+2]; }
+    // Ease the direction so lines swing round smoothly instead of snapping.
+    nx = fx[i*3+1] + (nx - fx[i*3+1])*ease; ny = fx[i*3+2] + (ny - fx[i*3+2])*ease;
+    const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    infl[i] += (target - infl[i]) * ease;
+    const g = k * (1 + HOVER_GROW*infl[i]);
+    sc.set(g || 1e-4, g || 1e-4, 1);
+    mesh.setMatrixAt(i, m.compose(pos, q, sc));
+    fx[i*3+1] = nx; fx[i*3+2] = ny;
+  });
+  mesh.instanceMatrix.needsUpdate = true;
+  fxAttr.needsUpdate = true;
+  // Aura: rings run continuously and fade in after the fill-in.
+  const au = aura.material.uniforms;
+  au.uTime.value = still ? 0 : t;
+  au.uShrink.value = 0;   // the lines don't change length, so the rings hold still around them
+  au.uOn.value = still ? 1 : clamp01((t - FILL_END + AFTER_FILL) / 1.2);
+}
+
+// Fit the whole 40 x 30 grid in the viewport; the rings fill the whole screen around it.
+function resize(){
+  const w = innerWidth, h = innerHeight, a = w/h;
+  const half = a > W/H ? H/2 : W/2/a;     // fit the 40 x 30 grid; rings fill the rest
+  cam.aspect = a;
+  cam.position.set(0, 0, half / Math.tan(THREE.MathUtils.degToRad(FOV/2)));
+  cam.lookAt(0,0,0);
+  cam.updateProjectionMatrix();
+  aura.material.uniforms.uScale.value = mesh.material.uniforms.uScale.value = 2*half / h;
+  aura.material.uniforms.uDpr.value = renderer.getPixelRatio();
+  renderer.setSize(w, h, false);
+}
+addEventListener('resize', resize); resize();
+
+// Fill in once; the aura then runs forever. Click or tap to restart from the fill-in.
+let t0 = performance.now();
+addEventListener('pointerdown', () => { if(!still) t0 = performance.now(); });
+function tick(){
+  layout((performance.now() - t0) / 1000);
+  renderer.render(scene, cam);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+<a class="study-tag" href="../20years.html">Studies / Archive / Diatype contour rings</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>

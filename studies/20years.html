@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archive · HHMI Studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Space+Mono&display=swap">
+<style>
+  :root{--bg:#000;--fg:#fff;--dim:#8a8a8a;--line:#262626;--green:#00AC1D;--blue:#0086A4;
+    --font-label:"Space Mono",ui-monospace,Menlo,Consolas,monospace;--font-head:"Space Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--fg);font:400 14px/1.5 var(--font-label)}
+  main{max-width:1280px;margin:0 auto;padding-block:64px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+  .eyebrow{margin:0 0 12px;color:var(--dim);letter-spacing:.04em} .eyebrow a{color:inherit}
+  h1{margin:0 0 16px;font:500 clamp(40px,6vw,64px)/1 var(--font-head);letter-spacing:-.02em}
+  .lede{margin:0 0 40px;color:var(--dim);max-width:64ch}
+  .rule{height:2px;background:linear-gradient(90deg,var(--blue),var(--green));margin-bottom:24px}
+  h2{display:flex;align-items:baseline;gap:12px;margin:56px 0 20px;font:500 clamp(24px,3vw,32px)/1.1 var(--font-head);letter-spacing:-.01em}
+  h2 i{font:400 13px/1 var(--font-label);font-style:normal;color:var(--dim)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px;list-style:none;margin:0;padding:0}
+  @media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+  .stage{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:#0a0a0a;margin-bottom:12px}
+  .stage img,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+  .play{position:absolute;right:12px;top:12px;min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:400 13px/1 var(--font-label);letter-spacing:.04em;cursor:pointer}
+  .play::before{content:"▶  "}
+  .play:hover{background:#fff;color:#000} .play:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+  .stage.on .play::before{content:"■  "}
+  .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .meta b{font:500 20px/1.2 var(--font-head)}
+  .tag{color:var(--dim);font-size:12px;white-space:nowrap}
+  .card p{margin:6px 0 8px;color:#b5b5b5}
+  .open{color:var(--dim);font-size:13px} .open:hover{color:var(--green)}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow"><a href="../">HHMI Web Redesign</a> / <a href="./">Studies</a> / Archive</p>
+  <h1>Archive</h1>
+  <p class="lede">Every WebGL study from the 20 Years of Janelia exploration, with the iterations along the way. Each one is runnable: press Play to run it here (one at a time), or open it full screen. Iterations are kept exactly as they were, including ones we reverted.</p>
+  <div class="rule"></div>
+  <section><h2>Finals <i>5 pieces</i></h2><ul class="grid">
+<li class="card"><div class="stage" data-src="webgl-grid-20.html"><img src="webgl/posters/grid-20.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Grid 20">Play</button></div>
+<div class="meta"><b>Grid 20</b><span class="tag">Final</span></div><p>White lines on a 40 × 30 grid, breathing 1–5px, pointing at and magnifying around the cursor; YEARS OF JANELIA beneath.</p><a class="open" href="webgl-grid-20.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="webgl-pulse.html"><img src="webgl/posters/pulse.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Pulse Aura">Play</button></div>
+<div class="meta"><b>Pulse Aura</b><span class="tag">Final</span></div><p>A white 2 and white 0 of plus signs on black, green rings pulsing out, lime where they cross the 2; “Years of Janelia” in Semi-Mono.</p><a class="open" href="webgl-pulse.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="webgl-streaks.html"><img src="webgl/posters/streaks.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play 20 Years Janelia">Play</button></div>
+<div class="meta"><b>20 Years Janelia</b><span class="tag">Final</span></div><p>Outlined words streaking in from the centre on black, 12s loop.</p><a class="open" href="webgl-streaks.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="webgl-3d-20.html"><img src="webgl/posters/3d-20.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play 3D 20">Play</button></div>
+<div class="meta"><b>3D 20</b><span class="tag">Final</span></div><p>Skeletal isometric 20 in Diatype Bold, green front and lime back, swinging to frontal and back.</p><a class="open" href="webgl-3d-20.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="webgl-bg.html"><img src="webgl/posters/bg.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play WebGL BG">Play</button></div>
+<div class="meta"><b>WebGL BG</b><span class="tag">Final</span></div><p>Nine HHMI images as a cyan/green duotone slideshow; the drop-in for careers.html.</p><a class="open" href="webgl-bg.html">Open full screen →</a></li>
+  </ul></section>
+<section><h2>Grid 20 <i>10 iterations</i></h2><ul class="grid"><li class="card"><div class="stage" data-src="archive/grid-01-squares.html"><img src="archive/posters/grid-01-squares.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Square cells">Play</button></div>
+<div class="meta"><b>Square cells</b><span class="tag">01</span></div><p>The first grid: 300 green squares on a 20 × 15 grid, filling in with a diagonal wave.</p><a class="open" href="archive/grid-01-squares.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-02-dots.html"><img src="archive/posters/grid-02-dots.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play 1,200 dots">Play</button></div>
+<div class="meta"><b>1,200 dots</b><span class="tag">02</span></div><p>Squares became touching dots, then the grid doubled to 40 × 30 for a smoother 20.</p><a class="open" href="archive/grid-02-dots.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-03-flip-aura.html"><img src="archive/posters/grid-03-flip-aura.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Coin flip + ring aura">Play</button></div>
+<div class="meta"><b>Coin flip + ring aura</b><span class="tag">03</span></div><p>Dots flipped green to HHMI blue in a left-to-right wave, with rings rippling out on black.</p><a class="open" href="archive/grid-03-flip-aura.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-04-morph.html"><img src="archive/posters/grid-04-morph.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Shape morph">Play</button></div>
+<div class="meta"><b>Shape morph</b><span class="tag">04</span></div><p>Dots morphed circle → diamond → square on a 30s loop, rings following the shape.</p><a class="open" href="archive/grid-04-morph.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-05-half-hover.html"><img src="archive/posters/grid-05-half-hover.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Half-circle hover">Play</button></div>
+<div class="meta"><b>Half-circle hover</b><span class="tag">05</span></div><p>Dots near the cursor grew and turned into half circles facing the pointer.</p><a class="open" href="archive/grid-05-half-hover.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-06-blue-green.html"><img src="archive/posters/grid-06-blue-green.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Blue 2, green 0, breathing">Play</button></div>
+<div class="meta"><b>Blue 2, green 0, breathing</b><span class="tag">06</span></div><p>The 2 in HHMI blue, the 0 in green, dots breathing 30% on a 30s loop, rings thinning outward.</p><a class="open" href="archive/grid-06-blue-green.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-07-live-rings.html"><img src="archive/posters/grid-07-live-rings.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Lines with live rings">Play</button></div>
+<div class="meta"><b>Lines with live rings</b><span class="tag">07</span></div><p>Dots breathed into cursor-facing lines, with rings tracing the lines live. Too heavy; reverted.</p><a class="open" href="archive/grid-07-live-rings.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-08-band-fills.html"><img src="archive/posters/grid-08-band-fills.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Band fills">Play</button></div>
+<div class="meta"><b>Band fills</b><span class="tag">08</span></div><p>Strong opposite-colour fills between the rings. Reverted.</p><a class="open" href="archive/grid-08-band-fills.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-09-colour-lines.html"><img src="archive/posters/grid-09-colour-lines.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Colour lines + magnifier">Play</button></div>
+<div class="meta"><b>Colour lines + magnifier</b><span class="tag">09</span></div><p>Blue/green lines pointing at the cursor with a 60% hover magnifier, before going all white.</p><a class="open" href="archive/grid-09-colour-lines.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/grid-10-diatype-rings.html"><img src="archive/posters/grid-10-diatype-rings.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Diatype contour rings">Play</button></div>
+<div class="meta"><b>Diatype contour rings</b><span class="tag">10</span></div><p>All-white lines with dark grey rings tracing the Diatype outline, before the rings were switched off.</p><a class="open" href="archive/grid-10-diatype-rings.html">Open full screen →</a></li></ul></section>
+<section><h2>Pulse Aura <i>6 iterations</i></h2><ul class="grid"><li class="card"><div class="stage" data-src="archive/pulse-01-organic.html"><img src="archive/posters/pulse-01-organic.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Organic rings">Play</button></div>
+<div class="meta"><b>Organic rings</b><span class="tag">01</span></div><p>The first Pulse Aura: wobbling rings of blue and green half circles with drifting specks, on off-white.</p><a class="open" href="archive/pulse-01-organic.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/pulse-02-lines-pulse.html"><img src="archive/posters/pulse-02-lines-pulse.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Lines + Pulse">Play</button></div>
+<div class="meta"><b>Lines + Pulse</b><span class="tag">02</span></div><p>Grid 20&#x27;s line 2 paired with a pulsing halftone Diatype 0. Deleted from artifacts; kept here.</p><a class="open" href="archive/pulse-02-lines-pulse.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/pulse-03-half-circles.html"><img src="archive/posters/pulse-03-half-circles.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Half-circle 20">Play</button></div>
+<div class="meta"><b>Half-circle 20</b><span class="tag">03</span></div><p>A solid-grid 2 beside the O rings, all in tiny green half circles.</p><a class="open" href="archive/pulse-03-half-circles.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/pulse-04-hhmi-letters.html"><img src="archive/posters/pulse-04-hhmi-letters.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play HHMI letters">Play</button></div>
+<div class="meta"><b>HHMI letters</b><span class="tag">04</span></div><p>The grid as repeating H H M I letters in Diatype Bold.</p><a class="open" href="archive/pulse-04-hhmi-letters.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/pulse-05-diatype-0.html"><img src="archive/posters/pulse-05-diatype-0.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Diatype 0">Play</button></div>
+<div class="meta"><b>Diatype 0</b><span class="tag">05</span></div><p>Rings rippling from a Diatype Bold 0 beside an italic blue 2. Reverted.</p><a class="open" href="archive/pulse-05-diatype-0.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/pulse-06-green-ground.html"><img src="archive/posters/pulse-06-green-ground.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Plus signs on green">Play</button></div>
+<div class="meta"><b>Plus signs on green</b><span class="tag">06</span></div><p>Lime plus signs on HHMI green with a white 2 and 0, before moving to black.</p><a class="open" href="archive/pulse-06-green-ground.html">Open full screen →</a></li></ul></section>
+<section><h2>20 Years Janelia <i>2 iterations</i></h2><ul class="grid"><li class="card"><div class="stage" data-src="archive/streaks-01-filled.html"><img src="archive/posters/streaks-01-filled.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Filled words on white">Play</button></div>
+<div class="meta"><b>Filled words on white</b><span class="tag">01</span></div><p>20 / Years / Janelia as filled Diatype, streaking in and out on white.</p><a class="open" href="archive/streaks-01-filled.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/streaks-02-6s.html"><img src="archive/posters/streaks-02-6s.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Outlines on black, 6s">Play</button></div>
+<div class="meta"><b>Outlines on black, 6s</b><span class="tag">02</span></div><p>Outlined words on black, streaking in only, at the original 6s pace.</p><a class="open" href="archive/streaks-02-6s.html">Open full screen →</a></li></ul></section>
+<section><h2>WebGL BG <i>4 iterations</i></h2><ul class="grid"><li class="card"><div class="stage" data-src="archive/bg-01-smoke.html"><img src="archive/posters/bg-01-smoke.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play 3-tone with smoke">Play</button></div>
+<div class="meta"><b>3-tone with smoke</b><span class="tag">01</span></div><p>The campus in 3 tones, colours drifting in noisy clouds. Felt off.</p><a class="open" href="archive/bg-01-smoke.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/bg-02-dither.html"><img src="archive/posters/bg-02-dither.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Bayer dither">Play</button></div>
+<div class="meta"><b>Bayer dither</b><span class="tag">02</span></div><p>Still ordered dither in cyan and green.</p><a class="open" href="archive/bg-02-dither.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/bg-03-white-rise.html"><img src="archive/posters/bg-03-white-rise.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play White rising">Play</button></div>
+<div class="meta"><b>White rising</b><span class="tag">03</span></div><p>Duotone campus with white slowly rising through the highlights.</p><a class="open" href="archive/bg-03-white-rise.html">Open full screen →</a></li>
+<li class="card"><div class="stage" data-src="archive/bg-04-wavy.html"><img src="archive/posters/bg-04-wavy.jpg" alt="" loading="lazy" width="640" height="360"><button class="play" aria-label="Play Wavy gradient">Play</button></div>
+<div class="meta"><b>Wavy gradient</b><span class="tag">04</span></div><p>Black-and-white photos lit by a slow wavy cyan/green gradient. Reverted.</p><a class="open" href="archive/bg-04-wavy.html">Open full screen →</a></li></ul></section>
+</main>
+<script>
+{
+  // Press Play to run a piece inline; only one runs at a time, so the page stays light.
+  let current = null;
+  function stop(stage){
+    const f = stage.querySelector('iframe'); if(f) f.remove();
+    stage.classList.remove('on');
+    const b = stage.querySelector('.play'); b.textContent = 'Play'; b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^Stop/, 'Play'));
+  }
+  document.querySelectorAll('.stage').forEach(stage => {
+    const btn = stage.querySelector('.play');
+    btn.addEventListener('click', () => {
+      if(current === stage){ stop(stage); current = null; return; }
+      if(current) stop(current);
+      const f = document.createElement('iframe');
+      f.src = stage.dataset.src; f.title = btn.getAttribute('aria-label').replace(/^Play /, '');
+      f.setAttribute('allow', 'autoplay'); f.tabIndex = -1;
+      stage.insertBefore(f, btn);
+      stage.classList.add('on'); btn.textContent = 'Stop';
+      btn.setAttribute('aria-label', btn.getAttribute('aria-label').replace(/^Play/, 'Stop'));
+      current = stage;
+    });
+  });
+}
+</script>
+</body>
+</html>

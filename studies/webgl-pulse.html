@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies · Pulse Aura</title>
+<style>
+/* VOICE: quiet, scientific, luminous
+   IDEA: a "20": a still Diatype 2 in the same dot grid beside a halftone aura of perfect O rings, built from thousands of small dots
+   PICTURE: a 12px grid of small dots whose size and colour follow a travelling ring wave
+   COLOUR and TYPE: black ground; white 2 and white 0 zone; HHMI green #00AC1D rings; lime #A5F300 collisions
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+/* Label over everything: plain white text, on the 2's baseline at the 0's lower left. Sized and placed from the 0 in script. */
+.label{position:fixed;z-index:2;margin:0;display:block;
+  pointer-events:none}
+.label svg{display:block;height:var(--h,40px);width:auto;fill:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<h1 class="label" id="label"><span class="sr">20 Years of Janelia</span><svg aria-hidden="true" viewBox="0 -720 8202 950"><path d="M251 0V-302L21 -700H122L249 -468L297 -380Q314 -409 346 -467L478 -700H577L343 -302V0ZM612 -243Q612 -316 641.5 -374.0Q671 -432 723.5 -465.0Q776 -498 841 -498Q947 -498 1005.5 -429.0Q1064 -360 1064 -242V-225H698Q699 -145 741.0 -98.5Q783 -52 847 -52Q896 -52 931.0 -74.5Q966 -97 974 -149H1059Q1051 -79 997.0 -32.0Q943 15 846 15Q737 15 674.5 -52.0Q612 -119 612 -243ZM972 -286Q972 -352 937.5 -391.0Q903 -430 841 -430Q782 -430 744.0 -389.0Q706 -348 701 -286ZM1190 -132Q1190 -198 1235.0 -234.0Q1280 -270 1352 -282L1459 -298Q1487 -302 1498.0 -313.5Q1509 -325 1509 -347Q1509 -386 1481.5 -408.0Q1454 -430 1408 -430Q1352 -430 1322.5 -403.5Q1293 -377 1291 -331H1205Q1207 -376 1231.0 -414.0Q1255 -452 1299.5 -475.0Q1344 -498 1402 -498Q1494 -498 1543.5 -450.5Q1593 -403 1593 -318V0H1511V-24V-65Q1493 -27 1453.0 -6.0Q1413 15 1358 15Q1285 15 1237.5 -25.0Q1190 -65 1190 -132ZM1509 -182V-253Q1501 -241 1453 -232L1383 -219Q1279 -200 1279 -132Q1279 -95 1305.0 -73.5Q1331 -52 1370 -52Q1430 -52 1469.5 -88.0Q1509 -124 1509 -182ZM1790 0V-482H1876V-461V-391Q1897 -437 1942.0 -467.0Q1987 -497 2057 -497Q2074 -497 2093 -494V-410Q2057 -413 2050 -413Q1964 -413 1920.0 -370.5Q1876 -328 1876 -246V0ZM2215 -159H2299Q2301 -109 2333.5 -80.5Q2366 -52 2423 -52Q2473 -52 2503.5 -73.5Q2534 -95 2534 -131Q2534 -189 2450 -205L2377 -219Q2308 -232 2269.0 -267.0Q2230 -302 2230 -356Q2230 -397 2254.0 -429.0Q2278 -461 2320.5 -479.5Q2363 -498 2417 -498Q2504 -498 2554.0 -457.5Q2604 -417 2609 -343H2524Q2519 -386 2489.5 -408.0Q2460 -430 2411 -430Q2368 -430 2342.0 -411.0Q2316 -392 2316 -361Q2316 -333 2336.0 -317.0Q2356 -301 2398 -293L2473 -279Q2542 -266 2580.5 -232.0Q2619 -198 2619 -140Q2619 -97 2595.0 -61.5Q2571 -26 2526.5 -5.5Q2482 15 2422 15Q2326 15 2271.5 -32.5Q2217 -80 2215 -159ZM3162 -242Q3162 -316 3192.0 -374.5Q3222 -433 3276.0 -465.5Q3330 -498 3399 -498Q3467 -498 3521.0 -465.5Q3575 -433 3605.5 -374.5Q3636 -316 3636 -242Q3636 -166 3605.5 -107.5Q3575 -49 3521.0 -17.0Q3467 15 3399 15Q3330 15 3276.0 -17.0Q3222 -49 3192.0 -107.5Q3162 -166 3162 -242ZM3547 -242Q3547 -327 3506.5 -378.5Q3466 -430 3399 -430Q3332 -430 3291.5 -378.5Q3251 -327 3251 -242Q3251 -156 3291.0 -104.0Q3331 -52 3399 -52Q3467 -52 3507.0 -104.0Q3547 -156 3547 -242ZM3848 0V-411H3718V-482H3848V-546Q3848 -624 3895.0 -670.0Q3942 -716 4025 -716Q4063 -716 4092 -707V-633Q4064 -637 4041 -637Q3984 -637 3959.0 -611.5Q3934 -586 3934 -538V-482H4089V-411H3934V0ZM4568 -216H4661Q4663 -145 4695.5 -103.0Q4728 -61 4800 -61Q4871 -61 4908.0 -103.0Q4945 -145 4945 -226V-700H5037V-221Q5037 -148 5006.5 -94.5Q4976 -41 4921.5 -13.0Q4867 15 4796 15Q4686 15 4628.0 -48.5Q4570 -112 4568 -216ZM5180 -132Q5180 -198 5225.0 -234.0Q5270 -270 5342 -282L5449 -298Q5477 -302 5488.0 -313.5Q5499 -325 5499 -347Q5499 -386 5471.5 -408.0Q5444 -430 5398 -430Q5342 -430 5312.5 -403.5Q5283 -377 5281 -331H5195Q5197 -376 5221.0 -414.0Q5245 -452 5289.5 -475.0Q5334 -498 5392 -498Q5484 -498 5533.5 -450.5Q5583 -403 5583 -318V0H5501V-24V-65Q5483 -27 5443.0 -6.0Q5403 15 5348 15Q5275 15 5227.5 -25.0Q5180 -65 5180 -132ZM5499 -182V-253Q5491 -241 5443 -232L5373 -219Q5269 -200 5269 -132Q5269 -95 5295.0 -73.5Q5321 -52 5360 -52Q5420 -52 5459.5 -88.0Q5499 -124 5499 -182ZM5750 0V-482H5836V-449V-417Q5856 -451 5897.5 -474.5Q5939 -498 5988 -498Q6073 -498 6120.5 -446.5Q6168 -395 6168 -302V0H6082V-291Q6082 -361 6056.5 -395.5Q6031 -430 5973 -430Q5910 -430 5873.0 -389.0Q5836 -348 5836 -288V0ZM6304 -243Q6304 -316 6333.5 -374.0Q6363 -432 6415.5 -465.0Q6468 -498 6533 -498Q6639 -498 6697.5 -429.0Q6756 -360 6756 -242V-225H6390Q6391 -145 6433.0 -98.5Q6475 -52 6539 -52Q6588 -52 6623.0 -74.5Q6658 -97 6666 -149H6751Q6743 -79 6689.0 -32.0Q6635 15 6538 15Q6429 15 6366.5 -52.0Q6304 -119 6304 -243ZM6664 -286Q6664 -352 6629.5 -391.0Q6595 -430 6533 -430Q6474 -430 6436.0 -389.0Q6398 -348 6393 -286ZM7082 -700V-71H7183V0H6879V-71H6997V-629H6899V-700ZM7398 -679H7502V-571H7398ZM7498 -482V-71H7597V0H7298V-71H7413V-411H7318V-482ZM7716 -132Q7716 -198 7761.0 -234.0Q7806 -270 7878 -282L7985 -298Q8013 -302 8024.0 -313.5Q8035 -325 8035 -347Q8035 -386 8007.5 -408.0Q7980 -430 7934 -430Q7878 -430 7848.5 -403.5Q7819 -377 7817 -331H7731Q7733 -376 7757.0 -414.0Q7781 -452 7825.5 -475.0Q7870 -498 7928 -498Q8020 -498 8069.5 -450.5Q8119 -403 8119 -318V0H8037V-24V-65Q8019 -27 7979.0 -6.0Q7939 15 7884 15Q7811 15 7763.5 -25.0Q7716 -65 7716 -132ZM8035 -182V-253Q8027 -241 7979 -232L7909 -219Q7805 -200 7805 -132Q7805 -95 7831.0 -73.5Q7857 -52 7896 -52Q7956 -52 7995.5 -88.0Q8035 -124 8035 -182Z"/></svg></h1>
+<canvas id="c" role="img" aria-label="20: a white 2 and a white 0 made of plus signs, with green rings pulsing outward, on black"></canvas>
+<script>
+{
+const BG    = '#000000';    // black ground
+const GREEN = '#00AC1D';    // HHMI green: the plus signs of the rings (the "0")
+const BLUE  = '#FFFFFF';    // white: the plus signs of the "2"
+const LIME  = '#A5F300';    // HHMI lime: plus signs where the "2" and a ring collide
+const WHITE = '#FFFFFF';    // rings are white from the centre out to the 0's size (as tall as the "2"), then lime
+const ZERO_BAND = 0.07;     // how gradually white turns to lime past the 0 (share of the layout unit)
+const CELL  = 12;           // grid spacing in screen px
+const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
+const PULSE = 3.5;          // seconds for a ring to travel one ring spacing outward
+// The "2": ABC Diatype Regular outline (HHMI repo, assets/ABCDiatype-Regular.woff), font units, y up.
+const TWO = {d: 'M192 232 287 305Q346 351 382.5 398.0Q419 445 419 504Q419 566 383.5 605.0Q348 644 286 644Q221 644 182.0 598.5Q143 553 143 469V456H53V479Q53 552 83.5 605.5Q114 659 167.0 687.5Q220 716 286 716Q351 716 402.0 690.0Q453 664 481.5 616.5Q510 569 510 505Q510 429 464.5 366.5Q419 304 315 225L266 188Q212 148 186.0 123.0Q160 98 155 80H522V0H46Q46 68 78.0 119.0Q110 170 192 232Z', adv: 567, cap: 716};
+const RING_D = 0.84;        // the "2" is as tall as the main ring's diameter (share of the layout unit)
+const GAP_2  = 0.03;        // space between the "2" and the ring (share of the layout unit)
+// The grid's elements are plus signs, at most DOT_MAX of a cell across, so gaps always show.
+const DOT_MAX = 0.70;
+const REACH = 1.6;          // the aura fades out by about this far (share of the shorter side) from the centre
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl', {antialias:false, alpha:false, powerPreference:'low-power'});
+if(!gl){ document.body.style.background = BG; }
+
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS = `
+precision mediump float;
+uniform sampler2D uTwo;          // the "2" mask, drawn at canvas resolution
+uniform float uDotMax;           // largest dot diameter, as a share of a cell
+uniform vec2 uRes, uCenter;
+uniform float uS;              // layout unit, px
+uniform float uCell, uTime, uWave, uPulse, uReach;
+uniform vec3 uBg, uGreen, uBlue, uLime, uWhite;
+uniform float uZeroR, uZeroBand;
+uniform vec4 uClear;               // the label's box, device px (x, y-up bottom, w, h)
+uniform float uClearPad;           // soft clear margin around it, device px   // radius of the "0" zone and its half-width (layout units)
+
+void main(){
+  // Which grid cell this pixel is in, and where in it.
+  vec2 cell = floor(gl_FragCoord.xy / uCell);
+  vec2 ctr  = (cell + .5) * uCell;                        // cell centre, px
+  vec2 local = gl_FragCoord.xy - ctr;                     // px from the cell centre
+
+  // Aura strength at the cell centre: perfect circular O rings travelling outward from the screen centre,
+  // under an envelope that fades toward the edges, plus a soft core.
+  float S = uS;
+  vec2 toC = uCenter - ctr;
+  float r = length(toC) / S;                              // distance from centre, in screen-short-sides
+  float ring = .5 + .5*cos(6.2831853 * (r/uWave - uTime/uPulse));
+  ring = pow(ring, mix(2.6, 2.1, smoothstep(0., uReach, r)));   // bands widen just a little as rings travel outward
+  float env = 1. - smoothstep(uReach*.35, uReach, r);
+  float I = ring * env;
+  // The "2": the same half-circle grid, full size and still, wherever the cell centre is inside the glyph.
+  float two = texture2D(uTwo, ctr / uRes).a;
+  float in2 = smoothstep(.3, .7, two);
+  float hit = in2 * smoothstep(.25, .6, I);               // a ring passing through the "2"
+  I = max(I, in2);
+  // Clear a soft gap in the grid behind the label, so its text sits on black.
+  vec2 lc = uClear.xy + uClear.zw*.5, lh = uClear.zw*.5;
+  vec2 dq = abs(ctr - lc) - lh;
+  float dl = length(max(dq, 0.)) + min(max(dq.x, dq.y), 0.);
+  I *= smoothstep(0., uClearPad, dl);
+
+  // Element: a plus sign, its size following the strength.
+  float rad = uCell * .5 * uDotMax * smoothstep(.06, 1., I);
+  vec2 q = abs(local); float arm = rad*1.15, w = max(rad*.32, .6);
+  float a = 1. - smoothstep(-.6, .6, min(max(q.x - arm, q.y - w), max(q.y - arm, q.x - w)));
+
+  // Each ring is born white and stays white out to the 0's size, then turns lime as it travels on.
+  float inZero = 1. - smoothstep(uZeroR + uZeroBand*.3, uZeroR + uZeroBand*1.6, r);
+  vec3 ringInk = mix(uGreen, uWhite, inZero);
+  vec3 ink = mix(mix(ringInk, uBlue, in2), uLime, hit);
+  vec3 col = mix(uBg, ink, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+const hex = c => [1,3,5].map(i => parseInt(c.slice(i, i+2), 16)/255);
+gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uGreen'), hex(GREEN)); gl.uniform3fv(U('uBlue'), hex(BLUE)); gl.uniform3fv(U('uLime'), hex(LIME)); gl.uniform3fv(U('uWhite'), hex(WHITE));
+gl.uniform1f(U('uZeroR'), RING_D/2); gl.uniform1f(U('uZeroBand'), ZERO_BAND);
+gl.uniform1f(U('uWave'), WAVE); gl.uniform1f(U('uPulse'), PULSE); gl.uniform1f(U('uReach'), REACH);
+
+function resize(){
+  const d = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
+  cv.width = Math.round(innerWidth*d); cv.height = Math.round(innerHeight*d);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.uniform2f(U('uRes'), cv.width, cv.height);
+  gl.uniform1f(U('uCell'), CELL*d);
+  layout(d);
+}
+// Centre the "2" + ring pair as "20"; the layout unit shrinks on narrow screens so the pair always fits.
+// The "2" is drawn once per resize into a mask texture; the shader fills it with dots.
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const twoTex = gl.createTexture();
+gl.uniform1i(U('uTwo'), 0);
+gl.uniform1f(U('uDotMax'), DOT_MAX);
+function layout(d){
+  const w = innerWidth, h = innerHeight;
+  const k0 = (RING_D * TWO.adv / TWO.cap);                    // width of the "2" per unit
+  const S = Math.min(w, h, w / (k0 + GAP_2 + RING_D + .12));  // layout unit, css px
+  const D = RING_D * S, w2 = k0 * S, gap = GAP_2 * S;
+  const cx = w/2 + (w2 + gap)/2, cy = h/2;                     // ring centre (css px, y down)
+  gl.uniform2f(U('uCenter'), cx*d, (h - cy)*d);
+  gl.uniform1f(U('uS'), S*d);
+  const k = D / TWO.cap, x = cx - D/2 - gap - w2;
+  // "Years of Janelia" (ABC Diatype Semi-Mono outlines): cap height 7% of the 0, baseline on the 2's baseline, at the 0's lower left.
+  const cap = .07*D, th = cap*950/700, tw = th*8202/950, padX = 0, padY = 0;
+  const lab = document.getElementById('label');
+  lab.style.setProperty('--h', th + 'px');
+  lab.style.width = (tw + 2*padX) + 'px'; lab.style.height = (th + 2*padY) + 'px';
+  // Tuned so a 1280x720 window gives left 590px, top 580px; scales with the 0 on other screens.
+  lab.style.left = Math.min(cx - D/2 + .00289*D, w - (tw + 2*padX) - 8) + 'px';
+  lab.style.top = (cy + D/2 - th*720/950) + 'px';   // text baseline on the 2's baseline
+  const lx = parseFloat(lab.style.left), ly = parseFloat(lab.style.top);
+  gl.uniform4f(U('uClear'), lx*d, (h - ly - th)*d, tw*d, th*d);
+  gl.uniform1f(U('uClearPad'), .45*cap*d);
+  mask.width = cv.width; mask.height = cv.height;
+  mctx.setTransform(k*d, 0, 0, -k*d, x*d, (cy + D/2)*d);
+  mctx.fillStyle = '#fff'; mctx.fill(new Path2D(TWO.d));
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, twoTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+addEventListener('resize', resize); resize();
+
+const t0 = performance.now();
+function frame(now){
+  gl.uniform1f(U('uTime'), still ? 1.5 : (now - t0)/1000);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if(!still) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+<a class="study-tag" href="webgl.html">Studies / WebGL / Pulse Aura</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>

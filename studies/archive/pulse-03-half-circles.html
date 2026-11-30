@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies Archive · Half-circle 20</title>
+<style>
+/* VOICE: quiet, scientific, luminous
+   IDEA: a "20": a still Diatype 2 in the same half-circle grid beside a halftone aura of perfect O rings, built from thousands of tiny half circles
+   PICTURE: a fine 9px grid of half circles whose size and colour follow a travelling ring wave
+   COLOUR and TYPE: off-white #F7F7F5 ground; HHMI green #00AC1D half circles
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
+html,body{margin:0;height:100%;background:#F7F7F5;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="20: a 2 made of tiny green half circles beside concentric rings of tiny green half circles pulsing like a 0"></canvas>
+<script>
+{
+const BG    = '#F7F7F5';
+const GREEN = '#00AC1D';    // HHMI green: every half circle
+const CELL  = 9;            // grid spacing in screen px
+const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
+const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
+// The "2": ABC Diatype Bold outline (HHMI repo, assets/ABCDiatype-Bold.woff), font units, y up.
+const TWO = {d: 'M248 306 289 335Q354 381 386.0 419.5Q418 458 418 506Q418 555 388.5 583.0Q359 611 307 611Q244 611 211.5 571.0Q179 531 179 461V454H45V460Q45 537 76.5 595.5Q108 654 167.0 686.0Q226 718 307 718Q381 718 434.5 690.5Q488 663 516.5 614.5Q545 566 545 505Q545 444 519.5 396.5Q494 349 454.0 312.5Q414 276 352 232L305 199Q250 159 232.5 144.5Q215 130 209 117H545V0H36Q38 74 65.0 126.5Q92 179 133.0 216.0Q174 253 248 306Z', adv: 593, cap: 718};
+const RING_D = 0.84;        // the "2" is as tall as the main ring's diameter (share of the layout unit)
+const GAP_2  = -0.04;       // space between the "2" and the ring (share of the layout unit)
+const REACH = 0.95;         // the aura fades out by about this far (share of the shorter side) from the centre
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl', {antialias:false, alpha:false, powerPreference:'low-power'});
+if(!gl){ document.body.style.background = BG; }
+
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS = `
+precision mediump float;
+uniform sampler2D uTwo;          // the "2" mask, drawn at canvas resolution
+uniform vec2 uRes, uCenter;
+uniform float uS;              // layout unit, px
+uniform float uCell, uTime, uWave, uPulse, uReach;
+uniform vec3 uBg, uGreen;
+
+void main(){
+  // Which grid cell this pixel is in, and where in it.
+  vec2 cell = floor(gl_FragCoord.xy / uCell);
+  vec2 ctr  = (cell + .5) * uCell;                        // cell centre, px
+  vec2 local = gl_FragCoord.xy - ctr;                     // px from the cell centre
+
+  // Aura strength at the cell centre: perfect circular O rings travelling outward from the screen centre,
+  // under an envelope that fades toward the edges, plus a soft core.
+  float S = uS;
+  vec2 toC = uCenter - ctr;
+  float r = length(toC) / S;                              // distance from centre, in screen-short-sides
+  float ring = .5 + .5*cos(6.2831853 * (r/uWave - uTime/uPulse));
+  ring = pow(ring, mix(2.6, 1.5, smoothstep(0., uReach, r)));   // bands widen slightly as rings travel outward
+  float env = 1. - smoothstep(uReach*.35, uReach, r);
+  float I = ring * env;
+  // The "2": the same half-circle grid, full size and still, wherever the cell centre is inside the glyph.
+  float two = texture2D(uTwo, ctr / uRes).a;
+  I = max(I, smoothstep(.3, .7, two));
+
+  // Element: a half circle, radius following the strength, flat side facing the centre.
+  float rad = uCell * .5 * smoothstep(.06, 1., I);
+  vec2 n = length(toC) > .5 ? normalize(toC) : vec2(0., 1.);
+  float dCircle = length(local) - rad;
+  float dCut = dot(local, n);                              // positive on the centre-facing side
+  float d = max(dCircle, dCut);
+  float a = 1. - smoothstep(-.6, .6, d);                   // ~1px anti-aliased edge
+
+  vec3 col = mix(uBg, uGreen, a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+const hex = c => [1,3,5].map(i => parseInt(c.slice(i, i+2), 16)/255);
+gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uGreen'), hex(GREEN));
+gl.uniform1f(U('uWave'), WAVE); gl.uniform1f(U('uPulse'), PULSE); gl.uniform1f(U('uReach'), REACH);
+
+function resize(){
+  const d = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
+  cv.width = Math.round(innerWidth*d); cv.height = Math.round(innerHeight*d);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.uniform2f(U('uRes'), cv.width, cv.height);
+  gl.uniform1f(U('uCell'), CELL*d);
+  layout(d);
+}
+// Centre the "2" + ring pair as "20"; the layout unit shrinks on narrow screens so the pair always fits.
+// The "2" is drawn once per resize into a mask texture; the shader fills it with half circles.
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const twoTex = gl.createTexture();
+gl.uniform1i(U('uTwo'), 0);
+function layout(d){
+  const w = innerWidth, h = innerHeight;
+  const k0 = (RING_D * TWO.adv / TWO.cap);                    // width of the "2" per unit
+  const S = Math.min(w, h, w / (k0 + GAP_2 + RING_D + .12));  // layout unit, css px
+  const D = RING_D * S, w2 = k0 * S, gap = GAP_2 * S;
+  const cx = w/2 + (w2 + gap)/2, cy = h/2;                     // ring centre (css px, y down)
+  gl.uniform2f(U('uCenter'), cx*d, (h - cy)*d);
+  gl.uniform1f(U('uS'), S*d);
+  const k = D / TWO.cap, x = cx - D/2 - gap - w2;
+  mask.width = cv.width; mask.height = cv.height;
+  mctx.setTransform(k*d, 0, 0, -k*d, x*d, (cy + D/2)*d);
+  mctx.fillStyle = '#fff'; mctx.fill(new Path2D(TWO.d));
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, twoTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+addEventListener('resize', resize); resize();
+
+const t0 = performance.now();
+function frame(now){
+  gl.uniform1f(U('uTime'), still ? 1.5 : (now - t0)/1000);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if(!still) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+<a class="study-tag" href="../20years.html">Studies / Archive / Half-circle 20</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>

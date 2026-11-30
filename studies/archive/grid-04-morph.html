@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies Archive · Shape morph</title>
+<style>
+/* VOICE: quiet, systematic, editorial
+   IDEA: a type specimen set on a dot grid: the "20" as dots on 1,200 cells
+   PICTURE: a 40 x 30 grid of 75px cells, dots morphing circle → diamond → square; a dot sits in each cell under ABC Diatype Bold "20"
+   COLOUR and TYPE: HHMI green #00AC1D dots, on near-black, with a ringed aura on white, near-black at night; no grid lines
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh, grid scaled to fit and centred */
+:root{color-scheme:dark;--bg:#0b0b0b}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;cursor:pointer}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// 1,200 cells: 40 columns x 30 rows, each 75 x 75 px at full size.
+// "#" marks a cell at least half covered by ABC Diatype Bold "20"
+// (HHMI repo, assets/ABCDiatype-Bold.woff; 22 rows tall, -30 tracking, centred).
+const GRID = [
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........######............#####.........",
+  "......##########........#########.......",
+  ".....############......###########......",
+  "....######...#####....#####...#####.....",
+  "....####......####...#####.....####.....",
+  "....####......####...####.......####....",
+  "....####.......###...####.......####....",
+  "....###.......####..####.........###....",
+  "..............####..####.........###....",
+  ".............#####..####.........####...",
+  "............#####...####.........####...",
+  "...........#####....####.........####...",
+  ".........######.....####.........####...",
+  "........######......####.........####...",
+  ".......######.......####.........###....",
+  "......#####..........####.......####....",
+  ".....#####...........####.......####....",
+  "....#####............#####.....####.....",
+  "....##############....#####...#####.....",
+  "...###############.....###########......",
+  "...###############......#########.......",
+  ".........................######.........",
+  "........................................",
+  "........................................",
+  "........................................",
+  "........................................"
+];
+const COLS = 40, ROWS = 30, CELL = 75;
+const GREEN = '#00AC1D';  // HHMI green
+const DOT = 70;        // dot size in px (circle diameter, square side, diamond tip to tip); 5px gap in a 75px cell
+
+// Shape morph: circle → diamond → square → circle, all dots together, on a 30s loop.
+// Each shape holds, then morphs into the next.
+const HOLD_S = 7, MORPH_S = 3;                 // seconds; 3 × (7 + 3) = 30
+
+// Fill-in wave: dots grow from their centre, sweeping from the bottom-left corner.
+const STEP = 0.0175;   // seconds of delay per diagonal step
+const GROW = 0.3;      // seconds for one cell to grow
+
+const AFTER_FILL = 0.6; // pause after the fill-in before the aura fades in
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Aura: rings radiate outward from the edge of the dot "20" to every edge of the screen, drawn in a fragment shader.
+const RING_GAP   = 72;    // px between rings
+const RING_SPEED = 38;    // px per second, outward
+const RING_WIDTH = 4;     // stroke in screen px: the same on every screen size
+
+const on = [];
+GRID.forEach((row, r) => [...row].forEach((ch, c) => { if(ch === '#') on.push({c, r}); }));
+
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+document.body.appendChild(renderer.domElement);
+
+// World units are px of the full-size grid; (0,0) is its centre, y up.
+const W = COLS*CELL, H = ROWS*CELL;
+// A narrow perspective camera, looking straight at the grid.
+const FOV = 18;
+const cam = new THREE.PerspectiveCamera(FOV, 1, 1, 1e5);
+const scene = new THREE.Scene();
+
+// Shape weights shared by the dots and the aura: x = circle, y = diamond, z = square.
+const uShape = {value: new THREE.Vector3(1,0,0)};
+// Signed distance to each shape (px), used on the GPU for the dots and on the CPU for the aura.
+const R = DOT/2;
+const SHAPE_GLSL = `
+  vec3 shapeDists(vec2 p, float r){
+    vec2 a = abs(p);
+    return vec3(length(p) - r, (a.x + a.y - r) * .70710678, max(a.x, a.y) - r);
+  }`;
+
+const mesh = new THREE.InstancedMesh(
+  new THREE.PlaneGeometry(DOT + 6, DOT + 6),
+  new THREE.ShaderMaterial({
+    transparent: true,
+    uniforms: { uColor:{value:new THREE.Color(GREEN)}, uShape, uR:{value:R} },
+    vertexShader: `
+      varying vec2 vLocal;
+      void main(){ vLocal = position.xy; gl_Position = projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }`,
+    fragmentShader: SHAPE_GLSL + `
+      uniform vec3 uColor, uShape; uniform float uR;
+      varying vec2 vLocal;
+      void main(){
+        float d = dot(shapeDists(vLocal, uR), uShape);   // blend of the three shapes
+        float aa = fwidth(d);
+        float a = 1. - smoothstep(-aa, aa, d);
+        if(a <= 0.) discard;
+        gl_FragColor = vec4(uColor, a);
+        #include <colorspace_fragment>
+      }`
+  }),
+  on.length
+);
+
+// Distance fields of the dot "20", one per shape (R circle, G diamond, B square), plus A for the lit
+// cells as one solid block: distance in px
+// from any point to the nearest dot's edge. Computed once on the CPU into a small texture that
+// covers the grid plus a margin; the aura blends the three with the same weights as the dots.
+const AW = W*1.7, AH = H*1.7, TW = 384, TH = Math.round(TW*AH/AW);
+const sdf = new Float32Array(TW*TH*4);
+{
+  const pts = on.map(({c,r}) => [-W/2 + (c+.5)*CELL, H/2 - (r+.5)*CELL]);
+  for(let j=0;j<TH;j++) for(let i=0;i<TW;i++){
+    const x = -AW/2 + (i+.5)*AW/TW, y = -AH/2 + (j+.5)*AH/TH;
+    let bc = 1e9, bd = 1e9, bs = 1e9;
+    for(const [px,py] of pts){
+      const dx = Math.abs(x-px), dy = Math.abs(y-py);
+      const c = dx*dx+dy*dy; if(c < bc) bc = c;
+      const d = dx+dy;       if(d < bd) bd = d;
+      const q = Math.max(dx,dy); if(q < bs) bs = q;
+    }
+    const o = (j*TW+i)*4;
+    sdf[o] = Math.sqrt(bc) - R; sdf[o+1] = (bd - R)*Math.SQRT1_2; sdf[o+2] = bs - R;
+    sdf[o+3] = bs - CELL/2;   // A: distance to the solid block of lit cells, to keep rings out of the gaps
+  }
+}
+const sdfTex = new THREE.DataTexture(sdf, TW, TH, THREE.RGBAFormat, THREE.FloatType);
+sdfTex.magFilter = sdfTex.minFilter = THREE.LinearFilter; sdfTex.needsUpdate = true;
+const aura = new THREE.Mesh(
+  new THREE.PlaneGeometry(W*40, H*40),   // far larger than any viewport: rings reach every edge
+  new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: {
+      uSdf:{value:sdfTex}, uShape, uColor:{value:new THREE.Color(GREEN)}, uTime:{value:0}, uOn:{value:0},
+      uGap:{value:RING_GAP}, uSpeed:{value:RING_SPEED}, uWidth:{value:RING_WIDTH}, uScale:{value:1}, uDpr:{value:1},
+      uArea:{value:new THREE.Vector2(AW, AH)}
+    },
+    vertexShader: `
+      varying vec2 vPos;
+      void main(){ vPos = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `
+      uniform sampler2D uSdf; uniform vec3 uColor, uShape;
+      uniform float uTime, uOn, uGap, uSpeed, uWidth, uScale, uDpr;
+      uniform vec2 uArea;
+      varying vec2 vPos;
+      void main(){
+        // Inside the distance texture, read it; beyond it, add the straight-line
+        // distance back to the texture's edge (exact enough that far from the letters).
+        vec2 half_ = uArea*.5 - 1.;
+        vec2 cp = clamp(vPos, -half_, half_);
+        vec4 t4 = texture2D(uSdf, cp/uArea + .5);
+        float ext = length(vPos - cp);
+        float d = dot(t4.rgb, uShape) + ext;
+        float dCell = t4.a + ext;
+        if(d <= 0.) discard;
+        // rings travel outward: phase grows with distance, shrinks with time
+        float p = (d - uTime*uSpeed) / uGap;
+        float f = abs(fract(p) - .5) * uGap;              // px from the nearest ring centre
+        // uScale = grid px per screen px, so the stroke stays uWidth screen px at any window size
+        float hw = uWidth * .5 * uScale;
+        float aa = .5 * uScale / uDpr;                    // half a device pixel of soft edge
+        float ring = 1. - smoothstep(hw - aa, hw + aa, f);
+        // Every ring at full opacity, all the way to the edges of the screen.
+        // No rings in the gaps between dots inside the "20": only outside the block of lit cells.
+        float op = smoothstep(0., 8., d) * smoothstep(0., 6., dCell);
+        gl_FragColor = vec4(uColor, ring * op * uOn);
+        #include <colorspace_fragment>
+      }`
+  })
+);
+aura.position.z = -1;
+scene.add(aura);
+scene.add(mesh);
+
+const m = new THREE.Matrix4(), pos = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+const centre = ({c, r}) => pos.set(-W/2 + (c+.5)*CELL, H/2 - (r+.5)*CELL, 0);
+const delay = ({c, r}) => (c + (ROWS-1-r)) * STEP;
+const easeOut = t => 1 - (1-t)**3;
+const clamp01 = x => Math.min(Math.max(x,0),1);
+const FILL_END = Math.max(...on.map(delay)) + GROW + AFTER_FILL;
+const easeInOut = t => t<.5 ? 4*t*t*t : 1-(-2*t+2)**3/2;
+const SHAPES = [[1,0,0],[0,1,0],[0,0,1]];      // circle, diamond, square
+function shapeAt(t){
+  const seg = HOLD_S + MORPH_S, u = ((t % (3*seg)) + 3*seg) % (3*seg);
+  const i = Math.floor(u/seg), e = easeInOut(clamp01((u - i*seg - HOLD_S)/MORPH_S));
+  const A = SHAPES[i], B = SHAPES[(i+1)%3];
+  return uShape.value.set(A[0]+(B[0]-A[0])*e, A[1]+(B[1]-A[1])*e, A[2]+(B[2]-A[2])*e);
+}
+
+function layout(t){
+  on.forEach((cell, i) => {
+    const k = still ? 1 : easeOut(clamp01((t - delay(cell)) / GROW));
+    centre(cell); sc.set(k || 1e-4, k || 1e-4, 1);
+    mesh.setMatrixAt(i, m.compose(pos, q, sc));
+  });
+  mesh.instanceMatrix.needsUpdate = true;
+  shapeAt(still ? 0 : t);
+  // Aura: rings run continuously and fade in after the fill-in.
+  const au = aura.material.uniforms;
+  au.uTime.value = still ? 0 : t;
+  au.uOn.value = still ? 1 : clamp01((t - FILL_END + AFTER_FILL) / 1.2);
+}
+
+// Fit the whole 40 x 30 grid in the viewport; the rings fill the whole screen around it.
+function resize(){
+  const w = innerWidth, h = innerHeight, a = w/h;
+  const half = a > W/H ? H/2 : W/2/a;     // fit the 40 x 30 grid; rings fill the rest
+  cam.aspect = a;
+  cam.position.set(0, 0, half / Math.tan(THREE.MathUtils.degToRad(FOV/2)));
+  cam.lookAt(0,0,0);
+  cam.updateProjectionMatrix();
+  aura.material.uniforms.uScale.value = 2*half / h;
+  aura.material.uniforms.uDpr.value = renderer.getPixelRatio();
+  renderer.setSize(w, h, false);
+}
+addEventListener('resize', resize); resize();
+
+// Fill in once; the aura then runs forever. Click or tap to restart from the fill-in.
+let t0 = performance.now();
+addEventListener('pointerdown', () => { if(!still) t0 = performance.now(); });
+function tick(){
+  layout((performance.now() - t0) / 1000);
+  renderer.render(scene, cam);
+  if(!still) requestAnimationFrame(tick);
+}
+tick();
+</script>
+<a class="study-tag" href="../20years.html">Studies / Archive / Shape morph</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>
