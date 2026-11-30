@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies Archive · Filled words on white</title>
+<style>
+/* VOICE: bright, kinetic, celebratory
+   IDEA: a title sequence: each word bursts out of the centre in a radial zoom blur and resolves
+   PICTURE: "20", "Years", "Janelia" in ABC Diatype Bold, streaking in HHMI green and blue
+   COLOUR and TYPE: white ground; HHMI green #00AC1D and blue #0086A4; ABC Diatype Bold outlines
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh, words centred */
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="20 Years Janelia"></canvas>
+<script>
+{
+// Glyph outlines and kerned layouts from ABC Diatype Bold (HHMI repo, assets/ABCDiatype-Bold.woff),
+// font units, y up. Only these shapes are included, not the font file.
+const FONT = {"upm": 1000, "asc": 700, "glyphs": {"two": "M248 306 289 335Q354 381 386.0 419.5Q418 458 418 506Q418 555 388.5 583.0Q359 611 307 611Q244 611 211.5 571.0Q179 531 179 461V454H45V460Q45 537 76.5 595.5Q108 654 167.0 686.0Q226 718 307 718Q381 718 434.5 690.5Q488 663 516.5 614.5Q545 566 545 505Q545 444 519.5 396.5Q494 349 454.0 312.5Q414 276 352 232L305 199Q250 159 232.5 144.5Q215 130 209 117H545V0H36Q38 74 65.0 126.5Q92 179 133.0 216.0Q174 253 248 306Z", "zero": "M42 352Q42 465 75.5 547.5Q109 630 171.5 674.0Q234 718 318 718Q402 718 464.0 674.0Q526 630 559.5 546.5Q593 463 593 346Q593 233 560.5 151.5Q528 70 466.0 26.0Q404 -18 318 -18Q187 -18 114.5 79.5Q42 177 42 352ZM319 89Q388 89 427.0 153.5Q466 218 466 344Q466 478 427.0 544.5Q388 611 319 611Q248 611 209.0 544.5Q170 478 170 342Q170 217 210.0 153.0Q250 89 319 89Z", "Y": "M263 284 -1 700H156L296 460Q318 424 332 394Q350 432 367 460L509 700H660L395 284V0H263Z", "e": "M34 245Q34 321 65.5 380.0Q97 439 153.0 471.5Q209 504 279 504Q390 504 452.0 433.0Q514 362 514 241V214H159Q160 155 194.0 116.5Q228 78 283 78Q324 78 352.5 99.5Q381 121 387 159H511Q506 109 476.5 68.5Q447 28 397.0 5.0Q347 -18 283 -18Q210 -18 153.5 13.0Q97 44 65.5 103.0Q34 162 34 245ZM389 302Q387 352 357.0 382.5Q327 413 278 413Q229 413 196.0 382.0Q163 351 158 302Z", "a": "M37 134Q37 211 87.5 247.5Q138 284 227 296L297 305Q326 309 338.5 319.5Q351 330 351 349Q351 376 329.5 394.5Q308 413 271 413Q229 413 203.0 391.0Q177 369 173 330H47Q53 408 112.0 456.0Q171 504 264 504Q373 504 423.0 448.5Q473 393 473 287V0H360V20Q360 40 365 67Q344 28 304.5 5.0Q265 -18 205 -18Q162 -18 123.0 0.5Q84 19 60.5 53.5Q37 88 37 134ZM238 72Q287 72 321.0 105.0Q355 138 355 189V242Q347 235 334.0 230.5Q321 226 297 221L257 213Q210 204 185.5 187.0Q161 170 161 139Q161 108 183.0 90.0Q205 72 238 72Z", "r": "M62 488H184V451Q184 424 180 400Q229 504 323 504Q337 504 349 501V383Q333 387 314 387Q254 387 219.0 352.5Q184 318 184 242V0H62Z", "s": "M26 168H150Q152 124 179.0 98.5Q206 73 254 73Q295 73 319.5 90.5Q344 108 344 136Q344 160 324.5 173.0Q305 186 264 194L205 206Q45 237 45 355Q45 397 70.0 431.0Q95 465 140.5 484.5Q186 504 245 504Q342 504 400.5 457.5Q459 411 461 334H339Q336 370 311.0 391.5Q286 413 245 413Q210 413 187.5 399.0Q165 385 165 360Q165 338 182.5 325.5Q200 313 246 304L305 292Q464 261 464 143Q464 97 438.5 60.0Q413 23 366.0 2.5Q319 -18 257 -18Q154 -18 93.0 32.0Q32 82 26 168Z", "J": "M14 225H145Q145 162 166.0 127.5Q187 93 239 93Q297 93 317.0 130.0Q337 167 337 233V700H469V209Q469 101 407.0 41.5Q345 -18 241 -18Q122 -18 67.0 46.0Q12 110 14 225Z", "n": "M62 488H184V466Q184 443 180 418Q227 504 330 504Q411 504 456.5 451.5Q502 399 502 308V0H380V290Q380 344 355.5 375.5Q331 407 288 407Q243 407 213.5 372.0Q184 337 184 286V0H62Z", "l": "M62 700H184V0H62Z", "i": "M62 488H184V0H62ZM60 690H187V562H60Z"}, "words": {"20": {"adv": 1228, "g": [["two", 0, 0], ["zero", 593, 0]]}, "Years": {"adv": 2488, "g": [["Y", 0, 0], ["e", 552, 0], ["a", 1102, 0], ["r", 1631, 0], ["s", 1988, 0]]}, "Janelia": {"adv": 3192, "g": [["J", 0, 0], ["a", 532, 0], ["n", 1061, 0], ["e", 1621, 0], ["l", 2171, 0], ["i", 2417, 0], ["a", 2663, 0]]}}};
+const WORDS = ['20', 'Years', 'Janelia'];
+
+const GREEN = [0x00,0xAC,0x1D], BLUE = [0x00,0x86,0xA4];
+// Colours per word: [the letters, the streaks]. The words alternate green, blue, green.
+const TINTS = [[GREEN, BLUE], [BLUE, GREEN], [GREEN, BLUE]];
+
+const LOOP = 6;           // seconds; 2s per word, seamless
+const SLOT = LOOP / WORDS.length;
+const OVERLAP = 1.0;      // seconds two words share while one bursts out and the next bursts in
+const CAP_VH = 0.30;      // cap height as a share of the viewport height
+const MAX_W = 0.86;       // the longest word never spans more than this share of the width
+const SAMPLES = 56;       // radial blur taps
+const RES = 0.75;         // render scale (the blur hides the lower resolution)
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl', {antialias:false, premultipliedAlpha:false});
+if(!gl){ document.body.innerHTML = '<p style="font:600 8vw/1 sans-serif;text-align:center;margin-top:40vh">20 Years Janelia</p>'; }
+
+const VS = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
+const FS = `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D uTex0, uTex1, uTex2;
+uniform vec4 uA0, uA1, uA2;        // per word: x = opacity, y = blur strength, z = zoom
+uniform vec3 uC0a, uC0b, uC1a, uC1b, uC2a, uC2b;
+const int N = ${SAMPLES};
+
+// Radial zoom blur toward the screen centre, tinting each tap by how far along the streak it is.
+vec4 streak(sampler2D tex, vec4 a, vec3 ca, vec3 cb){
+  if(a.x <= 0.001) return vec4(0.);
+  vec2 c = vec2(.5);
+  float acc = 0., wsum = 0., core = 0., cn = 0.;
+  float j = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);   // per-pixel jitter: smooth streaks, no banding
+  for(int i = 0; i < N; i++){
+    float f = (float(i) + j) / float(N);
+    vec2 q = c + (vUv - c) * (1. - a.y*f) / a.z;
+    float m = texture2D(tex, q).a;
+    float w = 1. - .8*f;                          // nearer taps weigh more: crisp core, soft tail
+    acc += m*w; wsum += w;
+    if(f < .12){ core += m; cn += 1.; }                        // the first taps: is this pixel on the letters?
+  }
+  float I = acc / wsum;
+  // Letters take the word colour; the streaks spraying off them take the second colour.
+  vec3 C = mix(cb, ca, smoothstep(.15, .85, core / max(cn, 1.)));
+  return vec4(C, (1. - exp(-I*5.)) * a.x);
+}
+
+void main(){
+  vec3 rgb = vec3(1.);
+  vec4 s;
+  s = streak(uTex0, uA0, uC0a, uC0b); rgb = mix(rgb, s.rgb, s.a);
+  s = streak(uTex1, uA1, uC1a, uC1b); rgb = mix(rgb, s.rgb, s.a);
+  s = streak(uTex2, uA2, uC2a, uC2b); rgb = mix(rgb, s.rgb, s.a);
+  gl_FragColor = vec4(rgb, 1.);
+}`;
+
+function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(s); return s; }
+const prog = gl.createProgram();
+gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(prog); gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(prog, n);
+
+// One texture per word: the word drawn white-on-transparent, centred, at a shared cap height.
+const texs = WORDS.map((w, i) => {
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U('uTex'+i), i);
+  return t;
+});
+const off = document.createElement('canvas'), ctx = off.getContext('2d');
+function drawWords(W, H){
+  const maxAdv = Math.max(...WORDS.map(w => FONT.words[w].adv));
+  const cap = Math.min(CAP_VH*H, MAX_W*W*FONT.asc/maxAdv);
+  const k = cap / FONT.asc;
+  off.width = W; off.height = H;
+  WORDS.forEach((w, i) => {
+    const L = FONT.words[w];
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W,H); ctx.fillStyle = '#fff';
+    const x0 = (W - L.adv*k)/2, base = H/2 + cap/2;
+    for(const [g, gx, gy] of L.g){
+      ctx.setTransform(k, 0, 0, -k, x0 + gx*k, base - gy*k);
+      ctx.fill(new Path2D(FONT.glyphs[g]));
+    }
+    gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, texs[i]);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off);
+  });
+}
+
+const rgb = c => c.map(v => v/255);
+TINTS.forEach(([a, b], i) => { gl.uniform3fv(U('uC'+i+'a'), rgb(a)); gl.uniform3fv(U('uC'+i+'b'), rgb(b)); });
+
+function resize(){
+  const d = Math.min(devicePixelRatio, 2) * RES;
+  cv.width = Math.round(innerWidth*d); cv.height = Math.round(innerHeight*d);
+  gl.viewport(0, 0, cv.width, cv.height);
+  drawWords(Math.min(cv.width, 1600), Math.round(Math.min(cv.width, 1600)*cv.height/cv.width));
+}
+addEventListener('resize', resize); resize();
+
+// Each word's life: it bursts in heavily blurred, resolves to nearly sharp at mid-life,
+// then bursts out again, easing slightly toward the viewer the whole time.
+function life(t, i){
+  const span = SLOT + OVERLAP;
+  const v = ((t - i*SLOT + OVERLAP/2) % LOOP + LOOP) % LOOP;
+  if(v >= span) return [0, 0, 1];
+  const u = v / span;
+  const op = Math.min(1, u/.16) * Math.min(1, (1-u)/.16);
+  const blur = still ? .04 : .13 + .8*Math.pow(Math.abs(2*u-1), 1.4);   // never fully sharp, like the reference
+  const zoom = still ? 1 : .9 + .2*u;
+  return [op*op*(3-2*op), blur, zoom];
+}
+
+const t0 = performance.now();
+function frame(){
+  const t = (performance.now() - t0)/1000 * (still ? .5 : 1);
+  WORDS.forEach((_, i) => { const [o, b, z] = life(t, i); gl.uniform4f(U('uA'+i), o, b, z, 0); });
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  requestAnimationFrame(frame);
+}
+frame();
+}
+</script>
+<a class="study-tag" href="../archive.html">Studies / Archive / Filled words on white</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>

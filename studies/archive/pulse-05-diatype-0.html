@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Studies Archive · Diatype 0</title>
+<style>
+/* VOICE: quiet, scientific, luminous
+   IDEA: a "20": a still Diatype italic 2 and a Diatype Bold 0 with rings rippling from its outline, built from thousands of small dots
+   PICTURE: a 12px grid of small dots whose size and colour follow a travelling ring wave
+   COLOUR and TYPE: off-white #F7F7F5 ground; HHMI blue #0086A4 dots in the 2, HHMI green #00AC1D in the rings
+   LAYOUT: one full-bleed WebGL canvas, 100vw x 100vh */
+html,body{margin:0;height:100%;background:#F7F7F5;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="20: a 2 made of small blue dots beside concentric rings of small green dots pulsing like a 0"></canvas>
+<script>
+{
+const BG    = '#F7F7F5';
+const GREEN = '#00AC1D';    // HHMI green: the "0" and its rings
+const BLUE  = '#0086A4';    // HHMI blue: the dots of the "2"
+const CELL  = 12;           // grid spacing in screen px
+const WAVE  = 0.16;         // ring spacing, as a share of the screen's shorter side
+const PULSE = 6;            // seconds for a ring to travel one ring spacing outward
+// The "2": ABC Diatype Regular Italic outline (HHMI repo, assets/ABCDiatype-RegularItalic.woff), font units, y up.
+const TWO = {d: 'M187 236 311 314Q391 366 434.0 413.5Q477 461 477 525Q477 579 441.5 611.5Q406 644 350 644Q287 644 244.0 608.0Q201 572 191 490L190 474H98L100 497Q114 605 184.5 660.5Q255 716 353 716Q415 716 463.0 692.5Q511 669 538.5 625.5Q566 582 566 524Q566 462 536.0 412.5Q506 363 455.5 322.0Q405 281 326 232L258 189Q200 152 168.5 126.0Q137 100 130 80H492L475 0H5Q17 71 57.0 125.0Q97 179 187 236Z', adv: 560, cap: 716};
+// The "0": ABC Diatype Bold, upright (HHMI repo, assets/ABCDiatype-Bold.woff). Solid green dots,
+// with rings rippling out from its outline (outward and into its counter).
+const ZERO = {d: 'M42 352Q42 465 75.5 547.5Q109 630 171.5 674.0Q234 718 318 718Q402 718 464.0 674.0Q526 630 559.5 546.5Q593 463 593 346Q593 233 560.5 151.5Q528 70 466.0 26.0Q404 -18 318 -18Q187 -18 114.5 79.5Q42 177 42 352ZM319 89Q388 89 427.0 153.5Q466 218 466 344Q466 478 427.0 544.5Q388 611 319 611Q248 611 209.0 544.5Q170 478 170 342Q170 217 210.0 153.0Q250 89 319 89Z', adv: 635, box: [42, -18, 593, 718]};
+const DIGIT_H = 0.56;       // cap height of both digits, as a share of the screen's shorter side
+const TRACK   = -20;        // space between the "2" and the "0", font units
+// The grid's elements are small solid dots, at most DOT_MAX of a cell across, so gaps always show.
+const DOT_MAX = 0.70;
+const REACH = 0.75;         // the rings fade out by about this far from the 0's outline (share of the shorter side)
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl', {antialias:false, alpha:false, powerPreference:'low-power'});
+if(!gl){ document.body.style.background = BG; }
+
+const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS = `
+precision highp float;
+uniform sampler2D uTwo;          // r: inside the "2", g: inside the "0" (canvas resolution)
+uniform sampler2D uZero;         // signed distance to the "0" outline, font units, 16-bit (r: high byte, g: low byte)
+uniform vec2 uZRes;              // its size in texels
+uniform vec4 uZBox;              // that texture's area: x0, y0, width, height (font units)
+uniform vec2 uZO;                // where font point (0,0) of the "0" sits, device px (y up)
+uniform float uZK, uRange;       // device px per font unit; distance range of the texture
+float zsd(vec2 p){               // distance to the "0" outline, device px
+  vec2 fu = (p - uZO) / uZK, lo = uZBox.xy, hi = uZBox.xy + uZBox.zw;
+  vec2 c = clamp(fu, lo + 1., hi - 1.);
+  // Manual bilinear filtering of the 16-bit distances (hardware filtering would mix the byte halves).
+  vec2 t = (c - lo) / uZBox.zw * uZRes - .5, i = floor(t), fr = t - i;
+  vec2 q00 = (i + .5) / uZRes, q10 = (i + vec2(1.5, .5)) / uZRes, q01 = (i + vec2(.5, 1.5)) / uZRes, q11 = (i + 1.5) / uZRes;
+  vec4 a = texture2D(uZero, q00), b = texture2D(uZero, q10), e = texture2D(uZero, q01), g = texture2D(uZero, q11);
+  float va = a.r + a.g/255., vb = b.r + b.g/255., ve = e.r + e.g/255., vg = g.r + g.g/255.;
+  float v = mix(mix(va, vb, fr.x), mix(ve, vg, fr.x), fr.y) * 255./256.;
+  float d = (v - .5) * 2. * uRange;
+  return (d + length(fu - c)) * uZK;
+}
+uniform float uDotMax;           // largest dot diameter, as a share of a cell
+uniform vec2 uRes;
+uniform float uS;              // layout unit, px
+uniform float uCell, uTime, uWave, uPulse, uReach;
+uniform vec3 uBg, uGreen, uBlue;
+
+void main(){
+  // Which grid cell this pixel is in, and where in it.
+  vec2 cell = floor(gl_FragCoord.xy / uCell);
+  vec2 ctr  = (cell + .5) * uCell;                        // cell centre, px
+  vec2 local = gl_FragCoord.xy - ctr;                     // px from the cell centre
+
+  // Rings travelling outward from the Diatype "0" outline (and into its counter), fading with distance.
+  float S = uS;
+  float r = max(zsd(ctr), 0.) / S;                        // distance from the 0's outline, in screen-short-sides
+  float ring = .5 + .5*cos(6.2831853 * (r/uWave - uTime/uPulse));
+  ring = pow(ring, mix(2.6, 1.5, smoothstep(0., uReach, r)));   // bands widen slightly as rings travel outward
+  float env = 1. - smoothstep(uReach*.35, uReach, r);
+  float I = ring * env * smoothstep(0., .01, r);
+  // The digits: the same dot grid, full size and still, wherever the cell centre is inside a glyph.
+  vec4 m = texture2D(uTwo, ctr / uRes);
+  float in2 = smoothstep(.3, .7, m.r), in0 = smoothstep(.3, .7, m.g);
+  I = max(I, max(in2, in0));
+
+  // Element: a small solid dot, its radius following the strength.
+  float rad = uCell * .5 * uDotMax * smoothstep(.06, 1., I);
+  float a = 1. - smoothstep(-.6, .6, length(local) - rad);   // ~1px anti-aliased edge
+
+  vec3 col = mix(uBg, mix(uGreen, uBlue, in2), a * smoothstep(.04, .5, I));   // weak cells are paler as well as smaller
+  gl_FragColor = vec4(col, 1.);
+}`;
+
+function sh(t, s){ const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+const pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+const pl = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(pl); gl.vertexAttribPointer(pl, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+const hex = c => [1,3,5].map(i => parseInt(c.slice(i, i+2), 16)/255);
+gl.uniform3fv(U('uBg'), hex(BG)); gl.uniform3fv(U('uGreen'), hex(GREEN)); gl.uniform3fv(U('uBlue'), hex(BLUE));
+gl.uniform1f(U('uWave'), WAVE); gl.uniform1f(U('uPulse'), PULSE); gl.uniform1f(U('uReach'), REACH);
+
+function resize(){
+  const d = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
+  cv.width = Math.round(innerWidth*d); cv.height = Math.round(innerHeight*d);
+  gl.viewport(0, 0, cv.width, cv.height);
+  gl.uniform2f(U('uRes'), cv.width, cv.height);
+  gl.uniform1f(U('uCell'), CELL*d);
+  layout(d);
+}
+// Typeset "20" centred; it shrinks on narrow screens so it always fits.
+// Both digits are drawn once per resize into a mask texture; the shader fills them with dots.
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const twoTex = gl.createTexture();
+gl.uniform1i(U('uTwo'), 0);
+// Distance field of the "0" (font units), built once: rasterise, then exact distance transforms in and out.
+{
+  const M = 1200, bx0 = ZERO.box[0] - M, by0 = ZERO.box[1] - M, bw = ZERO.box[2] - ZERO.box[0] + 2*M, bh = ZERO.box[3] - ZERO.box[1] + 2*M;
+  const TW = 384, sc = TW / bw, TH = Math.ceil(bh * sc);
+  const c = document.createElement('canvas'); c.width = TW; c.height = TH;
+  const x = c.getContext('2d'); x.setTransform(sc, 0, 0, -sc, -bx0*sc, (by0 + bh)*sc); x.fill(new Path2D(ZERO.d));
+  const px = x.getImageData(0, 0, TW, TH).data;
+  const INF = 1e20, N = Math.max(TW, TH), f = new Float64Array(N), dd = new Float64Array(N), v = new Int32Array(N), z = new Float64Array(N + 1);
+  const edt1 = n => { let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+    for(let q = 1; q < n; q++){ let s; do { const p = v[k]; s = ((f[q] + q*q) - (f[p] + p*p)) / (2*q - 2*p); } while(s <= z[k] && --k >= 0); k++; v[k] = q; z[k] = s; z[k+1] = INF; }
+    k = 0; for(let q = 0; q < n; q++){ while(z[k+1] < q) k++; const p = v[k]; dd[q] = (q-p)*(q-p) + f[p]; } };
+  const edt = ins => { const g = new Float64Array(TW*TH);
+    for(let i = 0; i < TW*TH; i++) g[i] = ((px[i*4+3] > 127) === ins) ? 0 : INF;
+    for(let a = 0; a < TW; a++){ for(let b = 0; b < TH; b++) f[b] = g[b*TW+a]; edt1(TH); for(let b = 0; b < TH; b++) g[b*TW+a] = dd[b]; }
+    for(let b = 0; b < TH; b++){ for(let a = 0; a < TW; a++) f[a] = g[b*TW+a]; edt1(TW); for(let a = 0; a < TW; a++) g[b*TW+a] = dd[a]; }
+    return g; };
+  const dOut = edt(true), dIn = edt(false), out = new Uint8Array(TW*TH*4);
+  for(let b = 0; b < TH; b++) for(let a = 0; a < TW; a++){
+    const i = b*TW + a, inside = px[i*4+3] > 127;
+    const dfu = (inside ? -Math.sqrt(dIn[i]) : Math.sqrt(dOut[i])) / sc;
+    const o = ((TH-1-b)*TW + a)*4;                       // bottom row first: texture v runs up, like font y
+    const q = Math.max(0, Math.min(65535, Math.round((dfu / (2*M) + .5) * 65535)));
+    out[o] = q >> 8; out[o+1] = q & 255; out[o+3] = 255;
+  }
+  const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, TW, TH, 0, gl.RGBA, gl.UNSIGNED_BYTE, out);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U('uZero'), 1); gl.uniform2f(U('uZRes'), TW, TH);
+  gl.uniform4f(U('uZBox'), bx0, by0, bw, bh); gl.uniform1f(U('uRange'), M);
+}
+gl.uniform1f(U('uDotMax'), DOT_MAX);
+function layout(d){
+  const w = innerWidth, h = innerHeight;
+  const S = Math.min(w, h);                                   // layout unit, css px
+  const total = TWO.adv + TRACK + ZERO.adv;                   // width of "20", font units
+  const k = Math.min(DIGIT_H * S / TWO.cap, .86 * w / total); // css px per font unit
+  const x2 = (w - total*k) / 2, x0 = x2 + (TWO.adv + TRACK)*k, base = h/2 + TWO.cap*k/2;
+  gl.uniform1f(U('uS'), S*d);
+  gl.uniform2f(U('uZO'), x0*d, (h - base)*d); gl.uniform1f(U('uZK'), k*d);
+  mask.width = cv.width; mask.height = cv.height;
+  mctx.globalCompositeOperation = 'lighter';                 // r: the "2", g: the "0"
+  mctx.setTransform(k*d, 0, 0, -k*d, x2*d, base*d); mctx.fillStyle = '#f00'; mctx.fill(new Path2D(TWO.d));
+  mctx.setTransform(k*d, 0, 0, -k*d, x0*d, base*d); mctx.fillStyle = '#0f0'; mctx.fill(new Path2D(ZERO.d));
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, twoTex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+addEventListener('resize', resize); resize();
+
+const t0 = performance.now();
+function frame(now){
+  gl.uniform1f(U('uTime'), still ? 1.5 : (now - t0)/1000);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if(!still) requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+<a class="study-tag" href="../archive.html">Studies / Archive / Diatype 0</a>
+<style>.study-tag{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;padding:6px 10px;background:rgba(0,0,0,.6);color:#fff;font:400 13px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-decoration:none}.study-tag:focus-visible{outline:2px solid #fff;outline-offset:2px}</style>
+</body>
+</html>
