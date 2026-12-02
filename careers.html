@@ -832,7 +832,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ch-stage.is-in .ch-layer:not(.ch-label) { animation: ch-fade .5s ease-out both; animation-delay: 0s; }
   }
-  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.4); }   /* collage dimmed to 40%; solid, so overlaps don't show through */
+  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.2); }   /* collage dimmed to 20%; solid, so overlaps don't show through */
   .ch-main   { inset: 0;                                                 z-index: 1; }
   .ch-main img { object-position: center top; }   /* trim only from the bottom, keep the sky */
   .ch-sculpt { left: -9.64%; top: 28.24%; width: 37.01%; height: 43.51%; z-index: 2; }
@@ -840,6 +840,15 @@
   .ch-tweez img { object-position: 62% 70%; }      /* keep the tips and the cylinder in frame */
   .ch-people { left: 57.44%; top: 61.07%; width: 32.61%; height: 60.00%; z-index: 4; }
   .ch-people img { object-position: 50% 40%; }
+  .ch-statement {                  /* centred on the collage, above every photo */
+    position: absolute; inset: 0; z-index: 6;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 0 4%;
+    color: #fff; text-align: center; text-wrap: balance;
+    font: 400 clamp(30px, 4.6cqw, 88px)/1.1 var(--font-sans);   /* ~66px at 1440 */
+    letter-spacing: -0.01em;
+    pointer-events: none;
+  }
   .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 68cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
 
   .ch-title {
@@ -939,7 +948,8 @@
         <div class="ch-layer ch-sculpt"><img src="assets/careers/sculpture-pond.webp" alt="A red ribbon sculpture on the lawn by the pond, with the Janelia building behind it"></div>
         <div class="ch-layer ch-tweez"><img src="assets/careers/tweezers.webp" alt="Fine tweezers lowering toward a tiny metal cylinder in a lab"></div>
         <div class="ch-layer ch-people"><img src="assets/careers/team-window.webp" alt="Three Janelia scientists talking in front of a window with molecules sketched on the glass"></div>
-        <div class="ch-layer ch-label"><h1 class="ch-title" id="chTitle">Careers &amp; Opportunities</h1></div>
+        <div class="ch-layer ch-label"><p class="ch-title">Careers &amp; Opportunities</p></div>
+        <h1 class="ch-statement" id="chTitle">Find your place in our community.</h1>
       </div>
     </div>
   </section>
