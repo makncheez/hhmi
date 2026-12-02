@@ -628,6 +628,11 @@
   .ch-top .mj-inline-more:hover, .ch-top .mj-inline-more:focus-visible { color: #7de050; }
   .ch-top .mj-inline-more:focus-visible { outline-color: #7de050; }
   .mj-text + .mj-list { margin-top: 4px; padding-left: 1.2em; }   /* the list follows its intro line directly */
+  /* Benefits list: four-square marker (green, cyan / lime, navy) beside each item */
+  .mj-text + .mj-ticks { margin-top: 32px; padding-left: 0; list-style: none; }
+  .mj-ticks li { display: flex; align-items: flex-start; gap: 24px; }
+  .mj-ticks li + li { margin-top: 24px; }
+  .mj-ticks .deco { --deco-w: 20px; --deco-h: 20px; --deco-1: #00ac1d; --deco-2: #3fc2cd; --deco-3: #a5f300; --deco-4: #000d42; margin-top: calc((1.35em - 20px) / 2); }
   /* Middle row: tall enough for the Life at Janelia carousel (photo height + 48px
      above and below), which is laid over it and runs the full window width. */
   .ch-top { overflow-x: clip; --lc-row: calc(clamp(200px, 18.6vw, 360px) + 96px); }
@@ -1050,13 +1055,13 @@
         </div>
         <div class="col-12 col-lg-4 mj-cell mj-head mj-row2"><h2 class="mj-title">Benefits</h2></div>
         <div class="col-12 col-lg-8 mj-cell mj-body mj-row2">
-          <p class="mj-text">Janelia offers competitive pay and a broad benefits package. Coverage includes:</p>
-          <ul class="mj-text mj-list">
-            <li>Health, dental, and vision insurance</li>
-            <li>403(b) retirement plans</li>
-            <li>Flexible spending accounts</li>
-            <li>Paid time off and holidays</li>
-            <li>Commuter benefits, tuition reimbursement, and professional development programs.</li>
+          <p class="mj-text">Janelia offers competitive pay and a broad benefits package.<br>Coverage includes:</p>
+          <ul class="mj-text mj-list mj-ticks">
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>403(b) retirement plans</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Health, dental, vision insurance</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Flexible spending accounts</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Paid time off and holidays</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Commuter benefits, tuition reimbursement, and professional development programs.</span></li>
           </ul>
         </div>
       </div>
