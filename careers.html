@@ -436,13 +436,13 @@
 
   .ep-acc {
     min-height: 185px;
-    border-radius: 4px;
-    background: #a5f300;
+    border-top: 1px solid #00ac1d;   /* HHMI green */
+    background: #fbfbfb;
     cursor: pointer;
     transition: background-color .2s ease;
   }
   .ep-acc--half { min-height: calc((185px - 12px) / 2); }
-  .ep-acc:hover, .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #fbfbfb; }   /* open or hovered: #FBFBFB */
+  .ep-acc:hover, .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #e6e6e6; }   /* open or hovered: darker gray */
   .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #000d42; outline-offset: 3px; }
   .ep-acc-btn {
     display: flex; align-items: flex-start; gap: 10px; width: 100%;
@@ -1092,7 +1092,7 @@
       <h2 class="ep-title" id="epTitle">Explore where you could contribute</h2>
     </div>
     <div class="ep-stage">
-      <div class="ep-bg" data-webgl-bg aria-hidden="true"
+      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#00AC1D"
            data-images="studies/webgl-bg/img/01.jpg, studies/webgl-bg/img/02.jpg, studies/webgl-bg/img/03.jpg, studies/webgl-bg/img/04.jpg, studies/webgl-bg/img/05.jpg, studies/webgl-bg/img/06.jpg, studies/webgl-bg/img/07.jpg, studies/webgl-bg/img/08.jpg, studies/webgl-bg/img/09.jpg">
         <img src="studies/webgl-bg/img/fallback.jpg" alt="">
       </div>
