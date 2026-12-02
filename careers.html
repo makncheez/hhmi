@@ -560,8 +560,8 @@
   .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #7de050; }
   .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #7de050; outline-offset: 2px; }
 
-  .ep-after { height: 120px; background: #fbfbfb; }
-  @media (max-width: 767.98px) { .ep-after { height: 80px; } }
+  .ep-after { height: 40px; background: #fbfbfb; }   /* tight gap before Stay Connected */
+  @media (max-width: 767.98px) { .ep-after { height: 32px; } }
 
   /* ---------- Top band schema grid (Build 2's Mission / Journey grid) ----------
      Same classes and text styles; here on the black band, lines in black.
@@ -870,13 +870,14 @@
   .ch-wrap { background: #fbfbfb; }   /* collage section near the bottom, on the page background */
   .ch-wrap .jn { padding-bottom: 0; }   /* Join Janelia sits right on top of the collage */
   .ch-wrap .jn .jn-box { padding-bottom: 0; }
-  .ch-wrap .jn + .ch { padding-top: 40px; }   /* collage 40px below the Join Janelia copy */
+  .ch-wrap .jn + .ch { padding-top: 64px; }   /* room between Read More and the collage */
+
   .ch-top { padding: calc(var(--bar-h) + 40px) 0 48px; background: #000; }   /* black band with the title */
   .ch-top .ch-title { display: inline-block; margin-left: 4px; }   /* box 4px in, text 14px: flush with the logo */
   .ch {
     position: relative;
     container-type: inline-size;
-    padding: 120px 0 calc(10.6cqw + 40px);   /* lowest photo + 40px */
+    padding: 0 0 8.2cqw;             /* no padding: only room for the photos that hang below the aerial */
     overflow: clip;
   }
   /* Static gray crosshairs on the Bootstrap container's column lines, rows every 100px */
@@ -902,7 +903,7 @@
   /* The collage */
   .ch-stage {
     position: relative;
-    width: 77.76cqw;               /* full comp size: 1297 / 1668 */
+    width: 60cqw;                  /* smaller than the comp (77.76cqw) */
     aspect-ratio: 1297 / 655;
     margin: 0 auto;                /* the big image is always centered */
   }
@@ -928,7 +929,7 @@
   .ch-tweez img { object-position: 62% 70%; }      /* keep the tips and the cylinder in frame */
   .ch-people { left: 57.44%; top: 61.07%; width: 32.61%; height: 60.00%; z-index: 4; }
   .ch-people img { object-position: 50% 40%; }
-  .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 77.76cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
+  .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 60cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
 
   .ch-title {
     margin: 0;
@@ -942,7 +943,7 @@
 
   /* Phones: a bigger aerial photo so the pieces stay legible */
   @media (max-width: 575.98px) {
-    .ch { padding-top: 80px; padding-bottom: 28cqw; }
+    .ch { padding-top: 0; padding-bottom: 10cqw; }
     .ch-stage { width: 86cqw; }
     .ch-label { left: calc(var(--logo-x, 14px) - (100cqw - 86cqw) / 2); top: -22%; }
     .ch-sculpt { left: -5%; }
