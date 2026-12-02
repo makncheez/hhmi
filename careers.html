@@ -295,12 +295,12 @@
     display: grid;
     grid-template-columns: 1fr 1fr;   /* 6 / 6 */
     align-items: center;
-    padding: 62px 44px 62px 0;
+    padding: 62px 0;
     background: #fbfbfb;            /* same as the page (was lime) */
     color: #000d42;
   }
   .jn-title {
-    margin: 0 0 0 -7.7cqw;            /* 72px outside the box at 935px */
+    margin: 0;                        /* starts on the 12-column container's left edge */
     padding-right: 32px;
     color: #021341;                   /* same treatment as .roles-title */
     font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
@@ -314,8 +314,8 @@
   .jn-copy .mj-inline-more { color: inherit; }
   @media (max-width: 767.98px) {
     .jn { padding-top: 48px; padding-bottom: 80px; }
-    .jn-box { grid-template-columns: 1fr; padding: 40px 24px 44px; }
-    .jn-title { margin: 0 0 28px -12px; padding-right: 0; }
+    .jn-box { grid-template-columns: 1fr; padding: 40px 0 44px; }
+    .jn-title { margin: 0 0 28px; padding-right: 0; }
   }
 
   /* ---------- Roles: "Find Your Scientific Role" with three columns ----------
@@ -1240,7 +1240,7 @@
   <section class="jn" aria-labelledby="jnTitle">
     <div class="container">
       <div class="row">
-        <div class="col-12 col-lg-10 offset-lg-1">
+        <div class="col-12">   <!-- full 12 columns: heading 6, copy 6 -->
           <div class="jn-box">
             <h2 class="jn-title" id="jnTitle">Find your place in our community.</h2>
             <div class="jn-copy">
