@@ -302,8 +302,9 @@
   .jn-title {
     margin: 0 0 0 -7.7cqw;            /* 72px outside the box at 935px */
     padding-right: 32px;
-    font: 400 clamp(30px, 4.9cqw, 60px)/1.18 var(--font-sans);
-    letter-spacing: -0.01em;
+    color: #021341;                   /* same treatment as .roles-title */
+    font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+    letter-spacing: -0.005em;
   }
   .jn-copy h3 { margin: 0 0 1.35em; font: 400 17px/1.35 var(--font-sans); }   /* same as the paragraphs */
   .jn-copy p { margin: 0 0 22px; font-size: 17px; line-height: 1.35; }
@@ -314,7 +315,7 @@
   @media (max-width: 767.98px) {
     .jn { padding-top: 48px; padding-bottom: 80px; }
     .jn-box { grid-template-columns: 1fr; padding: 40px 24px 44px; }
-    .jn-title { margin: 0 0 28px -12px; padding-right: 0; font-size: clamp(30px, 8.5cqw, 40px); }
+    .jn-title { margin: 0 0 28px -12px; padding-right: 0; }
   }
 
   /* ---------- Roles: "Find Your Scientific Role" with three columns ----------
@@ -1026,13 +1027,8 @@
         <div class="col-12 col-lg-4 mj-cell mj-head mj-row1"><h2 class="mj-title">Life in Janelia</h2></div>
         <div class="col-12 col-lg-8 mj-cell mj-body mj-row1">
           <p class="mj-text">Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables.</p>
-          <div class="mj-extra" id="lifeMore">
-            <div>
-              <p>Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
-              <p>Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
-            </div>
-          </div>
-          <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="lifeMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about life at Janelia</span></button>
+          <p class="mj-text">Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
+          <p class="mj-text">Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
         </div>
         <div class="col-12 col-lg-4 mj-cell mj-head mj-rowm mj-blank" aria-hidden="true"></div>
         <div class="col-12 col-lg-8 mj-cell mj-body mj-rowm mj-blank" aria-hidden="true"></div>
