@@ -426,7 +426,7 @@
      "Browse our open roles" pill. Behind the cards: the full-width WebGL block
      (20px in from each side), starting 70px down the first row and ending
      90px below the last card. */
-  .ep { position: relative; padding: 0; color: #000d42; }
+  .ep { position: relative; padding: 80px 0 0; color: #000d42; }   /* space below the black top band */
   .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
   .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
   .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
@@ -436,14 +436,15 @@
 
   .ep-acc {
     min-height: 185px;
-    border-top: 3px solid #000d42;   /* HHMI dark blue */
-    background: #fbfbfb;
+    border-top: 3px solid #00ac1d;   /* HHMI green */
+    background: #000;
+    color: #fff;
     cursor: pointer;
-    transition: background-color .2s ease;
+    transition: background-color .2s ease, color .2s ease;
   }
   .ep-acc--half { min-height: calc((185px - 12px) / 2); }
-  .ep-acc:hover, .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #e6e6e6; }   /* open or hovered: darker gray */
-  .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #000d42; outline-offset: 3px; }
+  .ep-acc:hover, .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #fbfbfb; color: #000d42; }   /* open or hovered: light, dark blue text */
+  .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #00ac1d; outline-offset: 3px; }
   .ep-acc-btn {
     display: flex; align-items: flex-start; gap: 10px; width: 100%;
     padding: 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
@@ -454,19 +455,19 @@
   .ep-lines > span { display: block; }
   .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
   .ep-acc--half .ep-pm { margin-top: 0; }
-  .ep-pm path { stroke: #000d42; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .ep-pm path { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* white, dark blue when light */
   .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
   .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
   .ep-acc-body > div { overflow: hidden; padding: 0 10px; }
   .ep-acc-body.is-open { grid-template-rows: 1fr; }
   .ep-acc-body.is-open > div { padding-bottom: 10px; }
-  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #000d42; opacity: 1; }
+  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #00ac1d; opacity: 1; }
   .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
   .ep-acc-body p:last-of-type { margin-bottom: 0; }
-  /* Browse our open roles: text link with a 1px dark blue line under it, centred. */
+  /* Browse our open roles: text link with a 1px HHMI green line under it, centred. */
   .ep-browse {
     display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
-    border-bottom: 1px solid #000d42;
+    border-bottom: 1px solid #00ac1d;
     color: #000d42; text-decoration: none; text-transform: uppercase;
     font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
     transition: color .2s ease, border-color .2s ease;
@@ -1060,24 +1061,6 @@
   </section>
 </div>
 <div class="below-hero">
-  <section class="jn" aria-labelledby="jnTitle">
-    <div class="container">
-      <div class="row">
-        <div class="col-12 col-lg-10 offset-lg-1">
-          <div class="jn-box">
-            <h2 class="jn-title" id="jnTitle">Find your place in our community.</h2>
-            <div class="jn-copy">
-              <h3>Join Janelia.</h3>
-              <p>HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
-              <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
-              <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Entry points: 2 x 2 collapsible lime cards in the 12-column container, over a
        full-width WebGL duotone slideshow (studies/webgl-bg) that starts halfway down
        the first row and runs behind both rows. -->
@@ -1164,6 +1147,24 @@
                   <p>If you want to collaborate with tool builders, theorists and AI experts to explore unanswered questions in biology, we want to hear from you. We have roles for all career stages, including Principal Scientists, Group Leaders, and researchers in neuroscience, genetics, cell biology, and molecular biology.</p>
                 <a class="ep-browse" href="#">Browse our open roles</a>
               </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jn" aria-labelledby="jnTitle">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-10 offset-lg-1">
+          <div class="jn-box">
+            <h2 class="jn-title" id="jnTitle">Find your place in our community.</h2>
+            <div class="jn-copy">
+              <h3>Join Janelia.</h3>
+              <p>HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
+              <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
+              <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
             </div>
           </div>
         </div>
