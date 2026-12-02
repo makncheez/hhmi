@@ -784,11 +784,13 @@
     color: #000d42;
     overflow: clip;
   }
-  .ch-wrap { background: #000; }   /* above the fold: black, no crosshairs */
+  .ch-wrap { background: #fbfbfb; }   /* collage section near the bottom, on the page background */
+  .ch-top { padding: calc(var(--bar-h) + 40px) 0 48px; background: #000; }   /* black band with the title */
+  .ch-top .ch-title { display: inline-block; margin-left: 4px; }   /* box 4px in, text 14px: flush with the logo */
   .ch {
     position: relative;
     container-type: inline-size;
-    padding: max(calc(var(--bar-h) + 40px), 7.8cqw) 0 calc(9.3cqw + 40px);   /* lowest photo + 40px */
+    padding: 120px 0 calc(9.3cqw + 40px);   /* lowest photo + 40px */
     overflow: clip;
   }
   /* Static gray crosshairs on the Bootstrap container's column lines, rows every 100px */
@@ -832,7 +834,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ch-stage.is-in .ch-layer:not(.ch-label) { animation: ch-fade .5s ease-out both; animation-delay: 0s; }
   }
-  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.2); }   /* collage dimmed to 20%; solid, so overlaps don't show through */
+  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover;  }
   .ch-main   { inset: 0;                                                 z-index: 1; }
   .ch-main img { object-position: center top; }   /* trim only from the bottom, keep the sky */
   .ch-sculpt { left: -9.64%; top: 28.24%; width: 37.01%; height: 43.51%; z-index: 2; }
@@ -840,15 +842,6 @@
   .ch-tweez img { object-position: 62% 70%; }      /* keep the tips and the cylinder in frame */
   .ch-people { left: 57.44%; top: 61.07%; width: 32.61%; height: 60.00%; z-index: 4; }
   .ch-people img { object-position: 50% 40%; }
-  .ch-statement {                  /* centred on the collage, above every photo */
-    position: absolute; inset: 0; z-index: 6;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0; padding: 0 4%;
-    color: #fff; text-align: center; text-wrap: balance;
-    font: 400 clamp(30px, 4.6cqw, 88px)/1.1 var(--font-sans);   /* ~66px at 1440 */
-    letter-spacing: -0.01em;
-    pointer-events: none;
-  }
   .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 68cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
 
   .ch-title {
@@ -858,13 +851,12 @@
     font: 400 clamp(18px, 2.64cqw, 64px)/1.18 var(--font-sans);   /* 44px at 1668px */
     letter-spacing: -0.005em;
     padding: 10px;
-    margin-left: -10px;              /* the text itself stays flush with the HHMI logo */
     white-space: nowrap;
   }
 
   /* Phones: a bigger aerial photo so the pieces stay legible */
   @media (max-width: 575.98px) {
-    .ch { padding-top: calc(var(--bar-h) + 56px); padding-bottom: 28cqw; }
+    .ch { padding-top: 80px; padding-bottom: 28cqw; }
     .ch-stage { width: 86cqw; }
     .ch-label { left: calc(var(--logo-x, 14px) - (100cqw - 86cqw) / 2); top: -22%; }
     .ch-sculpt { left: -5%; }
@@ -940,19 +932,9 @@
 
 <main>
   <!-- Careers hero: grid background + photo collage (fades in on load) -->
-<div class="ch-wrap">   <!-- black, no grid -->
-  <section class="ch" aria-labelledby="chTitle">
-    <div id="careersHero">
-      <div class="ch-stage">
-        <div class="ch-layer ch-main"><img src="assets/careers/campus-aerial.webp" alt="Aerial view of the Janelia Research Campus: the curved, terraced main building beside a pond, surrounded by woods and meadows" fetchpriority="high"></div>
-        <div class="ch-layer ch-sculpt"><img src="assets/careers/sculpture-pond.webp" alt="A red ribbon sculpture on the lawn by the pond, with the Janelia building behind it"></div>
-        <div class="ch-layer ch-tweez"><img src="assets/careers/tweezers.webp" alt="Fine tweezers lowering toward a tiny metal cylinder in a lab"></div>
-        <div class="ch-layer ch-people"><img src="assets/careers/team-window.webp" alt="Three Janelia scientists talking in front of a window with molecules sketched on the glass"></div>
-        <div class="ch-layer ch-label"><p class="ch-title">Careers &amp; Opportunities</p></div>
-        <h1 class="ch-statement" id="chTitle">Find your place in our community.</h1>
-      </div>
-    </div>
-  </section>
+<!-- Top band: black strip under the site bar with the page title, flush with the HHMI logo -->
+<div class="ch-top">
+  <h1 class="ch-title" id="chTitle">Careers &amp; Opportunities</h1>
 </div>
 <div class="below-hero">
   <section class="jn" aria-labelledby="jnTitle">
@@ -1203,6 +1185,21 @@
       </div>
     </div>
   </section>
+</div>
+<!-- Photo collage (moved down from the top): the three small photos still shuffle on each load -->
+<div class="ch-wrap">
+  <section class="ch" aria-label="Life at Janelia in photos">
+    <div id="careersHero">
+      <div class="ch-stage">
+        <div class="ch-layer ch-main"><img src="assets/careers/campus-aerial.webp" alt="Aerial view of the Janelia Research Campus: the curved, terraced main building beside a pond, surrounded by woods and meadows" fetchpriority="high"></div>
+        <div class="ch-layer ch-sculpt"><img src="assets/careers/sculpture-pond.webp" alt="A red ribbon sculpture on the lawn by the pond, with the Janelia building behind it"></div>
+        <div class="ch-layer ch-tweez"><img src="assets/careers/tweezers.webp" alt="Fine tweezers lowering toward a tiny metal cylinder in a lab"></div>
+        <div class="ch-layer ch-people"><img src="assets/careers/team-window.webp" alt="Three Janelia scientists talking in front of a window with molecules sketched on the glass"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="below-hero">
   <div class="ep-after" aria-hidden="true"></div>   <!-- #FBFBFB space before Stay Connected -->
 </div>
 
@@ -1304,7 +1301,7 @@
 // Video Grid and Schema (from studies/grid.html): videos play only while on
 
 (function () {
-  var btn = document.querySelector('.explore'), hero = document.querySelector('.ch');
+  var btn = document.querySelector('.explore'), hero = document.querySelector('.ch-top');
   if (!btn || !hero || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (e) {
     btn.classList.toggle('is-compact', !e[0].isIntersecting);
@@ -1535,7 +1532,7 @@
 (function () {
   var stage = document.querySelector('.ch-stage');
   if (!stage) return;
-  var label = stage.querySelector('.ch-label');
+  var label = stage.querySelector('.ch-label');   // none now: the title moved to the top band
   var photos = [].slice.call(stage.querySelectorAll('.ch-sculpt, .ch-tweez, .ch-people'));
   var phone = matchMedia('(max-width: 575.98px)');
   var GAP = 24, PAGE_PAD = 12, MAX_SHARED = 0.03;
@@ -1558,7 +1555,7 @@
     var W = stage.offsetWidth, H = stage.offsetHeight;
     var room = stage.getBoundingClientRect().left - PAGE_PAD;               // space beside the aerial photo
     var main = rect(0, 0, W, H);
-    var lab = rect(label.offsetLeft - GAP, label.offsetTop - GAP, label.offsetWidth + 2 * GAP, label.offsetHeight + 2 * GAP);
+    var lab = label ? rect(label.offsetLeft - GAP, label.offsetTop - GAP, label.offsetWidth + 2 * GAP, label.offsetHeight + 2 * GAP) : rect(0, 0, 0, 0);
     var sizes = photos.map(function (el) { return { w: el.offsetWidth, h: el.offsetHeight }; });
 
     for (var tries = 0; tries < 400; tries++) {
