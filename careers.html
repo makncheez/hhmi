@@ -426,7 +426,7 @@
      "Browse our open roles" pill. Behind the cards: the full-width WebGL block
      (20px in from each side), starting 70px down the first row and ending
      90px below the last card. */
-  .ep { position: relative; padding: 80px 0 0; color: #000; }   /* space below the black top band */
+  .ep { position: relative; padding: 80px 0 0; background: #000; color: #fff; }   /* black section, white text */
   .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
   .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
   .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
@@ -437,14 +437,14 @@
   .ep-acc {
     min-height: 185px;
     border-top: 3px solid #006b2a;
-    background: #fff;
-    color: #000;
+    background: #000;
+    color: #fff;
     cursor: pointer;
     transition: background-color .2s ease, color .2s ease;
   }
   .ep-acc--half { min-height: calc((185px - 12px) / 2); }
-  .ep-acc:hover { background: #eee; }   /* hover: light gray */
-  .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #fff; }   /* open: stays white */
+  .ep-acc:hover { background: #1a1a1a; }   /* hover: a touch lighter than black */
+  .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #000; }   /* open: stays black */
   .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #00ac1d; outline-offset: 3px; }
   .ep-acc-btn {
     display: flex; align-items: flex-start; gap: 10px; width: 100%;
@@ -469,11 +469,11 @@
   .ep-browse {
     display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
     border-bottom: 1px solid #006b2a;
-    color: #000; text-decoration: none; text-transform: uppercase;
+    color: #fff; text-decoration: none; text-transform: uppercase;
     font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
     transition: color .2s ease, border-color .2s ease;
   }
-  .ep-browse:hover, .ep-browse:focus-visible { color: #006b2a; border-color: #006b2a; }
+  .ep-browse:hover, .ep-browse:focus-visible { color: #00ac1d; border-color: #006b2a; }   /* brighter green reads on black */
   .ep-browse:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
   @media (max-width: 767.98px) {
     .ep-title { margin-bottom: 32px; }
@@ -1070,7 +1070,7 @@
       <h2 class="ep-title" id="epTitle">Explore where you could contribute</h2>
     </div>
     <div class="ep-stage">
-      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#006B2A,#008735" style="background:#006B2A"
+      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#006B2A" data-contrast="2.2" data-soft="0" style="background:#000"
            data-images="studies/webgl-bg/img/04.jpg, studies/webgl-bg/img/02.jpg, studies/webgl-bg/img/03.jpg, studies/webgl-bg/img/09.jpg, studies/webgl-bg/img/07.jpg">
         <img src="studies/webgl-bg/img/fallback.jpg" alt="">
       </div>

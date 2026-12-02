@@ -13,6 +13,7 @@
  *   data-soft="0.08"                 contrast softening: lifts shadows and eases highlights (0 = none)
  *   data-gamma="1"                  tone curve: above 1 keeps more of the image in the shadow colour,
  *                                    with the highlight colour as an accent (e.g. 2.4)
+ *   data-contrast="1"               above 1 pushes tones apart for a high-contrast, black-and-white look (e.g. 2.2)
  *
  * Images should be greyscale with their levels already stretched (see README); any image works.
  * Call WebGLBg.init(element) for elements added after the page loads.
@@ -32,12 +33,13 @@
     'precision mediump float;',
     'uniform sampler2D uA,uB;',          // current image, next image
     'uniform vec2 uCa,uCb,uRes;',        // cover-fit uv scales; canvas size in px
-    'uniform float uMix,uSoft,uGamma;',  // dissolve 0..1; contrast softening; tone curve
+    'uniform float uMix,uSoft,uGamma,uCon;', // dissolve 0..1; softening; tone curve; contrast
     'uniform vec3 uDark,uLight;',
     'float lum(sampler2D t,vec2 c){vec2 uv=(gl_FragCoord.xy/uRes-.5)*c+.5;return texture2D(t,uv).g;}',
     'void main(){',
     '  float L=mix(lum(uA,uCa),lum(uB,uCb),uMix);',             // dissolve in tone space: in-between frames stay duotone
-    '  L=pow(clamp(L,0.,1.),uGamma);',                            // tone curve (1 = unchanged)
+    '  L=clamp((L-.5)*uCon+.5,0.,1.);',                           // contrast around mid-grey (1 = unchanged)
+    '  L=pow(L,uGamma);',                                          // tone curve (1 = unchanged)
     '  L=mix(uSoft,1.-uSoft,smoothstep(0.,1.,L)*.5+L*.5);',      // gentle S-curve, softened ends
     '  gl_FragColor=vec4(mix(uDark,uLight,L),1.);',
     '}'
@@ -70,6 +72,7 @@
     var FADE = parseFloat(el.getAttribute('data-fade')) || 4;
     var SOFT = el.hasAttribute('data-soft') ? parseFloat(el.getAttribute('data-soft')) : 0.08;
     var GAMMA = parseFloat(el.getAttribute('data-gamma')) || 1;
+    var CON = parseFloat(el.getAttribute('data-contrast')) || 1;
     var STEP = HOLD + FADE, N = srcs.length;
 
     var cv = document.createElement('canvas');
@@ -109,10 +112,10 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var p = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-      ['uA', 'uB', 'uCa', 'uCb', 'uRes', 'uMix', 'uSoft', 'uGamma', 'uDark', 'uLight'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+      ['uA', 'uB', 'uCa', 'uCb', 'uRes', 'uMix', 'uSoft', 'uGamma', 'uCon', 'uDark', 'uLight'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
       gl.uniform1i(U.uA, 0); gl.uniform1i(U.uB, 1);
       gl.uniform3fv(U.uDark, hex(cols[0] || '#3FC2CD')); gl.uniform3fv(U.uLight, hex(cols[1] || '#7DE050'));
-      gl.uniform1f(U.uSoft, SOFT); gl.uniform1f(U.uGamma, GAMMA);
+      gl.uniform1f(U.uSoft, SOFT); gl.uniform1f(U.uGamma, GAMMA); gl.uniform1f(U.uCon, CON);
       tex = {};
       size();
       return true;
