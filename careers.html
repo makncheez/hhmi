@@ -293,7 +293,7 @@
   .jn-box {
     container-type: inline-size;
     display: grid;
-    grid-template-columns: 40% 1fr;
+    grid-template-columns: 1fr 1fr;   /* 6 / 6 */
     align-items: center;
     padding: 62px 44px 62px 0;
     background: #fbfbfb;            /* same as the page (was lime) */
@@ -308,6 +308,9 @@
   .jn-copy h3 { margin: 0 0 1.35em; font: 400 17px/1.35 var(--font-sans); }   /* same as the paragraphs */
   .jn-copy p { margin: 0 0 22px; font-size: 17px; line-height: 1.35; }
   .jn-copy p:last-child { margin-bottom: 0; }
+  .jn-copy .mj-extra p { margin: 22px 0 0; }   /* same gap as the visible paragraphs */
+  .jn-copy > p:has(+ .mj-extra) { margin-bottom: 0; }
+  .jn-copy .mj-inline-more { color: inherit; }
   @media (max-width: 767.98px) {
     .jn { padding-top: 48px; padding-bottom: 80px; }
     .jn-box { grid-template-columns: 1fr; padding: 40px 24px 44px; }
@@ -632,7 +635,7 @@
   .mj-text + .mj-ticks { margin-top: 32px; padding-left: 0; list-style: none; }
   .mj-ticks li { display: flex; align-items: flex-start; gap: 24px; }
   .mj-ticks li + li { margin-top: 24px; }
-  .mj-ticks .deco { --deco-w: 20px; --deco-h: 20px; --deco-1: #00ac1d; --deco-2: #3fc2cd; --deco-3: #a5f300; --deco-4: #000d42; margin-top: calc((1.35em - 20px) / 2); }
+  .mj-ticks .deco { --deco-w: 15px; --deco-h: 15px; --deco-1: #00ac1d; --deco-2: #3fc2cd; --deco-3: #a5f300; --deco-4: #000d42; margin-top: calc((1.35em - 15px) / 2); }
   /* Middle row: tall enough for the Life at Janelia carousel (photo height + 48px
      above and below), which is laid over it and runs the full window width. */
   .ch-top { overflow-x: clip; --lc-row: calc(clamp(200px, 18.6vw, 360px) + 96px); }
@@ -865,13 +868,14 @@
   }
   .ch-wrap { background: #fbfbfb; }   /* collage section near the bottom, on the page background */
   .ch-wrap .jn { padding-bottom: 0; }   /* Join Janelia sits right on top of the collage */
-  .ch-wrap .jn + .ch { padding-top: 48px; }
+  .ch-wrap .jn .jn-box { padding-bottom: 0; }
+  .ch-wrap .jn + .ch { padding-top: 40px; }   /* collage 40px below the Join Janelia copy */
   .ch-top { padding: calc(var(--bar-h) + 40px) 0 48px; background: #000; }   /* black band with the title */
   .ch-top .ch-title { display: inline-block; margin-left: 4px; }   /* box 4px in, text 14px: flush with the logo */
   .ch {
     position: relative;
     container-type: inline-size;
-    padding: 120px 0 calc(9.3cqw + 40px);   /* lowest photo + 40px */
+    padding: 120px 0 calc(10.6cqw + 40px);   /* lowest photo + 40px */
     overflow: clip;
   }
   /* Static gray crosshairs on the Bootstrap container's column lines, rows every 100px */
@@ -897,7 +901,7 @@
   /* The collage */
   .ch-stage {
     position: relative;
-    width: 68cqw;                  /* was 77.76cqw (1297 / 1668 in the comp) */
+    width: 77.76cqw;               /* full comp size: 1297 / 1668 */
     aspect-ratio: 1297 / 655;
     margin: 0 auto;                /* the big image is always centered */
   }
@@ -923,7 +927,7 @@
   .ch-tweez img { object-position: 62% 70%; }      /* keep the tips and the cylinder in frame */
   .ch-people { left: 57.44%; top: 61.07%; width: 32.61%; height: 60.00%; z-index: 4; }
   .ch-people img { object-position: 50% 40%; }
-  .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 68cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
+  .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 77.76cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
 
   .ch-title {
     margin: 0;
@@ -1245,8 +1249,13 @@
             <div class="jn-copy">
               <h3>Join Janelia.</h3>
               <p>HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
-              <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
-              <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
+              <div class="mj-extra" id="jnMore">
+                <div>
+                  <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
+                  <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
+                </div>
+              </div>
+              <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="jnMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about joining Janelia</span></button>
             </div>
           </div>
         </div>
