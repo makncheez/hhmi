@@ -426,7 +426,7 @@
      "Browse our open roles" pill. Behind the cards: the full-width WebGL block
      (20px in from each side), starting 70px down the first row and ending
      90px below the last card. */
-  .ep { position: relative; padding: 80px 0 0; color: #000d42; }   /* space below the black top band */
+  .ep { position: relative; padding: 80px 0 0; color: #000; }   /* space below the black top band */
   .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
   .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
   .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
@@ -436,9 +436,9 @@
 
   .ep-acc {
     min-height: 185px;
-    border-top: 3px solid #00ac1d;   /* HHMI green */
+    border-top: 3px solid #006b2a;
     background: #fff;
-    color: #000d42;
+    color: #000;
     cursor: pointer;
     transition: background-color .2s ease, color .2s ease;
   }
@@ -456,20 +456,20 @@
   .ep-lines > span { display: block; }
   .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
   .ep-acc--half .ep-pm { margin-top: 0; }
-  .ep-pm path { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* white, dark blue when light */
+  .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
   .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
   .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
   .ep-acc-body > div { overflow: hidden; padding: 0 10px; }
   .ep-acc-body.is-open { grid-template-rows: 1fr; }
   .ep-acc-body.is-open > div { padding-bottom: 10px; }
-  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #00ac1d; opacity: 1; }
+  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #006b2a; opacity: 1; }
   .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
   .ep-acc-body p:last-of-type { margin-bottom: 0; }
   /* Browse our open roles: text link with a 1px HHMI green line under it, centred. */
   .ep-browse {
     display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
-    border-bottom: 1px solid #00ac1d;
-    color: #000d42; text-decoration: none; text-transform: uppercase;
+    border-bottom: 1px solid #006b2a;
+    color: #000; text-decoration: none; text-transform: uppercase;
     font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
     transition: color .2s ease, border-color .2s ease;
   }
@@ -1070,8 +1070,8 @@
       <h2 class="ep-title" id="epTitle">Explore where you could contribute</h2>
     </div>
     <div class="ep-stage">
-      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#4A4A4A" data-gamma="1.6" data-soft="0" style="background:#000"
-           data-images="studies/webgl-bg/img/01.jpg, studies/webgl-bg/img/02.jpg, studies/webgl-bg/img/03.jpg, studies/webgl-bg/img/04.jpg, studies/webgl-bg/img/05.jpg, studies/webgl-bg/img/06.jpg, studies/webgl-bg/img/07.jpg, studies/webgl-bg/img/08.jpg, studies/webgl-bg/img/09.jpg">
+      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#006B2A,#008735" style="background:#006B2A"
+           data-images="studies/webgl-bg/img/04.jpg, studies/webgl-bg/img/02.jpg, studies/webgl-bg/img/03.jpg, studies/webgl-bg/img/09.jpg, studies/webgl-bg/img/07.jpg">
         <img src="studies/webgl-bg/img/fallback.jpg" alt="">
       </div>
       <div class="container ep-front">
