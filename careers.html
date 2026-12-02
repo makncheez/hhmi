@@ -436,7 +436,7 @@
 
   .ep-acc {
     min-height: 185px;
-    border-top: 1px solid #00ac1d;   /* HHMI green */
+    border-top: 3px solid #000d42;   /* HHMI dark blue */
     background: #fbfbfb;
     cursor: pointer;
     transition: background-color .2s ease;
@@ -463,22 +463,16 @@
   .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #000d42; opacity: 1; }
   .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
   .ep-acc-body p:last-of-type { margin-bottom: 0; }
+  /* Browse our open roles: text link with a 1px dark blue line under it, centred. */
   .ep-browse {
-    display: flex; align-items: center; justify-content: center;
-    width: fit-content; min-height: 45px; margin: 28px auto 0; padding: 0 32px; border-radius: 999px;   /* sized to its label, centred */
-    background: linear-gradient(90deg, #7de050 var(--ep-g1), #3fc2cd var(--ep-g2));   /* green to cyan; stops animate on hover */
+    display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
+    border-bottom: 1px solid #000d42;
     color: #000d42; text-decoration: none; text-transform: uppercase;
     font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
-    transition: --ep-g1 .45s ease, --ep-g2 .45s ease;
+    transition: color .2s ease, border-color .2s ease;
   }
-  /* Rest: green at the left edge, full cyan from 63%. Hover: green holds to 77%,
-     then a short blend to cyan by 88% (from the comp). Stops are typed custom
-     properties so the change animates. */
-  @property --ep-g1 { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-  @property --ep-g2 { syntax: '<percentage>'; inherits: false; initial-value: 63%; }
-  .ep-browse { --ep-g1: 0%; --ep-g2: 63%; }
-  .ep-browse:hover, .ep-browse:focus-visible { --ep-g1: 77%; --ep-g2: 88%; color: #000d42; }
-  .ep-browse:focus-visible { outline: 2px solid #000d42; outline-offset: 3px; }
+  .ep-browse:hover, .ep-browse:focus-visible { color: #006b2a; border-color: #006b2a; }
+  .ep-browse:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
   @media (max-width: 767.98px) {
     .ep-title { margin-bottom: 32px; }
     .ep-stage { --ep-overlap: 60px; padding-bottom: 60px; }
@@ -1092,7 +1086,7 @@
       <h2 class="ep-title" id="epTitle">Explore where you could contribute</h2>
     </div>
     <div class="ep-stage">
-      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#00AC1D"
+      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#006B2A"
            data-images="studies/webgl-bg/img/01.jpg, studies/webgl-bg/img/02.jpg, studies/webgl-bg/img/03.jpg, studies/webgl-bg/img/04.jpg, studies/webgl-bg/img/05.jpg, studies/webgl-bg/img/06.jpg, studies/webgl-bg/img/07.jpg, studies/webgl-bg/img/08.jpg, studies/webgl-bg/img/09.jpg">
         <img src="studies/webgl-bg/img/fallback.jpg" alt="">
       </div>
