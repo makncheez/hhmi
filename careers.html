@@ -564,8 +564,8 @@
   @media (max-width: 767.98px) { .ep-after { height: 80px; } }
 
   /* ---------- Top band schema grid (Build 2's Mission / Journey grid) ----------
-     Same classes and text styles; here on the black band with white lines.
-     Rows: Life in Janelia (first paragraph, Read More), a blank row, Benefits. */
+     Same classes and text styles; here on the black band, lines in black.
+     Rows: Join Janelia, Life in Janelia, the carousel row, Benefits. */
   .mj-section {
     --grid-line: #000;
     --line-w: 1px;
@@ -627,17 +627,7 @@
     .mj-body::after { top: 0; }
     .mj-row1.mj-head::after { top: 0; }
   }
-  /* Join Janelia in the top band (from the 1880px comp): heading at 21.5% of the
-     container, text from 41.9% to 97%; white on black. Phones: stacked. */
-  .ch-join { display: grid; grid-template-columns: 21.5% 20.4% 1fr 3%; padding-top: 72px; padding-bottom: 24px; color: #fff; }
-  .ch-join-title { grid-column: 2; margin: 0; font: 400 clamp(22px, 1.75vw, 32px)/1.2 var(--font-sans); }
-  .ch-join-text { grid-column: 3; }
-  .ch-join-text .mj-text { max-width: 720px; }
-  @media (max-width: 991.98px) {
-    .ch-join { grid-template-columns: 1fr; row-gap: 16px; padding-top: 48px; }
-    .ch-join-title, .ch-join-text { grid-column: 1; }
-  }
-  .ch-top .mj-section { --grid-line: #fff; padding: 48px 0 0; background: transparent; color: #fff; }
+  .ch-top .mj-section { --grid-line: #000; padding: 48px 0 0; background: transparent; color: #fff; }
   .ch-top .mj-inline-more { color: #fff; }
   .ch-top .mj-inline-more:hover, .ch-top .mj-inline-more:focus-visible { color: #7de050; }
   .ch-top .mj-inline-more:focus-visible { outline-color: #7de050; }
@@ -1023,24 +1013,22 @@
 <!-- Top band: black strip under the site bar with the page title, flush with the HHMI logo -->
 <div class="ch-top">
   <h1 class="ch-title" id="chTitle">Careers &amp; Opportunities</h1>
-  <div class="container ch-join">   <!-- Join Janelia: heading | text, above the schema grid -->
-    <h2 class="ch-join-title">Join Janelia</h2>
-    <div class="ch-join-text">
-      <p class="mj-text">HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
-      <div class="mj-extra" id="joinMore">
-        <div>
-          <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
-          <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
-        </div>
-      </div>
-      <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="joinMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about joining Janelia</span></button>
-    </div>
-  </div>
   <section class="mj-section" aria-label="Life at Janelia and benefits">
     <div class="container">
       <div class="row g-0 mj">
-        <div class="col-12 col-lg-4 mj-cell mj-head mj-row1"><h2 class="mj-title">Life in Janelia</h2></div>
+        <div class="col-12 col-lg-4 mj-cell mj-head mj-row1"><h2 class="mj-title">Join Janelia</h2></div>
         <div class="col-12 col-lg-8 mj-cell mj-body mj-row1">
+          <p class="mj-text">HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
+          <div class="mj-extra" id="joinMore">
+            <div>
+              <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
+              <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
+            </div>
+          </div>
+          <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="joinMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about joining Janelia</span></button>
+        </div>
+        <div class="col-12 col-lg-4 mj-cell mj-head mj-rowm"><h2 class="mj-title">Life in Janelia</h2></div>
+        <div class="col-12 col-lg-8 mj-cell mj-body mj-rowm">
           <p class="mj-text">Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables.</p>
           <div class="mj-extra" id="lifeMore">
             <div>
