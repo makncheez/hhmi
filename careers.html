@@ -773,7 +773,6 @@
      The aerial photo is always centered (margin: auto); the label and three
      photos are absolutely positioned on top of it in % of its box. */
   body.page-careers { background: #dadada; }
-  .page-careers .explore { color: #111; }                 /* EXPLORE label readable on the light grid */
 
   .cgrid {                         /* gray crosshair surface shared by the hero and "Join Janelia" */
     --row: 100px;
@@ -785,10 +784,11 @@
     color: #000d42;
     overflow: clip;
   }
+  .ch-wrap { background: #000; }   /* above the fold: black, no crosshairs */
   .ch {
     position: relative;
     container-type: inline-size;
-    padding: max(calc(var(--bar-h) + 40px), 7.8cqw) 0 calc(10.6cqw + 40px);   /* lowest photo + 40px of grid */
+    padding: max(calc(var(--bar-h) + 40px), 7.8cqw) 0 calc(9.3cqw + 40px);   /* lowest photo + 40px */
     overflow: clip;
   }
   /* Static gray crosshairs on the Bootstrap container's column lines, rows every 100px */
@@ -814,7 +814,7 @@
   /* The collage */
   .ch-stage {
     position: relative;
-    width: 77.76cqw;               /* 1297 / 1668 */
+    width: 68cqw;                  /* was 77.76cqw (1297 / 1668 in the comp) */
     aspect-ratio: 1297 / 655;
     margin: 0 auto;                /* the big image is always centered */
   }
@@ -832,7 +832,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ch-stage.is-in .ch-layer:not(.ch-label) { animation: ch-fade .5s ease-out both; animation-delay: 0s; }
   }
-  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.6); }   /* collage dimmed to 60%; solid, so overlaps don't show through */
   .ch-main   { inset: 0;                                                 z-index: 1; }
   .ch-main img { object-position: center top; }   /* trim only from the bottom, keep the sky */
   .ch-sculpt { left: -9.64%; top: 28.24%; width: 37.01%; height: 43.51%; z-index: 2; }
@@ -840,24 +840,22 @@
   .ch-tweez img { object-position: 62% 70%; }      /* keep the tips and the cylinder in frame */
   .ch-people { left: 57.44%; top: 61.07%; width: 32.61%; height: 60.00%; z-index: 4; }
   .ch-people img { object-position: 50% 40%; }
-  .ch-label  { left: -10.41%; top: -8.09%; min-width: 29.53%; min-height: 25.34%; z-index: 5; }
+  .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 68cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
 
   .ch-title {
     margin: 0;
-    background: #a5f300;
-    color: #000d42;
+    color: #fff;                     /* white on black, one line, no box */
     font: 400 clamp(18px, 2.64cqw, 64px)/1.18 var(--font-sans);   /* 44px at 1668px */
     letter-spacing: -0.005em;
-    padding: 10px;
+    padding: 0;
     white-space: nowrap;
-    height: 100%;
   }
 
   /* Phones: a bigger aerial photo so the pieces stay legible */
   @media (max-width: 575.98px) {
     .ch { padding-top: calc(var(--bar-h) + 56px); padding-bottom: 28cqw; }
     .ch-stage { width: 86cqw; }
-    .ch-label { left: -4%; top: -22%; }
+    .ch-label { left: calc(var(--logo-x, 14px) - (100cqw - 86cqw) / 2); top: -22%; }
     .ch-sculpt { left: -5%; }
     .ch-tweez { left: 80%; }
   }
@@ -931,7 +929,7 @@
 
 <main>
   <!-- Careers hero: grid background + photo collage (fades in on load) -->
-<div class="cgrid">
+<div class="ch-wrap">   <!-- black, no grid -->
   <section class="ch" aria-labelledby="chTitle">
     <div id="careersHero">
       <div class="ch-stage">
@@ -939,7 +937,7 @@
         <div class="ch-layer ch-sculpt"><img src="assets/careers/sculpture-pond.webp" alt="A red ribbon sculpture on the lawn by the pond, with the Janelia building behind it"></div>
         <div class="ch-layer ch-tweez"><img src="assets/careers/tweezers.webp" alt="Fine tweezers lowering toward a tiny metal cylinder in a lab"></div>
         <div class="ch-layer ch-people"><img src="assets/careers/team-window.webp" alt="Three Janelia scientists talking in front of a window with molecules sketched on the glass"></div>
-        <div class="ch-layer ch-label"><h1 class="ch-title" id="chTitle">Careers<br>&amp; Opportunities</h1></div>
+        <div class="ch-layer ch-label"><h1 class="ch-title" id="chTitle">Careers &amp; Opportunities</h1></div>
       </div>
     </div>
   </section>
