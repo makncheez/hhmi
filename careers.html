@@ -394,7 +394,7 @@
     letter-spacing: 0.02em;
   }
   /* Careers: 4 across on desktop, 2 on tablets, 1 on phones */
-  .roles { position: relative; padding: 0 0 160px; }
+  .roles { position: relative; padding: 64px 0 160px; }   /* extra room below Entry points */
   .roles .roles-intro { padding: 56px 0 72px; }
   .roles .roles-title { max-width: 900px; margin: 0 auto; text-align: center; }
   .roles-row { row-gap: 48px; }   /* 4 across on desktop; 2 x 2 on tablets, 1 per row on phones */
@@ -426,7 +426,7 @@
      "Browse our open roles" pill. Behind the cards: the full-width WebGL block
      (20px in from each side), starting 70px down the first row and ending
      90px below the last card. */
-  .ep { position: relative; padding: 80px 0 0; background: #000; color: #fff; }   /* black section, white text */
+  .ep { position: relative; padding: 80px 0 26px; background: #000; color: #fff; }   /* black section, white text */
   .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
   .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
   .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
@@ -859,6 +859,8 @@
     overflow: clip;
   }
   .ch-wrap { background: #fbfbfb; }   /* collage section near the bottom, on the page background */
+  .ch-wrap .jn { padding-bottom: 0; }   /* Join Janelia sits right on top of the collage */
+  .ch-wrap .jn + .ch { padding-top: 48px; }
   .ch-top { padding: calc(var(--bar-h) + 40px) 0 48px; background: #000; }   /* black band with the title */
   .ch-top .ch-title { display: inline-block; margin-left: 4px; }   /* box 4px in, text 14px: flush with the logo */
   .ch {
@@ -1213,6 +1215,22 @@
     </div>
   </section>
 
+
+
+  <!-- Photo viewer for the Life at Janelia carousel -->
+  <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
+    <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
+      <img class="lc-big" src="" alt="">
+      <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
+    </figure>
+    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-nav lc-next" type="button" aria-label="Next photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+  </dialog>
+
+</div>
+<!-- Photo collage (moved down from the top): the three small photos still shuffle on each load -->
+<div class="ch-wrap">
   <section class="jn" aria-labelledby="jnTitle">
     <div class="container">
       <div class="row">
@@ -1230,22 +1248,6 @@
       </div>
     </div>
   </section>
-
-
-  <!-- Photo viewer for the Life at Janelia carousel -->
-  <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
-    <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
-      <img class="lc-big" src="" alt="">
-      <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
-    </figure>
-    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="lc-nav lc-next" type="button" aria-label="Next photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
-  </dialog>
-
-</div>
-<!-- Photo collage (moved down from the top): the three small photos still shuffle on each load -->
-<div class="ch-wrap">
   <section class="ch" aria-label="Life at Janelia in photos">
     <div id="careersHero">
       <div class="ch-stage">
