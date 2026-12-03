@@ -2830,11 +2830,10 @@ document.querySelectorAll('button.mj-inline-more, button.ul-more').forEach(funct
 // Call for Applicants drum (from studies/call-for-applicants.html), inside the HHMI frame.
 (function () {
   var WORDS = [
-    "Technologists", "Futurists", "Engineers", "Undergraduates", "Physician Scientists",
-    "Chemists", "AI Scientists", "Biologists", "Physicists", "PhDs", "Postdocs",
-    "Data Scientists", "Optimists", "Investigators", "Scholars", "Faculty", "Creative Minds"
+    "Technologists", "Engineers", "Creative Minds", "Data Scientists", "Chemists", "Futurists",
+    "AI Scientists", "Optimists", "Biologists", "Physicists", "Postdocs"
   ];
-  var START_INDEX = 3;          // word centred on load ("Undergraduates")
+  var START_INDEX = 0;          // word centred on load ("Technologists")
   var SECONDS_PER_WORD = 1.8;   // time for one word to move up one row
   var VISIBLE_ROWS = 7;         // rows visible in the drum (odd)
   var LINE = 1.2;               // row height as a multiple of font size
