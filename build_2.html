@@ -540,6 +540,7 @@
   @media (min-width: 1400px) { .grid-section { --col: 108px; } }
   @media (max-width: 767.98px) { .grid-section { --step: 3; } }
   .grid-section > .container { position: relative; }   /* height follows the content */
+  .grid-section::before { content: none; }   /* crosshair background off for now: delete this line to bring it back */
 
   /* ---------- Roles: "Find Your Scientific Role" with three columns ----------
      Each column has a colour bar on its left edge behind the text, the role
@@ -576,7 +577,7 @@
   .roles-intro .roles-title,
   .roles-intro .roles-lead { margin-inline: 24px; }   /* same 24px inset as the role columns' text */
   .role {
-    --bar: #a5f300;
+    --bar: #00ac1d;                  /* Principal Scientist: HHMI green */
     position: relative;
     display: flex;
     flex-direction: column;
