@@ -714,7 +714,7 @@
   }
 
   /* ---------- Mission / Journey: own #FBFBFB section after Janelia at a Glance ----------
-     3 rows (Mission, Journey, Why) in the .container: heading cell (4 cols) + text cell (8 cols) per
+     3 rows (Mission, Journey, How) in the .container: heading cell (4 cols) + text cell (8 cols) per
      row. Broken lines as in the Schema: sides break 10px either side of the
      row line, the row line stops 12px short of each side; no outer top or
      bottom line. Below 992px each heading sits on top of its text. */
@@ -2112,30 +2112,28 @@
       <div class="row g-0 mj">
         <div class="col-12 col-lg-4 mj-cell mj-head mj-row1"><h3 class="mj-title">Mission</h3></div>
         <div class="col-12 col-lg-8 mj-cell mj-body mj-row1">
-          <p class="mj-text">HHMI’s Janelia Research Campus in Ashburn, Virginia, is undertaking an ambitious, decade-long challenge to understand how a complex brain generates behavior, and to develop a new mode of discovery in which biologists and AI work together to drive science forward.</p>
+          <p class="mj-text">HHMI’s Janelia Research Campus in Ashburn, Virginia, is undertaking an ambitious, decade-long mission to understand how a complex brain generates behavior, and to develop a new mode of discovery in which biologists and AI work together to drive science forward. Our grand challenge is to build a mechanistic account connecting molecules, neural circuits, brain activity, and complex behavior in a whole animal in motion.</p>
         </div>
         <div class="col-12 col-lg-4 mj-cell mj-head mj-rowm"><h3 class="mj-title">Journey</h3></div>
         <div class="col-12 col-lg-8 mj-cell mj-body mj-rowm">
           <p class="mj-text">After centuries of investigation, scientists still cannot explain how the brain integrates sensory information, internal states, memories, and physiology to produce behaviors. Understanding the fundamental function of the brain is vital not only in its own right, but as the key to making real progress against brain disorders, like Alzheimer’s disease and depression, that impact hundreds of millions of people worldwide.</p>
-          <div class="mj-extra mj-extra--cont" id="journeyMore">
+          <div class="mj-extra" id="journeyMore">
             <div>
-              <p>Janelia’s grand challenge is to build a mechanistic account connecting molecules, neural circuits, brain activity, and complex behavior in a whole animal in motion.</p>
-              <p>Two forces have converged to bring what was previously impossible within reach: a new generation of tools that lets us observe whole biological systems with a completeness that wasn’t possible a decade ago, and AI capable of parsing data at scales no human scientist can manage. The identification of a new experimental model, <i>Danionella</i> — a small fish that stays transparent into adulthood — also now gives researchers a way to see the whole brain at work.</p>
-              <p>Seizing the moment requires exactly what Janelia was built to provide: sustained support, shared infrastructure, interdisciplinary teams, and the time to ask the hard questions.</p>
+              <p>Two forces have converged to bring what was previously impossible within reach: a new generation of tools that lets us observe whole biological systems with a completeness that wasn’t possible a decade ago, and AI capable of parsing data at scales no human scientist can manage. The identification of a new experimental model, Danionella — a small fish that stays transparent into adulthood — also now gives researchers a way to see the whole brain at work.</p>
+              <p>Seizing the moment requires exactly what Janelia was built to provide: sustained support, shared infrastructure, interdisciplinary teams, and the long horizons necessary to ask the hard questions.</p>
             </div>
           </div>
           <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="journeyMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about the journey</span></button>
         </div>
-        <div class="col-12 col-lg-4 mj-cell mj-head mj-row2"><h3 class="mj-title">Why</h3></div>
+        <div class="col-12 col-lg-4 mj-cell mj-head mj-row2"><h3 class="mj-title">How</h3></div>
         <div class="col-12 col-lg-8 mj-cell mj-body mj-row2">
-          <p class="mj-text">With small labs and large ambitions, Janelia welcomes biologists, AI scientists, physicists, chemists, engineers, theorists, and computational scientists to work side by side on groundbreaking research.</p>
-          <div class="mj-extra mj-extra--cont" id="whyMore">
+          <p class="mj-text">Janelia pairs the intellectual freedom of academic science with the focus and scale of industry. Our scientists work toward a shared challenge, with the tools and expert colleagues to tackle big questions no single lab could. Expert technical teams and world-class facilities are all on one campus, and internal funding means no grant writing, no teaching load, and no market pressure.</p>
+          <div class="mj-extra" id="whyMore">
             <div>
-              <p>Internal funding, expert technical teams, and world-class facilities are all on one campus, giving Janelia scientists the intellectual freedom to take on big risks, and the sustained support to see them through.</p>
-              <p>Janelia’s three lead scientist roles — Principal Scientists, AI Scientists, and Group Leaders — bring complementary forms of scientific leadership and take intellectual responsibility for their work. All three feature stable internal funding and minimal administrative duties. Each spends their time doing science and working with collaborators across campus.</p>
+              <p>Janelia’s three lead scientist roles — Principal Scientists, AI Scientists, and Group Leaders — bring complementary forms of scientific leadership and take intellectual responsibility for their work. Janelia scientists openly share what they build and learn with the scientific community.</p>
             </div>
           </div>
-          <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="whyMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about why Janelia</span></button>
+          <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="whyMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about how Janelia works</span></button>
         </div>
       </div>
     </div>
@@ -2802,7 +2800,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 });
 
 // Mission / Journey: "Read More" buttons expand their extra paragraphs (and switch to "Read Less").
-document.querySelectorAll('button.mj-inline-more, button.ul-more').forEach(function (btn) {   // Journey / Why, and the units' Read More
+document.querySelectorAll('button.mj-inline-more, button.ul-more').forEach(function (btn) {   // Journey / How, and the units' Read More
   var panel = document.getElementById(btn.getAttribute('aria-controls'));
   panel.inert = true;                                   // hidden text is skipped while collapsed
   btn.addEventListener('click', function () {
