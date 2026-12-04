@@ -961,7 +961,86 @@
   }
   /* ---------- AI@HHMI page (work in progress) ---------- */
   .ai-top { min-height: 100svh; }   /* black, blank above the fold for now */
-  .ai-mid { min-height: 60vh; background: #fbfbfb; }   /* middle sections go here */
+  .ai-mid { background: #fbfbfb; }   /* middle sections go here */
+  /* ---------- Highlighted Stories (from Build 1, on the light page background) ---------- */
+  .hs { padding: 120px 0 80px; background: #fbfbfb; color: #021341; }
+  .hs-title-main { margin: 0; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }
+  @media (max-width: 767.98px) { .hs { padding: 80px 0 56px; } }
+  /* Highlighted Stories: 4 cards per view (3 / 2 / 1 on smaller screens), scroll-snap slider, dots.
+     Cards use the leadership carousel's broken lines: top/bottom lines
+     inset 18px from the sides, side lines stop short of the corners. */
+  .hs-viewport {
+    margin-top: 56px;
+    padding: 0 12px;
+    scroll-padding: 0 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    cursor: default;
+  }
+  .hs-viewport::-webkit-scrollbar { display: none; }
+  .hs-viewport.is-dragging, .hs-viewport.is-gliding { scroll-snap-type: none; }
+  .hs-viewport.is-dragging { user-select: none; }
+  /* Cursor: pointer over a story (it opens in a new tab); a closed hand while
+     the mouse button is held down to drag. */
+  .hs-viewport.is-holding, .hs-viewport.is-holding * { cursor: grabbing !important; }
+  .hs-track { display: flex; padding: 1px 0; }
+  .hs-card { position: relative; flex: 0 0 25%; scroll-snap-align: start; }   /* 4 per view */
+  .hs-track::after { content: ""; flex: 0 0 12px; }   /* end padding inside the scroller */
+  @media (max-width: 1199.98px) { .hs-card { flex-basis: 33.333%; } }
+  @media (max-width: 991.98px)  { .hs-card { flex-basis: 50%; } }
+  .hs-card::before, .hs-card::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #021341; }   /* navy lines on the light background */
+  .hs-card::before { top: 0; bottom: 0; left: 18px; right: 18px; border-top-width: 1px; border-bottom-width: 1px; }
+  .hs-card::after  { top: 23px; bottom: 12px; left: 0; right: 0; border-left-width: 1px; border-right-width: 1px; }
+  .hs-card + .hs-card { margin-left: -1px; }   /* neighbours share one side line */
+  .hs-link { display: block; height: 100%; padding: 32px 22px 56px; color: inherit; text-decoration: none; cursor: pointer; -webkit-user-drag: none; }
+  .hs-img { display: block; width: 100%; aspect-ratio: 3 / 2; background: #e6e6e6; }   /* image; a dark placeholder until one is added */
+  .hs-link:hover .hs-img { background: #dadada; }
+  .hs-link img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e6e6e6; -webkit-user-drag: none; transition: opacity .2s ease; }
+  .hs-link:hover img { opacity: .8; }
+  .hs-link:focus-visible { outline: 2px solid #021341; outline-offset: -6px; }
+  .hs-title { margin: 28px 0 14px; font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--font-sans); }
+  .hs-date { display: block; font: 400 12px/1.4 var(--font-mono); letter-spacing: .02em; }
+  /* Gooey dots: the visible dots and a lime blob are drawn in .hs-goo under
+     a "goo" SVG filter (blur + alpha threshold), so the blob melts into each
+     dot it passes. The blob follows the scroll position. The real buttons sit
+     on top, transparent, for clicks and keyboard focus. */
+  .hs-dots { --dot-gap: 12px; position: relative; display: flex; justify-content: center; gap: var(--dot-gap); margin-top: 40px; }
+  .hs-dots button { position: relative; z-index: 1; width: 15px; height: 15px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+  .hs-dots button:focus-visible { outline: 2px solid #021341; outline-offset: 3px; }
+  .hs-goo {
+    position: absolute; left: 0; right: 0; top: -12px; bottom: -12px;
+    display: flex; justify-content: center; align-items: center; gap: var(--dot-gap);
+    pointer-events: none;
+    filter: url(#hsGoo);
+  }
+  .hs-goo i { width: 15px; height: 15px; border-radius: 50%; background: #d9d9d9; transition: transform .2s ease; }
+  .hs-goo i.is-hover { transform: scale(1.2); }
+  .hs-goo b {
+    position: absolute; top: 50%; left: 0;
+    width: var(--blob, 19px); height: var(--blob, 19px);
+    border-radius: 50%; background: #00ac1d;   /* HHMI green blob on the light grey dots */
+    transform: translate(calc(var(--bx, 0px) - 50%), -50%);
+  }
+  @media (max-width: 575.98px) { .hs-card { flex-basis: 85%; } }
+  .hs-lead { max-width: 640px; margin: 24px 0 0; }   /* intro paragraph under the heading (body text style) */
+  /* AI@HHMI project cards: grey image box, title, description; no links or dates yet */
+  .ai-mid .hs-link { cursor: inherit; }
+  .ai-mid .hs-img { background: #d9d9d9; }
+  .hs-desc { margin: 0; font-size: 15px; line-height: 1.4; }
+  /* "@HHMI" tag (from Build 1's .unit-name): white on a dark blue pill, top aligned with the cap height.
+     The name itself stays navy here, since lime text wouldn't read on #FBFBFB. */
+  .unit-tag {
+    display: inline-block;
+    margin-left: 0.39em;             /* same as Build 1; the normal space follows */
+    padding: 0.08em 0.45em;
+    border-radius: 0.12em;
+    background: #021341;             /* dark blue pill, white text */
+    color: #fff;
+    font-size: 0.47em;
+    line-height: 1;
+    vertical-align: 0.56em;
+    letter-spacing: 0.01em;
+  }
 </style>
 </head>
 <body class="page-careers">
@@ -1038,6 +1117,83 @@
 
 <!-- Middle of the page: sections go here -->
 <div class="ai-mid">
+  <section class="hs" aria-labelledby="hsTitle">
+    <div class="container">
+      <h2 class="hs-title-main" id="hsTitle">AI<span class="unit-tag">@HHMI</span> projects</h2>
+      <p class="hs-lead">AI@HHMI projects use AI to tackle a specific biological problem. They are led by Janelia scientists, HHMI Investigators, or joint teams. Some advance Janelia’s core mission, while others extend to science across the HHMI community. Outcomes — including datasets, models, methods, and tools — are shared broadly.</p>
+    </div>
+    <div class="hs-viewport" id="hsViewport">
+      <div class="hs-track">
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Fluorophore Binder Design</h3>
+            <p class="hs-desc">Luke Lavis, Head of Tools@HHMI and Senior Group Leader at Janelia, and David Baker, HHMI Investigator at the University of Washington, aim to expand the suite of fluorescent labels available for imaging experiments. Most fluorescent labeling systems use the same chemical linkers, limiting the ability to distinguish multiple proteins in the same experiment. Lavis and Baker are using AI-driven, de novo protein design to create specific protein binders for bright small-molecule fluorophores, enabling scientists to watch a dozen proteins at work inside a cell simultaneously.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Functional Protein Evolution</h3>
+            <p class="hs-desc">Erick Matsen and Jesse Bloom, HHMI Investigators at the Fred Hutchinson Cancer Research Center, want to develop AI models that predict how protein sequences evolve over time. Their models will be trained on vast datasets and could have broad implications for immunology, virology, and protein design.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">High-Throughput Connectomics</h3>
+            <p class="hs-desc">Gerry Rubin, Head of Biology and Senior Group Leader at Janelia, is leading a project to accelerate production of molecularly annotated connectomes in fruit fly and fish brains by physically expanding tissue samples to achieve nanoscale resolution with light microscopy and using AI to analyze the images.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Metabolic Sensor Design</h3>
+            <p class="hs-desc">Alison Tebo, Group Leader, and Srini Turaga, Senior Group Leader at Janelia, aim to make designing genetically encoded biosensors easier and more efficient. They are developing AI models that predict the function of potential biosensors from their sequences to focus the range of biosensors tested in the lab. Their goal is to optimize sensors for key metabolic targets while establishing a generalizable framework that dramatically reduces biosensor development time.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Microscopy Image Analysis</h3>
+            <p class="hs-desc">Jakob Troidl, AI Scientist at Janelia, is leading a team of scientists and engineers in developing AI-driven tools to analyze microscopy images, aiming to shorten the path from raw data to results. His team curates and assembles AI-ready datasets that combine images from different imaging methods and develops pre-trained models for analyzing microscopy images that require far less human annotation. They are also designing models that generalize across many types of microscopy data, rather than using a separate model for each dataset.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Molecular Architecture of Protein Assemblies</h3>
+            <p class="hs-desc">Eric Gouaux and Mike Rosen, HHMI Investigators at Oregon Health &amp; Science University and The University of Texas Southwestern Medical Center, respectively, plan to combine AI and new labeling strategies with cryo-electron tomography to learn more about the structure and function of elusive protein complexes like synapses and chromatin. Ultimately, their goal is to produce a set of methods that biologists anywhere could use to label and resolve many kinds of molecular structures inside cells.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">RNA Structure Prediction</h3>
+            <p class="hs-desc">Rhiju Das, HHMI Investigator at Stanford University, leads a project to predict the 3D structure of RNA from its chemical sequence and to design new RNAs not found in nature. Deep learning has done this for proteins, but RNA is harder: it has a smaller alphabet and its structures are flexible. The team is now training AI models with newly determined RNA structures, with the ultimate goal of developing foundational models for RNA structure and design.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Roboticizing Fly Experiments</h3>
+            <p class="hs-desc">Michael Reiser, Senior Group Leader at Janelia, and Mark J. Schnitzer, HHMI Investigator at Stanford University, are developing robotic systems to run fruit fly experiments autonomously with human input. The goal is to create a platform that removes the bottlenecks of running experiments manually so that labs can run large-scale screens across genetics, behavior, and neural function.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Zebrafish Brain-Body and Learning</h3>
+            <p class="hs-desc">Misha Ahrens, Senior Group Leader at Janelia, leads a team of researchers using AI to build biologically grounded models of larval zebrafish that link cellular activity in the brain and body with neural connectomes, behavior, and learning correlates. These models will help determine how cellular activity across a whole animal contributes to behavior in a developing vertebrate.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="hs-dots" id="hsDots" role="group" aria-label="Choose story"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="hsGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+    </svg>
+  </section>
 </div>
 
   <section class="nl" aria-label="Stay connected">
@@ -1079,6 +1235,120 @@
 <div class="mf-reveal" id="mfReveal" aria-hidden="true"></div>
 <div class="mf-stage"><svg id="mfLogo" hidden width="113" height="34" viewBox="0 0 128 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M0,0 L10.6326783,0 L10.6326783,13.3585568 L10.7405466,13.3585568 C12.5660116,11.2287875 14.9303817,9.68631694 19.4398916,9.68631694 C24.4354642,9.68631694 29,12.719323 29,19.0532334 L29,38 L18.3673217,38 L18.3673217,23.5222432 C18.3673217,20.3299697 17.9908742,18.0954648 14.8753558,18.0954648 C13.0498908,18.0954648 10.6326783,18.9991344 10.6326783,23.4175076 L10.6326783,38 L0,38 L0,0"/><path d="M33,0 L43.6324017,0 L43.6324017,13.3585568 L43.7402717,13.3585568 C45.5657641,11.2287875 47.9301699,9.68631694 52.4419312,9.68631694 C57.4353955,9.68631694 62,12.719323 62,19.0532334 L62,38 L51.3671616,38 L51.3671616,23.5222432 C51.3671616,20.3299697 50.9907084,18.0954648 47.8751431,18.0954648 C46.0500873,18.0954648 43.6324017,18.9991344 43.6324017,23.4175076 L43.6324017,38 L33,38 L33,0"/><path d="M66,10.6843569 L76.2404845,10.6843569 L76.2404845,14.3158571 L76.3481689,14.3158571 C78.4913943,11.1568585 81.6011638,10 85.4612366,10 C88.4637577,10 91.6794677,11.5257864 92.9673213,14.2619302 C93.3958791,13.9469292 95.5391046,10 102.456195,10 C109.586474,10 112,14.8422855 112,19.2617162 L112,38 L101.38371,38 L101.38371,23.2103574 C101.38371,20.6317141 101.115589,18.3141451 97.8998787,18.3141451 C95.2182311,18.3141451 94.3079271,20.3684999 94.3079271,23.2103574 L94.3079271,38 L83.691637,38 L83.691637,23.2103574 C83.691637,20.6317141 83.4235158,18.3141451 80.2078057,18.3141451 C77.5261582,18.3141451 76.6162901,20.3684999 76.6162901,23.2103574 L76.6162901,38 L66,38 L66,10.6843569"/><polygon points="116 38 127 38 127 10 116 10"/><path d="M127.750439,7 C127.911577,6.50960867 128,5.98823666 128,5.45015141 C128,2.43931982 125.314083,0 121.999327,0 C118.686366,0 116,2.43931982 116,5.45015141 C116,5.98823666 116.088872,6.50960867 116.250009,7 L127.750439,7"/></g></svg><canvas id="mfParticles" role="img" aria-label="HHMI"></canvas></div>
 
+<script>
+/* AI@HHMI projects carousel (Build 1's Highlighted Stories): one dot per page of
+   cards (4 per view on desktop: 9 cards = 3 dots; phones: one per card). Dots, swipe, mouse drag. */
+(function () {
+  var vp = document.getElementById('hsViewport'), dots = document.getElementById('hsDots');
+  if (!vp) return;
+  var cards = [].slice.call(vp.querySelectorAll('.hs-card'));
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var stops = [], btns = [];
+  function pos(c) { return c.getBoundingClientRect().left - vp.getBoundingClientRect().left + vp.scrollLeft - 12; }
+  function max() { return vp.scrollWidth - vp.clientWidth; }
+  // Eased glide to a position (snap is switched off while it runs, so the
+  // browser's own snapping can't fight the animation).
+  var raf = 0;
+  function stopGlide() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  function go(x) {
+    x = Math.max(0, Math.min(x, max()));
+    stopGlide();
+    var from = vp.scrollLeft, d = x - from;
+    if (reduce.matches || Math.abs(d) < 1) { vp.scrollLeft = x; vp.classList.remove('is-dragging', 'is-gliding'); return; }
+    var dur = Math.min(750, 320 + Math.abs(d) * 0.35), t0 = performance.now();
+    vp.classList.remove('is-dragging'); vp.classList.add('is-gliding');
+    (function frame(now) {
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);   // ease-out cubic
+      vp.scrollLeft = from + d * e;
+      if (t < 1) raf = requestAnimationFrame(frame);
+      else { raf = 0; vp.classList.remove('is-gliding'); }
+    })(t0);
+  }
+  function build() {
+    var per = Math.max(1, Math.round((vp.clientWidth - 24) / cards[0].getBoundingClientRect().width));
+    var pages = Math.ceil(cards.length / per);
+    stops = [];
+    for (var k = 0; k < pages; k++) stops.push(Math.min(pos(cards[k * per]), max()));
+    dots.innerHTML = '';
+    goo = document.createElement('div'); goo.className = 'hs-goo'; goo.setAttribute('aria-hidden', 'true');
+    btns = stops.map(function (x, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Page ' + (k + 1) + ' of ' + pages);
+      b.addEventListener('click', function () { go(stops[k]); });
+      var dot = document.createElement('i'); goo.appendChild(dot);
+      b.addEventListener('mouseenter', function () { dot.classList.add('is-hover'); });
+      b.addEventListener('mouseleave', function () { dot.classList.remove('is-hover'); });
+      dots.appendChild(b);
+      return b;
+    });
+    blob = document.createElement('b'); goo.appendChild(blob);
+    dots.insertBefore(goo, dots.firstChild);
+    dots.hidden = pages < 2;
+    sync();
+  }
+  var goo = null, blob = null;
+  function sync() {
+    var cur = 0, d = 1e9, x = vp.scrollLeft;
+    stops.forEach(function (sx, k) { var e = Math.abs(sx - x); if (e < d) { d = e; cur = k; } });
+    btns.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    if (!blob || !btns.length) return;
+    // Position along the dots: piecewise between page stops, so the blob
+    // travels dot to dot as the cards scroll; it slims a little mid-way.
+    var f = 0;
+    for (var k = 0; k < stops.length - 1; k++) {
+      if (x >= stops[k + 1]) { f = k + 1; continue; }
+      var span = stops[k + 1] - stops[k];
+      f = k + (span > 0 ? Math.max(0, x - stops[k]) / span : 0);
+      break;
+    }
+    var i = Math.min(Math.floor(f), btns.length - 1), t = f - i;
+    var a = btns[i], c = btns[Math.min(i + 1, btns.length - 1)];
+    var ax = a.offsetLeft + a.offsetWidth / 2, cx = c.offsetLeft + c.offsetWidth / 2;
+    blob.style.setProperty('--bx', (ax + (cx - ax) * t) + 'px');
+    blob.style.setProperty('--blob', (19 - 6 * Math.sin(Math.PI * t)) + 'px');
+  }
+  vp.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+  var rq = 0;
+  window.addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; build(); }); });
+  build();
+  // Mouse drag with momentum: the track follows the pointer 1:1; on release
+  // it keeps the throw's speed and glides (ease-out) to the card nearest to
+  // where that momentum would carry it. Touch uses the native swipe + snap.
+  var down = false, x0 = 0, s0 = 0, moved = false, samples = [];
+  vp.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    stopGlide();
+    down = true; moved = false; x0 = e.clientX; s0 = vp.scrollLeft;
+    vp.classList.add('is-holding');
+    samples = [{ x: e.clientX, t: e.timeStamp }];
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 4) { moved = true; vp.classList.add('is-dragging'); }
+    if (!moved) return;
+    vp.scrollLeft = s0 - dx;
+    samples.push({ x: e.clientX, t: e.timeStamp });
+    if (samples.length > 6) samples.shift();
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!down) return; down = false;
+    vp.classList.remove('is-holding');
+    if (!moved) return;
+    // Throw speed (px/ms) over the last ~100ms of movement
+    var last = samples[samples.length - 1], first = samples[0];
+    for (var i = samples.length - 1; i >= 0; i--) { if (last.t - samples[i].t > 100) break; first = samples[i]; }
+    var v = (last.t - first.t) > 0 ? (last.x - first.x) / (last.t - first.t) : 0;
+    if (e.timeStamp - last.t > 80) v = 0;                   // held still before letting go: no throw
+    var target = vp.scrollLeft - v * 260;                    // where the momentum would carry it
+    var best = 0, d = 1e9;
+    cards.map(pos).concat(max()).forEach(function (x) { var k = Math.abs(x - target); if (k < d) { d = k; best = x; } });
+    go(best);
+  });
+  vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+})();
+</script>
 <script>
 
   /* Touch screens: a tap toggles the H; tapping anywhere else turns it back */
