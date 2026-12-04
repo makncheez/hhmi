@@ -1179,6 +1179,10 @@
   .qa-q:hover, .qa-q:focus-visible { color: #7DE050; }
   .qa-q:focus-visible { outline: 2px solid #7DE050; outline-offset: 2px; }
   .qa-a p { margin: 0; padding: 0 48px 22px 0; }   /* paragraph style, 17px / 1.35 */
+  .qa-more .qa-group:first-child { margin-top: 48px; }   /* hidden third group keeps the group gap */
+  .ai-qa .qa-more-btn { margin-top: 28px; color: #fff; }   /* Read More under the second group; white on black */
+  .ai-qa .qa-more-btn:hover, .ai-qa .qa-more-btn:focus-visible { color: #7de050; }
+  .ai-qa .qa-more-btn:focus-visible { outline-color: #7de050; }
   /* "@HHMI" tag (from Build 1's .unit-name): white on a dark blue pill, top aligned with the cap height.
      The name itself stays navy here, since lime text wouldn't read on #FBFBFB. */
   .unit-tag {
@@ -1380,6 +1384,7 @@
                 <div class="mj-extra qa-a" id="aiQ5"><div><p>When can a system’s structure be recovered from its activity? What are the observations, measurements, tasks, or perturbations that would resolve the issue? Could a model design the experiment to tell us what it needs to make the distinction?</p></div></div>
               </div>
             </div>
+            <div class="mj-extra qa-more" id="aiMore"><div>
             <div class="qa-group">
               <p class="qa-lead">How do we build AI agents that can advance open-ended research?</p>
               <div class="qa-item">
@@ -1397,7 +1402,9 @@
               <div class="qa-item">
                 <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ9"><span>How do we keep research accountable when AI agents help run it?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
                 <div class="mj-extra qa-a" id="aiQ9"><div><p>Janelia scientists will continue to make the decisions and interpret the results. AI@HHMI is still building and testing agents that help design and run experiments. If those agents come to run many steps in parallel, more than a person can check one by one, scientists will need a record they can trust. How do we keep an agentic pipeline’s reasoning and evidence auditable, and its claims accountable to the experiments that should settle them? And how should that record be shared openly, from the details needed to reproduce a single experiment to the reasoning behind each paradigm and analysis?</p></div></div>
-              </div>
+                </div></div>
+            <button class="ul-more qa-more-btn" type="button" aria-expanded="false" aria-controls="aiMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> AI@HHMI questions</span></button>
+          </div>
             </div>
           </div>
         </div>
@@ -1494,6 +1501,21 @@
 <div class="mf-reveal" id="mfReveal" aria-hidden="true"></div>
 <div class="mf-stage"><svg id="mfLogo" hidden width="113" height="34" viewBox="0 0 128 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M0,0 L10.6326783,0 L10.6326783,13.3585568 L10.7405466,13.3585568 C12.5660116,11.2287875 14.9303817,9.68631694 19.4398916,9.68631694 C24.4354642,9.68631694 29,12.719323 29,19.0532334 L29,38 L18.3673217,38 L18.3673217,23.5222432 C18.3673217,20.3299697 17.9908742,18.0954648 14.8753558,18.0954648 C13.0498908,18.0954648 10.6326783,18.9991344 10.6326783,23.4175076 L10.6326783,38 L0,38 L0,0"/><path d="M33,0 L43.6324017,0 L43.6324017,13.3585568 L43.7402717,13.3585568 C45.5657641,11.2287875 47.9301699,9.68631694 52.4419312,9.68631694 C57.4353955,9.68631694 62,12.719323 62,19.0532334 L62,38 L51.3671616,38 L51.3671616,23.5222432 C51.3671616,20.3299697 50.9907084,18.0954648 47.8751431,18.0954648 C46.0500873,18.0954648 43.6324017,18.9991344 43.6324017,23.4175076 L43.6324017,38 L33,38 L33,0"/><path d="M66,10.6843569 L76.2404845,10.6843569 L76.2404845,14.3158571 L76.3481689,14.3158571 C78.4913943,11.1568585 81.6011638,10 85.4612366,10 C88.4637577,10 91.6794677,11.5257864 92.9673213,14.2619302 C93.3958791,13.9469292 95.5391046,10 102.456195,10 C109.586474,10 112,14.8422855 112,19.2617162 L112,38 L101.38371,38 L101.38371,23.2103574 C101.38371,20.6317141 101.115589,18.3141451 97.8998787,18.3141451 C95.2182311,18.3141451 94.3079271,20.3684999 94.3079271,23.2103574 L94.3079271,38 L83.691637,38 L83.691637,23.2103574 C83.691637,20.6317141 83.4235158,18.3141451 80.2078057,18.3141451 C77.5261582,18.3141451 76.6162901,20.3684999 76.6162901,23.2103574 L76.6162901,38 L66,38 L66,10.6843569"/><polygon points="116 38 127 38 127 10 116 10"/><path d="M127.750439,7 C127.911577,6.50960867 128,5.98823666 128,5.45015141 C128,2.43931982 125.314083,0 121.999327,0 C118.686366,0 116,2.43931982 116,5.45015141 C116,5.98823666 116.088872,6.50960867 116.250009,7 L127.750439,7"/></g></svg><canvas id="mfParticles" role="img" aria-label="HHMI"></canvas></div>
 
+<script>
+// AI questions: "Read More" shows the third group (and switches to "Read Less").
+document.querySelectorAll('button.qa-more-btn').forEach(function (btn) {
+  var panel = document.getElementById(btn.getAttribute('aria-controls'));
+  panel.inert = true;
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('is-open', open);
+    panel.inert = !open;
+    btn.querySelector('.mj-more-label').textContent = open ? 'Read Less' : 'Read More';
+    if (!open) panel.querySelectorAll('.qa-q[aria-expanded="true"]').forEach(function (q) { q.click(); });   // close any answer left open inside
+  });
+});
+</script>
 <script>
 // Call for Applicants drum (from studies/call-for-applicants.html), inside the HHMI frame.
 (function () {
