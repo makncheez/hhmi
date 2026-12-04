@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHMI Page Tracker</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css">
+<style>
+@font-face{font-family:"ABC Diatype";src:url("../assets/ABCDiatype-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+/* VOICE: calm studio ledger, clinical and tidy.
+   IDEA: the printed review sheet from the screenshot, two ruled columns.
+   PICTURE: the ledger itself, full width, first thing under the title.
+   COLOUR and TYPE: navy ink on off-white, one green accent for approval; ABC Diatype.
+   LAYOUT: logo + title band, then the two-column ledger; stacks below 600px. */
+:root{color-scheme:dark;--bg:#0c1326;--ink:#fff;--mute:#fff;--rule:#c9d2e6;--soft:#1c2540;--ok:#5fd396;--panel:#121b33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "ABC Diatype","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding-top:clamp(24px,4vw,48px);padding-bottom:24px}
+.brand{display:flex;flex-direction:column;gap:14px}
+.brand svg{width:96px;height:auto;color:var(--ink)}
+h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.tally{display:flex;gap:28px}
+.tally div{display:flex;flex-direction:column}
+.tally b{font-size:32px;font-weight:400;line-height:1}
+.tally span{font-size:14px;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:10px;width:100%}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .4s ease}
+</style>
+<header class="top container">
+ <div class="row g-4 align-items-end">
+  <div class="col-12 col-md-8 brand">
+    <svg viewBox="0 0 128 38" role="img" aria-label="HHMI"><g fill="currentColor" fill-rule="evenodd"><path d="M0,0 L10.6326783,0 L10.6326783,13.3585568 L10.7405466,13.3585568 C12.5660116,11.2287875 14.9303817,9.68631694 19.4398916,9.68631694 C24.4354642,9.68631694 29,12.719323 29,19.0532334 L29,38 L18.3673217,38 L18.3673217,23.5222432 C18.3673217,20.3299697 17.9908742,18.0954648 14.8753558,18.0954648 C13.0498908,18.0954648 10.6326783,18.9991344 10.6326783,23.4175076 L10.6326783,38 L0,38 L0,0"/><path d="M33,0 L43.6324017,0 L43.6324017,13.3585568 L43.7402717,13.3585568 C45.5657641,11.2287875 47.9301699,9.68631694 52.4419312,9.68631694 C57.4353955,9.68631694 62,12.719323 62,19.0532334 L62,38 L51.3671616,38 L51.3671616,23.5222432 C51.3671616,20.3299697 50.9907084,18.0954648 47.8751431,18.0954648 C46.0500873,18.0954648 43.6324017,18.9991344 43.6324017,23.4175076 L43.6324017,38 L33,38 L33,0"/><path d="M66,10.6843569 L76.2404845,10.6843569 L76.2404845,14.3158571 L76.3481689,14.3158571 C78.4913943,11.1568585 81.6011638,10 85.4612366,10 C88.4637577,10 91.6794677,11.5257864 92.9673213,14.2619302 C93.3958791,13.9469292 95.5391046,10 102.456195,10 C109.586474,10 112,14.8422855 112,19.2617162 L112,38 L101.38371,38 L101.38371,23.2103574 C101.38371,20.6317141 101.115589,18.3141451 97.8998787,18.3141451 C95.2182311,18.3141451 94.3079271,20.3684999 94.3079271,23.2103574 L94.3079271,38 L83.691637,38 L83.691637,23.2103574 C83.691637,20.6317141 83.4235158,18.3141451 80.2078057,18.3141451 C77.5261582,18.3141451 76.6162901,20.3684999 76.6162901,23.2103574 L76.6162901,38 L66,38 L66,10.6843569"/><polygon points="116 38 127 38 127 10 116 10"/><path d="M127.750439,7 C127.911577,6.50960867 128,5.98823666 128,5.45015141 C128,2.43931982 125.314083,0 121.999327,0 C118.686366,0 116,2.43931982 116,5.45015141 C116,5.98823666 116.088872,6.50960867 116.250009,7 L127.750439,7"/></g></svg>
+    <div>
+      <h1>Page Tracker</h1>
+    </div>
+  </div>
+  <div class="col-12 col-md-4">
+    <div class="tally">
+      <div><b id="nRev">0</b><span>In review</span></div>
+      <div><b id="nApp">0</b><span>Approved</span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  </div>
+ </div>
+</header>
+
+<style>
+.ledger{margin-bottom:48px}
+.sheet{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media(min-width:768px){.sheet>.col-md-6+.col-md-6{border-left:2px solid var(--rule)}}
+@media(max-width:767.98px){.sheet>.col-md-6+.col-md-6{border-top:2px solid var(--rule)}}
+.sheet h2{margin:0;padding:22px 24px 20px;font-size:clamp(24px,3vw,32px);font-weight:400;line-height:1.1;border-bottom:2px solid var(--rule);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sheet h2 small{font-size:15px;color:var(--mute);font-weight:400}
+ul{list-style:none;margin:0;padding:0}
+li,.colhd{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;align-items:center;gap:12px;min-height:76px;padding:12px 24px;border-bottom:1px solid var(--rule)}
+.colhd{min-height:0;padding-block:8px;font-size:13px;color:var(--mute)}
+.colhd span:last-child,li .dt{text-align:right}
+li .dt{font-size:14px;color:var(--mute);white-space:nowrap}
+.empty{grid-template-columns:minmax(0,1fr)}
+li:last-child{border-bottom:0}
+li .nm{flex:1;display:flex;flex-direction:column}
+li .nm a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+li .nm a:hover{text-decoration-thickness:2px}
+li .nm b{font-weight:400;font-size:clamp(18px,2vw,21px);line-height:1.25;overflow-wrap:anywhere}
+li .nm span{font-size:13px;color:var(--mute)}
+.empty{color:var(--mute);font-style:italic}
+.empty .nm b{font-size:16px;font-weight:400}
+@media(max-width:600px){.sheet{grid-template-columns:minmax(0,1fr)}.col+.col{border-left:0;border-top:2px solid var(--rule)}li,.colhd,.sheet h2{padding-inline:4px}}
+</style>
+<main class="ledger container">
+  <div class="sheet row g-0">
+    <section class="col-12 col-md-6" aria-labelledby="hRev">
+      <h2 id="hRev">In Review <small id="cRev"></small></h2>
+      <div class="colhd" aria-hidden="true"><span>Page</span><span>Review date</span></div>
+      <ul id="listRev"></ul>
+    </section>
+    <section class="col-12 col-md-6" aria-labelledby="hApp">
+      <h2 id="hApp">Approved <small id="cApp"></small></h2>
+      <div class="colhd" aria-hidden="true"><span>Page</span><span>Approved on</span></div>
+      <ul id="listApp"></ul>
+    </section>
+  </div>
+  <p class="note">Updated Dec 3, 2026.</p>
+</main>
+
+<script type="application/json" id="state">{"pages":[{"id":"p1","name":"Janelia Landing","status":"review","moved":"2026-12-04","url":"https://makncheez.github.io/hhmi/build_1.html"},{"id":"p2","name":"Career and Opportunities","status":"review","moved":"2026-12-04","url":"https://makncheez.github.io/hhmi/careers.html"},{"id":"p3","name":"AI@HHMI","status":"review","moved":"2026-12-04"}]}</script>
+<script>
+{
+  const state = JSON.parse(document.getElementById('state').textContent);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'}); };
+  const link = p => p.url && /^https:\/\//.test(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
+  const row = p => `<li><div class="nm"><b>${link(p)}</b></div><span class="dt">${esc(fmt(p.moved))}</span></li>`;
+  const empty = t => `<li class="empty"><div class="nm"><b>${t}</b></div></li>`;
+  const r = state.pages.filter(p => p.status === 'review'), a = state.pages.filter(p => p.status === 'approved');
+  $('listRev').innerHTML = r.length ? r.map(row).join('') : empty('Nothing waiting for review.');
+  $('listApp').innerHTML = a.length ? a.map(row).join('') : empty('No pages approved yet.');
+  $('nRev').textContent = r.length; $('nApp').textContent = a.length;
+  $('cRev').textContent = r.length; $('cApp').textContent = a.length;
+  const tot = r.length + a.length;
+  $('prog').style.width = tot ? (a.length / tot * 100) + '%' : '0';
+}
+</script>
+</body>
+</html>
