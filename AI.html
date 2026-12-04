@@ -1030,7 +1030,7 @@
   .ai-mid .hs-img { background: #d9d9d9; }
   .hs-desc { margin: 0; font-size: 15px; line-height: 1.4; }
   /* AI questions (from Build 2's AI@HHMI panel), on black */
-  .ai-qa { padding: 120px 0; background: #000; color: #fff; }
+  .ai-qa { position: relative; padding: 120px 0; background: #000; color: #fff; }   /* holds the colour bands on its top and bottom edges */
   @media (max-width: 767.98px) { .ai-qa { padding: 80px 0; } }
   /* ---------- Call For Applications (from Build 1), on black ----------
      Black, full width, 700px tall on desktop; a 50/50 .container. Left: a frame
@@ -1348,6 +1348,8 @@
   </section>
   <!-- AI questions: black, full width; 6 / 6 on the 12-column grid (questions left, right panel to come) -->
   <section class="ai-qa" aria-label="Questions AI@HHMI is working on">
+    <div class="deco hfs-band hfs-band--top" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="deco hfs-band hfs-band--bottom" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-6">
@@ -1406,8 +1408,6 @@
     </div>
   </section>
   <section class="hfs" aria-label="Join AI@HHMI">
-    <div class="deco hfs-band hfs-band--top" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
-    <div class="deco hfs-band hfs-band--bottom" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-7">
