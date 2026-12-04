@@ -1294,6 +1294,7 @@
     --col: 78px;
     position: relative;
     height: 180px;
+    margin: 20px;                    /* inset from the page edges and its neighbours */
     background: #000;
   }
   .nl::before {
@@ -1347,7 +1348,7 @@
     opacity: 0; visibility: hidden;
     transition: opacity .25s ease, visibility 0s linear .25s;
   }
-  .nlx.is-open { width: min(560px, 92%); height: 172px; background: #FBFBFB; }   /* opens on click / tap only */
+  .nlx.is-open { width: min(560px, 92%); height: 172px; background: #FBFBFB; }   /* opens on hover (mouse) or tap (touch) */
   .nlx.is-open .deco { opacity: 1; transition-delay: .2s; }
   .nlx.is-open .nlx-label { opacity: 0; pointer-events: none; }
   .nlx.is-open .nlx-panel { opacity: 1; visibility: visible; transition: opacity .3s ease .2s, visibility 0s; }
@@ -1357,17 +1358,18 @@
   .nlx-rule { align-self: stretch; margin: 8px 0; background: currentColor; }
   .nlx-social { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .nlx-h { margin: 0; font: 400 18px/1 var(--font-mono); letter-spacing: .02em; }
-  .nlx-icons { display: grid; grid-template-columns: repeat(3, 40px); gap: 8px 16px; margin: 0; padding: 0; list-style: none; }
-  .nlx-ic { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid currentColor; border-radius: 50%; color: #000; transition: color .2s ease; }
-  .nlx-ic svg { width: 18px; height: 18px; }   /* Simple Icons (CC0) brand marks, filled in currentColor */
-  .nl .nlx-join:hover, .nl .nlx-join:focus-visible, .nl .nlx-ic:hover, .nl .nlx-ic:focus-visible { color: #00AC1D; }
+  .nlx-icons { display: grid; grid-template-columns: repeat(3, 32px); gap: 8px 14px; margin: 0; padding: 0; list-style: none; }
+  .nlx-ic { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; border-radius: 50%; color: #000; transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+  .nlx-ic svg { width: 14px; height: 14px; }   /* Simple Icons (CC0) brand marks, filled in currentColor */
+  .nl .nlx-join:hover, .nl .nlx-join:focus-visible { color: #00AC1D; }
+  .nl .nlx-ic:hover, .nl .nlx-ic:focus-visible { background: #00AC1D; border-color: #00AC1D; color: #fff; }   /* circle fills green, logo white */
   .nlx :focus-visible { outline: 2px solid #00AC1D; outline-offset: 3px; }
   @media (max-width: 575.98px) {
     .nlx.is-open { width: 94%; }
     .nlx-panel { padding: 14px 17px; }   /* match the 17px bars here too */
-    .nlx-icons { grid-template-columns: repeat(3, 34px); gap: 8px 10px; }
-    .nlx-ic { width: 34px; height: 34px; }
-    .nlx-ic svg { width: 15px; height: 15px; }
+    .nlx-icons { grid-template-columns: repeat(3, 28px); gap: 8px 10px; }
+    .nlx-ic { width: 28px; height: 28px; }
+    .nlx-ic svg { width: 12px; height: 12px; }
     .nlx-join, .nlx-h { font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) { .nlx, .nlx .deco, .nlx-label, .nlx-panel { transition: none; } }
@@ -3183,8 +3185,14 @@ document.querySelectorAll('button.mj-more').forEach(function (btn) {
     btn.setAttribute('aria-expanded', on ? 'true' : 'false');
     box.dispatchEvent(new Event(on ? 'deco:start' : 'deco:stop'));   // colour bars shuffle while open
   }
+  var hover = matchMedia('(hover: hover) and (pointer: fine)'), leaveT;
   btn.addEventListener('click', function () {
+    if (hover.matches && box.classList.contains('is-open')) return;   // mouse: hover already opened it
     set(!box.classList.contains('is-open'));
+  });
+  box.addEventListener('mouseenter', function () { if (hover.matches) { clearTimeout(leaveT); set(true); } });
+  box.addEventListener('mouseleave', function () {
+    if (hover.matches) leaveT = setTimeout(function () { if (!box.contains(document.activeElement) || !document.activeElement.matches(':focus-visible')) set(false); }, 150);
   });
   box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget) && e.relatedTarget) set(false); });
   document.addEventListener('pointerdown', function (e) {   // pointerdown: iOS doesn't send clicks from plain areas
