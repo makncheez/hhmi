@@ -256,7 +256,7 @@
   .nlx-panel {
     position: absolute; inset: 0;
     display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center;
-    padding: 14px 40px;
+    padding: 14px 17px;               /* columns start at the 17px colour bars, so each half centres on what you see */
     opacity: 0; visibility: hidden;
     transition: opacity .25s ease, visibility 0s linear .25s;
   }
@@ -278,7 +278,7 @@
   .nlx :focus-visible { outline: 2px solid #00AC1D; outline-offset: 3px; }
   @media (max-width: 575.98px) {
     .nlx.is-open { width: 94%; }
-    .nlx-panel { padding: 14px 24px; }
+    .nlx-panel { padding: 14px 17px; }   /* match the 17px bars here too */
     .nlx-icons { grid-template-columns: repeat(3, 28px); gap: 8px 10px; }
     .nlx-ic { width: 28px; height: 28px; }
     .nlx-ic svg { width: 12px; height: 12px; }
@@ -444,7 +444,7 @@
     background: #000;
     color: #fff;
     cursor: pointer;
-    transition: background-color .2s ease, color .2s ease;
+    transition: background-color .2s ease, color .2s ease, border-top-color .3s ease;   /* subtle fade on hover */
   }
   .ep-acc--half { min-height: calc((185px - 12px) / 2); }
   .ep-acc:hover { border-top-color: #fff; }   /* hover: stays black; top line turns white */
@@ -461,6 +461,7 @@
   .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
   .ep-acc--half .ep-pm { margin-top: 0; }
   .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
+  .ep-pm path { transition: stroke .3s ease; }   /* colour fades; the icon itself doesn't move */
   .ep-acc:hover .ep-pm path { stroke: #fff; }   /* hover: plus / minus turns white */
   .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
   .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
