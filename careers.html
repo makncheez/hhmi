@@ -447,7 +447,7 @@
     transition: background-color .2s ease, color .2s ease;
   }
   .ep-acc--half { min-height: calc((185px - 12px) / 2); }
-  .ep-acc:hover { background: #1a1a1a; }   /* hover: a touch lighter than black */
+  .ep-acc:hover { border-top-color: #fff; }   /* hover: stays black; top line turns white */
   .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #000; }   /* open: stays black */
   .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #00ac1d; outline-offset: 3px; }
   .ep-acc-btn {
@@ -461,6 +461,7 @@
   .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
   .ep-acc--half .ep-pm { margin-top: 0; }
   .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
+  .ep-acc:hover .ep-pm path { stroke: #fff; }   /* hover: plus / minus turns white */
   .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
   .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
   .ep-acc-body > div { overflow: hidden; padding: 0 10px; }
@@ -560,8 +561,6 @@
   .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #7de050; }
   .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #7de050; outline-offset: 2px; }
 
-  .ep-after { height: 40px; background: #fbfbfb; }   /* tight gap before Stay Connected */
-  @media (max-width: 767.98px) { .ep-after { height: 32px; } }
 
   /* ---------- Top band schema grid (Build 2's Mission / Journey grid) ----------
      Same classes and text styles; here on the black band, lines in black.
@@ -1278,9 +1277,6 @@
     <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
   </dialog>
 
-</div>
-<div class="below-hero">
-  <div class="ep-after" aria-hidden="true"></div>   <!-- #FBFBFB space before Stay Connected -->
 </div>
 
   <section class="nl" aria-label="Stay connected">
