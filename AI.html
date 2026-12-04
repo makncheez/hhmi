@@ -1030,6 +1030,9 @@
   /* AI questions (from Build 2's AI@HHMI panel), on black */
   .ai-qa { padding: 120px 0; background: #000; color: #fff; }
   @media (max-width: 767.98px) { .ai-qa { padding: 80px 0; } }
+  .ai-qa-img { aspect-ratio: 4 / 5; background: #d9d9d9; }   /* placeholder image, right half */
+  @media (min-width: 992px) { .ai-qa-img { position: sticky; top: 100px; margin-left: 24px; } }   /* stays in view while the questions scroll */
+  @media (max-width: 991.98px) { .ai-qa-img { margin-top: 56px; aspect-ratio: 4 / 3; } }
   .qa .qa-lead { margin: 0; padding: 0 0 18px; font: 700 17px/1.35 var(--font-sans); }   /* bold, paragraph size; same spacing in every group (beats .mj-extra p) */   /* plain line above the questions, no answer */
   .qa-item { border-bottom: 1px solid #fff; }
   .qa-lead + .qa-item { border-top: 1px solid #fff; }
@@ -1269,6 +1272,7 @@
           </div>
         </div>
         <div class="col-12 col-lg-6 ai-qa-right">
+          <div class="ai-qa-img" role="img" aria-label="Image to come"></div>   <!-- grey placeholder image -->
         </div>
       </div>
     </div>
