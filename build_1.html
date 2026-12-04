@@ -459,9 +459,15 @@
       left: 50%; right: 0;           /* right half, to the panel's right line */
     }
   }
+  .unit-media .unit-media-m { display: none; }   /* desktop: the figure video sits beside the text instead */
   @media (max-width: 991.98px) {
     .unit-split { padding-bottom: 0; }
-    .unit-media { margin-top: 56px; aspect-ratio: 4 / 3; }
+    /* Tablets / phones (as Build 2): copy first, then the two videos stacked in one
+       349px block (each half), with the Explore CTA over the seam */
+    .unit-split .unit-figure { display: none; }
+    .unit-media { margin-top: 56px; display: grid; grid-template-rows: 1fr 1fr; height: 349px; }
+    .unit-media .unit-media-m { display: block; }
+    .unit-media video { min-height: 0; }
   }
   @media (max-width: 575.98px) {
     .units-tab { padding-left: 8px; font-size: 15px; }
@@ -1748,6 +1754,8 @@
       <div class="unit-media">
         <video aria-hidden="true" src="assets/video/danionella_lens_of_eye.mp4" poster="assets/danionella_lens_of_eye-poster.jpg"
                autoplay muted loop playsinline preload="metadata"></video>
+        <video class="unit-media-m" aria-hidden="true" src="assets/video/tools_microscope_imaging_short.mp4" poster="assets/tools_microscope_imaging_short-poster.jpg"
+               muted loop playsinline preload="none"></video>   <!-- tablets / phones only: the figure video, stacked under the main one -->
         <a class="unit-explore">
           <span class="deco ue-bar--l" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span>Explore Biology</span>
@@ -1769,6 +1777,8 @@
       <div class="unit-media">
         <video aria-hidden="true" src="assets/video/ai_hemibrain_fib_sem.mp4" poster="assets/ai_hemibrain_fib_sem-poster.jpg"
                muted loop playsinline preload="none"></video>
+        <video class="unit-media-m" aria-hidden="true" src="assets/video/ai_people.mp4" poster="assets/ai_people-poster.jpg"
+               muted loop playsinline preload="none"></video>   <!-- tablets / phones only: the figure video, stacked under the main one -->
         <a class="unit-explore">
           <span class="deco ue-bar--l" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span>Explore AI@HHMI</span>
@@ -1790,6 +1800,8 @@
       <div class="unit-media">
         <video aria-hidden="true" src="assets/video/theory_drosophila_crop.mp4" poster="assets/theory_drosophila_crop-poster.jpg"
                muted loop playsinline preload="none"></video>
+        <video class="unit-media-m" aria-hidden="true" src="assets/video/tools_microscope_imaging.mp4" poster="assets/tools_microscope_imaging-poster.jpg"
+               muted loop playsinline preload="none"></video>   <!-- tablets / phones only: the figure video, stacked under the main one -->
         <a class="unit-explore">
           <span class="deco ue-bar--l" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span>Explore Tools@HHMI</span>
@@ -1811,6 +1823,8 @@
       <div class="unit-media">
         <video aria-hidden="true" src="assets/video/theory_neurons.mp4" poster="assets/theory_neurons-poster.jpg"
                muted loop playsinline preload="none"></video>
+        <video class="unit-media-m" aria-hidden="true" src="assets/video/theory_microscope.mp4" poster="assets/theory_microscope-poster.jpg"
+               muted loop playsinline preload="none"></video>   <!-- tablets / phones only: the figure video, stacked under the main one -->
         <a class="unit-explore">
           <span class="deco ue-bar--l" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           <span>Explore Theory@HHMI</span>
@@ -2364,7 +2378,8 @@
       panel.hidden = !on;
       // Play the shown panel's videos, pause the hidden ones (unless reduced motion)
       panel.querySelectorAll('video').forEach(function (v) {
-        if (on && !reduceMotion) v.play().catch(function () {}); else v.pause();
+        var shown = v.getClientRects().length > 0;   // skip the copy that this screen size hides
+        if (on && shown && !reduceMotion) v.play().catch(function () {}); else v.pause();
       });
     });
   }
@@ -2379,6 +2394,12 @@
       select(next); next.focus();
     });
   });
+  // Start the shown panel's videos on load, and again when the layout switches
+  // between desktop (figure beside the text) and tablet / phone (stacked pair).
+  function current() { return tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]; }
+  select(current());
+  var mq = window.matchMedia('(max-width: 991.98px)');
+  (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function () { select(current()); });
 })();
 
 // CTA hover: reassign the four .deco colours to the squares in a random
