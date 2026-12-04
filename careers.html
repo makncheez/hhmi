@@ -867,10 +867,21 @@
     color: #000d42;
     overflow: clip;
   }
-  .ch-wrap { background: #fbfbfb; }   /* collage section near the bottom, on the page background */
-  .ch-wrap .jn { padding-bottom: 0; }   /* Join Janelia sits right on top of the collage */
-  .ch-wrap .jn .jn-box { padding-bottom: 0; }
-  .ch-wrap .jn + .ch { padding-top: 64px; }   /* room between Read More and the collage */
+  .ch-wrap { background: #000; }   /* Find your place + collage, on black under the title */
+  .ch-wrap .jn-box { background: transparent; color: #fff; }
+  .ch-wrap .jn-title { color: #fff; }
+  .ch-wrap > .ch { padding-top: 48px; }   /* collage under the title */
+  .ch-wrap .ch-layer img { filter: brightness(.5); }   /* dimmed so the headline reads on top */
+  .ch-headline {                     /* big copy centred on the collage, above every photo */
+    position: absolute; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 0 2%;
+    color: #fff; text-align: center; pointer-events: none;
+    font: 400 clamp(26px, 3.4cqw, 64px)/1.1 var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  .ch-wrap .jn { padding: 16px 0 72px; color: #fff; }   /* Join Janelia copy below the collage */
+  .jn-col { padding: 0 clamp(20px, 2.6vw, 38px); }   /* same inset as the Life in Janelia text (--cell-pad) */
 
   .ch-top { padding: calc(var(--bar-h) + 40px) 0 48px; background: #000; }   /* black band with the title */
   .ch-top .ch-title { display: inline-block; margin-left: 4px; }   /* box 4px in, text 14px: flush with the logo */
@@ -1022,6 +1033,39 @@
 <!-- Top band: black strip under the site bar with the page title, flush with the HHMI logo -->
 <div class="ch-top">
   <h1 class="ch-title" id="chTitle">Careers &amp; Opportunities</h1>
+  <!-- Find your place + photo collage, on black right under the title: the three small photos still shuffle on each load -->
+  <div class="ch-wrap">
+    <section class="ch" aria-labelledby="jnTitle">
+      <div id="careersHero">
+        <div class="ch-stage">
+          <div class="ch-layer ch-main"><img src="assets/careers/campus-aerial.webp" alt="Aerial view of the Janelia Research Campus: the curved, terraced main building beside a pond, surrounded by woods and meadows" fetchpriority="high"></div>
+          <div class="ch-layer ch-sculpt"><img src="assets/careers/sculpture-pond.webp" alt="A red ribbon sculpture on the lawn by the pond, with the Janelia building behind it"></div>
+          <div class="ch-layer ch-tweez"><img src="assets/careers/tweezers.webp" alt="Fine tweezers lowering toward a tiny metal cylinder in a lab"></div>
+          <h2 class="ch-headline" id="jnTitle">Find your place in our community.</h2>   <!-- big copy on top of the dimmed collage -->
+          <div class="ch-layer ch-people"><img src="assets/careers/team-window.webp" alt="Three Janelia scientists talking in front of a window with molecules sketched on the glass"></div>
+        </div>
+      </div>
+    </section>
+    <section class="jn" aria-label="Join Janelia">
+      <div class="container">
+        <div class="row g-0">   <!-- same grid as Life in Janelia (no gutters) -->
+          <div class="col-12 col-lg-8 offset-lg-4 jn-col">   <!-- lines up with the Life in Janelia text column -->
+              <div class="jn-copy">
+                <h3>Join Janelia.</h3>
+                <p>HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
+                <div class="mj-extra" id="jnMore">
+                  <div>
+                    <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
+                    <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
+                  </div>
+                </div>
+                <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="jnMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about joining Janelia</span></button>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
   <section class="mj-section" aria-label="Life at Janelia and benefits">
     <div class="container">
       <div class="row g-0 mj">
@@ -1234,41 +1278,6 @@
     <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
   </dialog>
 
-</div>
-<!-- Photo collage (moved down from the top): the three small photos still shuffle on each load -->
-<div class="ch-wrap">
-  <section class="jn" aria-labelledby="jnTitle">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">   <!-- full 12 columns: heading 6, copy 6 -->
-          <div class="jn-box">
-            <h2 class="jn-title" id="jnTitle">Find your place in our community.</h2>
-            <div class="jn-copy">
-              <h3>Join Janelia.</h3>
-              <p>HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
-              <div class="mj-extra" id="jnMore">
-                <div>
-                  <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
-                  <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
-                </div>
-              </div>
-              <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="jnMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about joining Janelia</span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="ch" aria-label="Life at Janelia in photos">
-    <div id="careersHero">
-      <div class="ch-stage">
-        <div class="ch-layer ch-main"><img src="assets/careers/campus-aerial.webp" alt="Aerial view of the Janelia Research Campus: the curved, terraced main building beside a pond, surrounded by woods and meadows" fetchpriority="high"></div>
-        <div class="ch-layer ch-sculpt"><img src="assets/careers/sculpture-pond.webp" alt="A red ribbon sculpture on the lawn by the pond, with the Janelia building behind it"></div>
-        <div class="ch-layer ch-tweez"><img src="assets/careers/tweezers.webp" alt="Fine tweezers lowering toward a tiny metal cylinder in a lab"></div>
-        <div class="ch-layer ch-people"><img src="assets/careers/team-window.webp" alt="Three Janelia scientists talking in front of a window with molecules sketched on the glass"></div>
-      </div>
-    </div>
-  </section>
 </div>
 <div class="below-hero">
   <div class="ep-after" aria-hidden="true"></div>   <!-- #FBFBFB space before Stay Connected -->
