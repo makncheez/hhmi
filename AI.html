@@ -1142,10 +1142,14 @@
   .hfs-text + .hfs-text { margin-top: 1.35em; }   /* one line between paragraphs */
   .hfs .unit-tag { background: #a5f300; color: #000; }   /* on black: lime pill, as in Build 1 */
   .hfs-sub { margin: 40px 0 0; font: 700 17px/1.35 var(--font-sans); }   /* "Current AI@HHMI Openings" */
-  .hfs-jobs { list-style: none; margin: 16px 0 0; padding: 0; }
+  .hfs-jobs { display: inline-grid; list-style: none; margin: 16px 0 0; padding: 0; }   /* as wide as the longest job; every row the same width */
+  .hfs-jobs .cta { display: flex; width: 100%; }
+  .hfs-jobs .cta-arrow { margin-left: auto; }   /* arrows line up on the right */
   .hfs-jobs li + li { margin-top: 14px; }
   .hfs-jobs .cta { white-space: normal; height: auto; min-height: 30px; }   /* long titles may wrap on phones */
   .hfs-jobs .cta b { font-weight: 700; }
+  .hfs-jobs .cta > span:not(.deco) { line-height: 1.35; }   /* two lines: AI Scientist / field */
+  .hfs-jobs li + li { margin-top: 20px; }
   .hfs-cta { margin-top: 40px; }   /* the reusable arrow CTA */
   @media (max-width: 991.98px) {
     .hfs-copy { height: auto; margin-top: 56px; padding-left: 0; }
@@ -1430,17 +1434,17 @@
             <ul class="hfs-jobs">
               <li><a class="cta cta--light" href="https://arc.hhmi.org/applicant/application/ais2026/home" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span><b>AI Scientist</b> All Fields<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <span><b>AI Scientist</b><br>All Fields<span class="visually-hidden"> (opens in a new tab)</span></span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
               </a></li>
               <li><a class="cta cta--light" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Computational%20Chemistry.pdf" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span><b>AI Scientist</b> Computational Chemistry<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <span><b>AI Scientist</b><br>Computational Chemistry<span class="visually-hidden"> (opens in a new tab)</span></span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
               </a></li>
               <li><a class="cta cta--light" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Protein_Structure_and_Function.pdf" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span><b>AI Scientist</b> Protein Structure and Function<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <span><b>AI Scientist</b><br>Protein Structure and Function<span class="visually-hidden"> (opens in a new tab)</span></span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
               </a></li>
             </ul>
