@@ -181,13 +181,15 @@
   }
   .cta:hover, .cta:focus-visible { color: #021341; }
   .cta:focus-visible { outline: 2px solid #021341; outline-offset: 4px; }
-  .cta .deco {                       /* square: navy / lime over cyan / green */
+  .cta .deco {                       /* circle: navy / lime over cyan / green, in quarters */
     --deco-w: 24px;
     --deco-h: 24px;
     --deco-1: #000d42;
     --deco-2: #a5f300;
     --deco-3: #3fc2cd;
     --deco-4: #00ac1d;
+    border-radius: 50%;
+    overflow: hidden;
   }
   .cta-arrow { width: 26px; height: 27px; margin-left: -3px; flex: none; overflow: visible; }
   .cta, .unit-explore { cursor: pointer; }   /* placeholder CTAs have no href yet; keep the hand cursor */
@@ -1030,6 +1032,128 @@
   /* AI questions (from Build 2's AI@HHMI panel), on black */
   .ai-qa { padding: 120px 0; background: #000; color: #fff; }
   @media (max-width: 767.98px) { .ai-qa { padding: 80px 0; } }
+  /* ---------- Call For Applications (from Build 1), on black ----------
+     Black, full width, 700px tall on desktop; a 50/50 .container. Left: a frame
+     device: a navy crosshair at each corner (the grid crosshair, with longer
+     30px arms and a 6px centre gap) and 1px edges between them. H / H / M / I in Diatype Semi-Mono sit outside the corners. */
+  .hfs { --hf-ink: #fff; position: relative; padding: 80px 0; background: #000; color: var(--hf-ink); }   /* white ink on black */
+  /* Deco bands across the top and bottom edges: straddling each edge,
+     set a little left of centre (as in the mockup). */
+  .hfs-band {
+    --deco-w: clamp(90px, 10vw, 165px);   /* top and bottom bands, half the old width */
+    --deco-h: 18px;                  /* two 9px rows */
+    --deco-1: #00ac1d;               /* top-left: green */
+    --deco-2: #3fc2cd;               /* top-right: cyan */
+    --deco-3: #a5f300;               /* bottom-left: lime */
+    --deco-4: #000d42;               /* bottom-right: navy */
+    position: absolute;
+    left: 60%;
+    z-index: 2;
+  }
+  .hfs-band--top { top: 0; transform: translateY(-50%); }
+  .hfs-band--bottom { bottom: 0; transform: translateY(50%); }
+  @media (min-width: 992px) {        /* desktop: 700px tall, content centred */
+    .hfs { display: flex; align-items: center; height: 700px; padding: 0; }
+    .hfs > .container { width: 100%; }
+  }
+  .hframe {
+    position: relative;
+    aspect-ratio: 8 / 7;             /* a little wider than tall */
+    margin: 40px;                    /* room for the corner arms and letters */
+  }
+  .hf-edge { position: absolute; background: var(--hf-ink); }
+  .hf-t, .hf-b { left: 6px; right: 6px; height: 1px; }    /* edges start at the crosshair's 6px centre gap */
+  .hf-l, .hf-r { top: 6px; bottom: 6px; width: 1px; }
+  .hf-t { top: 0; }  .hf-b { bottom: 0; }
+  .hf-l { left: 0; } .hf-r { right: 0; }
+  .hf-x {                            /* longer corner crosshair: 6px centre gap, arms out to 30px */
+    position: absolute;
+    width: 61px; height: 61px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23ffffff' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E") no-repeat;
+  }
+  .hf-tl { top: -30px;    left: -30px; }
+  .hf-tr { top: -30px;    right: -30px; }
+  .hf-bl { bottom: -30px; left: -30px; }
+  .hf-br { bottom: -30px; right: -30px; }
+  .hf-ch { position: absolute; font: 400 14px/1 var(--font-mono); }
+  .hf-ch-tl { right: 100%; bottom: 100%; margin: 0 12px 12px 0; }
+  .hf-ch-tr { left: 100%;  bottom: 100%; margin: 0 0 12px 12px; }
+  .hf-ch-bl { right: 100%; top: 100%;    margin: 12px 12px 0 0; }
+  .hf-ch-br { left: 100%;  top: 100%;    margin: 12px 0 0 12px; }
+  /* Call for Applicants (from studies/call-for-applicants.html), inside the
+     HHMI frame: "Looking for" + a revolving drum of roles scrolling upward
+     forever; the centre word is navy, the others fade to light grey. Words
+     size themselves to fit the frame. Site fonts (Diatype Semi-Mono label,
+     Diatype words) instead of the study's Space Mono / Space Grotesk. */
+  .hframe { display: flex; align-items: center; }
+  .hframe .cfa { position: relative; flex: 1 1 auto; min-width: 0; padding: 0 40px; }
+  .cfa {
+    display: flex;
+    align-items: center;             /* label sits on the drum's centre line */
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .cfa-label {
+    flex: none;
+    margin: 0;
+    font: 400 14px/1 var(--font-mono);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--hf-ink);
+  }
+  .cfa-drum {
+    --cfa-size: 40px;
+    --cfa-row: 48px;
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: calc(var(--cfa-row) * 7);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  }
+  .cfa-word {
+    position: absolute;
+    top: 0; left: 0;
+    display: flex;
+    align-items: center;
+    height: var(--cfa-row);
+    white-space: nowrap;
+    font: 400 var(--cfa-size)/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: hsl(0 0% 40%);
+    will-change: transform, color;
+  }
+  @media (max-width: 575.98px) { .hframe .cfa { padding: 0 20px; } }
+  /* Right column: heading + paragraph, then the Apply button. */
+  .hfs-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100%;
+    padding-left: clamp(0px, 3vw, 48px);
+  }
+  .hfs-title {                       /* heading font */
+    margin: 0 0 32px;
+    font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+    letter-spacing: -0.005em;
+  }
+  .hfs-text { max-width: 560px; margin: 0; }   /* paragraph font, 17px / 1.35 */
+  .hfs-text + .hfs-text { margin-top: 1.35em; }   /* one line between paragraphs */
+  .hfs .unit-tag { background: #a5f300; color: #000; }   /* on black: lime pill, as in Build 1 */
+  .hfs-sub { margin: 40px 0 0; font: 700 17px/1.35 var(--font-sans); }   /* "Current AI@HHMI Openings" */
+  .hfs-jobs { list-style: none; margin: 16px 0 0; padding: 0; }
+  .hfs-jobs li + li { margin-top: 14px; }
+  .hfs-jobs .cta { white-space: normal; height: auto; min-height: 30px; }   /* long titles may wrap on phones */
+  .hfs-jobs .cta b { font-weight: 700; }
+  .hfs-cta { margin-top: 40px; }   /* the reusable arrow CTA */
+  @media (max-width: 991.98px) {
+    .hfs-copy { height: auto; margin-top: 56px; padding-left: 0; }
+  }
+  /* White arrow CTA on dark (as in Build 1), with the four-colour circle */
+  .cta.cta--light, .cta.cta--light:hover, .cta.cta--light:focus-visible { color: #fff; }
+  .cta--light .cta-arrow path { stroke: #fff; }
+  .cta.cta--light:focus-visible { outline-color: #fff; }
   .ai-qa-img { aspect-ratio: 4 / 5; background: #d9d9d9; }   /* placeholder image, right half */
   @media (min-width: 992px) { .ai-qa-img { position: sticky; top: 100px; margin-left: 24px; } }   /* stays in view while the questions scroll */
   @media (max-width: 991.98px) { .ai-qa-img { margin-top: 56px; aspect-ratio: 4 / 3; } }
@@ -1277,6 +1401,54 @@
       </div>
     </div>
   </section>
+  <section class="hfs" aria-label="Join AI@HHMI">
+    <div class="deco hfs-band hfs-band--top" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="deco hfs-band hfs-band--bottom" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-7">
+          <div class="hframe">
+            <span aria-hidden="true" class="hf-edge hf-t"></span><span aria-hidden="true" class="hf-edge hf-b"></span>
+            <span aria-hidden="true" class="hf-edge hf-l"></span><span aria-hidden="true" class="hf-edge hf-r"></span>
+            <span aria-hidden="true" class="hf-x hf-tl"></span><span aria-hidden="true" class="hf-x hf-tr"></span>
+            <span aria-hidden="true" class="hf-x hf-bl"></span><span aria-hidden="true" class="hf-x hf-br"></span>
+            <span aria-hidden="true" class="hf-ch hf-ch-tl">H</span><span aria-hidden="true" class="hf-ch hf-ch-tr">H</span>
+            <span aria-hidden="true" class="hf-ch hf-ch-bl">M</span><span aria-hidden="true" class="hf-ch hf-ch-br">I</span>
+            <section class="cfa" data-cfa aria-label="Call for applicants">
+              <p class="cfa-label">Looking for</p>
+              <p class="visually-hidden cfa-sr"></p>
+              <div class="cfa-drum" aria-hidden="true"></div>
+            </section>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="hfs-copy">
+            <h2 class="hfs-title">Join AI<span class="unit-tag">@HHMI</span></h2>
+            <p class="hfs-text">We’re hiring a dedicated team of Project Scientists, AI scientists, AI engineers, robotics engineers, and data scientists.</p>
+            <p class="hfs-text">Desired areas of expertise include machine learning, computation, control systems, inverse design, statistical modeling, data integration, scientific simulation, statistical learning theory, dynamical systems, AI agents and evaluation, decision theory, knowledge representation, AI agents, information science, human-computer interaction, user experience design, AI safety and evaluation, and software engineering.</p>
+            <p class="hfs-sub">Current AI@HHMI Openings</p>
+            <ul class="hfs-jobs">
+              <li><a class="cta cta--light" href="https://arc.hhmi.org/applicant/application/ais2026/home" target="_blank" rel="noopener">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span><b>AI Scientist</b> All Fields<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
+              </a></li>
+              <li><a class="cta cta--light" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Computational%20Chemistry.pdf" target="_blank" rel="noopener">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span><b>AI Scientist</b> Computational Chemistry<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
+              </a></li>
+              <li><a class="cta cta--light" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Protein_Structure_and_Function.pdf" target="_blank" rel="noopener">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span><b>AI Scientist</b> Protein Structure and Function<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
+              </a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
   <section class="nl" aria-label="Stay connected">
@@ -1318,6 +1490,100 @@
 <div class="mf-reveal" id="mfReveal" aria-hidden="true"></div>
 <div class="mf-stage"><svg id="mfLogo" hidden width="113" height="34" viewBox="0 0 128 38" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="currentColor" fill-rule="evenodd"><path d="M0,0 L10.6326783,0 L10.6326783,13.3585568 L10.7405466,13.3585568 C12.5660116,11.2287875 14.9303817,9.68631694 19.4398916,9.68631694 C24.4354642,9.68631694 29,12.719323 29,19.0532334 L29,38 L18.3673217,38 L18.3673217,23.5222432 C18.3673217,20.3299697 17.9908742,18.0954648 14.8753558,18.0954648 C13.0498908,18.0954648 10.6326783,18.9991344 10.6326783,23.4175076 L10.6326783,38 L0,38 L0,0"/><path d="M33,0 L43.6324017,0 L43.6324017,13.3585568 L43.7402717,13.3585568 C45.5657641,11.2287875 47.9301699,9.68631694 52.4419312,9.68631694 C57.4353955,9.68631694 62,12.719323 62,19.0532334 L62,38 L51.3671616,38 L51.3671616,23.5222432 C51.3671616,20.3299697 50.9907084,18.0954648 47.8751431,18.0954648 C46.0500873,18.0954648 43.6324017,18.9991344 43.6324017,23.4175076 L43.6324017,38 L33,38 L33,0"/><path d="M66,10.6843569 L76.2404845,10.6843569 L76.2404845,14.3158571 L76.3481689,14.3158571 C78.4913943,11.1568585 81.6011638,10 85.4612366,10 C88.4637577,10 91.6794677,11.5257864 92.9673213,14.2619302 C93.3958791,13.9469292 95.5391046,10 102.456195,10 C109.586474,10 112,14.8422855 112,19.2617162 L112,38 L101.38371,38 L101.38371,23.2103574 C101.38371,20.6317141 101.115589,18.3141451 97.8998787,18.3141451 C95.2182311,18.3141451 94.3079271,20.3684999 94.3079271,23.2103574 L94.3079271,38 L83.691637,38 L83.691637,23.2103574 C83.691637,20.6317141 83.4235158,18.3141451 80.2078057,18.3141451 C77.5261582,18.3141451 76.6162901,20.3684999 76.6162901,23.2103574 L76.6162901,38 L66,38 L66,10.6843569"/><polygon points="116 38 127 38 127 10 116 10"/><path d="M127.750439,7 C127.911577,6.50960867 128,5.98823666 128,5.45015141 C128,2.43931982 125.314083,0 121.999327,0 C118.686366,0 116,2.43931982 116,5.45015141 C116,5.98823666 116.088872,6.50960867 116.250009,7 L127.750439,7"/></g></svg><canvas id="mfParticles" role="img" aria-label="HHMI"></canvas></div>
 
+<script>
+// Call for Applicants drum (from studies/call-for-applicants.html), inside the HHMI frame.
+(function () {
+  var WORDS = [
+    "Project Scientists", "Optimists", "AI Engineers", "Data Scientists", "Futurists",
+    "Robotics Engineers", "AI Scientists"
+  ];
+  var START_INDEX = 0;          // word centred on load ("Project Scientists")
+  var SECONDS_PER_WORD = 1.8;   // time for one word to move up one row
+  var VISIBLE_ROWS = 7;         // rows visible in the drum (odd)
+  var LINE = 1.2;               // row height as a multiple of font size
+  var MIN_SIZE = 18, MAX_SIZE = 72;
+
+  var root = document.querySelector("[data-cfa]");
+  if (!root) return;
+  var drum = root.querySelector(".cfa-drum");
+  var frame = root.closest(".hframe");
+  root.querySelector(".cfa-sr").textContent = "Looking for: " + WORDS.join(", ") + ".";
+
+  var items = [];
+  var copies = Math.max(1, Math.ceil((VISIBLE_ROWS + 3) / WORDS.length));
+  for (var c = 0; c < copies; c++) {
+    WORDS.forEach(function (w) {
+      var el = document.createElement("span");
+      el.className = "cfa-word";
+      el.textContent = w;
+      drum.appendChild(el);
+      items.push(el);
+    });
+  }
+  var row = 48;
+  var phase = START_INDEX - VISIBLE_ROWS / 2 - 0.5;
+
+  // Fit the longest word to the drum's width, and the 7 rows to the frame's height.
+  var canvas = document.createElement("canvas").getContext("2d");
+  function measure() {
+    canvas.font = '400 100px "ABC Diatype", "Helvetica Neue", Arial, sans-serif';
+    var widest = 0;
+    WORDS.forEach(function (w) {
+      var width = canvas.measureText(w).width - w.length * 2;   // letter-spacing -0.02em
+      if (width > widest) widest = width;
+    });
+    var byWidth = (drum.clientWidth * 0.97) / (widest / 100);
+    var byHeight = frame ? (frame.clientHeight - 48) / (VISIBLE_ROWS * LINE) : MAX_SIZE;
+    var size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, byWidth, byHeight));
+    row = size * LINE;
+    drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
+    drum.style.setProperty("--cfa-row", row.toFixed(2) + "px");
+  }
+  // Dark background: the centre word is white; neighbours ease to grey 40%,
+  // farther words fade toward the black background.
+  function colour(d) {
+    if (d <= 0.3) return "hsl(0 0% 100%)";
+    if (d < 1) {
+      var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);
+      return "hsl(0 0% " + (100 - 60 * k).toFixed(1) + "%)";
+    }
+    return "hsl(0 0% " + Math.max(18, 40 - (d - 1) * 6).toFixed(1) + "%)";
+  }
+  function render() {
+    var total = items.length * row, center = (row * VISIBLE_ROWS) / 2, off = phase * row;
+    for (var i = 0; i < items.length; i++) {
+      var y = (((i * row - off) % total) + total) % total - row;
+      var d = Math.abs(y + row / 2 - center) / row;
+      items[i].style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
+      items[i].style.color = colour(d);
+    }
+  }
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var last = null, raf = 0, visible = false;
+  function tick(now) {
+    if (last !== null) {
+      var dt = Math.min(0.1, (now - last) / 1000);
+      phase = (phase + dt / SECONDS_PER_WORD) % items.length;
+    }
+    last = now; render();
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    cancelAnimationFrame(raf); last = null;
+    if (reduce.matches || !visible) { render(); return; }   // static list, middle word white
+    raf = requestAnimationFrame(tick);
+  }
+  if (reduce.addEventListener) reduce.addEventListener("change", start);
+  // Only animate while on screen.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; start(); }).observe(root);
+  } else { visible = true; }
+  measure(); render(); start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); render(); });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); render(); }).observe(drum);
+  else window.addEventListener("resize", function () { measure(); render(); });
+})();
+</script>
 <script>
 // AI questions: each question opens / closes its answer; one open at a time.
 document.querySelectorAll('.qa-q').forEach(function (q) {
