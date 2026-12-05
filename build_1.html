@@ -1055,7 +1055,7 @@
      Black band. Heading in the .container, then a full-width carousel of
      Post Grid person cards (from studies/grid.html): broken-line cells
      (top/bottom lines stop 12px short of each side; side lines start 24px
-     down and stop 12px short of the bottom). The 8 cards are repeated once
+     down and stop 12px short of the bottom). The 9 cards are repeated once
      so the strip loops seamlessly. It drifts left on its own, can be swiped,
      trackpad-scrolled or dragged, and pauses on hover / touch.
      Reduced motion: no drift, scrolling only. */
@@ -2032,6 +2032,11 @@
     <div class="lead-viewport">
       <div class="lead-track">
         <div class="lead-set" style="display:flex">
+          <div class="lcell"><button class="person" type="button" aria-haspopup="dialog" data-leader="8">
+            <img src="assets/leadership/erin-oshea.webp" alt="Erin O’Shea" width="560" height="560" loading="lazy">
+            <span class="person-name">Erin O’Shea</span>
+            <span class="person-title">President</span>
+          </button></div>
           <div class="lcell"><button class="person" type="button" aria-haspopup="dialog" data-leader="0">
             <img src="assets/leadership/nelson-spruston.webp" alt="Nelson Spruston" width="560" height="560" loading="lazy">
             <span class="person-name">Nelson Spruston</span>
@@ -2074,6 +2079,11 @@
           </button></div>
         </div>
         <div class="lead-set lead-set--copy" style="display:flex" aria-hidden="true">
+          <div class="lcell"><button class="person" type="button" aria-haspopup="dialog" data-leader="8" tabindex="-1">
+            <img src="assets/leadership/erin-oshea.webp" alt="" width="560" height="560" loading="lazy">
+            <span class="person-name">Erin O’Shea</span>
+            <span class="person-title">President</span>
+          </button></div>
           <div class="lcell"><button class="person" type="button" aria-haspopup="dialog" data-leader="0" tabindex="-1">
             <img src="assets/leadership/nelson-spruston.webp" alt="" width="560" height="560" loading="lazy">
             <span class="person-name">Nelson Spruston</span>
@@ -2769,7 +2779,9 @@ document.querySelectorAll('button.mj-more').forEach(function (btn) {
         'Zarixia Zavala-Ruiz is Senior Director of the Scientific Programs and Training group at HHMI’s Janelia Research Campus. She oversees Janelia’s Visiting Scientist Program, lab head competitions and appointment reviews, professional development, student programs, and conferences and seminars.',
         'Zavala-Ruiz joined HHMI in 2011 from the University of Puerto Rico, Río Piedras, where she was a tenured assistant professor of chemistry and biochemistry and co-director of the Macromolecular X-ray Crystallography Facility. As a professor, she studied immune responses associated with breast cancer in Hispanic women.',
         'She earned a PhD in biological chemistry from the Massachusetts Institute of Technology and a BS in chemistry from the University of Puerto Rico, Río Piedras.'
-      ] }
+      ] },
+    { name: 'Erin O’Shea', role: 'President', photo: 'assets/leadership/erin-oshea.webp',
+      bio: ['Profile coming soon.'] }   // shown first in the carousel; more content to come
   ];
   var ext = dlg.querySelector('.lm-ext'), copyBtn = dlg.querySelector('.lm-copy'), copyStatus = dlg.querySelector('.lm-copy-status');
   function slug(p) { return p.photo.split('/').pop().replace(/\.\w+$/, ''); }   // e.g. nelson-spruston
