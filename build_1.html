@@ -1226,7 +1226,7 @@
   .lm-role { margin: 0; font: 400 1em/1.25 var(--font-sans); letter-spacing: 0.04em; }
   .lm-bio { margin-top: 48px; }
   .lm-bio p { margin: 0 0 1.35em; }                       /* global 17px / 1.35 */
-  .lm-bio a, .lm-media a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .lm-bio a, .lm-media a, .lm-sec a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .lm-media { margin: 36px 0 0; text-align: right; }
   .lm-sec { margin-top: 40px; padding-top: 24px; border-top: 1px solid #021341; }
   .lm-label { margin: 0 0 24px; font: 400 16px/1.2 var(--font-mono); letter-spacing: 0.02em; }
@@ -2780,8 +2780,26 @@ document.querySelectorAll('button.mj-more').forEach(function (btn) {
         'Zavala-Ruiz joined HHMI in 2011 from the University of Puerto Rico, Río Piedras, where she was a tenured assistant professor of chemistry and biochemistry and co-director of the Macromolecular X-ray Crystallography Facility. As a professor, she studied immune responses associated with breast cancer in Hispanic women.',
         'She earned a PhD in biological chemistry from the Massachusetts Institute of Technology and a BS in chemistry from the University of Puerto Rico, Río Piedras.'
       ] },
-    { name: 'Erin O’Shea', role: 'President', photo: 'assets/leadership/erin-oshea.webp',
-      bio: ['Profile coming soon.'] }   // shown first in the carousel; more content to come
+    { name: 'Erin O’Shea', role: 'President', photo: 'assets/leadership/erin-oshea.webp',   // shown first in the carousel
+      url: 'https://www.hhmi.org/about/senior-leadership/erin-oshea',
+      bio: [
+        'Erin O’Shea is the first woman and the sixth president to lead the Howard Hughes Medical Institute. Before becoming President, she served as HHMI’s Chief Scientific Officer for three years. Under her leadership, HHMI has increased its investments in basic biomedical research and has made it a priority to build a more open and inclusive scientific culture.',
+        'Since 2016, O’Shea has spearheaded ambitious programs to advance open access publishing, create opportunities for talented scientists of all backgrounds, and accelerate discovery. In 2024, she announced AI@HHMI, <a href="https://www.hhmi.org/shaping-science/ai-hhmi" target="_blank" rel="noopener">a $500 million initiative</a> to support AI-driven research across the Institute.',
+        'A renowned biologist and former faculty member at Harvard University and the University of California, San Francisco, O’Shea is a leader in the fields of gene regulation, signal transduction, and systems biology whose studies of circadian clocks and the mechanisms by which cells process information have received international recognition. O’Shea is also a dedicated teacher and mentor. She continues to pursue her research and support the next generation of scientists in her lab at HHMI’s Janelia Research Campus.',
+        'She received a PhD in chemistry from the Massachusetts Institute of Technology and a BS in biochemistry from Smith College. Washingtonian magazine has routinely named her one of the “most powerful women in Washington.”'
+      ],
+      writings: [
+        { title: 'A proposal for the future of scientific publishing in the life sciences', url: 'https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3000116', year: '2019' },
+        { title: 'Looking back and looking forward at Janelia', url: 'https://elifesciences.org/articles/44826', year: '2019' }
+      ],
+      societies: ['American Academy of Arts and Sciences', 'American Academy of Microbiology', 'American Philosophical Society', 'European Molecular Biology Organization', 'National Academy of Sciences'],
+      awards: ['Living Legends Award for Service to Humanity', 'Irving Sigal Young Investigator Award', 'National Academy of Sciences Award in Molecular Biology', 'American Society for Cell Biology–Promega Early Career Life Science Award', 'Presidential Faculty Fellow Award'],
+      stories: [
+        { date: 'November 17, 2026', title: 'HHMI Launches Undergraduate Science Scholars Program to Support Community College Students Pursuing Careers in the Life Sciences' },
+        { date: 'August 27, 2026', title: 'How One Postdoc’s Problem Solving is Changing the Way Scientists Work' },
+        { date: 'June 15, 2026', title: 'Janelia’s Two Big Bets: Decoding the Brain and Reinventing How Science is Done', url: 'https://www.hhmi.org/news/janelias-two-big-bets-decoding-brain-and-reinventing-how-science-done' },
+        { date: 'April 18, 2026', title: 'Stuart Orkin Awarded the 2026 Breakthrough Prize' }
+      ] }
   ];
   var ext = dlg.querySelector('.lm-ext'), copyBtn = dlg.querySelector('.lm-copy'), copyStatus = dlg.querySelector('.lm-copy-status');
   function slug(p) { return p.photo.split('/').pop().replace(/\.\w+$/, ''); }   // e.g. nelson-spruston
@@ -2797,13 +2815,19 @@ document.querySelectorAll('button.mj-more').forEach(function (btn) {
       '<div><h2 class="lm-name" id="lmName">' + esc(p.name) + '</h2><p class="lm-role">' + esc(p.role) + '</p><div class="lm-actions"></div></div></div>' +
       '<div class="lm-bio">' + p.bio.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
       '<p class="lm-media">For any media inquiries, please contact <a href="mailto:pressroom@hhmi.org">pressroom@hhmi.org</a>.</p>' +
+      (p.writings && p.writings.length ? '<section class="lm-sec"><h3 class="lm-label">Selected Writings</h3><ul>' +
+        p.writings.map(function (w) {
+          return '<li>“<a href="' + w.url + '" target="_blank" rel="noopener">' + esc(w.title) + '<span class="visually-hidden"> (opens in a new tab)</span></a>,” ' + esc(w.year) + '</li>';
+        }).join('') + '</ul></section>' : '') +
       list('Honorary &amp; Professional Societies', p.societies) +
       list('Selected Awards', p.awards);
     if (p.stories && p.stories.length) {
       h += '<section class="lm-sec"><h3 class="lm-label">Related Stories</h3><div class="lm-stories">' +
         p.stories.map(function (st) {
           return '<article class="lm-story"><span class="lm-story-img" aria-hidden="true"></span>' +
-            '<span class="lm-story-date">' + esc(st.date) + '</span><span class="lm-story-title">' + esc(st.title) + '</span></article>';
+            '<span class="lm-story-date">' + esc(st.date) + '</span><span class="lm-story-title">' +
+            (st.url ? '<a href="' + st.url + '" target="_blank" rel="noopener">' + esc(st.title) + '<span class="visually-hidden"> (opens in a new tab)</span></a>' : esc(st.title)) +
+            '</span></article>';
         }).join('') + '</div></section>';
     }
     body.innerHTML = h;
