@@ -722,10 +722,12 @@
     width: 480px; max-width: 100%; height: 100%; max-height: none;
     margin: 0; padding: 0; border: 0;
     background: #000; color: #fff;
-    transition: background-color .3s ease, color .3s ease;
+    opacity: 0;   /* fades in on open, out on close (.is-in) */
+    transition: opacity .3s ease, background-color .3s ease, color .3s ease;
     font-family: var(--font-sans);
   }
-  .smenu::backdrop { background: rgba(0,0,0,.5); }
+  .smenu::backdrop { background: rgba(0,0,0,.5); opacity: 0; transition: opacity .3s ease; }
+  .smenu.is-in, .smenu.is-in::backdrop { opacity: 1; }
   .smenu.is-light { background: #fff; color: #000; }
   html.sm-open { overflow: hidden; }
   html { scrollbar-gutter: stable; }   /* locking the scroll never shifts the header, so the close H stays on the Explore H */
@@ -1924,20 +1926,28 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     top.style.height = (2 * (r.top + r.height / 2 - d.top)) + 'px';
   }
   window.addEventListener('resize', function () { if (dlg.open) place(); });
+  var fadeT, still = matchMedia('(prefers-reduced-motion: reduce)');
   function open() {
+    if (fadeT) { clearTimeout(fadeT); fadeT = 0; dlg.classList.add('is-in'); btn.setAttribute('aria-expanded', 'true'); return; }   // reopened mid fade-out
     if (dlg.open) return;
     document.documentElement.classList.add('sm-open');   // lock first, then measure
     dlg.showModal();
     place();
+    dlg.offsetWidth;                                       // commit opacity 0 so the fade-in runs
+    dlg.classList.add('is-in');
     btn.setAttribute('aria-expanded', 'true');
   }
   function close() {
-    if (!dlg.open) return;
-    dlg.close();
-    document.documentElement.classList.remove('sm-open');
+    if (!dlg.open || fadeT) return;
+    dlg.classList.remove('is-in');                         // fade out, then actually close
     btn.setAttribute('aria-expanded', 'false');
-    btn.classList.remove('is-h');
-    btn.focus({ preventScroll: true });
+    fadeT = setTimeout(function () {
+      fadeT = 0;
+      dlg.close();
+      document.documentElement.classList.remove('sm-open');
+      btn.classList.remove('is-h');
+      btn.focus({ preventScroll: true });
+    }, still.matches ? 0 : 300);
   }
   btn.addEventListener('click', open);
   dlg.querySelector('.sm-close').addEventListener('click', close);
