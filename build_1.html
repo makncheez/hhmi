@@ -3222,7 +3222,13 @@ document.querySelectorAll('button.mj-more').forEach(function (btn) {
   mainBtn.addEventListener('click', function () { show(true, true); });
   backBtn.addEventListener('click', function () { show(false, true); });
   window.addEventListener('resize', function () { if (dlg.open) fit(); });
-  btn.addEventListener('click', function () { show(false, false); });   // always opens on the Janelia panel
+  btn.addEventListener('click', function () {   // always opens fresh: Janelia panel, every section collapsed
+    [].forEach.call(dlg.querySelectorAll('.sm-row[aria-controls]'), function (row) {
+      row.setAttribute('aria-expanded', 'false');
+      document.getElementById(row.getAttribute('aria-controls')).hidden = true;
+    });
+    show(false, false);
+  });
   [].forEach.call(dlg.querySelectorAll('.sm-row[aria-controls]'), function (row) {
     var sub = document.getElementById(row.getAttribute('aria-controls'));
     row.addEventListener('click', function () {
