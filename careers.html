@@ -423,8 +423,8 @@
   @media (prefers-reduced-motion: reduce) { .mj-extra { transition: none; } }
 
   /* ---------- Entry points ----------
-     Two columns from 768px (one on phones), 36px gaps: AI | Physicists, then
-     Theory | Chemists over Experimental Biologists. Every card opens and closes
+     Two columns from 768px (one on phones), 36px gaps: AI | Experimental
+     Biologists over Chemists, then Theory | Physicists. Every card opens and closes
      (Build 2's Q&A crosshair, top-right, no transition) and pushes the row below
      down when open. Open: a thin rule, the paragraphs (14px / 1.35) and a
      "Browse our open roles" pill. Behind the cards: the full-width WebGL block
@@ -1196,49 +1196,7 @@
               <a class="ep-browse" href="#">Browse our open roles</a>
             </div></div>
           </div>
-          <div class="ep-acc">
-            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTools">
-              <span class="ep-lines"><span>Physicists</span><span>Engineers</span><span>Roboticists</span></span>
-              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-            </button>
-            <div class="ep-acc-body" id="epTools"><div>
-              <hr class="ep-rule">
-                <p>At Janelia, we want to build the tools that empower scientific discovery.<br>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it requires tools that don’t yet exist — from new microscopes to robotic systems.</p>
-                <p>With the development of techniques such as lattice light-sheet microscopy and FIB-SEM for connectomics, Janelia is known for pushing the limits on imaging technology. As we confront our new challenge, open questions for our Tools@HHMI team include: What instruments do we need? Can we map a whole brain at every scale at once? Can we combine optics with computation to improve imaging? How do we measure a brain in motion? Can AI help build the tools our science depends on?</p>
-                <p>If you want to develop instruments that are tested in real experiments, working with other tool builders, biologists, and AI researchers, we want to hear from you. We have roles for all career stages, including Principal Scientists, Group Leaders, and researchers and experts in microscopy, engineering, and robotics.</p>
-              <a class="ep-browse" href="#">Browse our open roles</a>
-            </div></div>
-          </div>
-          <div class="ep-acc">
-            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTheory">
-              <span class="ep-lines"><span>Theoretical physicists</span><span>Theoretical Neuroscientists</span><span>Mathematicians</span></span>
-              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-            </button>
-            <div class="ep-acc-body" id="epTheory"><div>
-              <hr class="ep-rule">
-                <p>At Janelia, we want to develop new theories about how the brain works.</p>
-                <p>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Our goal is a mechanistic account of how molecules, cells, and networks work together to enable flexible behavior.<br>To get there, we will need new theories that shape how we pursue these questions and guide what we should focus on next. Open questions for Theory@HHMI include: What are the right abstractions? How do we constrain these abstractions with data? Why are biological systems organized as they are?</p>
-                <p>At Janelia, you could formulate theories that can be tested in the lab, creating a continual back-and-forth where theory guides the direction of experimental research, working alongside biologists to develop and test your approaches.</p>
-                <p>If partnering with experimentalists excites you, we want to hear from you. We have roles at all career stages including Group Leaders, Theory Fellows, and researchers in theoretical neuroscience, physics, computer science and mathematics.</p>
-              <a class="ep-browse" href="#">Browse our open roles</a>
-            </div></div>
-          </div>
           <div class="ep-stack">
-            <div class="ep-acc ep-acc--half">
-              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epChem">
-                <span class="ep-lines"><span>Chemists</span></span>
-                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-              </button>
-              <div class="ep-acc-body" id="epChem"><div>
-                <hr class="ep-rule">
-                  <p>At Janelia, we want to build state-of-the-art tools that empower scientific discovery.</p>
-                  <p>Over the next decade, Janelia is focused on one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it will require tools that don’t yet exist — from new fluorescent dyes to novel biological sensors.</p>
-                  <p>The team behind Tools@HHMI created Janelia Fluor dyes and improved GCaMP calcium sensors, research tools now used in labs worldwide. Open questions now include: How can we make brighter, longer-lasting fluorescent molecules? How do we attach a label to exactly what we want to see? How can we build faster biosensors, and how can we change a single synapse?</p>
-                  <p>At Janelia, you could develop the next generation of dyes, sensors, and probes, working directly with biologists who use them and AI researchers who improve your designs.</p>
-                  <p>If you want to push the bounds of what’s possible in tool design, we want to hear from you. We have roles for all career stages including Principal Scientists, Group Leaders, and researchers in chemistry, biochemistry, and protein engineering.</p>
-                <a class="ep-browse" href="#">Browse our open roles</a>
-              </div></div>
-            </div>
             <div class="ep-acc ep-acc--half">
               <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epBio">
                 <span class="ep-lines"><span>Experimental Biologists</span></span>
@@ -1254,6 +1212,48 @@
                 <a class="ep-browse" href="#">Browse our open roles</a>
               </div></div>
             </div>
+            <div class="ep-acc ep-acc--half">
+              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epChem">
+                <span class="ep-lines"><span>Chemists</span></span>
+                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+              </button>
+              <div class="ep-acc-body" id="epChem"><div>
+                <hr class="ep-rule">
+                  <p>At Janelia, we want to build state-of-the-art tools that empower scientific discovery.</p>
+                  <p>Over the next decade, Janelia is focused on one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it will require tools that don’t yet exist — from new fluorescent dyes to novel biological sensors.</p>
+                  <p>The team behind Tools@HHMI created Janelia Fluor dyes and improved GCaMP calcium sensors, research tools now used in labs worldwide. Open questions now include: How can we make brighter, longer-lasting fluorescent molecules? How do we attach a label to exactly what we want to see? How can we build faster biosensors, and how can we change a single synapse?</p>
+                  <p>At Janelia, you could develop the next generation of dyes, sensors, and probes, working directly with biologists who use them and AI researchers who improve your designs.</p>
+                  <p>If you want to push the bounds of what’s possible in tool design, we want to hear from you. We have roles for all career stages including Principal Scientists, Group Leaders, and researchers in chemistry, biochemistry, and protein engineering.</p>
+                <a class="ep-browse" href="#">Browse our open roles</a>
+              </div></div>
+            </div>
+          </div>
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTheory">
+              <span class="ep-lines"><span>Theoretical physicists</span><span>Theoretical Neuroscientists</span><span>Mathematicians</span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="epTheory"><div>
+              <hr class="ep-rule">
+                <p>At Janelia, we want to develop new theories about how the brain works.</p>
+                <p>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Our goal is a mechanistic account of how molecules, cells, and networks work together to enable flexible behavior.<br>To get there, we will need new theories that shape how we pursue these questions and guide what we should focus on next. Open questions for Theory@HHMI include: What are the right abstractions? How do we constrain these abstractions with data? Why are biological systems organized as they are?</p>
+                <p>At Janelia, you could formulate theories that can be tested in the lab, creating a continual back-and-forth where theory guides the direction of experimental research, working alongside biologists to develop and test your approaches.</p>
+                <p>If partnering with experimentalists excites you, we want to hear from you. We have roles at all career stages including Group Leaders, Theory Fellows, and researchers in theoretical neuroscience, physics, computer science and mathematics.</p>
+              <a class="ep-browse" href="#">Browse our open roles</a>
+            </div></div>
+          </div>
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTools">
+              <span class="ep-lines"><span>Physicists</span><span>Engineers</span><span>Roboticists</span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="epTools"><div>
+              <hr class="ep-rule">
+                <p>At Janelia, we want to build the tools that empower scientific discovery.<br>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it requires tools that don’t yet exist — from new microscopes to robotic systems.</p>
+                <p>With the development of techniques such as lattice light-sheet microscopy and FIB-SEM for connectomics, Janelia is known for pushing the limits on imaging technology. As we confront our new challenge, open questions for our Tools@HHMI team include: What instruments do we need? Can we map a whole brain at every scale at once? Can we combine optics with computation to improve imaging? How do we measure a brain in motion? Can AI help build the tools our science depends on?</p>
+                <p>If you want to develop instruments that are tested in real experiments, working with other tool builders, biologists, and AI researchers, we want to hear from you. We have roles for all career stages, including Principal Scientists, Group Leaders, and researchers and experts in microscopy, engineering, and robotics.</p>
+              <a class="ep-browse" href="#">Browse our open roles</a>
+            </div></div>
           </div>
         </div>
       </div>
