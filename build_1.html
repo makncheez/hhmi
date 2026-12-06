@@ -342,9 +342,9 @@
   }
   .units-tab + .units-tab { margin-left: -1px; }   /* touching tabs share one border line */
   .units-tab sup {
-    top: -0.85em;
+    top: -0.4em;                      /* top of @HHMI level with the tab's capitals */
     margin-left: 3px;
-    font-size: 9px;
+    font-size: 0.65em;               /* 65% of the tab's text size */
     letter-spacing: 0.02em;
   }
   .units-tab[aria-selected="true"] { background: #a5f300; color: #021341; }   /* selected: lime with navy text, as before */
@@ -471,8 +471,8 @@
     .unit-media video { min-height: 0; }
   }
   @media (max-width: 575.98px) {
-    .units-tab { padding-left: 8px; font-size: 15px; }
-    .units-tab sup { font-size: 8px; margin-left: 1px; }
+    .units-tab { padding-left: 5px; font-size: 13px; }
+    .units-tab sup { margin-left: 1px; font-size: 10px; }   /* phones: @HHMI at 10px */
   }
 
   /* ---------- Grid section: Background Grid crosshairs from studies/grid.html ----------
