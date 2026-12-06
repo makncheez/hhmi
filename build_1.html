@@ -329,7 +329,7 @@
   .units-tab {
     position: relative;
     height: 35px;
-    padding: 0 0 0 15px;
+    padding: 0 10px;                 /* desktop / iPad: 10px left and right */
     border: 1px solid #fff;
     border-bottom: 0;
     border-radius: 7px 7px 0 0;
@@ -471,8 +471,8 @@
     .unit-media video { min-height: 0; }
   }
   @media (max-width: 575.98px) {
-    .units-tab { padding-left: 5px; font-size: 13px; }
-    .units-tab sup { margin-left: 1px; font-size: 10px; }   /* phones: @HHMI at 10px */
+    .units-tab { padding: 0 0 0 5px; font-size: 14px; }   /* phones keep 0 0 0 5px */
+    .units-tab sup { margin-left: 1px; font-size: 12px; }   /* phones: @HHMI at 12px */
   }
 
   /* ---------- Grid section: Background Grid crosshairs from studies/grid.html ----------
