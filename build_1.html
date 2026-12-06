@@ -348,6 +348,11 @@
     letter-spacing: 0.02em;
   }
   .units-tab[aria-selected="true"] { background: #a5f300; color: #021341; }   /* selected: lime with navy text, as before */
+  .units-tab { transition: background-color .25s ease, color .25s ease; }   /* hover and selection fade in */
+  @media (hover: hover) {             /* mouse / trackpad only, so taps don't leave a stuck hover */
+    .units-tab:hover { background: #a5f300; color: #021341; }   /* hover: same look as the selected tab */
+  }
+  @media (prefers-reduced-motion: reduce) { .units-tab { transition: none; } }
   .units-tab:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
   .units-tab[aria-selected="true"]:focus-visible { outline-color: #021341; }
   .units-panel {
