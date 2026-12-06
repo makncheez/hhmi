@@ -399,15 +399,16 @@
   .unit-tag {
     display: inline-block;
     margin-left: 0.39em;
-    padding: 0.08em 0.45em;
-    border-radius: 0.12em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;            /* pill */
     background: #a5f300;
     color: #000;
-    font-size: 0.47em;
+    font-size: 0.5em;                /* always half the name's size */
     line-height: 1;
-    vertical-align: 0.56em;          /* pill top level with the cap height of the name */
+    vertical-align: 0.47em;          /* pill top level with the cap height of the name */
     letter-spacing: 0.01em;
   }
+  @media (max-width: 1199.98px) { .unit-name .unit-tag { font-size: 13px; } }   /* iPads and phones: AI, Tools, Theory tags at 13px */
   @media (max-width: 991.98px) {
     .unit-figure { width: 100%; margin-top: 40px; }
   }
