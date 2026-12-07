@@ -1238,12 +1238,7 @@
   .ai-net-text, .ai-net-list { max-width: 34em; color: #fff; font-size: clamp(18px, 1.39vw, 22px); line-height: 1.4; }   /* larger than Now / Future: 18px phones, 20px at 1440, 22px max */
   .ai-net-text { margin: 0; }
   .ai-net-list { margin: 20px 0 0; padding-left: 0; list-style: none; }   /* no markers */
-  .ai-net-list li + li { margin-top: 16px; }
-  /* HHMI frame (.hframe: 1px edges, corner crosshairs, H / H / M / I outside the corners) round the whole
-     section, white on black. The frame sits 24px outside the content, so the text still lines up with Now. */
-  .ai-net { --hf-ink: #fff; color: #fff; }
-  .ai-net .hframe { display: block; aspect-ratio: auto; margin: 0 -24px; padding: 24px; }
-  @media (max-width: 575.98px) { .ai-net .hframe { margin: 0 26px; padding: 24px 16px; } }   /* phones: room for the arms and letters */
+  .ai-net-list li + li { margin-top: 16px; padding-top: 16px; border-top: 1px solid #fff; }   /* white divider between items */
   .ai-net-title { margin: 0 0 24px; color: #fff; font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans); }   /* same style as Now / Future */
   .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall on every screen */
   @media (min-width: 992px) { .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; } }
@@ -1268,6 +1263,12 @@
   .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
   .ai-net-list li > span:last-child { transition: color .3s ease; }
   .ai-net-list li.is-on > span:last-child { color: #a5f300; }                     /* its collaborations item turns lime */
+  /* Hover (mouse only): the same look as switched on, without switching anything */
+  @media (hover: hover) {
+    .hhmi-net .hn-toggle:hover .hn-pill, .hhmi-net .hn-hub:hover .hn-pill { fill: #a5f300; }
+    .hhmi-net .hn-hub:hover .hn-word, .hhmi-net .hn-hub:hover .hn-tag { fill: #000; }   /* AI: reversed, as when on */
+    .ai-net-list li.is-hover > span:last-child { color: #a5f300; }
+  }
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
   @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
 </style>
@@ -1361,13 +1362,6 @@
 <!-- Network section: heading (left), node network (right) -->
 <section class="ai-net" aria-labelledby="aiNetTitle">
   <div class="container">
-    <div class="hframe">
-      <span aria-hidden="true" class="hf-edge hf-t"></span><span aria-hidden="true" class="hf-edge hf-b"></span>
-      <span aria-hidden="true" class="hf-edge hf-l"></span><span aria-hidden="true" class="hf-edge hf-r"></span>
-      <span aria-hidden="true" class="hf-x hf-tl"></span><span aria-hidden="true" class="hf-x hf-tr"></span>
-      <span aria-hidden="true" class="hf-x hf-bl"></span><span aria-hidden="true" class="hf-x hf-br"></span>
-      <span aria-hidden="true" class="hf-ch hf-ch-tl">H</span><span aria-hidden="true" class="hf-ch hf-ch-tr">H</span>
-      <span aria-hidden="true" class="hf-ch hf-ch-bl">M</span><span aria-hidden="true" class="hf-ch hf-ch-br">I</span>
     <div class="ai-net-grid">
       <div class="ai-net-col">
         <h2 class="ai-net-title" id="aiNetTitle">Supporting work throughout Janelia</h2>
@@ -1381,7 +1375,6 @@
       <div class="ai-net-col">
         <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words AI, Theory, Tools and Biology in white pills on a white shape that wraps them all, joined by thin lines. AI is fixed at the centre; the others drift near the corners. Select AI to show a gallery of images inside the shape."></div>
       </div>
-    </div>
     </div>
   </div>
 </section>
@@ -2322,6 +2315,10 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     }
     n.g.addEventListener('click', toggle);
     n.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    // hover: light up its list item too (mouse only)
+    var item = document.getElementById(n.item);
+    n.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') item.classList.add('is-hover'); });
+    n.g.addEventListener('pointerleave', function () { item.classList.remove('is-hover'); });
   });
 
   // animate only while on screen; stay still with reduced motion
