@@ -1259,15 +1259,16 @@
   .hhmi-net.photo-on .hn-line { stroke: #fff; mix-blend-mode: screen; }           /* lines glow on the photo */
   .hhmi-net .hn-hub, .hhmi-net .hn-toggle { cursor: pointer; outline: none; }
   .hhmi-net .hn-toggle .hn-pill { transition: fill .3s ease; }
+  .hhmi-net .hn-toggle { cursor: grab; touch-action: none; }   /* draggable (also on touch screens) */
+  .hhmi-net .hn-toggle.is-dragging { cursor: grabbing; }
   .hhmi-net .hn-toggle.is-on .hn-pill { fill: #a5f300; }                          /* pill switched on: lime pill, black type */
   .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
   .ai-net-list li > span:last-child { transition: color .3s ease; }
   .ai-net-list li.is-on > span:last-child { color: #a5f300; }                     /* its collaborations item turns lime */
-  /* Hover (mouse only): the same look as switched on, without switching anything */
+  /* Hover (mouse only): the pill itself takes the switched-on look; the list is unchanged */
   @media (hover: hover) {
     .hhmi-net .hn-toggle:hover .hn-pill, .hhmi-net .hn-hub:hover .hn-pill { fill: #a5f300; }
     .hhmi-net .hn-hub:hover .hn-word, .hhmi-net .hn-hub:hover .hn-tag { fill: #000; }   /* AI: reversed, as when on */
-    .ai-net-list li.is-hover > span:last-child { color: #a5f300; }
   }
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
   @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
@@ -2314,12 +2315,45 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
       linked.forEach(function (o) { if (o !== n) setOn(o, false); });
       setOn(n, on);
     }
-    n.g.addEventListener('click', toggle);
+    n.g.addEventListener('click', function () { if (n.dragged) { n.dragged = false; return; } toggle(); });   // a drag is not a click
     n.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-    // hover (mouse only): light up its list item too, and hold the pill still while the mouse is on it
-    var item = document.getElementById(n.item);
-    n.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { n.held = true; item.classList.add('is-hover'); } });
-    n.g.addEventListener('pointerleave', function () { n.held = false; item.classList.remove('is-hover'); });
+    // hover (mouse only): the pill alone turns lime (CSS); hold it still while the mouse is on it
+    n.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') n.held = true; });
+    n.g.addEventListener('pointerleave', function () { if (!n.drag) n.held = false; });
+
+    // drag: grab a pill and move it anywhere in the frame (it still can't overlap AI). On release its home
+    // becomes the nearest corner (swapping with the pill that had it), and it drifts from there as before.
+    n.g.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      var r = root.getBoundingClientRect();
+      n.drag = { id: e.pointerId, dx: n.x - (e.clientX - r.left), dy: n.y - (e.clientY - r.top), sx: e.clientX, sy: e.clientY };
+      n.held = true; n.g.setPointerCapture(e.pointerId); n.g.classList.add('is-dragging');
+    });
+    n.g.addEventListener('pointermove', function (e) {
+      if (!n.drag || e.pointerId !== n.drag.id) return;
+      if (Math.abs(e.clientX - n.drag.sx) + Math.abs(e.clientY - n.drag.sy) > 4) n.dragged = true;
+      if (!n.dragged) return;
+      var r = root.getBoundingClientRect();
+      n.x = Math.min(Math.max(e.clientX - r.left + n.drag.dx, M + n.hw), W - M - n.hw);
+      n.y = Math.min(Math.max(e.clientY - r.top + n.drag.dy, M + n.hh), H - M - n.hh);
+      n.vx = 0; n.vy = 0; collide(); draw();
+    });
+    function drop(e) {
+      if (!n.drag || e.pointerId !== n.drag.id) return;
+      n.drag = null; n.g.classList.remove('is-dragging');
+      if (e.type === 'pointercancel' || e.pointerType !== 'mouse') n.held = false;
+      if (!n.dragged) return;
+      var c = [n.x > W / 2 ? 1 : 0, n.y > H / 2 ? 1 : 0], same = function (a, b) { return a[0] === b[0] && a[1] === b[1]; };
+      if (!same(c, n.corner)) {
+        var other = movers.filter(function (o) { return o !== n && same(o.corner, c); })[0];
+        if (other) other.corner = n.corner; else freeCorner = n.corner;
+        n.corner = c;
+      }
+      n.migrating = false;
+      n.heading = Math.random() * Math.PI * 2;
+    }
+    n.g.addEventListener('pointerup', drop);
+    n.g.addEventListener('pointercancel', drop);
   });
 
   // animate only while on screen; stay still with reduced motion
