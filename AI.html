@@ -1230,11 +1230,17 @@
     letter-spacing: 0.01em;
   }
   /* ---------- AI@HHMI network section: two columns like the hero, visuals only ----------
-     Left: the HHMI node network (from the "Floating node diagram" build) fitted to its column.
-     Right: empty for now. Network 450px tall on every screen; columns stack below 992px. */
+     Left: heading. Right: the HHMI node network (from the "Floating node diagram" build) fitted to its column. Network 450px tall on every screen; columns stack below 992px. */
   .ai-net { background: #000; padding: 40px 0; }
   .ai-net-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
   .ai-net-col { min-height: 0; }
+  .ai-net-text, .ai-net-list { max-width: 34em; color: #fff; font-size: clamp(18px, 1.39vw, 22px); line-height: 1.4; }   /* larger than Now / Future: 18px phones, 20px at 1440, 22px max */
+  .ai-net-text { margin: 0; }
+  /* Four-square marker beside each item (as on Careers' benefits list, but square): green, cyan / lime, navy */
+  .ai-net-list { margin: 20px 0 0; padding-left: 0; list-style: none; }
+  .ai-net-list li { display: flex; align-items: flex-start; gap: 24px; }
+  .ai-net-list li + li { margin-top: 16px; }
+  .ai-net-list .deco { --deco-w: 15px; --deco-h: 15px; --deco-1: #00ac1d; --deco-2: #3fc2cd; --deco-3: #a5f300; --deco-4: #000d42; margin-top: calc((1.4em - 15px) / 2); }
   .ai-net-title { margin: 0 0 24px; color: #fff; font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans); }   /* same style as Now / Future */
   .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall on every screen */
   @media (min-width: 992px) { .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; } }
@@ -1344,15 +1350,22 @@
   </div>
 </div>
 
-<!-- Network section: node network (left), right column empty for now -->
+<!-- Network section: heading (left), node network (right) -->
 <section class="ai-net" aria-labelledby="aiNetTitle">
   <div class="container">
     <div class="ai-net-grid">
       <div class="ai-net-col">
         <h2 class="ai-net-title" id="aiNetTitle">Supporting work throughout Janelia</h2>
+        <p class="ai-net-text">Collaborations include:</p>
+        <ul class="ai-net-list">
+          <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>With Biology: automating image segmentation and annotation, developing automated pipelines for behavioral data collection and analysis</span></li>
+          <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>With Theory@HHMI: building high-quality datasets and models for abstraction</span></li>
+          <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>With Tools@HHMI: innovating probes, sensors, and instrumentation</span></li>
+        </ul>
+      </div>
+      <div class="ai-net-col">
         <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words AI, Theory, Tools and Biology in white pills on a white shape that wraps them all, joined by thin lines. AI is fixed at the centre; the others drift near the corners. Select AI to show a gallery of images inside the shape."></div>
       </div>
-      <div class="ai-net-col"></div>   <!-- right column: content to come -->
     </div>
   </div>
 </section>
@@ -2167,7 +2180,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var grads = []; for (i = 0; i < 512; i++) grads.push(Math.random() * 2 - 1);
   function noise(x) { var i = Math.floor(x), f = x - i, g0 = grads[i & 511], g1 = grads[(i + 1) & 511], u = f * f * f * (f * (f * 6 - 15) + 10); return (g0 * f + (g1 * (f - 1) - g0 * f) * u) * 2; }
 
-  var W = 0, H = 0, FS = 40, laidOut = false, freeCorner = null, t = 0, nextMove = 5 + Math.random() * 5;
+  var M = 12, W = 0, H = 0, FS = 40, laidOut = false, freeCorner = null, t = 0, nextMove = 5 + Math.random() * 5;
 
   function layout(n) {   // pill round (0,0): the word, with @HHMI raised to the caps' top
     var fs = FS * (n.scale || 1), cap = fs * 0.72, tfs = Math.max(10, fs * 0.32);
@@ -2182,7 +2195,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     n.pill.setAttribute('rx', (ph / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
     n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = n.hh; n.L = n.hw - n.r;
   }
-  function home(n) { return { x: n.corner[0] ? W - n.hw : n.hw, y: n.corner[1] ? H - n.hh : n.hh }; }
+  function home(n) { return { x: n.corner[0] ? W - M - n.hw : M + n.hw, y: n.corner[1] ? H - M - n.hh : M + n.hh }; }
   function placeInCorners() {
     var c = [[0, 0], [1, 0], [0, 1], [1, 1]];
     for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = c[i]; c[i] = c[j]; c[j] = x; }
@@ -2211,12 +2224,13 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     W = root.clientWidth; H = root.clientHeight;
     if (!W || !H) return;
     FS = Math.max(22, Math.min(65, Math.min(W * 0.0425, H * 0.065)));
+    M = Math.ceil(FS * 0.3) + 2;   // the contour's margin round each pill, so it is never cut off at the edges
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     shots.forEach(function (im) { im.setAttribute('x', 0); im.setAttribute('y', 0); im.setAttribute('width', W); im.setAttribute('height', H); });
     nodes.forEach(layout);
     hub.x = W / 2; hub.y = H / 2;
     if (!laidOut) { placeInCorners(); laidOut = true; }
-    movers.forEach(function (n) { n.x = Math.min(Math.max(n.x, n.hw), W - n.hw); n.y = Math.min(Math.max(n.y, n.hh), H - n.hh); });
+    movers.forEach(function (n) { n.x = Math.min(Math.max(n.x, M + n.hw), W - M - n.hw); n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh); });
     collide(); draw();
   }
   function step(dt) {
@@ -2234,10 +2248,10 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
       n.vx = Math.cos(n.heading) * sp; n.vy = Math.sin(n.heading) * sp;
       n.x += n.vx * dt; n.y += n.vy * dt;
       var hit = false;
-      if (n.x < n.hw)     { n.x = n.hw;     n.vx =  Math.abs(n.vx); hit = true; }
-      if (n.x > W - n.hw) { n.x = W - n.hw; n.vx = -Math.abs(n.vx); hit = true; }
-      if (n.y < n.hh)     { n.y = n.hh;     n.vy =  Math.abs(n.vy); hit = true; }
-      if (n.y > H - n.hh) { n.y = H - n.hh; n.vy = -Math.abs(n.vy); hit = true; }
+      if (n.x < M + n.hw)     { n.x = M + n.hw;     n.vx =  Math.abs(n.vx); hit = true; }
+      if (n.x > W - M - n.hw) { n.x = W - M - n.hw; n.vx = -Math.abs(n.vx); hit = true; }
+      if (n.y < M + n.hh)     { n.y = M + n.hh;     n.vy =  Math.abs(n.vy); hit = true; }
+      if (n.y > H - M - n.hh) { n.y = H - M - n.hh; n.vy = -Math.abs(n.vy); hit = true; }
       if (hit) n.heading = Math.atan2(n.vy, n.vx);
     });
     collide();
