@@ -959,7 +959,41 @@
     .ch-tweez { left: 80%; }
   }
   /* ---------- AI@HHMI page (work in progress) ---------- */
-  .ai-top { min-height: 100svh; }   /* black, blank above the fold for now */
+  /* AI@HHMI hero: big title, then Now / Future in two container columns, all above the fold.
+     Desktop: the band is one screen tall and the images take whatever height is left.
+     Below 992px the columns stack and the images keep a 4:3 shape. */
+  .ai-top { display: flex; flex-direction: column; min-height: 100svh; padding-bottom: 40px; color: #fff; }
+  .ai-title {
+    margin: 0 0 0 4px;               /* flush with the logo, like the Careers title */
+    font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);   /* same as the Careers title: 28px phones, 38px at 1440, 48px max */
+    letter-spacing: -0.005em;
+    padding: 10px;
+  }
+  .ai-title .unit-tag {              /* same pill as Build 1: half the name's size, fully rounded, lime on black */
+    margin-left: 0.39em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;
+    background: #a5f300;
+    color: #000;
+    font-size: 0.5em;
+    vertical-align: 0.47em;
+    letter-spacing: 0.01em;
+  }
+  .ai-cols { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: clamp(24px, 3.5vh, 48px); }
+  .ai-cols > .row { flex: 1; min-height: 0; row-gap: 56px; }
+  .ai-col { display: flex; flex-direction: column; }
+  .ai-col h2 { margin: 0 0 14px; font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans); }
+  .ai-col p { margin: 0; max-width: 46em; font-size: 16px; line-height: 1.45; }
+  .ai-fig { margin: 32px 0 0; }
+  .ai-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #222; }
+  @media (min-width: 992px) {
+    .ai-top { height: 100svh; min-height: 640px; }   /* exactly one screen; very short windows scroll */
+    /* Shared rows (subgrid): both headings, paragraphs and images line up across the columns */
+    .ai-cols > .row { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto minmax(160px, 1fr); gap: 0 48px; margin: 0; }
+    .ai-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; width: auto; padding: 0; }
+    .ai-fig { min-height: 0; margin-top: clamp(24px, 4vh, 56px); }
+    .ai-fig img { height: 100%; aspect-ratio: auto; }   /* fill what's left of the screen */
+  }
   .ai-mid { background: #fbfbfb; }   /* middle sections go here */
   /* ---------- Highlighted Stories (from Build 1, on the light page background) ---------- */
   .hs { padding: 120px 0 80px; background: #fbfbfb; color: #021341; }
@@ -1265,7 +1299,21 @@
 <main>
   <!-- Top band (above the fold): black, with the page title; content to come -->
 <div class="ch-top ai-top">
-  <h1 class="visually-hidden" id="chTitle">AI@HHMI</h1>   <!-- page title kept for screen readers; no visible header -->
+  <h1 class="ai-title" id="chTitle">AI<span class="unit-tag">@HHMI</span></h1>
+  <div class="container ai-cols">
+    <div class="row gx-5">
+      <section class="col-lg-6 ai-col" aria-labelledby="aiNow">
+        <h2 id="aiNow">Now</h2>
+        <p>Our AI scientists, computational scientists, engineers, and robotics experts use AI systems and computational frameworks to analyze complex data, model data, and help design molecules, instruments, and processes. AI-powered image segmentation made it possible to trace the 166,000 neurons of the fruit fly central nervous system, and a physics-based simulation developed by AI@HHMI scientists can now model how a fruit fly moves through 3D space.</p>
+        <figure class="ai-fig"><img src="assets/ai_hemibrain_fib_sem-poster.jpg" alt="Electron microscopy image of fruit fly brain tissue (placeholder)" width="888" height="576"></figure>   <!-- placeholder image -->
+      </section>
+      <section class="col-lg-6 ai-col" aria-labelledby="aiFuture">
+        <h2 id="aiFuture">Future</h2>
+        <p>We’re partnering with researchers on AI-in-the-Loop Discovery — building AI systems that will be able to efficiently explore experimental spaces. While AI identifies which experiments to run based on a deep knowledgebase, runs experiments through automated pipelines, collects high-quality data, infers underlying principles, and adjusts to test new aspects, scientists continue to make decisions, evaluate data, and interpret results.</p>
+        <figure class="ai-fig"><img src="assets/ai_hemibrain_fib_sem-poster.jpg" alt="Electron microscopy image of fruit fly brain tissue (placeholder)" width="888" height="576"></figure>   <!-- placeholder image -->
+      </section>
+    </div>
+  </div>
 </div>
 
 <!-- Middle of the page: sections go here -->
