@@ -1229,6 +1229,37 @@
     vertical-align: 0.56em;
     letter-spacing: 0.01em;
   }
+  /* ---------- AI@HHMI network section: two columns like the hero, visuals only ----------
+     Left: the HHMI node network (from the "Floating node diagram" build) fitted to its column.
+     Right: empty for now. One screen tall on laptops and desktops; stacked below 992px. */
+  .ai-net { background: #000; padding: 40px 0; }
+  .ai-net-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  .ai-net-col { min-height: 0; }
+  .hhmi-net { position: relative; width: 100%; height: min(80svh, 640px); min-height: 420px; overflow: hidden; background: #000; }
+  @media (min-width: 992px) {
+    .ai-net { height: 100svh; min-height: 640px; }
+    .ai-net > .container, .ai-net-grid, .ai-net-col { height: 100%; }
+    .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; }
+    .hhmi-net { height: 100%; min-height: 0; }
+  }
+  .hhmi-net svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hhmi-net .hn-word, .hhmi-net .hn-tag { fill: #000; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; pointer-events: none; }
+  .hhmi-net .hn-pill { fill: #fff; stroke: #000; }
+  .hhmi-net .hn-hub .hn-pill { fill: #000; stroke: #00ac1d; }                     /* AI: black pill, HHMI green outline */
+  .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { fill: #a5f300; }        /* AI: HHMI lime type */
+  .hhmi-net .hn-contour { fill: #fff; }
+  .hhmi-net .hn-photo { opacity: 0; transition: opacity .6s ease; }
+  .hhmi-net.photo-on .hn-photo { opacity: 1; }
+  .hhmi-net .hn-shot { opacity: 0; transition: opacity 1.2s ease; }
+  .hhmi-net .hn-shot.on { opacity: 1; }
+  .hhmi-net .hn-hub .hn-pill, .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { transition: fill .6s ease; }
+  .hhmi-net.photo-on .hn-hub .hn-pill { fill: #a5f300; }                          /* AI switched on: colours reversed */
+  .hhmi-net.photo-on .hn-hub .hn-word, .hhmi-net.photo-on .hn-hub .hn-tag { fill: #000; }
+  .hhmi-net .hn-line { stroke: #000; stroke-width: 1; transition: stroke .6s ease; }
+  .hhmi-net.photo-on .hn-line { stroke: #fff; mix-blend-mode: screen; }           /* lines glow on the photo */
+  .hhmi-net .hn-hub { cursor: pointer; outline: none; }
+  .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
+  @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
 </style>
 </head>
 <body class="page-careers">
@@ -1316,6 +1347,18 @@
     </div>
   </div>
 </div>
+
+<!-- Network section: node network (left), right column empty for now -->
+<section class="ai-net" aria-label="AI@HHMI network">
+  <div class="container">
+    <div class="ai-net-grid">
+      <div class="ai-net-col">
+        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words AI, Theory, Tools and Biology in white pills on a white shape that wraps them all, joined by thin lines. AI is fixed at the centre; the others drift near the corners. Select AI to show a gallery of images inside the shape."></div>
+      </div>
+      <div class="ai-net-col"></div>   <!-- right column: content to come -->
+    </div>
+  </div>
+</section>
 
 <!-- Middle of the page: sections go here -->
 <div class="ai-mid">
@@ -2077,6 +2120,175 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var v = document.getElementById('aiFutureVid');
   if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
+</script>
+<script>
+/* HHMI node network (latest "Floating node diagram" build), fitted to its column:
+   AI fixed in the centre; Theory, Tools and Biology each drift near a home corner and every 5–10 s one
+   moves to the empty corner, bouncing only off AI. A white shape wraps every pill; 1px lines join them all.
+   Clicking AI shows a 4-image gallery inside the shape (crossfade every 8 s) and reverses the AI pill.
+   Runs only while on screen; still for reduced motion. */
+(function () {
+  var root = document.getElementById('aiNet');
+  if (!root) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var IMAGES = ['assets/theory_neurons-poster.jpg', 'assets/tools_fly_brain_neurons-poster.jpg',
+                'assets/danionella_skin_cells_calcium-poster.jpg', 'assets/ai_hemibrain_fib_sem-poster.jpg'];
+  function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); if (parent) parent.appendChild(e); return e; }
+
+  var svg = el('svg', null, root);
+  var defs = el('defs', null, svg), clip = el('clipPath', null, defs); clip.id = 'aiNetClip';
+  var clipPath = el('path', null, clip);
+  var contour = el('path', 'hn-contour', svg);
+  var gPhoto = el('g', 'hn-photo', svg); gPhoto.setAttribute('clip-path', 'url(#aiNetClip)');
+  var shots = IMAGES.map(function (src) { var im = el('image', 'hn-shot', gPhoto); im.setAttribute('href', src); im.setAttribute('preserveAspectRatio', 'xMidYMid slice'); return im; });
+  var gLinks = el('g', null, svg), gNodes = el('g', null, svg);
+
+  var nodes = [{ id: 'Theory' }, { id: 'Tools' }, { id: 'Biology', noTag: true }, { id: 'AI', fixed: true, scale: 1.3 }];
+  var movers = nodes.filter(function (n) { return !n.fixed; });
+  var hub = nodes.filter(function (n) { return n.fixed; })[0];
+  var pairs = [];
+  for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) pairs.push([nodes[i], nodes[j]]);
+  var lines = pairs.map(function (p) { return { a: p[0], b: p[1], el: el('line', 'hn-line', gLinks) }; });
+
+  nodes.forEach(function (n) {
+    n.g = el('g', n.fixed ? 'hn-hub' : null, gNodes);
+    n.pill = el('rect', 'hn-pill', n.g);
+    n.word = el('text', 'hn-word', n.g); n.word.textContent = n.id;
+    n.tag = el('text', 'hn-tag', n.g); n.tag.textContent = n.noTag ? '' : '@HHMI';
+    n.seed = Math.random() * 300; n.rate = 0.8 + Math.random() * 0.4;
+    n.heading = Math.random() * Math.PI * 2; n.vx = 0; n.vy = 0; n.x = 0; n.y = 0;
+  });
+
+  var cross = function (o, a, b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); };
+  function hullOf(pts) {
+    var p = pts.slice().sort(function (a, b) { return a.x - b.x || a.y - b.y; }), lo = [], up = [], k;
+    for (k = 0; k < p.length; k++) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], p[k]) <= 0) lo.pop(); lo.push(p[k]); }
+    for (k = p.length - 1; k >= 0; k--) { while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], p[k]) <= 0) up.pop(); up.push(p[k]); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+  var grads = []; for (i = 0; i < 512; i++) grads.push(Math.random() * 2 - 1);
+  function noise(x) { var i = Math.floor(x), f = x - i, g0 = grads[i & 511], g1 = grads[(i + 1) & 511], u = f * f * f * (f * (f * 6 - 15) + 10); return (g0 * f + (g1 * (f - 1) - g0 * f) * u) * 2; }
+
+  var W = 0, H = 0, FS = 40, laidOut = false, freeCorner = null, t = 0, nextMove = 5 + Math.random() * 5;
+
+  function layout(n) {   // pill round (0,0): the word, with @HHMI raised to the caps' top
+    var fs = FS * (n.scale || 1), cap = fs * 0.72, tfs = Math.max(10, fs * 0.32);
+    n.word.setAttribute('font-size', fs.toFixed(1)); n.tag.setAttribute('font-size', tfs.toFixed(1));
+    var ww = n.word.getComputedTextLength(), tw = n.noTag ? 0 : n.tag.getComputedTextLength(), tgap = n.noTag ? 0 : fs * 0.08;
+    var padL = fs * 0.55, padR = n.noTag ? padL : fs * 0.7, ph = fs * 1.25, pw = padL + ww + tgap + tw + padR;
+    var x0 = -pw / 2 + padL, base = cap / 2, sw = n.fixed ? Math.max(2, fs * 0.022) : Math.max(1.5, fs * 0.016);
+    n.word.setAttribute('x', x0.toFixed(1)); n.word.setAttribute('y', base.toFixed(1));
+    n.tag.setAttribute('x', (x0 + ww + tgap).toFixed(1)); n.tag.setAttribute('y', (base - cap + tfs * 0.72).toFixed(1));
+    n.pill.setAttribute('x', (-pw / 2).toFixed(1)); n.pill.setAttribute('y', (-ph / 2).toFixed(1));
+    n.pill.setAttribute('width', pw.toFixed(1)); n.pill.setAttribute('height', ph.toFixed(1));
+    n.pill.setAttribute('rx', (ph / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
+    n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = n.hh; n.L = n.hw - n.r;
+  }
+  function home(n) { return { x: n.corner[0] ? W - n.hw : n.hw, y: n.corner[1] ? H - n.hh : n.hh }; }
+  function placeInCorners() {
+    var c = [[0, 0], [1, 0], [0, 1], [1, 1]];
+    for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = c[i]; c[i] = c[j]; c[j] = x; }
+    movers.forEach(function (n, i) { n.corner = c[i]; var h = home(n); n.x = h.x; n.y = h.y; n.heading = Math.atan2(H / 2 - n.y, W / 2 - n.x) + (Math.random() - 0.5) * 1.2; });
+    freeCorner = c[3];
+  }
+  function migrate() {
+    var idle = movers.filter(function (n) { return !n.migrating; });
+    if (!idle.length) return;
+    var n = idle[Math.floor(Math.random() * idle.length)], was = n.corner;
+    n.corner = freeCorner; freeCorner = was; n.migrating = true;
+  }
+  function collide() {   // only AI is solid; the other pills pass over each other
+    movers.forEach(function (m) {
+      var dx = m.x - hub.x, dy = m.y - hub.y;
+      var gx = Math.max(0, Math.abs(dx) - (m.L + hub.L)) * (dx < 0 ? -1 : 1);
+      var d = Math.sqrt(gx * gx + dy * dy), min = m.r + hub.r;
+      if (d >= min) return;
+      var nx = d ? gx / d : 0, ny = d ? dy / d : 1;
+      m.x += nx * (min - d); m.y += ny * (min - d);
+      var vn = m.vx * nx + m.vy * ny;
+      if (vn < 0) { m.vx -= 2 * vn * nx; m.vy -= 2 * vn * ny; m.heading = Math.atan2(m.vy, m.vx); }
+    });
+  }
+  function resize() {
+    W = root.clientWidth; H = root.clientHeight;
+    if (!W || !H) return;
+    FS = Math.max(22, Math.min(65, Math.min(W * 0.0425, H * 0.065)));
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    shots.forEach(function (im) { im.setAttribute('x', 0); im.setAttribute('y', 0); im.setAttribute('width', W); im.setAttribute('height', H); });
+    nodes.forEach(layout);
+    hub.x = W / 2; hub.y = H / 2;
+    if (!laidOut) { placeInCorners(); laidOut = true; }
+    movers.forEach(function (n) { n.x = Math.min(Math.max(n.x, n.hw), W - n.hw); n.y = Math.min(Math.max(n.y, n.hh), H - n.hh); });
+    collide(); draw();
+  }
+  function step(dt) {
+    t += dt;
+    var speed = Math.max(W, H) * 0.0625, zone = Math.min(W, H) * 0.33;
+    if (t > nextMove) { migrate(); nextMove = t + 5 + Math.random() * 5; }
+    movers.forEach(function (n) {
+      n.heading += noise(n.seed + t * 0.25 * n.rate) * 1.4 * dt;
+      var h = home(n), dx = h.x - n.x, dy = h.y - n.y, d = Math.sqrt(dx * dx + dy * dy);
+      if (n.migrating && d < zone * 0.5) n.migrating = false;
+      var f = Math.min(d / zone, 1.5), pull = n.migrating ? 2.5 : 0.15 + f * f * 2;
+      var turn = Math.atan2(dy, dx) - n.heading; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      n.heading += turn * Math.min(pull * dt, 1);
+      var sp = speed * n.rate * (n.migrating ? 1.2 : 1);
+      n.vx = Math.cos(n.heading) * sp; n.vy = Math.sin(n.heading) * sp;
+      n.x += n.vx * dt; n.y += n.vy * dt;
+      var hit = false;
+      if (n.x < n.hw)     { n.x = n.hw;     n.vx =  Math.abs(n.vx); hit = true; }
+      if (n.x > W - n.hw) { n.x = W - n.hw; n.vx = -Math.abs(n.vx); hit = true; }
+      if (n.y < n.hh)     { n.y = n.hh;     n.vy =  Math.abs(n.vy); hit = true; }
+      if (n.y > H - n.hh) { n.y = H - n.hh; n.vy = -Math.abs(n.vy); hit = true; }
+      if (hit) n.heading = Math.atan2(n.vy, n.vx);
+    });
+    collide();
+  }
+  function draw() {
+    var pad = FS * 0.3, pts = [];
+    nodes.forEach(function (n) {
+      n.g.setAttribute('transform', 'translate(' + n.x.toFixed(2) + ',' + n.y.toFixed(2) + ')');
+      var rr = n.r + pad;
+      for (var i = 0; i <= 24; i++) {
+        var a = -Math.PI / 2 + i / 24 * Math.PI, cx = Math.cos(a) * rr, cy = n.y + Math.sin(a) * rr;
+        pts.push({ x: n.x + n.L + cx, y: cy }, { x: n.x - n.L - cx, y: cy });
+      }
+    });
+    var hd = 'M' + hullOf(pts).map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join('L') + 'Z';
+    contour.setAttribute('d', hd); clipPath.setAttribute('d', hd);
+    lines.forEach(function (l) {
+      l.el.setAttribute('x1', l.a.x.toFixed(2)); l.el.setAttribute('y1', l.a.y.toFixed(2));
+      l.el.setAttribute('x2', l.b.x.toFixed(2)); l.el.setAttribute('y2', l.b.y.toFixed(2));
+    });
+  }
+
+  // AI pill toggles the gallery inside the shape
+  hub.g.setAttribute('role', 'button'); hub.g.setAttribute('tabindex', '0');
+  hub.g.setAttribute('aria-pressed', 'false'); hub.g.setAttribute('aria-label', 'AI: show or hide the images');
+  var shot = 0, galleryTimer = 0;
+  shots[0].classList.add('on');
+  function nextShot() { shots[shot].classList.remove('on'); shot = (shot + 1) % shots.length; shots[shot].classList.add('on'); }
+  function togglePhoto() {
+    var on = root.classList.toggle('photo-on');
+    hub.g.setAttribute('aria-pressed', on);
+    clearInterval(galleryTimer);
+    if (on) galleryTimer = setInterval(nextShot, 8000);
+  }
+  hub.g.addEventListener('click', togglePhoto);
+  hub.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhoto(); } });
+
+  // animate only while on screen; stay still with reduced motion
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)'), visible = false, raf = 0, last = 0;
+  function tick(now) { if (last) step(Math.min((now - last) / 1000, 0.05)); last = now; draw(); raf = requestAnimationFrame(tick); }
+  function play() { if (!raf && visible && !reduced.matches) { last = 0; raf = requestAnimationFrame(tick); } }
+  function pause() { cancelAnimationFrame(raf); raf = 0; }
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(root); else addEventListener('resize', resize);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? play() : pause(); }).observe(root);
+  else { visible = true; }
+  resize();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);   // re-measure with ABC Diatype
+  play();
 })();
 </script>
 </body>
