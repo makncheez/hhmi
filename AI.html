@@ -964,10 +964,10 @@
      Below 992px the columns stack and the images keep a 4:3 shape. */
   .ai-top { display: flex; flex-direction: column; min-height: 100svh; padding-bottom: 40px; color: #fff; }
   .ai-title {
-    margin: 0 0 0 4px;               /* flush with the logo, like the Careers title */
-    font: 400 clamp(3.5rem, 5.28vw, 6rem)/1.18 var(--font-sans);   /* 2x the Careers title: 56px phones, 76px at 1440, 96px max */
+    margin: 0;                       /* in the container, flush left with the Now column */
+    font: 400 clamp(2.8rem, 4.224vw, 4.8rem)/1.18 var(--font-sans);   /* 1.6x the Careers title: 45px phones, 61px at 1440, 77px max */
     letter-spacing: -0.005em;
-    padding: 10px;
+    padding: 10px 0;
   }
   .ai-title .unit-tag {              /* same pill as Build 1: half the name's size, fully rounded, lime on black */
     margin-left: 0.39em;
@@ -1300,7 +1300,7 @@
 <main>
   <!-- Top band (above the fold): black, with the page title; content to come -->
 <div class="ch-top ai-top">
-  <h1 class="ai-title" id="chTitle">AI<span class="unit-tag">@HHMI</span></h1>
+  <div class="container"><h1 class="ai-title" id="chTitle">AI<span class="unit-tag">@HHMI</span></h1></div>   <!-- in the container: flush left with the Now column -->
   <div class="container ai-cols">
     <div class="row gx-5">
       <section class="col-lg-6 ai-col" aria-labelledby="aiNow">
