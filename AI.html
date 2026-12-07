@@ -2247,6 +2247,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     var speed = Math.max(W, H) * 0.0625, zone = Math.min(W, H) * 0.33;
     if (t > nextMove) { migrate(); nextMove = t + 5 + Math.random() * 5; }
     movers.forEach(function (n) {
+      if (n.held) { n.vx = 0; n.vy = 0; return; }   // under the mouse: hold still so the hover stays on
       n.heading += noise(n.seed + t * 0.25 * n.rate) * 1.4 * dt;
       var h = home(n), dx = h.x - n.x, dy = h.y - n.y, d = Math.sqrt(dx * dx + dy * dy);
       if (n.migrating && d < zone * 0.5) n.migrating = false;
@@ -2315,10 +2316,10 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     }
     n.g.addEventListener('click', toggle);
     n.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-    // hover: light up its list item too (mouse only)
+    // hover (mouse only): light up its list item too, and hold the pill still while the mouse is on it
     var item = document.getElementById(n.item);
-    n.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') item.classList.add('is-hover'); });
-    n.g.addEventListener('pointerleave', function () { item.classList.remove('is-hover'); });
+    n.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { n.held = true; item.classList.add('is-hover'); } });
+    n.g.addEventListener('pointerleave', function () { n.held = false; item.classList.remove('is-hover'); });
   });
 
   // animate only while on screen; stay still with reduced motion
