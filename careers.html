@@ -1709,7 +1709,8 @@ document.querySelectorAll('button.ul-more, button.mj-inline-more').forEach(funct
 /* Entry points: one card open at a time. Opening a card closes any other
    open card. Each button is the control (keyboard, screen readers); a click
    anywhere else on its card toggles it too, unless it's on the Browse link or
-   the visitor is selecting text. The slideshow behind grows on its own. */
+   the visitor is selecting text. The slideshow behind grows on its own.
+   An open card closes once the page has scrolled 1000px from where it opened. */
 (function () {
   var items = [].map.call(document.querySelectorAll('.ep-acc'), function (card) {
     var btn = card.querySelector('.ep-acc-btn');
@@ -1717,11 +1718,32 @@ document.querySelectorAll('button.ul-more, button.mj-inline-more').forEach(funct
     body.inert = btn.getAttribute('aria-expanded') !== 'true';   // a card can start open in the HTML
     return { card: card, btn: btn, body: body };
   });
+  var openIt = null, openY = 0, FAR = 1000;   // an open card folds shut once the page scrolls 1000px away
   function set(it, open) {
     it.btn.setAttribute('aria-expanded', String(open));
     it.body.classList.toggle('is-open', open);
     it.body.inert = !open;
+    if (open) { openIt = it; openY = window.scrollY; }
+    else if (openIt === it) openIt = null;
   }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!openIt || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var it = openIt;
+      if (!it || Math.abs(window.scrollY - openY) < FAR) return;
+      if (it.card.getBoundingClientRect().top >= 0) { set(it, false); return; }   // top in view or below the screen: normal slide shut
+      // Top already scrolled past: close instantly and hold what the visitor is reading still.
+      var ref = document.querySelector('footer') || document.body.lastElementChild, before = ref.getBoundingClientRect().top;
+      it.body.style.transition = 'none';
+      set(it, false);
+      window.scrollBy({ top: ref.getBoundingClientRect().top - before, behavior: 'instant' });   // not smooth (Bootstrap sets smooth scrolling)
+      it.body.offsetHeight;
+      it.body.style.transition = '';
+    });
+  }, { passive: true });
   items.forEach(function (it) {
     function toggle() {
       var open = it.btn.getAttribute('aria-expanded') !== 'true';
