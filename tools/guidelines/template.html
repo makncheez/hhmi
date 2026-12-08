@@ -312,10 +312,10 @@
 
         <div class="gl-sub" id="fonts">
           <h3 class="gl-h3">Fonts</h3>
-          <p class="gl-p">Two families, loaded by <code>assets/fonts.css</code>. Use the tokens, not the names.</p>
+          <p class="gl-p">Two families, loaded by <code>assets/fonts.css</code>. Use the tokens, not the names. Each weight and style only downloads on pages that use it.</p>
           <div class="gl-fonts">
-            <div class="gl-font"><p class="gl-font-big">Aa</p><p class="gl-font-chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="gl-type-name">ABC Diatype · Regular 400, Bold 700</p><p class="gl-type-now">var(--font-sans)</p></div>
-            <div class="gl-font" style="font-family:var(--font-mono)"><p class="gl-font-big">Aa</p><p class="gl-font-chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="gl-type-name">ABC Diatype Semi-Mono · Regular 400</p><p class="gl-type-now">var(--font-mono)</p></div>
+            <div class="gl-font"><p class="gl-font-big">Aa</p><p class="gl-font-chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="gl-font-chars" style="font-style:italic">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="gl-type-name">ABC Diatype · Regular 400, Italic 400, Bold 700</p><p class="gl-type-now">var(--font-sans) · no Bold Italic</p></div>
+            <div class="gl-font" style="font-family:var(--font-mono)"><p class="gl-font-big">Aa</p><p class="gl-font-chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p><p class="gl-type-name">ABC Diatype Semi-Mono · Regular 400</p><p class="gl-type-now">var(--font-mono) · no italic</p></div>
           </div>
         </div>
 
@@ -342,6 +342,10 @@ letter-spacing: -0.005em;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-large">Head of AI@HHMI</p><div><p class="gl-type-name">Large body</p><p class="gl-type-use">Roles, short leads. <code>.ai-who-role</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t9">Copy</button><pre><code id="t9">font-size: clamp(16px, 1.25vw, 18px);
 line-height: 1.35;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-body">HHMI's Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders and theorists collaborate on biology's biggest questions.</p><div><p class="gl-type-name">Body · the default</p><p class="gl-type-use">All paragraphs unless noted. Set on <code>body</code> in <code>hhmi.css</code>.</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t10">Copy</button><pre><code id="t10">font: 400 17px/1.35 var(--font-sans);</code></pre></div></div></div>
+            <div class="gl-type-row"><p class="gl-type-sample gl-t-body">His work spans genetics, genomics and connectomics in <i>Drosophila melanogaster</i>, the fruit fly.</p><div><p class="gl-type-name">Italic</p><p class="gl-type-use">Species and gene names, titles of works, and occasional emphasis, inside body text at any size. Use <code>&lt;i&gt;</code> for names and titles, <code>&lt;em&gt;</code> for emphasis. Regular weight only: there's no Bold Italic, and the mono font has no italic. Never set a whole heading in italic.</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t10i">Copy</button><pre><code id="t10i">&lt;i&gt;Drosophila melanogaster&lt;/i&gt;
+
+/* only if a class needs it */
+font-style: italic;   /* ABC Diatype Regular Italic */</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-small">Our AI scientists, computational scientists, engineers, and robotics experts use AI systems and computational frameworks to analyze complex data.</p><div><p class="gl-type-name">Small body</p><p class="gl-type-use">Hero column copy. <code>.ai-col p</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t11">Copy</button><pre><code id="t11">font-size: 16px;
 line-height: 1.45;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-caption">Luke Lavis, Head of Tools@HHMI and Senior Group Leader at Janelia.</p><div><p class="gl-type-name">Caption</p><p class="gl-type-use">Card descriptions, footer links. <code>.hs-desc</code>, <code>.mfoot</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t12">Copy</button><pre><code id="t12">font-size: 15px;
