@@ -1,0 +1,1161 @@
+---
+# Built by Jekyll on GitHub Pages: the {% include %} tags pull in _includes/.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Careers &amp; Opportunities · HHMI Janelia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="preload" href="assets/ABCDiatype-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/css/hhmi.css">
+<script>document.documentElement.classList.add('ch-js');   /* careers hero: photos wait for the intro */</script>
+<style>
+
+  /* ---------- Fixed menu bar (transparent, stays transparent on scroll) ---------- */
+
+     /* past the hero: icon only */
+
+     /* pivots on its left end */
+    /* pivots on its right end */
+
+  /* "H" state: hover (mouse), keyboard focus, or tap on touch screens (.is-h).
+     Lines stay 2px thick throughout: top swings down into the left upright,
+     middle swings into the right upright, bottom rises and shortens into the crossbar. */
+
+  /* ---------- Decorative block: 4 divs in a 2 x 2 grid (reusable) ----------
+     Usage: <div class="deco"><div></div><div></div><div></div><div></div></div>
+     Order: top-left, top-right, bottom-left, bottom-right.
+     Override --deco-w / --deco-h (whole block) or --deco-1..4 per instance. */
+
+  /* ---------- CTA arrow label (reusable): 4-square .deco + label + arrow, 30px tall ---------- */
+
+  .cta .deco {                       /* square: navy / lime over cyan / green */
+    --deco-w: 24px;
+    --deco-h: 24px;
+    --deco-1: #000d42;
+    --deco-2: #a5f300;
+    --deco-3: #3fc2cd;
+    --deco-4: #00ac1d;
+  }
+  
+     /* placeholder CTAs have no href yet; keep the hand cursor */
+
+  /* Hover / focus: the four colours are reshuffled at random every 0.8s
+     (script at the end of the page). Reduced motion: no shuffle. */
+
+  /* ---------- Newsletter banner (after Highlighted Stories, before the footer) ----------
+     Full width, 180px tall, black with one row of colour-wave crosshairs,
+     the white "Join Newsletter" button centred. On hover it grows to the
+     banner's height and shows "Stay Connected with HHMI" underneath. */
+
+  /* Colour-wave crosshair animation (shared with Build 2) */
+
+  /* Side colour bars on the Stay Connected button */
+
+  /* "Stay Connected with HHMI": a white button at rest. Hover (or tap on
+     touch screens) grows it into a light panel inside the 180px banner:
+     "Join Newsletter" + arrow on the left, a thin rule, and "Stay Social"
+     with six round social icons on the right. Colour bars shuffle on the
+     sides. Links and icons turn #00AC1D on hover / focus. */
+
+     /* opens on hover (mouse) or tap (touch) */
+
+     /* Simple Icons (CC0) brand marks, filled in currentColor */
+  
+     /* circle fills green, logo white */
+
+  /* ---------- Join Janelia: lime box in the container, heading hangs out on the left ----------
+     Box spans the middle 10 of 12 columns. Measured from the 1282px comp:
+     heading ~46px starting 72px left of the box; copy starts at 40% of the box. */
+  .below-hero { background: #fbfbfb; color: #000d42; }   /* plain, no crosshair grid */
+  .jn { position: relative; padding: 64px 0 120px; }   /* 64px below the grid; gap above the roles block */
+  .jn-box {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* 6 / 6 */
+    align-items: center;
+    padding: 62px 0;
+    background: #fbfbfb;            /* same as the page (was lime) */
+    color: #000d42;
+  }
+  .jn-title {
+    margin: 0;                        /* starts on the 12-column container's left edge */
+    padding-right: 32px;
+    color: #021341;                   /* same treatment as .roles-title */
+    font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+    letter-spacing: -0.005em;
+  }
+  .jn-copy h3 { margin: 0 0 1.35em; font: 400 17px/1.35 var(--font-sans); }   /* same as the paragraphs */
+  .jn-copy p { margin: 0 0 22px; font-size: 17px; line-height: 1.35; }
+  .jn-copy p:last-child { margin-bottom: 0; }
+  .jn-copy .mj-extra p { margin: 22px 0 0; }   /* same gap as the visible paragraphs */
+  .jn-copy > p:has(+ .mj-extra) { margin-bottom: 0; }
+  .jn-copy .mj-inline-more { color: inherit; }
+  @media (max-width: 767.98px) {
+    .jn { padding-top: 48px; padding-bottom: 80px; }
+    .jn-box { grid-template-columns: 1fr; padding: 40px 0 44px; }
+    .jn-title { margin: 0 0 28px; padding-right: 0; }
+  }
+
+  /* ---------- Roles: "Find Your Scientific Role" with three columns ----------
+     Each column has a colour bar on its left edge behind the text, the role
+     name, three points between dotted rules and an optional mono footnote. */
+
+  /* Intro block: container width, #FBFBFB, with a full-width .deco band on top */
+
+     /* same 24px inset as the role columns' text */
+  .role {
+    --bar: #66bec9;                  /* all four cards: cyan */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 32px 24px 40px;
+    background: #fbfbfb;           /* covers the grid behind the column */
+    color: #021341;
+  }
+  .role::before {                    /* colour bar behind the text */
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 75px;                     /* fixed at every screen size */
+    background: var(--bar);
+  }
+  
+  /* Bars, in card order: green, lime, gray, cyan */
+  .roles-row > :nth-child(1) .role { --bar: #2db44a; }
+  .roles-row > :nth-child(2) .role { --bar: #a5f300; }
+  .roles-row > :nth-child(3) .role { --bar: #d9d9d9; }
+  .roles-row > :nth-child(4) .role { --bar: #3fc2cd; }
+
+  .role li {
+    padding: 16px 0 22px;
+    border-bottom: 1px dotted #021341;
+    font: 400 17px/1.35 var(--font-sans);   /* paragraph style */
+    letter-spacing: normal;
+  }
+  
+  /* Careers: 4 across on desktop, 2 on tablets, 1 on phones */
+  .roles { position: relative; padding: 124px 0 60px; background: #fbfbfb; }   /* light band inside the black top area */
+  .roles .roles-intro { padding: 56px 0 72px; }
+  .roles .roles-title { max-width: 900px; margin: 0; text-align: left; }   /* left edge of the 12-column container */
+  .roles-row { row-gap: 48px; }   /* 4 across on desktop; 2 x 2 on tablets, 1 per row on phones */
+
+  /* Role cards: first two sentences, then "Read More" on the next line opens the
+     rest in place. Text only, styled like Build 2's Biology panel label,
+     in dark ink with the light-page green hover. */
+  .ul-more {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 16px; padding: 0; border: 0; background: none;
+    color: #000d42; font: 700 12px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: color .2s ease;
+  }
+  .ul-more:hover, .ul-more:focus-visible { color: #006b2a; }
+  .ul-more:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+
+  /* ---------- Entry points ----------
+     Two columns from 768px (one on phones), 36px gaps: AI | Experimental
+     Biologists over Chemists, then Theory | Physicists. Every card opens and closes
+     (Build 2's Q&A crosshair, top-right, no transition) and pushes the row below
+     down when open. Open: a thin rule, the paragraphs (14px / 1.35) and a
+     "Browse our open roles" pill. Behind the cards: the full-width WebGL block
+     (20px in from each side), starting 70px down the first row and ending
+     90px below the last card. */
+  .ep { position: relative; padding: 80px 0 26px; background: #000; color: #fff; }   /* black section, white text */
+  .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
+  .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
+  .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
+  .ep-front { position: relative; z-index: 1; }
+  .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .ep-stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .ep-acc {
+    min-height: 185px;
+    border-top: 2px solid #006b2a;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-top-color .3s ease;   /* subtle fade on hover */
+  }
+  .ep-acc--half { min-height: calc((185px - 12px) / 2); }
+  .ep-acc:hover { border-top-color: #fff; }   /* hover: stays black; top line turns white */
+  .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #000; }   /* open: stays black */
+  .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #00ac1d; outline-offset: 3px; }
+  .ep-acc-btn {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%;
+    padding: 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+    font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
+  }
+  .ep-acc--half .ep-acc-btn { min-height: calc((185px - 12px) / 2); align-items: center; }   /* short cards: title centred */
+  .ep-acc-btn:focus-visible { outline: none; }
+  .ep-lines > span { display: block; }
+  .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
+  .ep-acc--half .ep-pm { margin-top: 0; }
+  .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
+  .ep-pm path { transition: stroke .3s ease; }   /* colour fades; the icon itself doesn't move */
+  .ep-acc:hover .ep-pm path { stroke: #fff; }   /* hover: plus / minus turns white */
+  .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
+  .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+  .ep-acc-body > div { overflow: hidden; padding: 0 10px; }
+  .ep-acc-body.is-open { grid-template-rows: 1fr; }
+  .ep-acc-body.is-open > div { padding-bottom: 32px; }   /* room below Browse our open roles */
+  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #006b2a; opacity: 1; }
+  .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
+  .ep-acc-body p:last-of-type { margin-bottom: 0; }
+  /* Browse our open roles: text link with a 1px HHMI green line under it, centred. */
+  .ep-browse {
+    display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
+    border-bottom: 1px solid #006b2a;
+    color: #fff; text-decoration: none; text-transform: uppercase;
+    font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .ep-browse:hover, .ep-browse:focus-visible { color: #00ac1d; border-color: #006b2a; }   /* brighter green reads on black */
+  .ep-browse:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+  @media (max-width: 767.98px) {
+    .ep-title { margin-bottom: 32px; }
+    .ep-stage { --ep-overlap: 60px; padding-bottom: 60px; }
+    .ep-grid { grid-template-columns: 1fr; gap: 24px; }
+    .ep-acc { min-height: 90px; }
+    .ep-stack { gap: 24px; }   /* same gap as between the other cards */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
+  }
+
+  /* ---------- Benefits ----------
+     Measured from the 1316px comp: #EEEEEE box in the container; labels
+     right-aligned in the first 27% (ABC Diatype Bold), text 28px to their
+     right with 40px on the right. Spacing kept as drawn: 64px top, 270px after
+     Life in Janelia, ~80px and ~100px between the next rows, 300px at the
+     bottom (room for elements to come). Phones: label above text, gaps halved. */
+  .benefits { padding: 0 0 120px; color: #000d42; overflow-x: clip; }   /* plain #FBFBFB page; the carousel runs edge to edge */
+  .benefits-box { padding: 64px 40px 64px 0; background: #eee; }
+  .benefits-row { display: grid; grid-template-columns: 27% 1fr; column-gap: 28px; }
+  .benefits-row--life   { margin-bottom: 84px; }
+  .benefits-row--intl   { margin-bottom: 80px; }
+  .benefits-row--access { margin-bottom: 100px; }
+  .benefits-label { margin: 0; text-align: right; font: 700 17px/1.35 var(--font-sans); }
+  .benefits-text p { margin: 0 0 22px; font-size: 17px; line-height: 1.35; }
+  .benefits-text p:last-child { margin-bottom: 0; }
+  .benefits-text .benefits-intro { margin-bottom: 0; }   /* the list follows straight on */
+  .benefits-list { margin: 0 0 22px; padding-left: 30px; font-size: 17px; line-height: 1.35; }
+  .benefits-cta { margin-top: 6px; font-family: var(--font-mono); }   /* Build 2's Learn More CTA, label in ABC Diatype Semi-Mono */
+  @media (max-width: 767.98px) {
+    .benefits { padding-bottom: 80px; }
+    .benefits-box { padding: 40px 24px; }
+    .benefits-row { grid-template-columns: 1fr; row-gap: 12px; }
+    .benefits-label { text-align: left; }
+    .benefits-row--life   { margin-bottom: 48px; }
+    .benefits-row--intl   { margin-bottom: 40px; }
+    .benefits-row--access { margin-bottom: 50px; }
+  }
+
+  /* ---------- Life at Janelia carousel ----------
+     From the 1680px comp: photos 18.6% of the window width tall (200-360px),
+     mixed widths (each photo's --ar), uneven gaps (--gap, px at 1680 wide).
+     Runs the full window width out of the box; drifts left at a slow, even
+     speed and can be dragged or swiped either way; pauses on hover, keyboard
+     focus or while the viewer is open. Reduced motion: no drift, drag still works. */
+  .lc { position: relative; width: 100vw; margin: 0 0 90px calc(50% + 20px - 50vw); overflow: hidden; }   /* +20px: the box has 40px padding on the right only */
+  @media (max-width: 767.98px) { .lc { margin-left: calc(50% - 50vw); } }
+  /* Moved by script: a slow drift left, plus drag / swipe (with a little glide on release). */
+  .lc { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .lc.is-dragging { cursor: grabbing; }
+  .lc.is-dragging .lc-open { cursor: grabbing; }
+  .lc-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform; }
+  .lc-open img { -webkit-user-drag: none; pointer-events: none; }
+  .lc-item { --h: clamp(200px, 18.6vw, 360px); flex: none; height: var(--h); width: calc(var(--h) * var(--ar)); margin-right: calc(var(--gap) / 1680 * 100vw); }
+  .lc-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; }
+  .lc-open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s ease; }
+  .lc-open:hover img { opacity: .85; }
+  .lc-open:focus-visible { outline: 2px solid #000d42; outline-offset: 3px; }
+  @media (max-width: 767.98px) { .lc { margin-bottom: 48px; } }
+
+  /* Photo viewer */
+  .lc-modal { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
+  .lc-modal::backdrop { background: rgba(0, 0, 0, .88); }
+  .lc-modal[open] { display: grid; place-items: center; }
+  .lc-fig { margin: 0; max-width: min(1200px, 88vw); outline: none; }
+  .lc-big { display: block; max-width: 100%; max-height: 76vh; margin: 0 auto; object-fit: contain; }
+  .lc-cap { display: flex; gap: 16px; align-items: baseline; margin-top: 16px; font: 400 17px/1.35 var(--font-sans); }
+  .lc-count { flex: none; font: 400 13px/1 var(--font-mono); letter-spacing: .12em; opacity: .7; }
+  .lc-nav, .lc-close { position: fixed; border: 0; background: none; color: #fff; cursor: pointer; }
+  .lc-nav { top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 56px; height: 56px; padding: 0; }
+  .lc-prev { left: 12px; } .lc-next { right: 12px; }
+  .lc-close { top: 14px; right: 14px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; }
+  /* Build 2's arrow (next; turned round for previous) and crosshair (turned 45 degrees into an X) */
+  .lc-ico { width: 30px; height: 31px; overflow: visible; }
+  .lc-ico path { stroke: currentColor; }
+  .lc-prev .lc-ico { transform: rotate(180deg); }
+  .lc-close .lc-ico { width: 26px; height: 26px; transform: rotate(45deg); }
+  .lc-close .lc-ico path { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #7de050; }
+  .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #7de050; outline-offset: 2px; }
+
+  /* ---------- Top band schema grid (Build 2's Mission / Journey grid) ----------
+     Same classes and text styles; here on the black band, lines in black.
+     Rows: Life in Janelia, the carousel row, Benefits. */
+
+                      /* first row: sides start at the top */
+                   /* last row: sides run to the bottom, no row line */
+              /* (middle rows, .mj-rowm, keep the defaults) */
+
+              /* paragraph font: global 17px / 1.35 */
+     /* blank line between paragraphs */
+  /* Read More: on the line below the visible paragraph; it sits after the hidden
+     text, so once open "Read Less" follows the last paragraph. Biology-panel
+     label (15px uppercase, letter-spaced), text only (site rule: no arrow). */
+  .mj-inline-more {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;          /* left-aligned with the text */
+    width: fit-content;
+    margin: 16px auto 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000;
+    font: 700 12px/1 var(--font-sans);   /* Read More: 12px bold */
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+  .mj-inline-more:hover, .mj-inline-more:focus-visible { color: #006b2a; }   /* dark green on the light background */
+  .mj-inline-more:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+  
+  .ch-top .mj-section { --grid-line: #000; padding: 48px 0 0; background: transparent; color: #fff; }
+  .ch-top .mj-inline-more { color: #fff; }
+  .ch-top .mj-inline-more:hover, .ch-top .mj-inline-more:focus-visible { color: #7de050; }
+  .ch-top .mj-inline-more:focus-visible { outline-color: #7de050; }
+  .mj-text + .mj-list { margin-top: 4px; padding-left: 1.2em; }   /* the list follows its intro line directly */
+  /* Benefits list: four-square marker (green, cyan / lime, navy) beside each item */
+  .mj-text + .mj-ticks { margin-top: 32px; padding-left: 0; list-style: none; }
+  .mj-ticks li { display: flex; align-items: flex-start; gap: 24px; }
+  .mj-ticks li + li { margin-top: 24px; }
+  .mj-ticks .deco { --deco-w: 15px; --deco-h: 15px; --deco-1: #00ac1d; --deco-2: #3fc2cd; --deco-3: #a5f300; --deco-4: #000d42; margin-top: calc((1.35em - 15px) / 2); border-radius: 50%; overflow: hidden; }   /* the four colours as quarters of a circle */
+  /* Middle row: tall enough for the Life at Janelia carousel (photo height + 48px
+     above and below), which is laid over it and runs the full window width. */
+  .ch-top { overflow-x: clip; --lc-row: calc(clamp(200px, 18.6vw, 360px) + 96px); }
+  .mj-blank { height: var(--lc-row); }
+  .mj-lc { position: relative; z-index: 1; display: flex; align-items: center; height: var(--lc-row); margin-top: calc(-1 * var(--lc-row)); }
+  .ch-top { container: chtop / inline-size; }   /* 100cqw = the band's width (no scrollbar) */
+  .mj-lc .lc { flex: none; width: 100cqw; margin: 0 0 0 calc(50% - 50cqw); }   /* edge to edge */
+  @media (max-width: 991.98px) { .mj-blank.mj-body { display: none; } }
+
+  /* ---------- Footer (from studies/footer.html) ----------
+     Black mega footer: one column per site section, then "Back to top".
+     The page lifts away like a curtain to uncover a particle HHMI wordmark
+     fixed underneath, which scatters from the pointer. Fonts: ABC Diatype. */
+     /* the curtain */
+     /* no border */
+  
+     /* the Schema boxes run full width, 12px in from each side */
+  /* Footer menu inside one Schema cell (1 x 1): the box's lines break at
+     the corners like the Janelia at a Glance grid (top/bottom stop 12px short
+     of the sides, sides stop 10px short of top/bottom). The menu's five groups
+     sit in columns inside; Back to top in the bottom-right corner. */
+     /* 22px in from the lines, like the Highlighted Stories cards */
+     /* room for the Back to top box */
+     /* white grid */
+     /* no top line; the bottom line is the row line */
+
+  /* Back to top: a 50px corner box like Read More's (.mj-more-box), tucked
+     into the bottom-right corner of the menu box: lines on its top and left. */
+     /* tucked against the frame's right line */
+  /* Second row of the Schema (1 col): shares the first box's bottom line,
+     so only its own bottom line is drawn; its sides break at the row line. */
+     /* 2 cells: links | copyright */
+  
+  /* Middle line + where it meets the row line: a three-armed crosshair
+     (left, right, down) with a 6px gap at the centre, like the frame's
+     crosshairs: the row line is cut 6px either side, the middle line starts
+     6px below. Open at the bottom. */
+  
+     /* cuts the row line at the junction */
+     /* last row: no bottom line */
+     /* open outer edges, as in the Schema: sides run to the top / bottom */
+
+  .mfoot .mf-legal li a:hover, .mfoot .mf-legal li a:focus-visible { color: #A5F300; text-decoration: none; }   /* hover: lime, no underline */
+
+     /* regular Diatype, 15px like everything in the footer */
+  .mfoot .mf-col h3 a:hover, .mfoot .mf-col h3 a:focus-visible { color: #A5F300; }
+  
+     /* tighter list: 25px per item */
+  .mfoot .mf-col li > a:hover, .mfoot .mf-col li > a:focus-visible { color: #A5F300; }   /* hover: lime, no underline (beats Bootstrap's placeholder-link rule) */
+
+     /* right side = the frame line (breaks 10px above the row line); bottom = the row line */
+
+  /* ---------- Sidebar menu (opened by Explore) ----------
+     A <dialog> flush right: 480px on desktop, full width on phones. It
+     appears instantly over a dimmed page (no fade, no movement). Dark by default; the switch
+     in the top-left turns the sidebar (only) light, remembered per browser.
+     Rows use the CTA arrow: down for sections (up when open), right for updates. */
+
+     /* locking the scroll never shifts the header, so the close H stays on the Explore H */
+  
+     /* stays put while the list scrolls under it */
+
+  /* Light-mode switch */
+
+  /* Close: the Explore icon itself in its "H" (hover) state, placed by JS
+     exactly over the header's Explore icon. */
+  
+     /* a real 32x27 hit area (an inline span had none) */
+
+  /* Two panels side by side in .sm-slide (200% wide). Default shows the
+     Janelia panel (right); "Main" slides the main panel in from the left.
+     Each panel's rules bleed past the side the other panel lives on. */
+     /* no bottom padding: the News colour bars sit flush on the sidebar's bottom edge */
+  
+  /* The line under the top bar belongs to the (sticky) bar, so it stays put
+     while the menu scrolls. It still bleeds toward the other panel: off the
+     right edge on the Janelia panel, off the left edge on the main panel,
+     and slides across with the panels. */
+
+  /* "Main →" / "← Back" share the top-left slot */
+
+     /* "View Main Menu" / "View Janelia Menu": Semi-Mono 20px, no arrow */
+  /* Janelia panel */
+
+  /* Main panel */
+
+     /* crosshair plus; minus when open */
+
+  /* Search: looks exactly like the other rows; click it and you can type
+     (a stand-in for now, nothing is submitted). */
+
+     /* no box: the caret shows it's active */
+
+     /* open: the vertical stroke drops out, leaving a minus */
+  /* Sub-menus (open under a section): green group headings, links indented */
+
+     /* Janelia links share the sub-menu style */
+
+  /* News & Updates: framed by colour bars and corner crosshairs; follows the menu */
+
+     /* pushed to the bottom; follows the menu when it is longer */
+  /* News sits inside the careers section's HHMI frame (.hframe): edges,
+     long corner crosshairs and H / H / M / I at the corners, drawn here in
+     the sidebar's ink (white in dark, black in light). */
+     /* 56px below: room for the M / I letters before the switch */
+  
+  /* Dark/light switch: bottom-left corner of the sidebar, always in view
+     (sticks to the bottom while the menu scrolls). */
+  
+     /* dark/light switch: just above the News box, top right */
+
+  /* Hover colour by mode: lime in dark, dark green in light. Text and arrows
+     both pick it up (arrows draw in currentColor); nothing moves. */
+  
+     /* rules and colour bars run to the edge */
+  
+     /* current page (Overview): lime in dark, #006B2A in light */
+  
+     /* beats Bootstrap's a:not([href]):not([class]):hover */
+  /* Close H: white in dark mode, black in light (not the header's greens) */
+
+     /* the visible width (100vw would include a scrollbar gutter and push the panel off the left edge) */
+  
+  /* Real links in the footer columns keep the footer colours */
+  
+  /* ---------- Careers hero: grid background + photo collage ----------
+     Section is a size container; every collage measurement is in cqw so the
+     whole composition scales with the window, as measured from the 1668px comp.
+     The aerial photo is always centered (margin: auto); the label and three
+     photos are absolutely positioned on top of it in % of its box. */
+  body.page-careers { background: #dadada; }
+
+  .cgrid {                         /* gray crosshair surface shared by the hero and "Join Janelia" */
+    --row: 100px;
+    --col: calc((100% - 56px) / 12);
+    --step: 1;
+    --xhair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23000' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -10V-2.25M0 2.25V10M-10 0H-2.25M2.25 0H10'/%3E%3C/svg%3E%3C/svg%3E");
+    position: relative;
+    background: #dadada;
+    color: #000d42;
+    overflow: clip;
+  }
+  .ch-wrap { background: #000; }   /* Find your place + collage, on black under the title */
+  .ch-wrap .jn-box { background: transparent; color: #fff; }
+  .ch-wrap .jn-title { color: #fff; }
+  .ch-wrap > .ch { padding-top: 48px; }   /* collage under the title */
+  .ch-wrap .ch-layer img { filter: brightness(.5); }   /* dimmed so the headline reads on top */
+  .ch-headline {                     /* big copy centred on the collage, above every photo */
+    position: absolute; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 0 2%;
+    color: #fff; text-align: center; pointer-events: none;
+    font: 400 clamp(26px, 3.4cqw, 64px)/1.1 var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  .ch-wrap .jn { padding: 16px 0 72px; color: #fff; }   /* Join Janelia copy below the collage */
+  .jn-col { padding: 0 clamp(20px, 2.6vw, 38px); }   /* same inset as the Life in Janelia text (--cell-pad) */
+
+  .ch-top { padding: calc(var(--bar-h) + 40px) 0 48px; background: #000; }   /* black band with the title */
+  .ch-top .ch-title { display: inline-block; margin-left: 4px; }   /* box 4px in, text 14px: flush with the logo */
+  .ch {
+    position: relative;
+    container-type: inline-size;
+    padding: 0 0 8.2cqw;             /* no padding: only room for the photos that hang below the aerial */
+    overflow: clip;
+  }
+  /* Static gray crosshairs on the Bootstrap container's column lines, rows every 100px */
+  .cgrid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #8f8f8f;
+    -webkit-mask: var(--xhair) center 0 / calc(var(--col) * var(--step)) var(--row) repeat;
+            mask: var(--xhair) center 0 / calc(var(--col) * var(--step)) var(--row) repeat;
+    -webkit-mask-position: round(nearest, 50%, 1px) 0;
+            mask-position: round(nearest, 50%, 1px) 0;
+  }
+  /* Same column spacing as Build 2's grid section; phones and small tablets: every 3rd line */
+  @media (min-width: 576px)  { .cgrid { --col: 43px; } }
+  @media (min-width: 768px)  { .cgrid { --col: 58px; } }
+  @media (min-width: 992px)  { .cgrid { --col: 78px; } }
+  @media (min-width: 1200px) { .cgrid { --col: 93px; } }
+  @media (min-width: 1400px) { .cgrid { --col: 108px; } }
+  @media (max-width: 767.98px) { .cgrid { --step: 3; } }
+
+  /* The collage */
+  .ch-stage {
+    position: relative;
+    width: 60cqw;                  /* smaller than the comp (77.76cqw) */
+    aspect-ratio: 1297 / 655;
+    margin: 0 auto;                /* the big image is always centered */
+  }
+  /* Load: photos are hidden (class set in <head>) until decoded, then fade in
+     while rising 16px into place with a tiny overshoot, 0.1s apart.
+     Reduced motion: fade only. The label has no animation. */
+  .ch-js .ch-layer:not(.ch-label) { opacity: 0; }
+  .ch-layer { position: absolute; }
+  @keyframes ch-pop  { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes ch-fade { from { opacity: 0; } to { opacity: 1; } }
+  .ch-stage.is-in .ch-layer:not(.ch-label) { animation: ch-pop .6s cubic-bezier(.34, 1.3, .64, 1) both; }
+  .ch-stage.is-in .ch-layer.ch-sculpt { animation-delay: .1s; }
+  .ch-stage.is-in .ch-layer.ch-tweez  { animation-delay: .2s; }
+  .ch-stage.is-in .ch-layer.ch-people { animation-delay: .3s; }
+  @media (prefers-reduced-motion: reduce) {
+    .ch-stage.is-in .ch-layer:not(.ch-label) { animation: ch-fade .5s ease-out both; animation-delay: 0s; }
+  }
+  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover;  }
+  .ch-main   { inset: 0;                                                 z-index: 1; }
+  .ch-main img { object-position: center top; }   /* trim only from the bottom, keep the sky */
+  .ch-sculpt { left: -9.64%; top: 28.24%; width: 37.01%; height: 43.51%; z-index: 2; }
+  .ch-tweez  { left: 87.43%; top:  8.24%; width: 22.05%; height: 35.27%; z-index: 3; }
+  .ch-tweez img { object-position: 62% 70%; }      /* keep the tips and the cylinder in frame */
+  .ch-people { left: 57.44%; top: 61.07%; width: 32.61%; height: 60.00%; z-index: 4; }
+  .ch-people img { object-position: 50% 40%; }
+  .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 60cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
+
+  .ch-title {
+    margin: 0;
+    color: #fff;                     /* white on a black box, one line */
+    background: #000;
+    font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);   /* 28px phones, 38px at 1440, 48px max; follows the browser text size */
+    letter-spacing: -0.005em;
+    padding: 10px;
+    white-space: nowrap;
+  }
+
+  /* Phones: a bigger aerial photo so the pieces stay legible */
+  @media (max-width: 575.98px) {
+    .ch { padding-top: 0; padding-bottom: 10cqw; }
+    .ch-stage { width: 86cqw; }
+    .ch-label { left: calc(var(--logo-x, 14px) - (100cqw - 86cqw) / 2); top: -22%; }
+    .ch-sculpt { left: -5%; }
+    .ch-tweez { left: 80%; }
+  }
+</style>
+</head>
+<body class="page-careers">
+
+{% include site-header.html current="careers_2.html" %}
+
+<main>
+  <!-- Careers hero: grid background + photo collage (fades in on load) -->
+<!-- Top band: black strip under the site bar with the page title, flush with the HHMI logo -->
+<div class="ch-top">
+  <h1 class="ch-title" id="chTitle">Careers &amp; Opportunities</h1>
+  <!-- Find your place + photo collage, on black right under the title: the three small photos still shuffle on each load -->
+  <div class="ch-wrap">
+    <section class="ch" aria-labelledby="jnTitle">
+      <div id="careersHero">
+        <div class="ch-stage">
+          <div class="ch-layer ch-main"><img src="assets/careers/campus-aerial.webp" alt="Aerial view of the Janelia Research Campus: the curved, terraced main building beside a pond, surrounded by woods and meadows" fetchpriority="high"></div>
+          <div class="ch-layer ch-sculpt"><img src="assets/careers/sculpture-pond.webp" alt="A red ribbon sculpture on the lawn by the pond, with the Janelia building behind it"></div>
+          <div class="ch-layer ch-tweez"><img src="assets/careers/tweezers.webp" alt="Fine tweezers lowering toward a tiny metal cylinder in a lab"></div>
+          <h2 class="ch-headline" id="jnTitle">Find your place in our community.</h2>   <!-- big copy on top of the dimmed collage -->
+          <div class="ch-layer ch-people"><img src="assets/careers/team-window.webp" alt="Three Janelia scientists talking in front of a window with molecules sketched on the glass"></div>
+        </div>
+      </div>
+    </section>
+    <section class="jn" aria-label="Join Janelia">
+      <div class="container">
+        <div class="row g-0">   <!-- same grid as Life in Janelia (no gutters) -->
+          <div class="col-12 col-lg-8 offset-lg-4 jn-col">   <!-- lines up with the Life in Janelia text column -->
+              <div class="jn-copy">
+                <p>HHMI’s Janelia Research Campus in Ashburn, Virginia is a cross-disciplinary community where biologists, AI scientists, tool-builders, theorists, and more collaborate to pursue biology’s biggest questions and build the tools that make answers possible.</p>
+                <div class="mj-extra" id="jnMore">
+                  <div>
+                    <p>With internal funding, expert technical teams, and world-class facilities all on one campus, Janelia scientists have the intellectual freedom to take on big risks and the sustained support to see them through. That work takes people in many roles: scientists and engineers, postdocs and trainees, and the operational teams that keep the campus running.</p>
+                    <p>Engineer sensors that show how cells interact. Generate models that create meaning from complex biological data. Design experiments that reveal how neural circuits shape behavior. Run the operations that enable discovery. Join us and make your impact.</p>
+                  </div>
+                </div>
+                <button class="mj-inline-more" type="button" aria-expanded="false" aria-controls="jnMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about joining Janelia</span></button>
+              </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="roles" aria-labelledby="rolesTitle">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">   <!-- heading: full 12 columns, left-aligned -->
+          <div class="roles-intro">
+            <h2 class="roles-title" id="rolesTitle">Janelia offers a wide range of career opportunities for scientists and professionals at many stages.</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-0 roles-row">   <!-- cards: full window width, one row on desktop -->
+    <div class="col-md-6 col-lg-3">
+      <article class="role">
+        <h3>Lab heads<br class="d-none d-lg-inline">&nbsp;</h3>   <!-- extra line on desktop so the four titles line up -->
+        <ul>
+          <li>Janelia’s research is led by scientists who work in different ways. Principal Scientists bring deep expertise and hands-on skill to problems central to our grand challenge: understanding how a vertebrate brain generates behavior.
+            <div class="mj-extra" id="labMore"><div><p>AI Scientists lead the development of methods and systems for AI-in-the-Loop discovery, where AI is a partner in science. Group Leaders run small labs that take on big questions in biology, AI, theory, and tool building that support Janelia’s mission. Explore scientific leadership careers at Janelia.</p></div></div>
+            <button class="ul-more" type="button" aria-expanded="false" aria-controls="labMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about Lab heads</span></button>
+          </li>
+        </ul>
+      </article>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <article class="role">
+        <h3>Research and technical roles</h3>
+        <ul>
+          <li>Staff scientists, engineers, laboratory researchers, and specialists in imaging, computation, AI, and instrumentation work hands-on with teams across Janelia. Their roles in labs, Project Teams, and shared resources enable discovery across campus.
+            <div class="mj-extra" id="techMore"><div><p>They operate cryo-electron microscopes for researchers across HHMI, write software that enables lab instruments to work together, and help transform biological sensors into tools used in labs worldwide. Their judgment and expertise shape the experiments that Janelia scientists run and the tools they build.</p></div></div>
+            <button class="ul-more" type="button" aria-expanded="false" aria-controls="techMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about Research and technical roles</span></button>
+          </li>
+        </ul>
+      </article>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <article class="role">
+        <h3>Postdocs and training programs</h3>
+        <ul>
+          <li>Postdocs work closely with lab heads and alongside Janelia’s shared resource and technical teams. The Theory Fellow Program offers early-career researchers an alternative to a classical training position.
+            <div class="mj-extra" id="postdocMore"><div><p>Summer internships place undergraduates and local high school students in Janelia labs for hands-on research. These programs are designed to support scientific growth, exploration, and collaboration.</p></div></div>
+            <button class="ul-more" type="button" aria-expanded="false" aria-controls="postdocMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about Postdocs and training programs</span></button>
+          </li>
+        </ul>
+      </article>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <article class="role">
+        <h3>Operational &amp; campus roles</h3>
+        <ul>
+          <li>It takes a whole campus to do science at this scale. Teams focused on scientific programs and training, environmental health and safety, facilities, security, information technology, campus life, and administration keep labs running, projects on track, and people supported.
+            <div class="mj-extra" id="opsMore"><div><p>Every role plays an essential part in advancing Janelia’s mission.</p></div></div>
+            <button class="ul-more" type="button" aria-expanded="false" aria-controls="opsMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about Operational &amp; campus roles</span></button>
+          </li>
+        </ul>
+      </article>
+    </div>
+    </div>
+  </section>
+  <section class="mj-section" aria-label="Life at Janelia and benefits">
+    <div class="container">
+      <div class="row g-0 mj">
+        <div class="col-12 col-lg-4 mj-cell mj-head mj-row1"><h2 class="mj-title">Life at Janelia</h2></div>
+        <div class="col-12 col-lg-8 mj-cell mj-body mj-row1">
+          <p class="mj-text">Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables.</p>
+          <p class="mj-text">Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
+          <p class="mj-text">Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
+        </div>
+        <div class="col-12 col-lg-4 mj-cell mj-head mj-rowm mj-blank" aria-hidden="true"></div>
+        <div class="col-12 col-lg-8 mj-cell mj-body mj-rowm mj-blank" aria-hidden="true"></div>
+        <div class="col-12 mj-lc">   <!-- the carousel, laid over the middle row -->
+            <!-- Life at Janelia carousel: full window width, loops slowly; click a photo
+                 for a larger view with its caption. The list is repeated once so the loop
+                 has no seam; the copy is hidden from screen readers and the keyboard. -->
+            <div class="lc" role="region" aria-label="Photos of life at Janelia">
+              <ul class="lc-track">
+                <li class="lc-item" style="--ar:1.45; --gap:74"><button class="lc-open" type="button" data-i="0" aria-label="Open photo 1 of 6"><img src="assets/careers/life/01-atrium.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:1.56; --gap:61"><button class="lc-open" type="button" data-i="1" aria-label="Open photo 2 of 6"><img src="assets/careers/life/02-lunch-terrace.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:0.62; --gap:99"><button class="lc-open" type="button" data-i="2" aria-label="Open photo 3 of 6"><img src="assets/careers/life/03-optics-lab.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:1.0; --gap:70"><button class="lc-open" type="button" data-i="3" aria-label="Open photo 4 of 6"><img src="assets/careers/life/04-lab-bench.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:1.3; --gap:86"><button class="lc-open" type="button" data-i="4" aria-label="Open photo 5 of 6"><img src="assets/careers/life/05-glass-walkway.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:0.8; --gap:64"><button class="lc-open" type="button" data-i="5" aria-label="Open photo 6 of 6"><img src="assets/careers/life/06-bobs-pub.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:1.45; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/01-atrium.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:1.56; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/02-lunch-terrace.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:0.62; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/03-optics-lab.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:1.0; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/04-lab-bench.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:1.3; --gap:86"><button class="lc-open" type="button" data-i="4" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/05-glass-walkway.webp" alt="" loading="lazy" decoding="async"></button></li>
+                <li class="lc-item" style="--ar:0.8; --gap:64"><button class="lc-open" type="button" data-i="5" aria-hidden="true" tabindex="-1"><img src="assets/careers/life/06-bobs-pub.webp" alt="" loading="lazy" decoding="async"></button></li>
+              </ul>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4 mj-cell mj-head mj-row2"><h2 class="mj-title">Benefits</h2></div>
+        <div class="col-12 col-lg-8 mj-cell mj-body mj-row2">
+          <p class="mj-text">Janelia offers competitive pay and a broad benefits package.<br>Coverage includes:</p>
+          <ul class="mj-text mj-list mj-ticks">
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>403(b) retirement plans</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Health, dental, vision insurance</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Flexible spending accounts</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Paid time off and holidays</span></li>
+            <li><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>Commuter benefits, tuition reimbursement, and professional development programs.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="below-hero">
+  <!-- Entry points: 2 x 2 collapsible lime cards in the 12-column container, over a
+       full-width WebGL duotone slideshow (studies/webgl-bg) that starts halfway down
+       the first row and runs behind both rows. -->
+  <section class="ep" aria-labelledby="epTitle">
+    <div class="container">
+      <h2 class="ep-title" id="epTitle">Explore where you could contribute</h2>
+    </div>
+    <div class="ep-stage">
+      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#006B2A" data-contrast="2.2" data-soft="0" style="background:#000"
+           data-images="studies/webgl-bg/img/09.jpg, studies/webgl-bg/img/07.jpg, assets/careers/campus-aerial.webp, assets/careers/life/01-atrium.webp">
+        <img src="studies/webgl-bg/img/fallback.jpg" alt="">
+      </div>
+      <div class="container ep-front">
+        <div class="ep-grid">
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epAi">
+              <span class="ep-lines"><span>AI scientists</span><span>Machine Learning Researchers</span><span>Software &amp; Data Engineers</span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="epAi"><div>
+              <hr class="ep-rule">
+                <p>At Janelia, we want to use AI to change how science is done.<br>We are working on one of neuroscience’s most critical and fundamental questions — how a vertebrate brain generates behavior. To address this problem, we are building AI-in-the-Loop, a new mode of discovery where scientists partner with AI as part of the biological discovery process.</p>
+                <p>Today, Janelia scientists use AI to analyze complex data, turn measurements into models, and help design molecules and instruments. AI@HHMI is building and testing systems that will also help plan and run experiments.</p>
+                <p>Open questions include: Can AI help build the tools our science depends on? How do we learn and verify mechanisms from measurement? How do we build AI agents that can advance open-ended research? No one has answered these questions yet, and Janelia is one of the few places that has the data, expertise, and computing power to try.</p>
+                <p>At Janelia, you could work alongside biologists, tool builders, and theorists to train the models you build on real data and test them in real experiments.</p>
+                <p>If you want to use AI to change how science is done, we want to hear from you. We have roles for all career stages, including AI Scientists, Group Leaders, AI and machine learning researchers, and data and software engineers.</p>
+              <a class="ep-browse" href="#">Browse our open roles</a>
+            </div></div>
+          </div>
+          <div class="ep-stack">
+            <div class="ep-acc ep-acc--half">
+              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epBio">
+                <span class="ep-lines"><span>Experimental Biologists</span></span>
+                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+              </button>
+              <div class="ep-acc-body" id="epBio"><div>
+                <hr class="ep-rule">
+                  <p>At Janelia, we want to answer one of neuroscience’s most critical and fundamental questions.</p>
+                  <p>Over the next decade, we want to create a mechanistic account of how a vertebrate brain generates complex behavior, from molecules, neurons, and circuits to the whole animal in motion. To get there, we will work in three experimental models: the fruit fly, larval zebrafish, and Danionella, a small fish that stays transparent into adulthood.</p>
+                  <p>Our open questions include: How do neural circuits process information and guide behavior? How do cells and molecules process and store information? How does a whole vertebrate brain and body generate behavior?</p>
+                  <p>At Janelia, you could work alongside scientists who completed a connectome of the fruit fly central nervous system and those who pioneered research on the fruit fly’s internal compass.</p>
+                  <p>If you want to collaborate with tool builders, theorists and AI experts to explore unanswered questions in biology, we want to hear from you. We have roles for all career stages, including Principal Scientists, Group Leaders, and researchers in neuroscience, genetics, cell biology, and molecular biology.</p>
+                <a class="ep-browse" href="#">Browse our open roles</a>
+              </div></div>
+            </div>
+            <div class="ep-acc ep-acc--half">
+              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epChem">
+                <span class="ep-lines"><span>Chemists</span></span>
+                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+              </button>
+              <div class="ep-acc-body" id="epChem"><div>
+                <hr class="ep-rule">
+                  <p>At Janelia, we want to build state-of-the-art tools that empower scientific discovery.</p>
+                  <p>Over the next decade, Janelia is focused on one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it will require tools that don’t yet exist — from new fluorescent dyes to novel biological sensors.</p>
+                  <p>The team behind Tools@HHMI created Janelia Fluor dyes and improved GCaMP calcium sensors, research tools now used in labs worldwide. Open questions now include: How can we make brighter, longer-lasting fluorescent molecules? How do we attach a label to exactly what we want to see? How can we build faster biosensors, and how can we change a single synapse?</p>
+                  <p>At Janelia, you could develop the next generation of dyes, sensors, and probes, working directly with biologists who use them and AI researchers who improve your designs.</p>
+                  <p>If you want to push the bounds of what’s possible in tool design, we want to hear from you. We have roles for all career stages including Principal Scientists, Group Leaders, and researchers in chemistry, biochemistry, and protein engineering.</p>
+                <a class="ep-browse" href="#">Browse our open roles</a>
+              </div></div>
+            </div>
+          </div>
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTheory">
+              <span class="ep-lines"><span>Theoretical physicists</span><span>Theoretical Neuroscientists</span><span>Mathematicians</span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="epTheory"><div>
+              <hr class="ep-rule">
+                <p>At Janelia, we want to develop new theories about how the brain works.</p>
+                <p>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Our goal is a mechanistic account of how molecules, cells, and networks work together to enable flexible behavior.<br>To get there, we will need new theories that shape how we pursue these questions and guide what we should focus on next. Open questions for Theory@HHMI include: What are the right abstractions? How do we constrain these abstractions with data? Why are biological systems organized as they are?</p>
+                <p>At Janelia, you could formulate theories that can be tested in the lab, creating a continual back-and-forth where theory guides the direction of experimental research, working alongside biologists to develop and test your approaches.</p>
+                <p>If partnering with experimentalists excites you, we want to hear from you. We have roles at all career stages including Group Leaders, Theory Fellows, and researchers in theoretical neuroscience, physics, computer science and mathematics.</p>
+              <a class="ep-browse" href="#">Browse our open roles</a>
+            </div></div>
+          </div>
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="epTools">
+              <span class="ep-lines"><span>Physicists</span><span>Engineers</span><span>Roboticists</span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="epTools"><div>
+              <hr class="ep-rule">
+                <p>At Janelia, we want to build the tools that empower scientific discovery.<br>Janelia is focused on answering one of neuroscience’s most critical and fundamental questions: how a vertebrate brain generates behavior. Answering it requires tools that don’t yet exist — from new microscopes to robotic systems.</p>
+                <p>With the development of techniques such as lattice light-sheet microscopy and FIB-SEM for connectomics, Janelia is known for pushing the limits on imaging technology. As we confront our new challenge, open questions for our Tools@HHMI team include: What instruments do we need? Can we map a whole brain at every scale at once? Can we combine optics with computation to improve imaging? How do we measure a brain in motion? Can AI help build the tools our science depends on?</p>
+                <p>If you want to develop instruments that are tested in real experiments, working with other tool builders, biologists, and AI researchers, we want to hear from you. We have roles for all career stages, including Principal Scientists, Group Leaders, and researchers and experts in microscopy, engineering, and robotics.</p>
+              <a class="ep-browse" href="#">Browse our open roles</a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- Photo viewer for the Life at Janelia carousel -->
+  <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
+    <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
+      <img class="lc-big" src="" alt="">
+      <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
+    </figure>
+    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-nav lc-next" type="button" aria-label="Next photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+  </dialog>
+
+</div>
+
+  {% include site-footer.html %}
+</main>
+{% include site-footer-stage.html %}
+
+<script>
+
+
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var DECO_STEP = 800;   // ms between colour changes
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  // Also the "Explore" buttons, whose two side bars shuffle independently.
+  document.querySelectorAll('.cta, .unit-explore, .nlx').forEach(function (cta) {
+    var decos = Array.prototype.slice.call(cta.querySelectorAll('.deco')).map(function (d) {
+      return { el: d, cells: Array.prototype.slice.call(d.children), last: '' };
+    }).filter(function (d) { return d.cells.length === 4; });
+    if (!decos.length) return;
+    var timer = null;
+    function step() {
+      decos.forEach(function (d) {
+        var cs = getComputedStyle(d.el);
+        var colours = [1, 2, 3, 4].map(function (n) { return cs.getPropertyValue('--deco-' + n).trim(); });
+        var order;
+        do { order = shuffle(colours.slice()); } while (order.join() === d.last || order.join() === colours.join());
+        d.last = order.join();
+        d.cells.forEach(function (c, i) { c.style.backgroundColor = order[i]; });
+      });
+    }
+    function start() { if (!timer) { step(); timer = setInterval(step, DECO_STEP); } }
+    function stop() {
+      clearInterval(timer); timer = null;
+      decos.forEach(function (d) { d.last = ''; d.cells.forEach(function (c) { c.style.backgroundColor = ''; }); });
+    }
+    if (cta.classList.contains('nlx') || cta.classList.contains('unit-explore')) {   // Stay Connected / Explore: shuffle while open (click to open)
+      cta.addEventListener('deco:start', start);
+      cta.addEventListener('deco:stop', stop);
+      return;
+    }
+    cta.addEventListener('mouseenter', start);
+    cta.addEventListener('mouseleave', stop);
+    cta.addEventListener('focus', function () { if (cta.matches(':focus-visible')) start(); });
+    cta.addEventListener('blur', stop);
+  });
+})();
+
+// Video Grid and Schema (from studies/grid.html): videos play only while on
+
+(function () {
+  var btn = document.querySelector('.explore'), hero = document.querySelector('.ch-top');
+  if (!btn || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    btn.classList.toggle('is-compact', !e[0].isIntersecting);
+  }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);   // gone once the hero's bottom passes under the header
+})();
+</script>
+<script src="assets/js/site-footer.js"></script>
+<script src="assets/js/site-menu.js"></script>
+<script src="assets/js/stay-connected.js"></script>
+<script>
+/* Careers hero.
+   1. Shuffle (screens 576px and wider): on every load the three small photos
+      get new spots. Rules:
+        - each sits on the aerial photo, overlapping it by at least half,
+        - each comes out of a different edge (left, right or bottom; never the
+          top), by 20-45% of its own width or height,
+        - none comes within 24px of the label,
+        - they overlap each other by no more than 3% of the smaller photo,
+        - nothing goes past the edge of the page.
+      Sizes stay as designed. Positions are stored in % so they scale with the
+      window. If no layout fits, the designed layout from the comp is kept.
+      Phones keep the designed layout.
+   2. Then the photos fade in and rise slightly (timing in the CSS: .is-in). */
+(function () {
+  var stage = document.querySelector('.ch-stage');
+  if (!stage) return;
+  var label = stage.querySelector('.ch-label');   // none now: the title moved to the top band
+  var photos = [].slice.call(stage.querySelectorAll('.ch-sculpt, .ch-tweez, .ch-people'));
+  var phone = matchMedia('(max-width: 575.98px)');
+  var GAP = 24, PAGE_PAD = 12, MAX_SHARED = 0.03;
+
+  function rect(x, y, w, h) { return { x: x, y: y, w: w, h: h }; }
+  function inter(a, b) {
+    var w = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+    var h = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+    return w > 0 && h > 0 ? w * h : 0;
+  }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function place() {
+    photos.forEach(function (el) { el.style.left = el.style.top = ''; });   // back to the designed spots
+    if (phone.matches) return;
+    var W = stage.offsetWidth, H = stage.offsetHeight;
+    var room = stage.getBoundingClientRect().left - PAGE_PAD;               // space beside the aerial photo
+    var main = rect(0, 0, W, H);
+    var lab = label ? rect(label.offsetLeft - GAP, label.offsetTop - GAP, label.offsetWidth + 2 * GAP, label.offsetHeight + 2 * GAP) : rect(0, 0, 0, 0);
+    var sizes = photos.map(function (el) { return { w: el.offsetWidth, h: el.offsetHeight }; });
+
+    for (var tries = 0; tries < 400; tries++) {
+      var edges = shuffle(['left', 'right', 'bottom']), boxes = [], ok = true;
+      for (var i = 0; i < photos.length && ok; i++) {
+        var w = sizes[i].w, h = sizes[i].h, e = edges[i], x, y, o;
+        if (e === 'left' || e === 'right') {
+          o = rnd(0.20, 0.45) * w;
+          if (o > room) { ok = false; break; }
+          x = e === 'left' ? -o : W - w + o;
+          y = rnd(0, Math.max(0, H - h));
+        } else {
+          o = rnd(0.20, 0.45) * h;
+          y = H - h + o;
+          x = rnd(0, W - w);
+        }
+        var r = rect(x, y, w, h);
+        if (inter(r, main) < 0.5 * w * h) ok = false;                      // sits on the aerial photo
+        else if (inter(r, lab) > 0) ok = false;                            // clear of the label
+        else boxes.forEach(function (b) {                                  // not piled on another photo
+          if (inter(r, b) > MAX_SHARED * Math.min(w * h, b.w * b.h)) ok = false;
+        });
+        boxes.push(r);
+      }
+      if (!ok) continue;
+      photos.forEach(function (el, i) {
+        el.style.left = (boxes[i].x / W * 100).toFixed(3) + '%';
+        el.style.top  = (boxes[i].y / H * 100).toFixed(3) + '%';
+      });
+      return;
+    }
+    // nothing fit: keep the designed layout
+  }
+
+  // Place once the label's font has loaded (its size is part of the rules), then reveal.
+  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : null;
+  var decoded = Promise.all([].map.call(stage.querySelectorAll('img'), function (img) {
+    return img.decode ? img.decode().catch(function () {}) : null;
+  }));
+  var timeout = new Promise(function (r) { setTimeout(r, 2500); });
+  Promise.race([Promise.all([fonts, decoded]), timeout]).then(function () {
+    place();
+    stage.classList.add('is-in');
+  });
+  // Switching between phone and wider layouts re-applies the right one.
+  (phone.addEventListener ? phone.addEventListener.bind(phone, 'change') : phone.addListener.bind(phone))(place);
+})();
+</script>
+<script>
+/* Role cards: "Read More" opens the rest of the description in place ("Read Less" closes it). */
+document.querySelectorAll('button.ul-more, button.mj-inline-more').forEach(function (btn) {   // role cards and the top band's Life in Janelia
+  var panel = document.getElementById(btn.getAttribute('aria-controls'));
+  panel.inert = true;                                   // hidden text is skipped while collapsed
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('is-open', open);
+    panel.inert = !open;
+    btn.querySelector('.mj-more-label').textContent = open ? 'Read Less' : 'Read More';
+  });
+});
+</script>
+<script>
+/* Entry points: one card open at a time. Opening a card closes any other
+   open card. Each button is the control (keyboard, screen readers); a click
+   anywhere else on its card toggles it too, unless it's on the Browse link or
+   the visitor is selecting text. The slideshow behind grows on its own.
+   An open card closes once the page has scrolled 1000px from where it opened. */
+(function () {
+  var items = [].map.call(document.querySelectorAll('.ep-acc'), function (card) {
+    var btn = card.querySelector('.ep-acc-btn');
+    var body = document.getElementById(btn.getAttribute('aria-controls'));
+    body.inert = btn.getAttribute('aria-expanded') !== 'true';   // a card can start open in the HTML
+    return { card: card, btn: btn, body: body };
+  });
+  var openIt = null, openY = 0, FAR = 1000;   // an open card folds shut once the page scrolls 1000px away
+  function set(it, open) {
+    it.btn.setAttribute('aria-expanded', String(open));
+    it.body.classList.toggle('is-open', open);
+    it.body.inert = !open;
+    if (open) { openIt = it; openY = window.scrollY; }
+    else if (openIt === it) openIt = null;
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!openIt || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var it = openIt;
+      if (!it || Math.abs(window.scrollY - openY) < FAR) return;
+      if (it.card.getBoundingClientRect().top >= 0) { set(it, false); return; }   // top in view or below the screen: normal slide shut
+      // Top already scrolled past: close instantly and hold what the visitor is reading still.
+      var ref = document.querySelector('footer') || document.body.lastElementChild, before = ref.getBoundingClientRect().top;
+      it.body.style.transition = 'none';
+      set(it, false);
+      window.scrollBy({ top: ref.getBoundingClientRect().top - before, behavior: 'instant' });   // not smooth (Bootstrap sets smooth scrolling)
+      it.body.offsetHeight;
+      it.body.style.transition = '';
+    });
+  }, { passive: true });
+  items.forEach(function (it) {
+    function toggle() {
+      var open = it.btn.getAttribute('aria-expanded') !== 'true';
+      if (open) items.forEach(function (o) { if (o !== it) set(o, false); });
+      set(it, open);
+    }
+    it.btn.addEventListener('click', toggle);
+    it.card.addEventListener('click', function (e) {
+      if (it.btn.contains(e.target) || e.target.closest('a')) return;
+      if (String(window.getSelection && getSelection())) return;
+      toggle();
+    });
+  });
+})();
+</script>
+<script>
+/* Life at Janelia carousel motion. The track holds the photos twice, so
+   shifting it by half its width looks identical; the position wraps within
+   that range forever. It drifts left (one loop per 70s), and can be dragged
+   with a mouse or swiped on touch, gliding briefly on release. A drag never
+   counts as a click on a photo. Paused on hover, keyboard focus, while the
+   viewer is open, off screen, or with reduced motion (drag still works). */
+(function () {
+  var lc = document.querySelector('.lc'), track = lc && lc.querySelector('.lc-track');
+  if (!track) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LOOP_S = 70, x = 0, half = 1, v = 0, last = 0, hover = false, visible = true;
+  var down = null, dragging = false, moved = 0, lastMove = 0, lastX = 0, swallowClick = false;
+  function measure() { half = track.scrollWidth / 2 || 1; }
+  function wrap() { while (x <= -half) x += half; while (x > 0) x -= half; }
+  function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function paused() { return still || hover || lc.matches(':focus-within') || lc.classList.contains('is-paused') || !visible || document.hidden; }
+  function tick(t) {
+    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+    if (!dragging) {
+      if (Math.abs(v) > 0.02) { x += v * dt * 60; v *= Math.pow(0.92, dt * 60); }   // glide after a fling
+      else { v = 0; if (!paused()) x -= half / LOOP_S * dt; }
+      wrap(); paint();
+    }
+    requestAnimationFrame(tick);
+  }
+  lc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY, pos: x, id: e.pointerId };
+    moved = 0; v = 0; lastX = e.clientX; lastMove = performance.now();
+  });
+  lc.addEventListener('pointermove', function (e) {
+    if (!down || e.pointerId !== down.id) return;
+    var dx = e.clientX - down.x;
+    if (!dragging) {
+      if (Math.abs(dx) < 5) return;                      // small wobble: still a click
+      if (Math.abs(e.clientY - down.y) > Math.abs(dx)) { down = null; return; }   // vertical: let the page scroll
+      dragging = true; lc.classList.add('is-dragging');
+      try { lc.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var now = performance.now(), step = e.clientX - lastX;
+    v = step / Math.max(now - lastMove, 1) * 16.7;      // px per frame, for the glide
+    lastX = e.clientX; lastMove = now;
+    moved = Math.abs(dx);
+    x = down.pos + dx; wrap(); paint();
+  });
+  function end(e) {
+    if (!down) return;
+    if (dragging) { swallowClick = moved > 5; if (performance.now() - lastMove > 80) v = 0; }
+    dragging = false; down = null; lc.classList.remove('is-dragging');
+  }
+  lc.addEventListener('pointerup', end);
+  lc.addEventListener('pointercancel', end);
+  lc.addEventListener('click', function (e) {             // a drag isn't a click on a photo
+    if (swallowClick) { e.preventDefault(); e.stopImmediatePropagation(); swallowClick = false; }
+  }, true);
+  lc.addEventListener('mouseenter', function () { hover = true; });
+  lc.addEventListener('mouseleave', function () { hover = false; });
+  // keep a keyboard-focused photo on screen
+  lc.addEventListener('focusin', function (e) {
+    var r = e.target.getBoundingClientRect(), box = lc.getBoundingClientRect();
+    if (r.left < box.left + 20) x += box.left + 20 - r.left;
+    else if (r.right > box.right - 20) x -= r.right - (box.right - 20);
+    wrap(); paint();
+  });
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(lc);
+  addEventListener('resize', function () { var f = x / half; measure(); x = f * half; wrap(); paint(); });
+  measure(); requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* Life at Janelia carousel: click a photo to open the viewer (caption,
+   previous / next, Esc or click outside to close). The carousel pauses
+   while the viewer is open. */
+(function () {
+  var PHOTOS = [{src:"assets/careers/life/01-atrium.webp",cap:"Captions go here", alt:"The main building’s atrium and its glass-walled corridor."},{src:"assets/careers/life/02-lunch-terrace.webp",cap:"Captions go here", alt:"Lunch on the terrace, overlooking the pond."},{src:"assets/careers/life/03-optics-lab.webp",cap:"Captions go here", alt:"Scientists working at an optics setup in the lab."},{src:"assets/careers/life/04-lab-bench.webp",cap:"Captions go here", alt:"Preparing samples at the lab bench."},{src:"assets/careers/life/05-glass-walkway.webp",cap:"Captions go here", alt:"Walking through a glass corridor between labs."},{src:"assets/careers/life/06-bobs-pub.webp",cap:"Captions go here", alt:"Coffee at Bob’s Pub."}];
+  var lc = document.querySelector('.lc'), dlg = document.getElementById('lcModal');
+  if (!lc || !dlg || !dlg.showModal) return;
+  var big = dlg.querySelector('.lc-big'), text = dlg.querySelector('.lc-text'), count = dlg.querySelector('.lc-count');
+  var cur = 0, opener = null;
+  function show(i) {
+    cur = (i + PHOTOS.length) % PHOTOS.length;
+    big.src = PHOTOS[cur].src; big.alt = PHOTOS[cur].alt;   // caption is a placeholder; alt keeps a description
+    text.textContent = PHOTOS[cur].cap;
+    count.textContent = (cur + 1) + ' / ' + PHOTOS.length;
+  }
+  lc.addEventListener('click', function (e) {
+    var b = e.target.closest('.lc-open'); if (!b) return;
+    opener = b; show(+b.dataset.i);
+    lc.classList.add('is-paused'); dlg.showModal();
+  });
+  dlg.querySelector('.lc-prev').addEventListener('click', function () { show(cur - 1); });
+  dlg.querySelector('.lc-next').addEventListener('click', function () { show(cur + 1); });
+  dlg.querySelector('.lc-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // backdrop
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  dlg.addEventListener('close', function () {
+    lc.classList.remove('is-paused');
+    if (opener && opener.getAttribute('tabindex') !== '-1') opener.focus();
+  });
+})();
+</script>
+<script src="studies/webgl-bg/webgl-bg.js" defer></script>
+</body>
+</html>
