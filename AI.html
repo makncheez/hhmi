@@ -1074,6 +1074,7 @@
   /* AI questions (from Build 2's AI@HHMI panel), on black */
   .ai-qa { position: relative; padding: 120px 0; background: #000; color: #fff; }   /* holds the colour bands on its top and bottom edges */
   @media (max-width: 767.98px) { .ai-qa { padding: 80px 0; } }
+  .ai-qa-head { margin-bottom: 56px; }   /* "Open research questions" + intro, styled like the Projects heading and intro, in white */
   /* ---------- Call For Applications (from Build 1), on black ----------
      Black, full width, 700px tall on desktop; a 50/50 .container. Left: a frame
      device: a navy crosshair at each corner (the grid crosshair, with longer
@@ -1474,10 +1475,14 @@
     </svg>
   </section>
   <!-- AI questions: black, full width; 6 / 6 on the 12-column grid (questions left, right panel to come) -->
-  <section class="ai-qa" aria-label="Questions AI@HHMI is working on">
+  <section class="ai-qa" aria-labelledby="aiQaTitle">
     <div class="deco hfs-band hfs-band--top" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="deco hfs-band hfs-band--bottom" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="container">
+      <div class="ai-qa-head">
+        <h2 class="hs-title-main" id="aiQaTitle">Open research questions</h2>
+        <p class="hs-lead">Explore some of the problems open to AI@HHMI’s scientists and engineers. Our AI Scientists lead their own research and take intellectual responsibility for the outcome.</p>
+      </div>
       <div class="row">
         <div class="col-12 col-lg-6">
           <div class="qa">
