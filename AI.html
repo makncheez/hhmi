@@ -1067,6 +1067,28 @@
   }
   @media (max-width: 575.98px) { .hs-card { flex-basis: 85%; } }
   .hs-lead { max-width: 640px; margin: 24px 0 0; }   /* intro paragraph under the heading (body text style) */
+  /* View switch (top right of the Projects heading): Carousel / Grid icons (names for screen readers only), navy outline; the chosen one is filled */
+  .hs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .hs-view { display: inline-flex; flex: none; border: 1px solid #021341; border-radius: 999px; padding: 3px; }
+  .hs-view-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: none; color: #021341;
+    font: 700 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .hs-view-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .hs-view-btn:hover { color: #006b2a; }
+  .hs-view-btn[aria-pressed="true"] { background: #021341; color: #fff; cursor: default; }
+  .hs-view-btn:focus-visible { outline: 2px solid #006b2a; outline-offset: 2px; }
+  @media (max-width: 575.98px) { .hs-head { flex-direction: column; } }   /* phones: switch under the intro */
+  /* Grid view: the same cards in rows inside the container (4 / 3 / 2 / 1 across), 8 at a time + Show More */
+  .hs.is-grid .hs-viewport { overflow: visible; scroll-snap-type: none; cursor: default; }
+  .hs.is-grid .hs-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
+  .hs.is-grid .hs-track::after { content: none; }
+  .hs.is-grid .hs-card + .hs-card { margin-left: 0; }
+  .hs.is-grid .hs-card.is-more { display: none; }
+  .hs.is-grid .hs-dots { display: none; }
+  @media (max-width: 1199.98px) { .hs.is-grid .hs-track { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 991.98px)  { .hs.is-grid .hs-track { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 575.98px)  { .hs.is-grid .hs-track { grid-template-columns: 1fr; } }
+  .hs-more-wrap { display: flex; justify-content: center; margin-top: 40px; }
+  .hs-more-wrap[hidden] { display: none; }
   /* AI@HHMI project cards: grey image box, title, description; no links or dates yet */
   .ai-mid .hs-link { cursor: inherit; }
   .ai-mid .hs-img { background: #d9d9d9; }
@@ -1399,8 +1421,16 @@
 <div class="ai-mid">
   <section class="hs" aria-labelledby="hsTitle">
     <div class="container">
-      <h2 class="hs-title-main" id="hsTitle">AI<span class="unit-tag">@HHMI</span> Projects</h2>
-      <p class="hs-lead">AI@HHMI projects use AI to tackle a specific biological problem. They are led by Janelia scientists, HHMI Investigators, or joint teams. Some advance Janelia’s core mission, while others extend to science across the HHMI community. Outcomes — including datasets, models, methods, and tools — are shared broadly.</p>
+      <div class="hs-head">
+        <div>
+        <h2 class="hs-title-main" id="hsTitle">AI<span class="unit-tag">@HHMI</span> Projects</h2>
+        <p class="hs-lead">AI@HHMI projects use AI to tackle a specific biological problem. They are led by Janelia scientists, HHMI Investigators, or joint teams. Some advance Janelia’s core mission, while others extend to science across the HHMI community. Outcomes — including datasets, models, methods, and tools — are shared broadly.</p>
+        </div>
+        <div class="hs-view" role="group" aria-label="Show projects as">   <!-- carousel / grid switch -->
+          <button type="button" class="hs-view-btn" data-view="carousel" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6.5" width="5" height="11"/><rect x="9.5" y="6.5" width="5" height="11"/><rect x="17.5" y="6.5" width="5" height="11"/></svg><span class="visually-hidden">Carousel</span></button>
+          <button type="button" class="hs-view-btn" data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="8" height="8"/><rect x="13.5" y="2.5" width="8" height="8"/><rect x="2.5" y="13.5" width="8" height="8"/><rect x="13.5" y="13.5" width="8" height="8"/></svg><span class="visually-hidden">Grid</span></button>
+        </div>
+      </div>
     </div>
     <div class="hs-viewport" id="hsViewport">
       <div class="hs-track">
@@ -1470,6 +1500,7 @@
       </div>
     </div>
     <div class="hs-dots" id="hsDots" role="group" aria-label="Choose story"></div>
+    <div class="container hs-more-wrap" hidden><button class="ul-more hs-more" type="button" id="hsMore"><span class="mj-more-label">Show More</span><span class="visually-hidden"> projects</span></button></div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
       <filter id="hsGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
     </svg>
@@ -1759,6 +1790,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var vp = document.getElementById('hsViewport'), dots = document.getElementById('hsDots');
   if (!vp) return;
   var cards = [].slice.call(vp.querySelectorAll('.hs-card'));
+  var section = vp.closest('.hs');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var stops = [], btns = [];
   function pos(c) { return c.getBoundingClientRect().left - vp.getBoundingClientRect().left + vp.scrollLeft - 12; }
@@ -1827,14 +1859,39 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   }
   vp.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
   var rq = 0;
-  window.addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; build(); }); });
+  window.addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; if (!section.classList.contains('is-grid')) build(); }); });
   build();
+
+  // View switch: Carousel (default) or Grid. The grid sits in the container and shows 8 cards,
+  // then 8 more per "Show More" until all are shown.
+  var STEP = 8, shown = STEP, moreWrap = section.querySelector('.hs-more-wrap'), moreBtn = document.getElementById('hsMore');
+  var viewBtns = [].slice.call(section.querySelectorAll('.hs-view-btn'));
+  function layoutGrid() {
+    cards.forEach(function (c, k) { c.classList.toggle('is-more', k >= shown); });
+    moreWrap.hidden = shown >= cards.length;
+  }
+  function setView(v) {
+    var grid = v === 'grid';
+    viewBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === v ? 'true' : 'false'); });
+    section.classList.toggle('is-grid', grid);
+    vp.classList.toggle('container', grid);   // grid: same width as the heading
+    stopGlide();
+    if (grid) { shown = STEP; layoutGrid(); vp.scrollLeft = 0; }
+    else { cards.forEach(function (c) { c.classList.remove('is-more'); }); moreWrap.hidden = true; vp.scrollLeft = 0; build(); }
+  }
+  viewBtns.forEach(function (b) { b.addEventListener('click', function () { if (b.getAttribute('aria-pressed') !== 'true') setView(b.dataset.view); }); });
+  moreBtn.addEventListener('click', function () {
+    var first = cards[shown];
+    shown += STEP; layoutGrid();
+    if (first) { var h = first.querySelector('.hs-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }   // keyboard: continue at the first new card
+  });
+
   // Mouse drag with momentum: the track follows the pointer 1:1; on release
   // it keeps the throw's speed and glides (ease-out) to the card nearest to
   // where that momentum would carry it. Touch uses the native swipe + snap.
   var down = false, x0 = 0, s0 = 0, moved = false, samples = [];
   vp.addEventListener('pointerdown', function (e) {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.pointerType !== 'mouse' || e.button !== 0 || section.classList.contains('is-grid')) return;
     stopGlide();
     down = true; moved = false; x0 = e.clientX; s0 = vp.scrollLeft;
     vp.classList.add('is-holding');
