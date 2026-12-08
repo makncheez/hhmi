@@ -1303,7 +1303,7 @@
   .hhmi-net svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .hhmi-net .hn-word, .hhmi-net .hn-tag { fill: #fff; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; pointer-events: none; }
   .hhmi-net .hn-pill { fill: #000; stroke: #fff; }                                /* Theory, Tools, Biology: black pill, white outline and type */
-  .hhmi-net .hn-hub .hn-pill { fill: #a5f300; stroke: #00ac1d; }                  /* AI (1.3x larger): lime pill, HHMI green outline… */
+  .hhmi-net .hn-hub .hn-pill { fill: #a5f300; stroke: #fff; }                     /* AI (1.6x the others): lime pill, white outline… */
   .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { fill: #000; }           /* …and black type */
   .hhmi-net .hn-contour { fill: #000; }      /* the shape round the pills: black, like the section */
   .hhmi-net .hn-photo { opacity: 0; transition: opacity .6s ease; }
@@ -1433,7 +1433,7 @@
         </ul>
       </div>
       <div class="ai-net-col">
-        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Theory, Tools and Biology in black outlined pills and AI in a larger lime pill, joined by thin white lines. AI is fixed at the centre; the others drift near the corners. Select AI to show a gallery of images inside the shape."></div>
+        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Theory, Tools and Biology in black outlined pills and AI in a larger lime pill, joined by thin white lines. AI is fixed at the centre; the others slowly circle around it. Select AI to show a gallery of images inside the shape."></div>
       </div>
     </div>
   </div>
@@ -2244,8 +2244,8 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 </script>
 <script>
 /* HHMI node network (latest "Floating node diagram" build), fitted to its column:
-   AI fixed in the centre; Theory, Tools and Biology each drift near a home corner and every 5–10 s one
-   moves to the empty corner, bouncing only off AI. A shape (black, so it shows only under the gallery) wraps every pill; 1px white lines join them all.
+   AI fixed in the centre; Theory, Tools and Biology slowly circle the frame clockwise (top left, top right,
+   bottom right, bottom left), a third of a lap apart, bouncing only off AI. A shape (black, so it shows only under the gallery) wraps every pill; 1px white lines join them all.
    Clicking AI shows a 3-item gallery inside the shape (crossfade every 8 s) and reverses the AI pill.
    Runs only while on screen; still for reduced motion. */
 (function () {
@@ -2271,7 +2271,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var front = el('svg', null, root);
   var gLinks = el('g', null, front), gNodes = el('g', null, front);
 
-  var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'Biology', noTag: true, item: 'aiCollabBiology' }, { id: 'AI', fixed: true, scale: 1.3 }];
+  var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'Biology', noTag: true, item: 'aiCollabBiology' }, { id: 'AI', fixed: true, scale: 1.6 }];
   var movers = nodes.filter(function (n) { return !n.fixed; });
   var hub = nodes.filter(function (n) { return n.fixed; })[0];
   var pairs = [];
@@ -2297,7 +2297,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var grads = []; for (i = 0; i < 512; i++) grads.push(Math.random() * 2 - 1);
   function noise(x) { var i = Math.floor(x), f = x - i, g0 = grads[i & 511], g1 = grads[(i + 1) & 511], u = f * f * f * (f * (f * 6 - 15) + 10); return (g0 * f + (g1 * (f - 1) - g0 * f) * u) * 2; }
 
-  var M = 12, W = 0, H = 0, FS = 40, laidOut = false, freeCorner = null, t = 0, nextMove = 5 + Math.random() * 5;
+  var M = 12, W = 0, H = 0, FS = 40, laidOut = false, t = 0;
 
   function layout(n) {   // pill round (0,0): the word, with @HHMI raised to the caps' top
     var fs = FS * (n.scale || 1), cap = fs * 0.72, tfs = Math.max(10, fs * 0.32);
@@ -2312,18 +2312,21 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     n.pill.setAttribute('rx', (ph / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
     n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = n.hh; n.L = n.hw - n.r;
   }
-  function home(n) { return { x: n.corner[0] ? W - M - n.hw : M + n.hw, y: n.corner[1] ? H - M - n.hh : M + n.hh }; }
-  function placeInCorners() {
-    var c = [[0, 0], [1, 0], [0, 1], [1, 1]];
-    for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = c[i]; c[i] = c[j]; c[j] = x; }
-    movers.forEach(function (n, i) { n.corner = c[i]; var h = home(n); n.x = h.x; n.y = h.y; n.heading = Math.atan2(H / 2 - n.y, W / 2 - n.x) + (Math.random() - 0.5) * 1.2; });
-    freeCorner = c[3];
+  // Loop: each pill circles the frame clockwise, top left -> top right -> bottom right -> bottom left, on a
+  // rounded-square path just inside the edges, with a little drift. The three are spaced a third of a lap apart.
+  var LAP = 40;   // seconds per lap
+  function onLoop(n) {
+    var a = n.phase * Math.PI * 2 - Math.PI * 3 / 4, c = Math.cos(a), si = Math.sin(a);
+    var rx = W / 2 - M - n.hw, ry = H / 2 - M - n.hh;
+    var x = W / 2 + rx * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), 0.5);   // power < 1 pulls the path out toward the corners
+    var y = H / 2 + ry * (si < 0 ? -1 : 1) * Math.pow(Math.abs(si), 0.5);
+    var wob = FS * 0.5;                                                     // gentle drift off the path
+    x += noise(n.seed + t * 0.15) * wob; y += noise(n.seed + 97 + t * 0.15) * wob;
+    return { x: Math.min(Math.max(x, M + n.hw), W - M - n.hw), y: Math.min(Math.max(y, M + n.hh), H - M - n.hh) };
   }
-  function migrate() {
-    var idle = movers.filter(function (n) { return !n.migrating; });
-    if (!idle.length) return;
-    var n = idle[Math.floor(Math.random() * idle.length)], was = n.corner;
-    n.corner = freeCorner; freeCorner = was; n.migrating = true;
+  function placeOnLoop() {
+    var start = Math.random();
+    movers.forEach(function (n, i) { n.phase = (start + i / movers.length) % 1; var p = onLoop(n); n.x = p.x; n.y = p.y; });
   }
   function collide() {   // only AI is solid; the other pills pass over each other
     movers.forEach(function (m) {
@@ -2346,33 +2349,24 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     front.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     nodes.forEach(layout);
     hub.x = W / 2; hub.y = H / 2;
-    if (!laidOut) { placeInCorners(); laidOut = true; }
+    if (!laidOut) { placeOnLoop(); laidOut = true; }
+    else movers.forEach(function (n) { var p = onLoop(n); n.x = p.x; n.y = p.y; });
     movers.forEach(function (n) { n.x = Math.min(Math.max(n.x, M + n.hw), W - M - n.hw); n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh); });
     collide(); draw();
   }
   function step(dt) {
     t += dt;
-    var speed = Math.max(W, H) * 0.0625, zone = Math.min(W, H) * 0.33;
-    if (t > nextMove) { migrate(); nextMove = t + 5 + Math.random() * 5; }
     movers.forEach(function (n) {
-      if (n.held) { n.vx = 0; n.vy = 0; return; }   // under the mouse: hold still so the hover stays on
-      n.heading += noise(n.seed + t * 0.25 * n.rate) * 1.4 * dt;
-      var h = home(n), dx = h.x - n.x, dy = h.y - n.y, d = Math.sqrt(dx * dx + dy * dy);
-      if (n.migrating && d < zone * 0.5) n.migrating = false;
-      var f = Math.min(d / zone, 1.5), pull = n.migrating ? 2.5 : 0.15 + f * f * 2;
-      var turn = Math.atan2(dy, dx) - n.heading; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
-      n.heading += turn * Math.min(pull * dt, 1);
-      var sp = speed * n.rate * (n.migrating ? 1.2 : 1);
-      n.vx = Math.cos(n.heading) * sp; n.vy = Math.sin(n.heading) * sp;
-      n.x += n.vx * dt; n.y += n.vy * dt;
-      var hit = false;
-      if (n.x < M + n.hw)     { n.x = M + n.hw;     n.vx =  Math.abs(n.vx); hit = true; }
-      if (n.x > W - M - n.hw) { n.x = W - M - n.hw; n.vx = -Math.abs(n.vx); hit = true; }
-      if (n.y < M + n.hh)     { n.y = M + n.hh;     n.vy =  Math.abs(n.vy); hit = true; }
-      if (n.y > H - M - n.hh) { n.y = H - M - n.hh; n.vy = -Math.abs(n.vy); hit = true; }
-      if (hit) n.heading = Math.atan2(n.vy, n.vx);
+      if (n.held) { n.vx = 0; n.vy = 0; return; }   // under the mouse: hold still (and keep its place on the loop)
+      n.phase = (n.phase + dt / LAP) % 1;
+      var p = onLoop(n), k = Math.min(dt * 4, 1);    // ease toward the loop point (smooth after a hover)
+      n.vx = (p.x - n.x) * k / dt; n.vy = (p.y - n.y) * k / dt;
+      n.x += (p.x - n.x) * k; n.y += (p.y - n.y) * k;
     });
     collide();
+    movers.forEach(function (n) {   // AI's push never takes a pill past the edge (keeps the shape whole)
+      n.x = Math.min(Math.max(n.x, M + n.hw), W - M - n.hw); n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh);
+    });
   }
   function draw() {
     var pad = FS * 0.3, pts = [];
