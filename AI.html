@@ -1112,7 +1112,8 @@
      Black, full width, 700px tall on desktop; a 50/50 .container. Left: a frame
      device: a navy crosshair at each corner (the grid crosshair, with longer
      30px arms and a 6px centre gap) and 1px edges between them. H / H / M / I in Diatype Semi-Mono sit outside the corners. */
-  .hfs { --hf-ink: #fff; position: relative; padding: 80px 0; background: #000; color: var(--hf-ink); }   /* white ink on black */
+  .hfs { --hf-ink: #021341; position: relative; padding: 80px 0; background: #fbfbfb; color: var(--hf-ink); }   /* navy ink on the light background */
+  .hfs .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23021341' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* navy crosshairs */
   /* Deco bands across the top and bottom edges: straddling each edge,
      set a little left of centre (as in the mockup). */
   .hfs-band {
@@ -1226,15 +1227,19 @@
     vertical-align: 0.47em;
     letter-spacing: 0.01em;
   }
-  .hfs-sub { margin: 40px 0 0; font: 700 17px/1.35 var(--font-sans); }   /* "Current AI@HHMI Openings" */
-  .hfs-jobs { display: inline-grid; list-style: none; margin: 16px 0 0; padding: 0; }   /* as wide as the longest job; every row the same width */
+  .hfs-sub { margin: 40px 0 0; font: 400 17px/1.35 var(--font-sans); }   /* "Current AI@HHMI Openings", regular weight */
+  .hfs-jobs { display: inline-grid; list-style: none; margin: 4px 0 0; padding: 0; }   /* as wide as the longest job; every row the same width */
   .hfs-jobs .cta { display: flex; width: 100%; }
   .hfs-jobs .cta-arrow { margin-left: auto; }   /* arrows line up on the right */
-  .hfs-jobs li + li { margin-top: 14px; }
   .hfs-jobs .cta { white-space: normal; height: auto; min-height: 30px; }   /* long titles may wrap on phones */
   .hfs-jobs .cta b { font-weight: 700; }
   .hfs-jobs .cta > span:not(.deco) { line-height: 1.35; }   /* two lines: AI Scientist / field */
-  .hfs-jobs li + li { margin-top: 20px; }
+  .hfs-jobs li { padding: 16px 0; }
+  .hfs-jobs li + li { border-top: 1px solid var(--hf-ink); }   /* divider line between openings */
+  .hfs-jobs .cta-arrow { transition: transform .25s cubic-bezier(.3, 0, .2, 1); }
+  .hfs-jobs .cta:hover .cta-arrow, .hfs-jobs .cta:focus-visible .cta-arrow { transform: translateX(6px); }   /* arrow nudges right */
+  .hfs-jobs .cta:active .cta-arrow { transform: translateX(10px); transition-duration: .1s; }              /* and a little further on click */
+  @media (prefers-reduced-motion: reduce) { .hfs-jobs .cta-arrow { transition: none; } }
   .hfs-cta { margin-top: 40px; }   /* the reusable arrow CTA */
   @media (max-width: 991.98px) {
     .hfs-copy { height: auto; margin-top: 56px; padding-left: 0; }
@@ -1670,20 +1675,20 @@
             <p class="hfs-text">Desired areas of expertise include machine learning, computation, control systems, inverse design, statistical modeling, data integration, scientific simulation, statistical learning theory, dynamical systems, AI agents and evaluation, decision theory, knowledge representation, AI agents, information science, human-computer interaction, user experience design, AI safety and evaluation, and software engineering.</p>
             <p class="hfs-sub">Current AI@HHMI Openings</p>
             <ul class="hfs-jobs">
-              <li><a class="cta cta--light" href="https://arc.hhmi.org/applicant/application/ais2026/home" target="_blank" rel="noopener">
+              <li><a class="cta" href="https://arc.hhmi.org/applicant/application/ais2026/home" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span><b>AI Scientist</b><br>All Fields<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#021341" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#021341"/></svg>
               </a></li>
-              <li><a class="cta cta--light" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Computational%20Chemistry.pdf" target="_blank" rel="noopener">
+              <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Computational%20Chemistry.pdf" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span><b>AI Scientist</b><br>Computational Chemistry<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#021341" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#021341"/></svg>
               </a></li>
-              <li><a class="cta cta--light" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Protein_Structure_and_Function.pdf" target="_blank" rel="noopener">
+              <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Protein_Structure_and_Function.pdf" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span><b>AI Scientist</b><br>Protein Structure and Function<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="white" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#021341" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#021341"/></svg>
               </a></li>
             </ul>
           </div>
@@ -1796,15 +1801,17 @@ document.querySelectorAll('button.qa-more-btn').forEach(function (btn) {
     drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
     drum.style.setProperty("--cfa-row", row.toFixed(2) + "px");
   }
-  // Dark background: the centre word is white; neighbours ease to grey 40%,
-  // farther words fade toward the black background.
+  // Light background: the centre word is navy; neighbours ease to light grey,
+  // farther words fade toward the #FBFBFB background.
   function colour(d) {
-    if (d <= 0.3) return "hsl(0 0% 100%)";
+    var NAVY = [2, 19, 65], GREY = 178, FAR = 226;
+    if (d <= 0.3) return "rgb(" + NAVY.join(",") + ")";
     if (d < 1) {
       var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);
-      return "hsl(0 0% " + (100 - 60 * k).toFixed(1) + "%)";
+      return "rgb(" + NAVY.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
     }
-    return "hsl(0 0% " + Math.max(18, 40 - (d - 1) * 6).toFixed(1) + "%)";
+    var g = Math.round(Math.min(FAR, GREY + (d - 1) * 12));
+    return "rgb(" + g + "," + g + "," + g + ")";
   }
   function render() {
     var total = items.length * row, center = (row * VISIBLE_ROWS) / 2, off = phase * row;
