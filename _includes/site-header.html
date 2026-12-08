@@ -1,4 +1,4 @@
-<!-- Shared: menu bar + sidebar menu. Used by build_3, careers_2 and the guidelines.
+<!-- Shared: menu bar + sidebar menu. Used by build_3, careers_2, AI and the guidelines.
      Optional: campus="…" campus_href="…" replace the "Janelia Research Campus" label and its link. -->
 <header class="site-bar">
   <div class="brand">   <!-- two links: HHMI home (logo) and the Janelia landing page (campus) -->
@@ -38,7 +38,7 @@
         <nav class="sm-panel sm-panel--jrc" id="smJrc" aria-label="Janelia Research Campus">
           <div class="sm-jrc">
             <p class="sm-jh">Janelia Research Campus</p>
-            <ul class="sm-links"><li><a href="build_3.html"{% if include.current == "build_3.html" %} aria-current="page"{% endif %}>Overview</a></li><li><a>Biology</a></li><li><a href="AI.html">AI@HHMI</a></li><li><a>Theory@HHMI</a></li><li><a>Tools@HHMI</a></li><li><a>Senior Leadership</a></li><li><a>20th Anniversary</a></li><li><a>Group Leaders</a></li><li><a>Leader Labs</a></li><li><a>Project &amp; Support Teams</a></li><li><a href="careers_2.html"{% if include.current == "careers_2.html" %} aria-current="page"{% endif %}>Careers &amp; Opportunities</a></li><li><a>Tools and Resources</a></li></ul>
+            <ul class="sm-links"><li><a href="build_3.html"{% if include.current == "build_3.html" %} aria-current="page"{% endif %}>Overview</a></li><li><a>Biology</a></li><li><a href="AI.html"{% if include.current == "AI.html" %} aria-current="page"{% endif %}>AI@HHMI</a></li><li><a>Theory@HHMI</a></li><li><a>Tools@HHMI</a></li><li><a>Senior Leadership</a></li><li><a>20th Anniversary</a></li><li><a>Group Leaders</a></li><li><a>Leader Labs</a></li><li><a>Project &amp; Support Teams</a></li><li><a href="careers_2.html"{% if include.current == "careers_2.html" %} aria-current="page"{% endif %}>Careers &amp; Opportunities</a></li><li><a>Tools and Resources</a></li></ul>
           </div>
         </nav>
       </div>
