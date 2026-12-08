@@ -490,8 +490,8 @@
   .lc-prev .lc-ico { transform: rotate(180deg); }
   .lc-close .lc-ico { width: 26px; height: 26px; transform: rotate(45deg); }
   .lc-close .lc-ico path { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-  .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #7de050; }
-  .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #7de050; outline-offset: 2px; }
+  .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #A5F300; }
+  .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #A5F300; outline-offset: 2px; }
 
 
   /* ---------- Top band schema grid (Build 2's Mission / Journey grid) ----------
@@ -560,8 +560,8 @@
   }
   .ch-top .mj-section { --grid-line: #000; padding: 48px 0 0; background: transparent; color: #fff; }
   .ch-top .mj-inline-more { color: #fff; }
-  .ch-top .mj-inline-more:hover, .ch-top .mj-inline-more:focus-visible { color: #7de050; }
-  .ch-top .mj-inline-more:focus-visible { outline-color: #7de050; }
+  .ch-top .mj-inline-more:hover, .ch-top .mj-inline-more:focus-visible { color: #A5F300; }
+  .ch-top .mj-inline-more:focus-visible { outline-color: #A5F300; }
   .mj-text + .mj-list { margin-top: 4px; padding-left: 1.2em; }   /* the list follows its intro line directly */
   /* Benefits list: four-square marker (green, cyan / lime, navy) beside each item */
   .mj-text + .mj-ticks { margin-top: 32px; padding-left: 0; list-style: none; }
@@ -628,7 +628,7 @@
   .mfoot .totop { display: grid; place-items: center; width: 50px; height: 50px; border-top: 1px solid #fff; border-left: 1px solid #fff; }   /* right side = the frame line (breaks 10px above the row line); bottom = the row line */
   .mfoot .totop svg { width: 24px; height: 25px; transform: rotate(-90deg); overflow: visible; }
   .mfoot .totop svg path { stroke: #fff; transition: stroke .2s ease; }
-  .mfoot .totop:hover svg path { stroke: #7DE050; }
+  .mfoot .totop:hover svg path { stroke: #A5F300; }
   .mfoot :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
   .mf-stage { position: fixed; left: 0; right: 0; bottom: 0; z-index: 0; height: var(--stage-h, calc(22.3vw + 80px)); background: #000; }
   .mf-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
@@ -738,7 +738,7 @@
   .sm-sub { list-style: none; margin: 0; padding: 0 0 36px; }
   .sm-sub[hidden] { display: none; }
   .sm-group + .sm-group { margin-top: 28px; }
-  .sm-gh { margin: 4px 0 14px; font: 400 17px/1.25 var(--font-sans); color: #7DE050; }
+  .sm-gh { margin: 4px 0 14px; font: 400 17px/1.25 var(--font-sans); color: #A5F300; }
   .smenu.is-light .sm-gh { color: var(--green-3); }
   .sm-list, .sm-links { list-style: none; margin: 0; padding: 0 0 0 28px; }   /* Janelia links share the sub-menu style */
   .sm-list a, .sm-links a { display: block; padding: 2px 0; color: inherit; text-decoration: none; cursor: pointer; font-size: 17px; line-height: 1.3; }
@@ -765,7 +765,7 @@
   .sm-up a { display: block; color: inherit; text-decoration: none; cursor: pointer; font-size: 17px; line-height: 1.12; }
   /* Hover colour by mode: lime in dark, dark green in light. Text and arrows
      both pick it up (arrows draw in currentColor); nothing moves. */
-  .smenu { --sm-hover: #7DE050; scrollbar-width: none; }
+  .smenu { --sm-hover: #A5F300; scrollbar-width: none; }
   .smenu::-webkit-scrollbar { display: none; }   /* rules and colour bars run to the edge */
   .smenu.is-light { --sm-hover: #006B2A; }
   .smenu .sm-links a[aria-current="page"] { color: var(--sm-hover); }   /* current page (Overview): lime in dark, #006B2A in light */
@@ -1213,13 +1213,13 @@
   .qa-q .qa-x { flex: none; width: 20px; height: 20px; overflow: visible; }
   .qa-q .qa-x path { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
   .qa-q[aria-expanded="true"] .qa-x-v { display: none; }
-  .qa-q:hover, .qa-q:focus-visible { color: #7DE050; }
-  .qa-q:focus-visible { outline: 2px solid #7DE050; outline-offset: 2px; }
+  .qa-q:hover, .qa-q:focus-visible { color: #A5F300; }
+  .qa-q:focus-visible { outline: 2px solid #A5F300; outline-offset: 2px; }
   .qa-a p { margin: 0; padding: 0 48px 22px 0; }   /* paragraph style, 17px / 1.35 */
   .qa-more .qa-group:first-child { margin-top: 48px; }   /* hidden third group keeps the group gap */
   .ai-qa .qa-more-btn { margin-top: 28px; color: #fff; }   /* Read More under the second group; white on black */
-  .ai-qa .qa-more-btn:hover, .ai-qa .qa-more-btn:focus-visible { color: #7de050; }
-  .ai-qa .qa-more-btn:focus-visible { outline-color: #7de050; }
+  .ai-qa .qa-more-btn:hover, .ai-qa .qa-more-btn:focus-visible { color: #A5F300; }
+  .ai-qa .qa-more-btn:focus-visible { outline-color: #A5F300; }
   /* "@HHMI" tag (from Build 1's .unit-name): white on a dark blue pill, top aligned with the cap height.
      The name itself stays navy here, since lime text wouldn't read on #FBFBFB. */
   .unit-tag {
@@ -1253,8 +1253,8 @@
   /* "Learn More" under each item: the Read More label (12px bold, uppercase, letter-spaced), white on black
      with the light-green hover, as on Careers' black band. No link target yet. */
   .ai-net-more { margin-top: 12px; color: #fff; text-decoration: none; }   /* a link, but no underline, like the Read More buttons */
-  .ai-net-more:hover, .ai-net-more:focus-visible { color: #7de050; }
-  .ai-net-more:focus-visible { outline-color: #7de050; }
+  .ai-net-more:hover, .ai-net-more:focus-visible { color: #A5F300; }
+  .ai-net-more:focus-visible { outline-color: #A5F300; }
   .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall on every screen */
   @media (min-width: 992px) { .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; } }
   .hhmi-net svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

@@ -52,7 +52,7 @@
   .gl-list { max-width: 46em; margin: 0 0 14px; padding-left: 1.1em; font-size: 16px; line-height: 1.5; }
   .gl-list li + li { margin-top: 6px; }
   .gl-link { color: #fff; font: 400 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid #006b2a; padding-bottom: 4px; }
-  .gl-link:hover, .gl-link:focus-visible { color: #7de050; }
+  .gl-link:hover, .gl-link:focus-visible { color: #a5f300; }
   .gl-callout { max-width: 52em; margin: 24px 0; padding: 20px 24px; border-left: 3px solid #a5f300; background: #0d0d0d; font-size: 15px; line-height: 1.5; }
   .gl-callout p { margin: 0 0 8px; } .gl-callout p:last-child { margin: 0; }
 
@@ -83,7 +83,7 @@
   .gl-diff .gl-why { min-width: 220px; color: #b5b5b5; font: 400 13px/1.45 var(--font-sans); }
   .gl-details { margin-top: 20px; }
   .gl-details summary { cursor: pointer; color: #fff; font: 400 13px/1.4 var(--font-mono); letter-spacing: .02em; }
-  .gl-details summary:hover { color: #7de050; }
+  .gl-details summary:hover { color: #a5f300; }
 
   /* Colour */
   .gl-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 24px; margin-top: 20px; }
@@ -233,14 +233,13 @@
             <div><div class="gl-swatch-chip" style="background:#000"></div><p class="gl-swatch-name">Black</p><p class="gl-swatch-hex">#000000</p><p class="gl-swatch-hex">RGB 0, 0, 0</p><p class="gl-swatch-var">--page-bg, --tile</p><p class="gl-swatch-use">Page background, dark sections, menu tiles.</p></div>
             <div><div class="gl-swatch-chip" style="background:#fff"></div><p class="gl-swatch-name">White</p><p class="gl-swatch-hex">#FFFFFF</p><p class="gl-swatch-hex">RGB 255, 255, 255</p><p class="gl-swatch-var">--ink</p><p class="gl-swatch-use">Text and dividers on dark.</p></div>
             <div><div class="gl-swatch-chip" style="background:#fbfbfb"></div><p class="gl-swatch-name">Off-white</p><p class="gl-swatch-hex">#FBFBFB</p><p class="gl-swatch-hex">RGB 251, 251, 251</p><p class="gl-swatch-var">no token yet</p><p class="gl-swatch-use">Light sections (Join), Stay Connected panel.</p></div>
-            <div><div class="gl-swatch-chip" style="background:#a5f300"></div><p class="gl-swatch-name">Lime</p><p class="gl-swatch-hex">#A5F300</p><p class="gl-swatch-hex">RGB 165, 243, 0</p><p class="gl-swatch-var">--green-1</p><p class="gl-swatch-use">The accent: @HHMI pill, highlights, hover on dark, focus rings, menu icon.</p></div>
-            <div><div class="gl-swatch-chip" style="background:#7de050"></div><p class="gl-swatch-name">Light green</p><p class="gl-swatch-hex">#7DE050</p><p class="gl-swatch-hex">RGB 125, 224, 80</p><p class="gl-swatch-var">no token yet</p><p class="gl-swatch-use">Hover on text links over black (Learn More).</p></div>
+            <div><div class="gl-swatch-chip" style="background:#a5f300"></div><p class="gl-swatch-name">Lime green</p><p class="gl-swatch-hex">#A5F300</p><p class="gl-swatch-hex">RGB 165, 243, 0</p><p class="gl-swatch-var">--green-1</p><p class="gl-swatch-use">The accent: @HHMI pill, highlights, focus rings, menu icon and group headings, and every hover on dark (links, Learn More, menu items).</p></div>
             <div><div class="gl-swatch-chip" style="background:#00ac1d"></div><p class="gl-swatch-name">Green</p><p class="gl-swatch-hex">#00AC1D</p><p class="gl-swatch-hex">RGB 0, 172, 29</p><p class="gl-swatch-var">--green-2</p><p class="gl-swatch-use">Menu icon, deco squares, hover on mono links.</p></div>
             <div><div class="gl-swatch-chip" style="background:#006b2a"></div><p class="gl-swatch-name">Dark green</p><p class="gl-swatch-hex">#006B2A</p><p class="gl-swatch-hex">RGB 0, 107, 42</p><p class="gl-swatch-var">--green-3</p><p class="gl-swatch-use">Hover on light backgrounds, link underlines, WebGL duotone.</p></div>
             <div><div class="gl-swatch-chip" style="background:#000d42"></div><p class="gl-swatch-name">Deep navy</p><p class="gl-swatch-hex">#000D42</p><p class="gl-swatch-hex">RGB 0, 13, 66</p><p class="gl-swatch-var">--deco-2, --hf-ink (Join)</p><p class="gl-swatch-use">Text, CTAs, dividers and crosshairs on light sections; community cards; deco squares.</p></div>
             <div><div class="gl-swatch-chip" style="background:#3fc2cd"></div><p class="gl-swatch-name">Cyan</p><p class="gl-swatch-hex">#3FC2CD</p><p class="gl-swatch-hex">RGB 63, 194, 205</p><p class="gl-swatch-var">--deco-1</p><p class="gl-swatch-use">Deco squares, Career path card bar.</p></div>
           </div>
-          <p class="gl-note" style="margin-top:20px">Off-white and light green are used on several pages without a shared token. Good candidates for <code>--paper</code> and <code>--green-hover</code> in <code>hhmi.css</code>.</p>
+          <p class="gl-note" style="margin-top:20px">Off-white is used on several pages without a shared token. Good candidate for <code>--paper</code> in <code>hhmi.css</code>.</p>
         </div>
 
         <div class="gl-sub" id="layout">
@@ -400,7 +399,7 @@ text-transform: uppercase;</code></pre></div></div></div>
         <!--GL:code jobs-->
 
         <h3 class="gl-h3">Learn More</h3>
-        <p class="gl-note"><code>.mj-inline-more</code>. Bold uppercase label for secondary links under copy. Black on light, hovering to dark green; on black add <code>.ai-net-more</code> (white, hovering to light green). Keep the hidden text that says what it's about, for screen readers.</p>
+        <p class="gl-note"><code>.mj-inline-more</code>. Bold uppercase label for secondary links under copy. Black on light, hovering to dark green; on black add <code>.ai-net-more</code> (white, hovering to lime green). Keep the hidden text that says what it's about, for screen readers.</p>
         <div class="gl-board gl-board--light"><span class="gl-board-label">Light · .mj-inline-more</span><div class="gl-cta-demo"><!--GL:demo inline-more--></div></div>
         <!--GL:code inline-more-->
         <div class="gl-board"><span class="gl-board-label">Dark · .mj-inline-more.ai-net-more</span><div class="gl-cta-demo"><!--GL:demo learn-more--></div></div>
