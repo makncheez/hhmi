@@ -423,76 +423,6 @@
   .mj-extra--cont p:first-child { margin-top: 0; }
   @media (prefers-reduced-motion: reduce) { .mj-extra { transition: none; } }
 
-  /* ---------- Entry points ----------
-     Two columns from 768px (one on phones), 36px gaps: AI | Physicists, then
-     Theory | Chemists over Experimental Biologists. Every card opens and closes
-     (Build 2's Q&A crosshair, top-right, no transition) and pushes the row below
-     down when open. Open: a thin rule, the paragraphs (14px / 1.35) and a
-     "Browse our open roles" pill. Behind the cards: the full-width WebGL block
-     (20px in from each side), starting 70px down the first row and ending
-     90px below the last card. */
-  .ep { position: relative; padding: 80px 0 26px; background: #000; color: #fff; }   /* black section, white text */
-  .ep-title { margin: 0 0 48px; font: 400 clamp(28px, 2.3vw, 40px)/1.15 var(--font-sans); }
-  .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
-  .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
-  .ep-front { position: relative; z-index: 1; }
-  .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
-  .ep-stack { display: flex; flex-direction: column; gap: 12px; }
-
-  .ep-acc {
-    min-height: 185px;
-    border-top: 2px solid #006b2a;
-    background: #000;
-    color: #fff;
-    cursor: pointer;
-    transition: background-color .2s ease, color .2s ease, border-top-color .3s ease;   /* subtle fade on hover */
-  }
-  .ep-acc--half { min-height: calc((185px - 12px) / 2); }
-  .ep-acc:hover { border-top-color: #fff; }   /* hover: stays black; top line turns white */
-  .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #000; }   /* open: stays black */
-  .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #00ac1d; outline-offset: 3px; }
-  .ep-acc-btn {
-    display: flex; align-items: flex-start; gap: 10px; width: 100%;
-    padding: 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
-    font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
-  }
-  .ep-acc--half .ep-acc-btn { min-height: calc((185px - 12px) / 2); align-items: center; }   /* short cards: title centred */
-  .ep-acc-btn:focus-visible { outline: none; }
-  .ep-lines > span { display: block; }
-  .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
-  .ep-acc--half .ep-pm { margin-top: 0; }
-  .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
-  .ep-pm path { transition: stroke .3s ease; }   /* colour fades; the icon itself doesn't move */
-  .ep-acc:hover .ep-pm path { stroke: #fff; }   /* hover: plus / minus turns white */
-  .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
-  .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
-  .ep-acc-body > div { overflow: hidden; padding: 0 10px; }
-  .ep-acc-body.is-open { grid-template-rows: 1fr; }
-  .ep-acc-body.is-open > div { padding-bottom: 32px; }   /* room below Browse our open roles */
-  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #006b2a; opacity: 1; }
-  .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
-  .ep-acc-body p:last-of-type { margin-bottom: 0; }
-  /* Browse our open roles: text link with a 1px HHMI green line under it, centred. */
-  .ep-browse {
-    display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
-    border-bottom: 1px solid #006b2a;
-    color: #fff; text-decoration: none; text-transform: uppercase;
-    font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
-    transition: color .2s ease, border-color .2s ease;
-  }
-  .ep-browse:hover, .ep-browse:focus-visible { color: #00ac1d; border-color: #006b2a; }   /* brighter green reads on black */
-  .ep-browse:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
-  @media (max-width: 767.98px) {
-    .ep-title { margin-bottom: 32px; }
-    .ep-stage { --ep-overlap: 60px; padding-bottom: 60px; }
-    .ep-grid { grid-template-columns: 1fr; gap: 24px; }
-    .ep-acc { min-height: 90px; }
-    .ep-stack { gap: 24px; }   /* same gap as between the other cards */
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
-  }
-
   /* ---------- Benefits ----------
      Measured from the 1316px comp: #EEEEEE box in the container; labels
      right-aligned in the first 27% (ABC Diatype Bold), text 28px to their
@@ -1370,6 +1300,66 @@
   }
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
   @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
+  /* ---------- AI@HHMI community: the Careers entry-point cards (#000D42, white type, green top lines) on #FBFBFB ---------- */
+  .ai-cm { padding: 120px 0; background: #fbfbfb; color: #021341; }
+  @media (max-width: 767.98px) { .ai-cm { padding: 80px 0; } }
+  .ai-cm-title { margin-bottom: 48px; }
+  .ep-front { position: relative; z-index: 1; }
+  .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .ep-stack { display: flex; flex-direction: column; gap: 12px; }
+
+  .ep-acc {
+    min-height: 185px;
+    border-top: 2px solid #006b2a;
+    background: #000d42;              /* navy cards on the light section, white type */
+    color: #fff;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-top-color .3s ease;   /* subtle fade on hover */
+  }
+  .ep-acc--half { min-height: calc((185px - 12px) / 2); }
+  .ep-acc:hover { border-top-color: #fff; }   /* hover: top line turns white */
+  
+  .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #00ac1d; outline-offset: 3px; }
+  .ep-acc-btn {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%;
+    padding: 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+    font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
+  }
+  .ep-acc--half .ep-acc-btn { min-height: calc((185px - 12px) / 2); align-items: center; }   /* short cards: title centred */
+  .ep-acc-btn:focus-visible { outline: none; }
+  .ep-lines > span { display: block; }
+  .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
+  .ep-acc--half .ep-pm { margin-top: 0; }
+  .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
+  .ep-pm path { transition: stroke .3s ease; }   /* colour fades; the icon itself doesn't move */
+  .ep-acc:hover .ep-pm path { stroke: #fff; }   /* hover: plus / minus turns white */
+  .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
+  .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+  .ep-acc-body > div { overflow: hidden; padding: 0 10px; }
+  .ep-acc-body.is-open { grid-template-rows: 1fr; }
+  .ep-acc-body.is-open > div { padding-bottom: 32px; }   /* room below Browse our open roles */
+  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #006b2a; opacity: 1; }
+  .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
+  .ep-acc-body p:last-of-type { margin-bottom: 0; }
+  /* Browse our open roles: text link with a 1px HHMI green line under it, centred. */
+  .ep-browse {
+    display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
+    border-bottom: 1px solid #006b2a;
+    color: #fff; text-decoration: none; text-transform: uppercase;
+    font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .ep-browse:hover, .ep-browse:focus-visible { color: #00ac1d; border-color: #006b2a; }   /* brighter green reads on black */
+  .ep-browse:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+  @media (max-width: 767.98px) {
+    .ep-grid { grid-template-columns: 1fr; gap: 24px; }
+    .ep-acc { min-height: 90px; }
+    .ep-stack { gap: 24px; }   /* same gap as between the other cards */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
+  }
+
 </style>
 </head>
 <body class="page-careers">
@@ -1698,6 +1688,65 @@
       </div>
     </div>
   </section>
+
+  <!-- AI@HHMI community: the Careers entry-point cards (container ep-front), copy to come -->
+  <section class="ai-cm" aria-labelledby="aiCmTitle">
+    <div class="container">
+      <h2 class="hs-title-main ai-cm-title" id="aiCmTitle">AI<span class="unit-tag">@HHMI</span> community</h2>
+    </div>
+      <div class="container ep-front">
+        <div class="ep-grid">
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm1" aria-label="Community card 1 (copy to come)">
+              <span class="ep-lines"><span></span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="aiCm1"><div>
+              <hr class="ep-rule">
+            </div></div>
+          </div>
+          <div class="ep-stack">
+            <div class="ep-acc ep-acc--half">
+              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm2" aria-label="Community card 2 (copy to come)">
+                <span class="ep-lines"><span></span></span>
+                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+              </button>
+              <div class="ep-acc-body" id="aiCm2"><div>
+                <hr class="ep-rule">
+              </div></div>
+            </div>
+            <div class="ep-acc ep-acc--half">
+              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm3" aria-label="Community card 3 (copy to come)">
+                <span class="ep-lines"><span></span></span>
+                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+              </button>
+              <div class="ep-acc-body" id="aiCm3"><div>
+                <hr class="ep-rule">
+              </div></div>
+            </div>
+          </div>
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm4" aria-label="Community card 4 (copy to come)">
+              <span class="ep-lines"><span></span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="aiCm4"><div>
+              <hr class="ep-rule">
+            </div></div>
+          </div>
+          <div class="ep-acc">
+            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm5" aria-label="Community card 5 (copy to come)">
+              <span class="ep-lines"><span></span></span>
+              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
+            </button>
+            <div class="ep-acc-body" id="aiCm5"><div>
+              <hr class="ep-rule">
+            </div></div>
+          </div>
+        </div>
+      </div>
+  </section>
+
 </div>
 
   <section class="nl" aria-label="Stay connected">
@@ -2569,6 +2618,60 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   all();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastW = 0; all(); });
   addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; all(); }); });
+})();
+</script>
+<script>
+/* Entry points: one card open at a time. Opening a card closes any other
+   open card. Each button is the control (keyboard, screen readers); a click
+   anywhere else on its card toggles it too, unless it's on the Browse link or
+   the visitor is selecting text. The slideshow behind grows on its own.
+   An open card closes once the page has scrolled 1000px from where it opened. */
+(function () {
+  var items = [].map.call(document.querySelectorAll('.ep-acc'), function (card) {
+    var btn = card.querySelector('.ep-acc-btn');
+    var body = document.getElementById(btn.getAttribute('aria-controls'));
+    body.inert = btn.getAttribute('aria-expanded') !== 'true';   // a card can start open in the HTML
+    return { card: card, btn: btn, body: body };
+  });
+  var openIt = null, openY = 0, FAR = 1000;   // an open card folds shut once the page scrolls 1000px away
+  function set(it, open) {
+    it.btn.setAttribute('aria-expanded', String(open));
+    it.body.classList.toggle('is-open', open);
+    it.body.inert = !open;
+    if (open) { openIt = it; openY = window.scrollY; }
+    else if (openIt === it) openIt = null;
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!openIt || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var it = openIt;
+      if (!it || Math.abs(window.scrollY - openY) < FAR) return;
+      if (it.card.getBoundingClientRect().top >= 0) { set(it, false); return; }   // top in view or below the screen: normal slide shut
+      // Top already scrolled past: close instantly and hold what the visitor is reading still.
+      var ref = document.querySelector('footer') || document.body.lastElementChild, before = ref.getBoundingClientRect().top;
+      it.body.style.transition = 'none';
+      set(it, false);
+      window.scrollBy({ top: ref.getBoundingClientRect().top - before, behavior: 'instant' });   // not smooth (Bootstrap sets smooth scrolling)
+      it.body.offsetHeight;
+      it.body.style.transition = '';
+    });
+  }, { passive: true });
+  items.forEach(function (it) {
+    function toggle() {
+      var open = it.btn.getAttribute('aria-expanded') !== 'true';
+      if (open) items.forEach(function (o) { if (o !== it) set(o, false); });
+      set(it, open);
+    }
+    it.btn.addEventListener('click', toggle);
+    it.card.addEventListener('click', function (e) {
+      if (it.btn.contains(e.target) || e.target.closest('a')) return;
+      if (String(window.getSelection && getSelection())) return;
+      toggle();
+    });
+  });
 })();
 </script>
 </body>
