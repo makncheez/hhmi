@@ -76,14 +76,6 @@
   .gl-table { width: 100%; margin: 16px 0 0; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
   .gl-table th { padding: 10px 14px 10px 0; border-bottom: 1px solid #fff; color: #8b8b8b; font: 400 11px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; white-space: nowrap; }
   .gl-table td { padding: 10px 14px 10px 0; border-bottom: 1px solid #2b2b2b; vertical-align: top; }
-  .gl-table tr.gl-unused td { color: #8b8b8b; }
-  .gl-diff td { font: 400 12px/1.45 var(--font-mono); word-break: break-word; min-width: 140px; }
-  .gl-diff td:first-child { min-width: 180px; }
-  .gl-diff .gl-na { color: #5a5a5a; }
-  .gl-diff .gl-why { min-width: 220px; color: #b5b5b5; font: 400 13px/1.45 var(--font-sans); }
-  .gl-details { margin-top: 20px; }
-  .gl-details summary { cursor: pointer; color: #fff; font: 400 13px/1.4 var(--font-mono); letter-spacing: .02em; }
-  .gl-details summary:hover { color: #a5f300; }
 
   /* Colour */
   .gl-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 24px; margin-top: 20px; }
@@ -146,18 +138,7 @@
   .gl-jobs-demo { --hf-ink: #000D42; width: min(420px, 100%); }
   .gl-readmore-demo { position: relative; width: 260px; height: 52px; }
 
-  /* Page-specific */
-  .gl-page { margin-top: 56px; padding-top: 28px; border-top: 1px solid #2b2b2b; scroll-margin-top: calc(var(--bar-h) + 16px); }
-  .gl-page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .gl-page-head .gl-h3 { margin: 0 0 8px; }
-  .gl-file { margin-left: 8px; color: #8b8b8b; font: 400 13px/1 var(--font-mono); }
-  .gl-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px 24px; align-items: start; margin-top: 24px; }
-  .gl-shot { margin: 0; }
-  .gl-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 833; object-fit: contain; object-position: top center; border: 1px solid #2b2b2b; background: #0b0b0b; }
-  .gl-shot figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 1.4; color: #b5b5b5; }
-  .gl-shot figcaption code { align-self: flex-start; }
-  .gl-shot--text { padding: 20px; border: 1px dashed #2b2b2b; }
-  .gl-shot--text figcaption { margin: 0; }
+  /* Shared component images */
   .gl-shared-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 16px; }
   .gl-shared-shots img { display: block; width: 100%; height: auto; border: 1px solid #2b2b2b; }
 </style>
@@ -176,19 +157,16 @@
         <li><a href="#foundations">Foundations</a>
           <ol><li><a href="#colour">Colour</a></li><li><a href="#layout">Layout &amp; spacing</a></li><li><a href="#decorations">Decorations</a></li></ol></li>
         <li><a href="#type">Typography</a>
-          <ol><li><a href="#fonts">Fonts</a></li><li><a href="#scale">Type scale</a></li><li><a href="#type-notes">Inconsistencies</a></li></ol></li>
+          <ol><li><a href="#fonts">Fonts</a></li><li><a href="#scale">Type scale</a></li><li><a href="#type-notes">Heading rules</a></li></ol></li>
         <li><a href="#cta">CTA buttons</a></li>
         <li><a href="#shared">Shared components</a></li>
-        <li><a href="#pages">Page-specific styles</a>
-          <ol><li><a href="#page-build_3">Build 3</a></li><li><a href="#page-careers_2">Careers 2</a></li><li><a href="#page-ai">AI@HHMI</a></li></ol></li>
-        <li><a href="#differences">Known differences</a></li>
       </ol>
     </nav>
 
     <div class="gl-body">
       <header>
         <h1 class="gl-title">Web Guidelines<span class="unit-tag">@HHMI</span></h1>
-        <p class="gl-lead">The foundations, components and page styles behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
+        <p class="gl-lead">The foundations, typography, CTAs and shared components behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
         <p class="gl-meta"><!--GL:stats--></p>
       </header>
 
@@ -216,7 +194,7 @@
           <li><strong>Shared first.</strong> If a module appears on two pages, it belongs in <code>hhmi.css</code> (styles) or <code>_includes/</code> (markup), not copied into both.</li>
           <li><strong>Prefix page classes.</strong> Each page's own classes start with its short name (<code>ai-</code>, <code>ch-</code>, <code>hero-</code>), so they can't collide with shared ones.</li>
           <li><strong>Don't edit shared rules from a page.</strong> If a page needs a variant, add a modifier class (like <code>.cta--light</code>) rather than overriding the base rule.</li>
-          <li><strong>Check every page that uses it.</strong> A change to a shared file reaches every page that links it. This guide's Known differences section lists what still differs.</li>
+          <li><strong>Check every page that uses it.</strong> A change to a shared file reaches every page that links it.</li>
           <li><strong>Rebuild this guide</strong> after changing a page or shared file: <code>python3 tools/guidelines/build.py</code>.</li>
         </ul>
       </section>
@@ -264,13 +242,12 @@
           <p class="gl-p">Three recurring marks hold the look together: the four-square deco, the @HHMI pill and the crosshair corners.</p>
 
           <h4 class="gl-h4">Four-square deco</h4>
-          <p class="gl-note">One element, four colours, sized with <code>--deco-w</code> / <code>--deco-h</code>. Tall on section edges, small round inside CTAs, small square on mono CTAs.</p>
+          <p class="gl-note">One element, four colours, sized with <code>--deco-w</code> / <code>--deco-h</code>. Tall on section edges, small and round inside every CTA.</p>
           <div class="gl-board">
             <span class="gl-board-label">Dark</span>
             <div class="gl-deco-demos">
               <figure><!--GL:demo deco--><figcaption>Default<br>17 × 172</figcaption></figure>
-              <figure><span class="deco" aria-hidden="true" style="--deco-w:24px;--deco-h:24px;border-radius:50%;overflow:hidden"><span></span><span></span><span></span><span></span></span><figcaption>Round<br>inside .cta</figcaption></figure>
-              <figure><span class="deco" aria-hidden="true" style="--deco-w:24px;--deco-h:24px"><span></span><span></span><span></span><span></span></span><figcaption>Square<br>.ai-who-cta</figcaption></figure>
+              <figure><span class="deco" aria-hidden="true" style="--deco-w:24px;--deco-h:24px;border-radius:50%;overflow:hidden"><span></span><span></span><span></span><span></span></span><figcaption>Round<br>inside every .cta</figcaption></figure>
               <figure><span class="deco" aria-hidden="true" style="--deco-w:172px;--deco-h:17px"><span></span><span></span><span></span><span></span></span><figcaption>Horizontal<br>section bands</figcaption></figure>
             </div>
           </div>
@@ -323,7 +300,7 @@
           <h3 class="gl-h3">Type scale</h3>
           <p class="gl-p">Headings are fluid: they scale with the window between a minimum and maximum. The grey line under each name shows its size at your current window width. Resize to see it change.</p>
           <div class="gl-type">
-            <div class="gl-type-row"><p class="gl-type-sample gl-t-display">AI<span class="unit-tag">@HHMI</span></p><div><p class="gl-type-name">Display</p><p class="gl-type-use">Unit page title. <code>.ai-title</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t1">Copy</button><pre><code id="t1">font: 400 clamp(2.8rem, 4.224vw, 4.8rem)/1.18 var(--font-sans);
+            <div class="gl-type-row"><p class="gl-type-sample gl-t-display">AI<span class="unit-tag">@HHMI</span></p><div><p class="gl-type-name">Display</p><p class="gl-type-use">Unit page title, such as AI@HHMI. Larger than Page title on purpose. <code>.ai-title</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t1">Copy</button><pre><code id="t1">font: 400 clamp(2.8rem, 4.224vw, 4.8rem)/1.18 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-hero">Understanding how brains generate behavior.</p><div><p class="gl-type-name">Hero headline</p><p class="gl-type-use">Full-screen hero. <code>.hero-title</code> (Build 3)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t2">Copy</button><pre><code id="t2">font: 400 4.74vw/1.08 var(--font-sans);
 letter-spacing: -0.005em;
@@ -331,7 +308,7 @@ letter-spacing: -0.005em;
 font-size: clamp(32px, 9vw, 56px);</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-overlay">Find your place in our community.</p><div><p class="gl-type-name">Overlay headline</p><p class="gl-type-use">Headline over imagery. <code>.ch-headline</code> (Careers 2). Sized by its container (<code>cqw</code>); shown here by window width.</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t3">Copy</button><pre><code id="t3">font: 400 clamp(26px, 3.4cqw, 64px)/1.1 var(--font-sans);
 letter-spacing: -0.01em;</code></pre></div></div></div>
-            <div class="gl-type-row"><p class="gl-type-sample gl-t-pagetitle">Careers &amp; Opportunities</p><div><p class="gl-type-name">Page title</p><p class="gl-type-use">Title tab above a hero. <code>.ch-title</code> (Careers 2)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t4">Copy</button><pre><code id="t4">font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);
+            <div class="gl-type-row"><p class="gl-type-sample gl-t-pagetitle">Careers &amp; Opportunities</p><div><p class="gl-type-name">Page title</p><p class="gl-type-use">Title tab above a hero, as on Careers. Smaller than Display on purpose. <code>.ch-title</code> (Careers 2)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t4">Copy</button><pre><code id="t4">font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-section">Open research questions</p><div><p class="gl-type-name">Section heading · the standard</p><p class="gl-type-use">Every section's h2, and the AI hero's Now / The Future. <code>.hs-title-main</code>, <code>.roles-title</code>, <code>.mj-title</code>, <code>.hfs-title</code>, <code>.units-title</code>, <code>.vs-title</code>, <code>.fw-title</code>, <code>.lead-title</code>, card headings (<code>.role h3</code>), the network heading (<code>.ai-net-title</code>) and Explore (<code>.ep-title</code>)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t5">Copy</button><pre><code id="t5">font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
@@ -367,9 +344,10 @@ text-transform: uppercase;</code></pre></div></div></div>
         </div>
 
         <div class="gl-sub" id="type-notes">
-          <h3 class="gl-h3">Inconsistencies to settle</h3>
+          <h3 class="gl-h3">Heading rules</h3>
           <div class="gl-callout">
-            <p><strong>Two page-title sizes.</strong> Careers' title tab (<code>.ch-title</code>, about 38px at 1440) and AI's Display title (<code>.ai-title</code>, about 61px) are different roles today. Decide whether unit pages and section landing pages share one.</p>
+            <p><strong>One section heading.</strong> Every section's h2, card heading and column label uses the section heading setup. Don't add a variant; if a heading needs to fit a column, adjust the column or the wording.</p>
+            <p><strong>Two title sizes, on purpose.</strong> Display (<code>.ai-title</code>) is for unit pages such as AI@HHMI. Page title (<code>.ch-title</code>) is the smaller title tab above a hero, as on Careers. Keep them different.</p>
           </div>
         </div>
       </section>
@@ -388,7 +366,7 @@ text-transform: uppercase;</code></pre></div></div></div>
         <!--GL:code cta-light-->
 
         <h3 class="gl-h3">Mono CTA</h3>
-        <p class="gl-note"><code>.cta.ai-who-cta</code>. Mono label with a square deco on dark. Turns lime on hover; the arrow nudges 6px (10px while pressed).</p>
+        <p class="gl-note"><code>.cta.ai-who-cta</code>. Mono label with the round deco on dark. Turns lime on hover; the arrow nudges 6px (10px while pressed).</p>
         <div class="gl-board"><span class="gl-board-label">Dark · .ai-who-cta</span><div class="gl-cta-demo"><!--GL:demo ai-who-cta--></div></div>
         <!--GL:code ai-who-cta-->
 
@@ -453,21 +431,6 @@ text-transform: uppercase;</code></pre></div></div></div>
             <tr><td>@HHMI pill</td><td><code>.unit-tag</code></td><td>Build 3, AI@HHMI</td></tr>
           </tbody>
         </table></div>
-      </section>
-
-      <!-- ============================================================ 06 -->
-      <section class="gl-sec" id="pages" aria-labelledby="pagesTitle">
-        <span class="gl-num">06</span>
-        <h2 class="gl-h2" id="pagesTitle">Page-specific styles</h2>
-        <p class="gl-p">What each page has of its own, section by section. Rows marked "copied, unused" are CSS a page inherited from another page but doesn't use; they can go when the page moves to the shared files.</p>
-        <!--GL:pages-->
-      </section>
-
-      <!-- ============================================================ 07 -->
-      <section class="gl-sec" id="differences" aria-labelledby="diffTitle">
-        <span class="gl-num">07</span>
-        <h2 class="gl-h2" id="diffTitle">Known differences</h2>
-        <!--GL:diff-->
       </section>
     </div>
   </div>

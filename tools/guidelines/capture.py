@@ -1,18 +1,13 @@
-"""Capture reference images of each page's sections for guidelines.html.
+"""Capture the shared menu and footer images for guidelines.html.
 Run with a local server on the rendered site (see README in this folder):
     python3 tools/guidelines/capture.py http://localhost:8767/
-Writes assets/guidelines/<page>-<section>.webp"""
+Writes assets/guidelines/shared-menu.webp and shared-footer.webp"""
 import asyncio, sys, os, io
 from PIL import Image
 from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8767/'
 OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'guidelines')
-SHOTS = {
-  'build_3': [('hero', '.hero'), ('units', '.units'), ('mission', '.mj-section'), ('glance', '.vs'),
-              ('roles', '.grid-section'), ('teams', '.fwimg'), ('join', '.hfs'), ('leadership', '.lead'), ('stories', '.hs')],
-  'careers_2': [('hero', '.ch-top'), ('roles', '.roles'), ('life', '.mj-section'), ('explore', '.ep')],
-  'AI': [('hero', '.ai-top'), ('network', '.ai-net'), ('projects', '.hs'), ('qa', '.ai-qa'), ('join', '.hfs'), ('community', '.ai-cm')],
-}
+SHOTS = {'build_3': []}   # the shared menu and footer are captured from build_3
 MAXH = 1000
 CDN = os.environ.get('CDN_DIR')   # optional local copy of npm packages when jsdelivr is unreachable
 async def route(r):

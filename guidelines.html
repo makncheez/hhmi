@@ -33,7 +33,6 @@
 .ai-who-cta { margin-top: clamp(40px, 4.4vw, 64px); color: #fff; font-family: var(--font-mono); font-size: 15px; letter-spacing: .08em; }
 .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #a5f300; }
 .ai-who-cta:focus-visible { outline-color: #a5f300; }
-.ai-who-cta .deco { border-radius: 0; }
 .ai-who-cta .cta-arrow path { stroke: currentColor; }
 /* from AI.html */
 .hfs-jobs { display: inline-grid; list-style: none; margin: 4px 0 0; padding: 0; }
@@ -237,14 +236,6 @@
   .gl-table { width: 100%; margin: 16px 0 0; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
   .gl-table th { padding: 10px 14px 10px 0; border-bottom: 1px solid #fff; color: #8b8b8b; font: 400 11px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; white-space: nowrap; }
   .gl-table td { padding: 10px 14px 10px 0; border-bottom: 1px solid #2b2b2b; vertical-align: top; }
-  .gl-table tr.gl-unused td { color: #8b8b8b; }
-  .gl-diff td { font: 400 12px/1.45 var(--font-mono); word-break: break-word; min-width: 140px; }
-  .gl-diff td:first-child { min-width: 180px; }
-  .gl-diff .gl-na { color: #5a5a5a; }
-  .gl-diff .gl-why { min-width: 220px; color: #b5b5b5; font: 400 13px/1.45 var(--font-sans); }
-  .gl-details { margin-top: 20px; }
-  .gl-details summary { cursor: pointer; color: #fff; font: 400 13px/1.4 var(--font-mono); letter-spacing: .02em; }
-  .gl-details summary:hover { color: #a5f300; }
 
   /* Colour */
   .gl-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 24px; margin-top: 20px; }
@@ -307,18 +298,7 @@
   .gl-jobs-demo { --hf-ink: #000D42; width: min(420px, 100%); }
   .gl-readmore-demo { position: relative; width: 260px; height: 52px; }
 
-  /* Page-specific */
-  .gl-page { margin-top: 56px; padding-top: 28px; border-top: 1px solid #2b2b2b; scroll-margin-top: calc(var(--bar-h) + 16px); }
-  .gl-page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .gl-page-head .gl-h3 { margin: 0 0 8px; }
-  .gl-file { margin-left: 8px; color: #8b8b8b; font: 400 13px/1 var(--font-mono); }
-  .gl-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px 24px; align-items: start; margin-top: 24px; }
-  .gl-shot { margin: 0; }
-  .gl-shot img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 833; object-fit: contain; object-position: top center; border: 1px solid #2b2b2b; background: #0b0b0b; }
-  .gl-shot figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 14px; line-height: 1.4; color: #b5b5b5; }
-  .gl-shot figcaption code { align-self: flex-start; }
-  .gl-shot--text { padding: 20px; border: 1px dashed #2b2b2b; }
-  .gl-shot--text figcaption { margin: 0; }
+  /* Shared component images */
   .gl-shared-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 16px; }
   .gl-shared-shots img { display: block; width: 100%; height: auto; border: 1px solid #2b2b2b; }
 </style>
@@ -337,20 +317,17 @@
         <li><a href="#foundations">Foundations</a>
           <ol><li><a href="#colour">Colour</a></li><li><a href="#layout">Layout &amp; spacing</a></li><li><a href="#decorations">Decorations</a></li></ol></li>
         <li><a href="#type">Typography</a>
-          <ol><li><a href="#fonts">Fonts</a></li><li><a href="#scale">Type scale</a></li><li><a href="#type-notes">Inconsistencies</a></li></ol></li>
+          <ol><li><a href="#fonts">Fonts</a></li><li><a href="#scale">Type scale</a></li><li><a href="#type-notes">Heading rules</a></li></ol></li>
         <li><a href="#cta">CTA buttons</a></li>
         <li><a href="#shared">Shared components</a></li>
-        <li><a href="#pages">Page-specific styles</a>
-          <ol><li><a href="#page-build_3">Build 3</a></li><li><a href="#page-careers_2">Careers 2</a></li><li><a href="#page-ai">AI@HHMI</a></li></ol></li>
-        <li><a href="#differences">Known differences</a></li>
       </ol>
     </nav>
 
     <div class="gl-body">
       <header>
         <h1 class="gl-title">Web Guidelines<span class="unit-tag">@HHMI</span></h1>
-        <p class="gl-lead">The foundations, components and page styles behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
-        <p class="gl-meta">Built 8 December 2026 from commit <code>9b5a829</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 400.</p>
+        <p class="gl-lead">The foundations, typography, CTAs and shared components behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
+        <p class="gl-meta">Built 8 December 2026 from commit <code>ea1cf45</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 399.</p>
       </header>
 
       <!-- ============================================================ 01 -->
@@ -410,7 +387,7 @@
           <li><strong>Shared first.</strong> If a module appears on two pages, it belongs in <code>hhmi.css</code> (styles) or <code>_includes/</code> (markup), not copied into both.</li>
           <li><strong>Prefix page classes.</strong> Each page's own classes start with its short name (<code>ai-</code>, <code>ch-</code>, <code>hero-</code>), so they can't collide with shared ones.</li>
           <li><strong>Don't edit shared rules from a page.</strong> If a page needs a variant, add a modifier class (like <code>.cta--light</code>) rather than overriding the base rule.</li>
-          <li><strong>Check every page that uses it.</strong> A change to a shared file reaches every page that links it. This guide's Known differences section lists what still differs.</li>
+          <li><strong>Check every page that uses it.</strong> A change to a shared file reaches every page that links it.</li>
           <li><strong>Rebuild this guide</strong> after changing a page or shared file: <code>python3 tools/guidelines/build.py</code>.</li>
         </ul>
       </section>
@@ -458,13 +435,12 @@
           <p class="gl-p">Three recurring marks hold the look together: the four-square deco, the @HHMI pill and the crosshair corners.</p>
 
           <h4 class="gl-h4">Four-square deco</h4>
-          <p class="gl-note">One element, four colours, sized with <code>--deco-w</code> / <code>--deco-h</code>. Tall on section edges, small round inside CTAs, small square on mono CTAs.</p>
+          <p class="gl-note">One element, four colours, sized with <code>--deco-w</code> / <code>--deco-h</code>. Tall on section edges, small and round inside every CTA.</p>
           <div class="gl-board">
             <span class="gl-board-label">Dark</span>
             <div class="gl-deco-demos">
               <figure><span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span><figcaption>Default<br>17 × 172</figcaption></figure>
-              <figure><span class="deco" aria-hidden="true" style="--deco-w:24px;--deco-h:24px;border-radius:50%;overflow:hidden"><span></span><span></span><span></span><span></span></span><figcaption>Round<br>inside .cta</figcaption></figure>
-              <figure><span class="deco" aria-hidden="true" style="--deco-w:24px;--deco-h:24px"><span></span><span></span><span></span><span></span></span><figcaption>Square<br>.ai-who-cta</figcaption></figure>
+              <figure><span class="deco" aria-hidden="true" style="--deco-w:24px;--deco-h:24px;border-radius:50%;overflow:hidden"><span></span><span></span><span></span><span></span></span><figcaption>Round<br>inside every .cta</figcaption></figure>
               <figure><span class="deco" aria-hidden="true" style="--deco-w:172px;--deco-h:17px"><span></span><span></span><span></span><span></span></span><figcaption>Horizontal<br>section bands</figcaption></figure>
             </div>
           </div>
@@ -521,7 +497,7 @@
           <h3 class="gl-h3">Type scale</h3>
           <p class="gl-p">Headings are fluid: they scale with the window between a minimum and maximum. The grey line under each name shows its size at your current window width. Resize to see it change.</p>
           <div class="gl-type">
-            <div class="gl-type-row"><p class="gl-type-sample gl-t-display">AI<span class="unit-tag">@HHMI</span></p><div><p class="gl-type-name">Display</p><p class="gl-type-use">Unit page title. <code>.ai-title</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t1">Copy</button><pre><code id="t1">font: 400 clamp(2.8rem, 4.224vw, 4.8rem)/1.18 var(--font-sans);
+            <div class="gl-type-row"><p class="gl-type-sample gl-t-display">AI<span class="unit-tag">@HHMI</span></p><div><p class="gl-type-name">Display</p><p class="gl-type-use">Unit page title, such as AI@HHMI. Larger than Page title on purpose. <code>.ai-title</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t1">Copy</button><pre><code id="t1">font: 400 clamp(2.8rem, 4.224vw, 4.8rem)/1.18 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-hero">Understanding how brains generate behavior.</p><div><p class="gl-type-name">Hero headline</p><p class="gl-type-use">Full-screen hero. <code>.hero-title</code> (Build 3)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t2">Copy</button><pre><code id="t2">font: 400 4.74vw/1.08 var(--font-sans);
 letter-spacing: -0.005em;
@@ -529,7 +505,7 @@ letter-spacing: -0.005em;
 font-size: clamp(32px, 9vw, 56px);</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-overlay">Find your place in our community.</p><div><p class="gl-type-name">Overlay headline</p><p class="gl-type-use">Headline over imagery. <code>.ch-headline</code> (Careers 2). Sized by its container (<code>cqw</code>); shown here by window width.</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t3">Copy</button><pre><code id="t3">font: 400 clamp(26px, 3.4cqw, 64px)/1.1 var(--font-sans);
 letter-spacing: -0.01em;</code></pre></div></div></div>
-            <div class="gl-type-row"><p class="gl-type-sample gl-t-pagetitle">Careers &amp; Opportunities</p><div><p class="gl-type-name">Page title</p><p class="gl-type-use">Title tab above a hero. <code>.ch-title</code> (Careers 2)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t4">Copy</button><pre><code id="t4">font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);
+            <div class="gl-type-row"><p class="gl-type-sample gl-t-pagetitle">Careers &amp; Opportunities</p><div><p class="gl-type-name">Page title</p><p class="gl-type-use">Title tab above a hero, as on Careers. Smaller than Display on purpose. <code>.ch-title</code> (Careers 2)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t4">Copy</button><pre><code id="t4">font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-section">Open research questions</p><div><p class="gl-type-name">Section heading · the standard</p><p class="gl-type-use">Every section's h2, and the AI hero's Now / The Future. <code>.hs-title-main</code>, <code>.roles-title</code>, <code>.mj-title</code>, <code>.hfs-title</code>, <code>.units-title</code>, <code>.vs-title</code>, <code>.fw-title</code>, <code>.lead-title</code>, card headings (<code>.role h3</code>), the network heading (<code>.ai-net-title</code>) and Explore (<code>.ep-title</code>)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t5">Copy</button><pre><code id="t5">font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
@@ -565,9 +541,10 @@ text-transform: uppercase;</code></pre></div></div></div>
         </div>
 
         <div class="gl-sub" id="type-notes">
-          <h3 class="gl-h3">Inconsistencies to settle</h3>
+          <h3 class="gl-h3">Heading rules</h3>
           <div class="gl-callout">
-            <p><strong>Two page-title sizes.</strong> Careers' title tab (<code>.ch-title</code>, about 38px at 1440) and AI's Display title (<code>.ai-title</code>, about 61px) are different roles today. Decide whether unit pages and section landing pages share one.</p>
+            <p><strong>One section heading.</strong> Every section's h2, card heading and column label uses the section heading setup. Don't add a variant; if a heading needs to fit a column, adjust the column or the wording.</p>
+            <p><strong>Two title sizes, on purpose.</strong> Display (<code>.ai-title</code>) is for unit pages such as AI@HHMI. Page title (<code>.ch-title</code>) is the smaller title tab above a hero, as on Careers. Keep them different.</p>
           </div>
         </div>
       </section>
@@ -602,7 +579,7 @@ text-transform: uppercase;</code></pre></div></div></div>
 &lt;/a&gt;</code></pre></div>
 
         <h3 class="gl-h3">Mono CTA</h3>
-        <p class="gl-note"><code>.cta.ai-who-cta</code>. Mono label with a square deco on dark. Turns lime on hover; the arrow nudges 6px (10px while pressed).</p>
+        <p class="gl-note"><code>.cta.ai-who-cta</code>. Mono label with the round deco on dark. Turns lime on hover; the arrow nudges 6px (10px while pressed).</p>
         <div class="gl-board"><span class="gl-board-label">Dark · .ai-who-cta</span><div class="gl-cta-demo"><a class="cta ai-who-cta">
   <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
   <span>Meet our AI scientists</span>
@@ -709,155 +686,6 @@ text-transform: uppercase;</code></pre></div></div></div>
             <tr><td>@HHMI pill</td><td><code>.unit-tag</code></td><td>Build 3, AI@HHMI</td></tr>
           </tbody>
         </table></div>
-      </section>
-
-      <!-- ============================================================ 06 -->
-      <section class="gl-sec" id="pages" aria-labelledby="pagesTitle">
-        <span class="gl-num">06</span>
-        <h2 class="gl-h2" id="pagesTitle">Page-specific styles</h2>
-        <p class="gl-p">What each page has of its own, section by section. Rows marked "copied, unused" are CSS a page inherited from another page but doesn't use; they can go when the page moves to the shared files.</p>
-        <section class="gl-page" id="page-build_3">
-<div class="gl-page-head"><h3 class="gl-h3">Build 3 <span class="gl-file">build_3.html</span></h3><a class="gl-link" href="build_3.html">Open page</a></div>
-<p class="gl-note">321 rules of its own, plus the 243 shared rules in <code>hhmi.css</code>.</p>
-<div class="gl-shots">
-<figure class="gl-shot"><img src="assets/guidelines/build_3-hero.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>hero</code><span>Full-screen video hero: sticky unmask on scroll, centred headline, Watch button.</span></figcaption></figure>
-<figure class="gl-shot gl-shot--text"><figcaption><code>watch</code><span>Hero video player overlay.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-units.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>units / unit</code><span>Four units: Biology / AI / Tools / Theory tabs, media panel and Explore button.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-mission.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>mj</code><span>Mission and journey grid with Read More expanders.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-glance.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>vs / vcell / sc</code><span>Janelia at a Glance: image mosaic and key figures.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-roles.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>grid / gcell / role</code><span>Three lead scientist roles: card grid.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-teams.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>fw / fwimg</code><span>Project Teams: image wall with copy cell.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-join.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>hfs / hf / cfa / hframe</code><span>Call for Applications: crosshair frame with the word drum.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-leadership.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>lead / lcell / person</code><span>Senior Leadership grid.</span></figcaption></figure>
-<figure class="gl-shot gl-shot--text"><figcaption><code>lm / lmodal</code><span>Leader profile modal.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/build_3-stories.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>hs</code><span>Highlighted Stories carousel with goo dots.</span></figcaption></figure>
-</div>
-<details class="gl-details"><summary>Class families in this page's own CSS (27)</summary><table class="gl-table"><thead><tr><th>Prefix</th><th>Rules</th><th>Used here</th><th>Also on</th></tr></thead><tbody>
-<tr><td><code>.unit-</code></td><td>44</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.lm-</code></td><td>38</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.hs-</code></td><td>33</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.units-</code></td><td>24</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.fw-</code></td><td>21</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.vs-</code></td><td>18</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.hero-</code></td><td>17</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.hf-</code></td><td>17</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.lead-</code></td><td>17</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.grid-</code></td><td>11</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.hfs-</code></td><td>11</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.mj-</code></td><td>10</td><td>Yes</td><td>Careers 2, AI@HHMI</td></tr>
-<tr><td><code>.lmodal-</code></td><td>9</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.watch-</code></td><td>7</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.role-</code></td><td>6</td><td>Yes</td><td>Careers 2, AI@HHMI</td></tr>
-<tr><td><code>.sc-</code></td><td>5</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.fwimg-</code></td><td>5</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.gcell-</code></td><td>4</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.cta-</code></td><td>4</td><td>Yes</td><td>Careers 2, AI@HHMI</td></tr>
-<tr><td><code>.hframe-</code></td><td>4</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.cfa-</code></td><td>4</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.lcell-</code></td><td>4</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.vcell-</code></td><td>3</td><td>Yes</td><td>—</td></tr>
-<tr class="gl-unused"><td><code>.mf-</code></td><td>2</td><td>No: copied, unused</td><td>AI@HHMI</td></tr>
-<tr><td><code>.roles-</code></td><td>1</td><td>Yes</td><td>Careers 2, AI@HHMI</td></tr>
-<tr class="gl-unused"><td><code>.filler-</code></td><td>1</td><td>No: copied, unused</td><td>—</td></tr>
-<tr class="gl-unused"><td><code>.mfoot-</code></td><td>1</td><td>No: copied, unused</td><td>Careers 2, AI@HHMI</td></tr>
-</tbody></table></details></section>
-<section class="gl-page" id="page-careers_2">
-<div class="gl-page-head"><h3 class="gl-h3">Careers 2 <span class="gl-file">careers_2.html</span></h3><a class="gl-link" href="careers_2.html">Open page</a></div>
-<p class="gl-note">183 rules of its own, plus the 243 shared rules in <code>hhmi.css</code>.</p>
-<div class="gl-shots">
-<figure class="gl-shot"><img src="assets/guidelines/careers_2-hero.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ch</code><span>Careers hero: photo collage with pop-in intro and overlay headline.</span></figcaption></figure>
-<figure class="gl-shot gl-shot--text"><figcaption><code>jn</code><span>Intro copy under the hero with Read More.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/careers_2-roles.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>roles / cgrid / role</code><span>Career paths: four cards with colour bars.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/careers_2-life.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>mj / lc / benefits</code><span>Life at Janelia carousel and photo viewer; Benefits list.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/careers_2-explore.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ep</code><span>Explore where you could contribute: accordion cards over the WebGL duotone stage.</span></figcaption></figure>
-</div>
-<details class="gl-details"><summary>Class families in this page's own CSS (14)</summary><table class="gl-table"><thead><tr><th>Prefix</th><th>Rules</th><th>Used here</th><th>Also on</th></tr></thead><tbody>
-<tr><td><code>.ch-</code></td><td>39</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.ep-</code></td><td>38</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.lc-</code></td><td>32</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr class="gl-unused"><td><code>.benefits-</code></td><td>19</td><td>No: copied, unused</td><td>AI@HHMI</td></tr>
-<tr><td><code>.jn-</code></td><td>13</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.mj-</code></td><td>12</td><td>Yes</td><td>Build 3, AI@HHMI</td></tr>
-<tr><td><code>.roles-</code></td><td>8</td><td>Yes</td><td>Build 3, AI@HHMI</td></tr>
-<tr class="gl-unused"><td><code>.cgrid-</code></td><td>8</td><td>No: copied, unused</td><td>AI@HHMI</td></tr>
-<tr><td><code>.role-</code></td><td>3</td><td>Yes</td><td>Build 3, AI@HHMI</td></tr>
-<tr><td><code>.ul-</code></td><td>3</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr class="gl-unused"><td><code>.mfoot-</code></td><td>3</td><td>No: copied, unused</td><td>Build 3, AI@HHMI</td></tr>
-<tr class="gl-unused"><td><code>.cta-</code></td><td>1</td><td>No: copied, unused</td><td>Build 3, AI@HHMI</td></tr>
-<tr><td><code>.below-</code></td><td>1</td><td>Yes</td><td>AI@HHMI</td></tr>
-<tr><td><code>.page-</code></td><td>1</td><td>Yes</td><td>AI@HHMI</td></tr>
-</tbody></table></details></section>
-<section class="gl-page" id="page-ai">
-<div class="gl-page-head"><h3 class="gl-h3">AI@HHMI <span class="gl-file">AI.html</span></h3><a class="gl-link" href="AI.html">Open page</a></div>
-<p class="gl-note">400 rules of its own, plus the 243 shared rules in <code>hhmi.css</code>.</p>
-<div class="gl-shots">
-<figure class="gl-shot"><img src="assets/guidelines/ai-hero.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ai (top / col / title)</code><span>Hero: page title with pill, Now / The Future columns.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/ai-network.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ai-net / hhmi-net / hl</code><span>Collaborations list with highlight sweep, and the animated node network.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/ai-projects.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>hs</code><span>Projects carousel with grid view switch and Show More.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/ai-qa.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ai-qa / qa / ai-who</code><span>Open research questions accordion and Who we are card.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/ai-join.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>hfs / hf / cfa / hframe</code><span>Join AI@HHMI on the light background: drum, openings list.</span></figcaption></figure>
-<figure class="gl-shot"><img src="assets/guidelines/ai-community.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ai-cm / ep</code><span>AI@HHMI community cards on the WebGL stage.</span></figcaption></figure>
-</div>
-<details class="gl-details"><summary>Class families in this page's own CSS (23)</summary><table class="gl-table"><thead><tr><th>Prefix</th><th>Rules</th><th>Used here</th><th>Also on</th></tr></thead><tbody>
-<tr><td><code>.ai-</code></td><td>62</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.hs-</code></td><td>61</td><td>Yes</td><td>Build 3</td></tr>
-<tr><td><code>.ch-</code></td><td>39</td><td>Yes</td><td>Careers 2</td></tr>
-<tr><td><code>.ep-</code></td><td>34</td><td>Yes</td><td>Careers 2</td></tr>
-<tr class="gl-unused"><td><code>.lc-</code></td><td>32</td><td>No: copied, unused</td><td>Careers 2</td></tr>
-<tr><td><code>.hfs-</code></td><td>27</td><td>Yes</td><td>Build 3</td></tr>
-<tr><td><code>.hhmi-</code></td><td>27</td><td>Yes</td><td>—</td></tr>
-<tr class="gl-unused"><td><code>.benefits-</code></td><td>19</td><td>No: copied, unused</td><td>Careers 2</td></tr>
-<tr><td><code>.hf-</code></td><td>17</td><td>Yes</td><td>Build 3</td></tr>
-<tr class="gl-unused"><td><code>.jn-</code></td><td>13</td><td>No: copied, unused</td><td>Careers 2</td></tr>
-<tr><td><code>.qa-</code></td><td>13</td><td>Yes</td><td>—</td></tr>
-<tr><td><code>.mj-</code></td><td>12</td><td>Yes</td><td>Build 3, Careers 2</td></tr>
-<tr class="gl-unused"><td><code>.roles-</code></td><td>8</td><td>No: copied, unused</td><td>Build 3, Careers 2</td></tr>
-<tr class="gl-unused"><td><code>.cgrid-</code></td><td>8</td><td>No: copied, unused</td><td>Careers 2</td></tr>
-<tr><td><code>.cta-</code></td><td>4</td><td>Yes</td><td>Build 3, Careers 2</td></tr>
-<tr><td><code>.hframe-</code></td><td>4</td><td>Yes</td><td>Build 3</td></tr>
-<tr><td><code>.cfa-</code></td><td>4</td><td>Yes</td><td>Build 3</td></tr>
-<tr class="gl-unused"><td><code>.role-</code></td><td>3</td><td>No: copied, unused</td><td>Build 3, Careers 2</td></tr>
-<tr><td><code>.ul-</code></td><td>3</td><td>Yes</td><td>Careers 2</td></tr>
-<tr><td><code>.mfoot-</code></td><td>3</td><td>Yes</td><td>Build 3, Careers 2</td></tr>
-<tr class="gl-unused"><td><code>.below-</code></td><td>1</td><td>No: copied, unused</td><td>Careers 2</td></tr>
-<tr><td><code>.page-</code></td><td>1</td><td>Yes</td><td>Careers 2</td></tr>
-<tr><td><code>.unit-</code></td><td>1</td><td>Yes</td><td>Build 3</td></tr>
-</tbody></table></details></section>
-      </section>
-
-      <!-- ============================================================ 07 -->
-      <section class="gl-sec" id="differences" aria-labelledby="diffTitle">
-        <span class="gl-num">07</span>
-        <h2 class="gl-h2" id="diffTitle">Known differences</h2>
-        <p class="gl-note">18 rules have the same selector on more than one page but different values. Only the differing properties are shown; <em>—</em> means the page doesn't set it. Unless noted, AI@HHMI holds the latest agreed version.</p>
-<div class="gl-table-wrap"><table class="gl-table gl-diff"><thead><tr><th>Selector</th><th>Property</th><th>Build 3</th><th>Careers 2</th><th>AI@HHMI</th><th>Note</th></tr></thead><tbody>
-<tr><td rowspan="1"><code>.cfa-word</code></td><td><code>color</code></td><td>hsl(0 0% 72%)</td><td class="gl-na">not on page</td><td>hsl(0 0% 40%)</td><td class="gl-why" rowspan="1">Drum word grey: AI is darker for the light Join section (agreed).</td></tr>
-<tr><td rowspan="2"><code>.cta .deco</code></td><td><code>border-radius</code></td><td>50%</td><td>—</td><td>50%</td><td class="gl-why" rowspan="2">Careers 2 doesn&#x27;t use .cta; the round mask is the agreed look.</td></tr>
-<tr><td><code>overflow</code></td><td>hidden</td><td>—</td><td>hidden</td></tr>
-<tr><td rowspan="1"><code>.ep-acc</code></td><td><code>background</code></td><td class="gl-na">not on page</td><td>#000</td><td>#000d42</td><td class="gl-why" rowspan="1">Card colour: AI&#x27;s community cards are deep navy (agreed); Careers keeps black.</td></tr>
-<tr><td rowspan="1"><code>.hf-x</code></td><td><code>background</code></td><td>url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23000D42&#x27; stroke-width=&#x27;1&#x27; shape-rendering=&#x27;crispEdges&#x27;%3E%3Csvg x=&#x27;50%25&#x27; y=&#x27;50%25&#x27; overflow=&#x27;visible&#x27;%3E%3Cpath d=&#x27;M0 -30V-6M0 6V30M-30 0H-6M6 0H30&#x27;/%3E%3C/svg%3E%3C/svg%3E&quot;) no-repeat</td><td class="gl-na">not on page</td><td>url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ffffff&#x27; stroke-width=&#x27;1&#x27; shape-rendering=&#x27;crispEdges&#x27;%3E%3Csvg x=&#x27;50%25&#x27; y=&#x27;50%25&#x27; overflow=&#x27;visible&#x27;%3E%3Cpath d=&#x27;M0 -30V-6M0 6V30M-30 0H-6M6 0H30&#x27;/%3E%3C/svg%3E%3C/svg%3E&quot;) no-repeat</td><td class="gl-why" rowspan="1">Same result: Build 3 draws deep navy crosshairs directly; AI draws white and switches to deep navy inside .hfs.</td></tr>
-<tr><td rowspan="1"><code>.hfs-band</code></td><td><code>left</code></td><td>60%</td><td class="gl-na">not on page</td><td>0</td><td class="gl-why" rowspan="1">Colour band position on the Join section: 60% in on Build 3, from the left edge on AI. Pick one.</td></tr>
-<tr><td rowspan="2"><code>.hs</code></td><td><code>background</code></td><td>#000</td><td class="gl-na">not on page</td><td>#fbfbfb</td><td class="gl-why" rowspan="2">Intentional: Build 3&#x27;s stories sit on black, AI&#x27;s projects on #fbfbfb. Becomes a light modifier when the carousel is shared.</td></tr>
-<tr><td><code>color</code></td><td>#fff</td><td class="gl-na">not on page</td><td>#000D42</td></tr>
-<tr><td rowspan="1"><code>.hs-card::before, .hs-card::after</code></td><td><code>border</code></td><td>0 solid #fff</td><td class="gl-na">not on page</td><td>0 solid #000D42</td><td class="gl-why" rowspan="1">Follows the dark / light carousel difference.</td></tr>
-<tr><td rowspan="1"><code>.hs-dots button:focus-visible</code></td><td><code>outline</code></td><td>2px solid #fff</td><td class="gl-na">not on page</td><td>2px solid #000D42</td><td class="gl-why" rowspan="1">Follows the dark / light carousel difference.</td></tr>
-<tr><td rowspan="1"><code>.hs-goo b</code></td><td><code>background</code></td><td>#A5F300</td><td class="gl-na">not on page</td><td>#000D42</td><td class="gl-why" rowspan="1">Follows the dark / light carousel difference.</td></tr>
-<tr><td rowspan="1"><code>.hs-goo i</code></td><td><code>background</code></td><td>#2DB44A</td><td class="gl-na">not on page</td><td>#000D42</td><td class="gl-why" rowspan="1">Follows the dark / light carousel difference.</td></tr>
-<tr><td rowspan="1"><code>.hs-img</code></td><td><code>background</code></td><td>#1a1a1a</td><td class="gl-na">not on page</td><td>#e6e6e6</td><td class="gl-why" rowspan="1">Image placeholder colour: dark vs light carousel.</td></tr>
-<tr><td rowspan="1"><code>.hs-link img</code></td><td><code>background</code></td><td>#222</td><td class="gl-na">not on page</td><td>#e6e6e6</td><td class="gl-why" rowspan="1">Image placeholder colour: dark vs light carousel.</td></tr>
-<tr><td rowspan="1"><code>.hs-link:focus-visible</code></td><td><code>outline</code></td><td>2px solid #fff</td><td class="gl-na">not on page</td><td>2px solid #000D42</td><td class="gl-why" rowspan="1">Follows the dark / light carousel difference.</td></tr>
-<tr><td rowspan="1"><code>.hs-link:hover .hs-img</code></td><td><code>background</code></td><td>#222</td><td class="gl-na">not on page</td><td>#dadada</td><td class="gl-why" rowspan="1">Image placeholder colour: dark vs light carousel.</td></tr>
-<tr><td rowspan="1"><code>.role</code></td><td><code>--bar</code></td><td>#a5f300</td><td>#66bec9</td><td>#66bec9</td><td class="gl-why" rowspan="1">Build 3&#x27;s lead-scientist cards use lime bars; Careers 2 and AI use the career-path cyan.</td></tr>
-<tr><td rowspan="2"><code>.role li</code></td><td><code>font</code></td><td>400 clamp(15px, 1.2vw, 19px)/1.35 var(--font-sans)</td><td>400 17px/1.35 var(--font-sans)</td><td>400 17px/1.35 var(--font-sans)</td><td class="gl-why" rowspan="2">Build 3&#x27;s cards use a fluid list size; settle on one.</td></tr>
-<tr><td><code>letter-spacing</code></td><td>0.01em</td><td>normal</td><td>normal</td></tr>
-<tr><td rowspan="1"><code>.role::before</code></td><td><code>width</code></td><td>20%</td><td>75px</td><td>75px</td><td class="gl-why" rowspan="1">Bar width: 20% on Build 3, 75px on Careers 2 and AI. Settle on one.</td></tr>
-<tr><td rowspan="6"><code>.unit-tag</code></td><td><code>padding</code></td><td>0.12em 0.6em</td><td class="gl-na">not on page</td><td>0.08em 0.45em</td><td class="gl-why" rowspan="6">Build 3 has the agreed pill. AI&#x27;s base rule is an older deep navy tag, but every heading on AI overrides it with the agreed values (.ai-title, .hs-title-main, .hfs .unit-tag). Use Build 3&#x27;s.</td></tr>
-<tr><td><code>border-radius</code></td><td>999px</td><td class="gl-na">not on page</td><td>0.12em</td></tr>
-<tr><td><code>background</code></td><td>#a5f300</td><td class="gl-na">not on page</td><td>#000D42</td></tr>
-<tr><td><code>color</code></td><td>#000</td><td class="gl-na">not on page</td><td>#fff</td></tr>
-<tr><td><code>font-size</code></td><td>0.5em</td><td class="gl-na">not on page</td><td>0.47em</td></tr>
-<tr><td><code>vertical-align</code></td><td>0.47em</td><td class="gl-na">not on page</td><td>0.56em</td></tr>
-</tbody></table></div>
       </section>
     </div>
   </div>
