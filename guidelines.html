@@ -350,7 +350,7 @@
       <header>
         <h1 class="gl-title">Web Guidelines<span class="unit-tag">@HHMI</span></h1>
         <p class="gl-lead">The foundations, components and page styles behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
-        <p class="gl-meta">Built 8 December 2026 from commit <code>9a2ca3e</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 402.</p>
+        <p class="gl-meta">Built 8 December 2026 from commit <code>697c49a</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 400.</p>
       </header>
 
       <!-- ============================================================ 01 -->
@@ -531,7 +531,7 @@ font-size: clamp(32px, 9vw, 56px);</code></pre></div></div></div>
 letter-spacing: -0.01em;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-pagetitle">Careers &amp; Opportunities</p><div><p class="gl-type-name">Page title</p><p class="gl-type-use">Title tab above a hero. <code>.ch-title</code> (Careers 2)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t4">Copy</button><pre><code id="t4">font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
-            <div class="gl-type-row"><p class="gl-type-sample gl-t-section">Open research questions</p><div><p class="gl-type-name">Section heading · the standard</p><p class="gl-type-use">Every section's h2, and the AI hero's Now / The Future. <code>.hs-title-main</code>, <code>.roles-title</code>, <code>.mj-title</code>, <code>.hfs-title</code>, <code>.units-title</code>, <code>.vs-title</code>, <code>.fw-title</code>, <code>.lead-title</code>, and card headings (<code>.role h3</code>)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t5">Copy</button><pre><code id="t5">font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+            <div class="gl-type-row"><p class="gl-type-sample gl-t-section">Open research questions</p><div><p class="gl-type-name">Section heading · the standard</p><p class="gl-type-use">Every section's h2, and the AI hero's Now / The Future. <code>.hs-title-main</code>, <code>.roles-title</code>, <code>.mj-title</code>, <code>.hfs-title</code>, <code>.units-title</code>, <code>.vs-title</code>, <code>.fw-title</code>, <code>.lead-title</code>, card headings (<code>.role h3</code>) and the network heading (<code>.ai-net-title</code>)</p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t5">Copy</button><pre><code id="t5">font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
 letter-spacing: -0.005em;</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-name">Stephan Saalfeld</p><div><p class="gl-type-name">Name</p><p class="gl-type-use">Person cards. <code>.ai-who-name</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t7">Copy</button><pre><code id="t7">font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans);</code></pre></div></div></div>
             <div class="gl-type-row"><p class="gl-type-sample gl-t-title">Fluorophore Binder Design</p><div><p class="gl-type-name">Card title</p><p class="gl-type-use">Story and project cards. <code>.hs-title</code></p><p class="gl-type-now" data-measure></p><div class="gl-code"><button class="gl-copy" type="button" data-copy="t8">Copy</button><pre><code id="t8">font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--font-sans);</code></pre></div></div></div>
@@ -568,7 +568,6 @@ text-transform: uppercase;</code></pre></div></div></div>
           <h3 class="gl-h3">Inconsistencies to settle</h3>
           <div class="gl-callout">
             <p><strong>Explore heading (Careers 2).</strong> <code>.ep-title</code> is <code>clamp(28px, 2.3vw, 40px)/1.15</code> with no letter spacing, so it's 33.1px where other headings are 33.8px at 1440.</p>
-            <p><strong>Network heading (AI@HHMI).</strong> <code>.ai-net-title</code> has line height 1.25 (others 1.15) and a size cap so its first line never breaks.</p>
             <p><strong>Two page-title sizes.</strong> Careers' title tab (<code>.ch-title</code>, about 38px at 1440) and AI's Display title (<code>.ai-title</code>, about 61px) are different roles today. Decide whether unit pages and section landing pages share one.</p>
           </div>
         </div>
@@ -791,7 +790,7 @@ text-transform: uppercase;</code></pre></div></div></div>
 </tbody></table></details></section>
 <section class="gl-page" id="page-ai">
 <div class="gl-page-head"><h3 class="gl-h3">AI@HHMI <span class="gl-file">AI.html</span></h3><a class="gl-link" href="AI.html">Open page</a></div>
-<p class="gl-note">402 rules of its own, plus the 243 shared rules in <code>hhmi.css</code>.</p>
+<p class="gl-note">400 rules of its own, plus the 243 shared rules in <code>hhmi.css</code>.</p>
 <div class="gl-shots">
 <figure class="gl-shot"><img src="assets/guidelines/ai-hero.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ai (top / col / title)</code><span>Hero: page title with pill, Now / The Future columns.</span></figcaption></figure>
 <figure class="gl-shot"><img src="assets/guidelines/ai-network.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ai-net / hhmi-net / hl</code><span>Collaborations list with highlight sweep, and the animated node network.</span></figcaption></figure>
@@ -801,7 +800,7 @@ text-transform: uppercase;</code></pre></div></div></div>
 <figure class="gl-shot"><img src="assets/guidelines/ai-community.webp" alt="" loading="lazy" width="1200" height="800"><figcaption><code>ai-cm / ep</code><span>AI@HHMI community cards on the WebGL stage.</span></figcaption></figure>
 </div>
 <details class="gl-details"><summary>Class families in this page's own CSS (23)</summary><table class="gl-table"><thead><tr><th>Prefix</th><th>Rules</th><th>Used here</th><th>Also on</th></tr></thead><tbody>
-<tr><td><code>.ai-</code></td><td>64</td><td>Yes</td><td>—</td></tr>
+<tr><td><code>.ai-</code></td><td>62</td><td>Yes</td><td>—</td></tr>
 <tr><td><code>.hs-</code></td><td>61</td><td>Yes</td><td>Build 3</td></tr>
 <tr><td><code>.ch-</code></td><td>39</td><td>Yes</td><td>Careers 2</td></tr>
 <tr><td><code>.ep-</code></td><td>34</td><td>Yes</td><td>Careers 2</td></tr>
