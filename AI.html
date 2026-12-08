@@ -1325,8 +1325,17 @@
   .hhmi-net .hn-toggle.is-on .hn-pill { fill: #a5f300; stroke: #000; }            /* pill switched on: lime pill, black outline and type */
   .hhmi-net .hn-toggle.is-on .hn-word, .hhmi-net .hn-toggle.is-on .hn-tag { fill: #000; }
   .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
-  .ai-net-list .ai-net-desc { transition: color .3s ease; }
-  .ai-net-list li.is-on .ai-net-desc { color: #a5f300; }                     /* its collaborations item turns lime */
+  /* Selected item: a lime highlight sweeps across each line, left to right, one line after another (top to
+     bottom), and the text turns black. The script wraps each visual line in .hl-line and sets its --d delay. */
+  .ai-net-list .hl-line {
+    background: linear-gradient(#a5f300, #a5f300) no-repeat left center / 0% 100%;
+    transition: background-size .3s ease, color .15s ease;     /* switching off: all lines clear together */
+  }
+  .ai-net-list li.is-on .hl-line {
+    background-size: 100% 100%; color: #000;
+    transition: background-size .45s cubic-bezier(.4, 0, .2, 1) var(--d, 0s), color .2s ease var(--d, 0s);
+  }
+  @media (prefers-reduced-motion: reduce) { .ai-net-list .hl-line, .ai-net-list li.is-on .hl-line { transition: none; } }
   /* Hover (mouse only): the pill itself takes the switched-on look; the list is unchanged */
   @media (hover: hover) {
     .hhmi-net .hn-toggle:hover .hn-pill { fill: #a5f300; stroke: #000; }
@@ -2476,6 +2485,47 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   resize();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);   // re-measure with ABC Diatype
   play();
+})();
+</script>
+<script>
+/* Collaborations list: wrap each visual line of an item's text in <span class="hl-line">, so the lime highlight
+   can sweep line by line. Re-measured when the column changes width (the lines change too). */
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.ai-net-list .ai-net-desc'));
+  if (!items.length) return;
+  var STEP = 0.3;   // seconds between one line starting and the next
+  items.forEach(function (el) {
+    el._tokens = [];   // words and forced breaks, from the original text
+    [].slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeName === 'BR') el._tokens.push(null);
+      else n.textContent.split(/\s+/).forEach(function (w) { if (w) el._tokens.push(w); });
+    });
+  });
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function split(el) {
+    // 1) one span per word, to see where the browser breaks the lines
+    el.innerHTML = el._tokens.map(function (w) { return w === null ? '<br>' : '<span class="w">' + esc(w) + '</span>'; }).join(' ');
+    var lines = [], cur = [], top = null;
+    [].slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeName === 'BR') { if (cur.length) lines.push(cur); lines.push(null); cur = []; top = null; return; }
+      if (n.nodeType !== 1) return;
+      var y = n.offsetTop;
+      if (top !== null && Math.abs(y - top) > 2) { lines.push(cur); cur = []; }
+      top = y; cur.push(n.textContent);
+    });
+    if (cur.length) lines.push(cur);
+    // 2) one span per line, each starting a little after the one above
+    var k = 0;
+    el.innerHTML = lines.map(function (l) {
+      if (l === null) return '<br>';
+      return '<span class="hl-line" style="--d:' + (k++ * STEP).toFixed(2) + 's">' + l.map(esc).join(' ') + '</span>';
+    }).join(' ').replace(/ <br> /g, '<br>');
+  }
+  var lastW = 0, rq = 0;
+  function all() { var w = items[0].parentNode.clientWidth; if (w === lastW) return; lastW = w; items.forEach(split); }
+  all();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastW = 0; all(); });
+  addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; all(); }); });
 })();
 </script>
 </body>
