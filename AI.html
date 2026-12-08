@@ -1290,7 +1290,12 @@
   .ai-net-col { min-height: 0; }
   /* Left panel (from the mockup): four-colour band, one large heading, then label / description items split by white lines */
   .ai-net-band { --deco-w: 128px; --deco-h: 14px; --deco-1: #000d42; --deco-2: #a5f300; --deco-3: #3fc2cd; --deco-4: #00ac1d; display: grid; margin-bottom: 48px; }
-  .ai-net-title { margin: 0; color: #fff; font: 400 clamp(25px, 2.35vw, 40px)/1.25 var(--font-sans); letter-spacing: -0.005em; }   /* same size as "AI@HHMI Projects" */
+  @media (min-width: 992px) {        /* laptops and desktops: never so big that "Supporting work throughout Janelia," outgrows the column */
+    .ai-net-grid > .ai-net-col:first-child { container-type: inline-size; }
+    .ai-net .ai-net-title { font-size: min(clamp(25px, 2.35vw, 40px), calc(100cqi / 15.9)); }
+  }
+  .ai-net-title { max-width: 16em;   /* a width that grows with the text: the line ends after "Janelia," on its own */
+    margin: 0; color: #fff; font: 400 clamp(25px, 2.35vw, 40px)/1.25 var(--font-sans); letter-spacing: -0.005em; }   /* same size as "AI@HHMI Projects" */
   .ai-net-list { margin: 48px 0 0; padding: 0; list-style: none; color: #fff; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; }
   .ai-net-list li + li { margin-top: 20px; padding-top: 20px; border-top: 1px solid #fff; }   /* white divider between items */
   /* "Learn More" under each item: the Read More label (12px bold, uppercase, letter-spaced), white on black
@@ -1425,7 +1430,7 @@
     <div class="ai-net-grid">
       <div class="ai-net-col">
         <span class="deco ai-net-band" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <h2 class="ai-net-title" id="aiNetTitle">Supporting work throughout Janelia,<br> collaborations include:</h2>
+        <h2 class="ai-net-title" id="aiNetTitle">Supporting work throughout Janelia, collaborations include:</h2>
         <ul class="ai-net-list">
           <li id="aiCollabBiology"><span class="ai-net-desc">With Biology:<br>automating image segmentation and annotation, developing automated pipelines for behavioral data collection and analysis</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Biology</span></a></li>
           <li id="aiCollabTheory"><span class="ai-net-desc">With Theory@HHMI:<br>building high-quality datasets and models for abstraction</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Theory@HHMI</span></a></li>
