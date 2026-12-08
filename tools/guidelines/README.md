@@ -20,7 +20,7 @@ Run it after changing `assets/css/hhmi.css`, `build_3.html`, `careers_2.html` or
 ## Refresh the section images
 
 Only needed when a page's look changes. Needs Python Playwright and Chrome, and
-a local server on the built site (with the `{% include %}` tags filled in,
+a local server on the built site (with the menu and footer includes filled in,
 the way GitHub Pages builds it):
 
 ```sh
