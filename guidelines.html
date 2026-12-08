@@ -97,7 +97,7 @@
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
-    height: calc(var(--cfa-row) * 7);
+    height: calc(var(--cfa-row) * var(--cfa-rows, 7));
     overflow: hidden;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
             mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
@@ -115,6 +115,9 @@
     will-change: transform, color;
   }
 @media (max-width: 575.98px) { .hframe .cfa { padding: 0 20px; } }
+@media (max-width: 991.98px) { .cfa { --cfa-rows: 5; } }
+@media (max-width: 575.98px) { .cfa { flex-direction: column; align-items: flex-start; gap: 8px; } }
+@media (max-width: 575.98px) { .cfa-drum { flex: none; width: 100%; } }
 /* from AI.html */
 .hs-title-main { margin: 0; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }
 .hs-title-main .unit-tag {         /* the agreed @HHMI pill (as in the hero and Build 1): half the heading's size, fully rounded, lime with black type */
@@ -378,7 +381,7 @@
       <header>
         <h1 class="gl-title">Web Guidelines<span class="unit-tag">@HHMI</span></h1>
         <p class="gl-lead">The foundations, typography, CTAs and shared components behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
-        <p class="gl-meta">Built 8 December 2026 from commit <code>97b6713</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 399.</p>
+        <p class="gl-meta">Built 8 December 2026 from commit <code>2d34e9a</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 404.</p>
       </header>
 
       <!-- ============================================================ 01 -->
@@ -786,7 +789,7 @@ text-transform: uppercase;</code></pre></div></div></div>
   ];
   var START_INDEX = 0;          // word centred on load ("Project Scientists")
   var SECONDS_PER_WORD = 1.8;   // time for one word to move up one row
-  var VISIBLE_ROWS = 7;         // rows visible in the drum (odd)
+  var VISIBLE_ROWS = 7;         // rows visible in the drum (odd); CSS can change it with --cfa-rows
   var LINE = 1.2;               // row height as a multiple of font size
   var MIN_SIZE = 18, MAX_SIZE = 72;
 
@@ -810,9 +813,14 @@ text-transform: uppercase;</code></pre></div></div></div>
   var row = 48;
   var phase = START_INDEX - VISIBLE_ROWS / 2 - 0.5;
 
-  // Fit the longest word to the drum's width, and the 7 rows to the frame's height.
+  // Fit the longest word to the drum's width, and the rows to the frame's height.
   var canvas = document.createElement("canvas").getContext("2d");
+  var label = root.querySelector(".cfa-label");
   function measure() {
+    var rows = parseInt(getComputedStyle(drum).getPropertyValue("--cfa-rows"), 10) || 7;
+    if (rows !== VISIBLE_ROWS) { phase += (VISIBLE_ROWS - rows) / 2; VISIBLE_ROWS = rows; }   // keep the same word centred
+    var stacked = getComputedStyle(root).flexDirection === "column";   // phones: label above the drum
+    var spare = stacked ? label.offsetHeight + parseFloat(getComputedStyle(root).rowGap || 0) : 0;
     canvas.font = '400 100px "ABC Diatype", "Helvetica Neue", Arial, sans-serif';
     var widest = 0;
     WORDS.forEach(function (w) {
@@ -820,7 +828,7 @@ text-transform: uppercase;</code></pre></div></div></div>
       if (width > widest) widest = width;
     });
     var byWidth = (drum.clientWidth * 0.97) / (widest / 100);
-    var byHeight = frame ? (frame.clientHeight - 48) / (VISIBLE_ROWS * LINE) : MAX_SIZE;
+    var byHeight = frame ? (frame.clientHeight - 48 - spare) / (VISIBLE_ROWS * LINE) : MAX_SIZE;
     var size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, byWidth, byHeight));
     row = size * LINE;
     drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
