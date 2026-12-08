@@ -58,7 +58,7 @@
 
   /* Example boards */
   .gl-board { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; margin-top: 16px; padding: 48px 40px 40px; border: 1px solid #2b2b2b; }
-  .gl-board--light { background: #fbfbfb; color: #021341; border-color: #e6e6e6; }
+  .gl-board--light { background: #fbfbfb; color: #000D42; border-color: #e6e6e6; }
   .gl-board--stack { flex-direction: column; align-items: stretch; }
   .gl-board-label { position: absolute; top: 14px; left: 16px; color: #8b8b8b; font: 400 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
   .gl-board .ai-title, .gl-board .hs-title-main { margin: 0; }
@@ -143,7 +143,7 @@
   .gl-cta-demo { position: relative; min-height: 50px; min-width: 200px; }
   .gl-cta-demo .ai-who-cta { margin-top: 0; }
   .gl-code + .gl-note { margin-top: 12px; }
-  .gl-jobs-demo { --hf-ink: #021341; width: min(420px, 100%); }
+  .gl-jobs-demo { --hf-ink: #000D42; width: min(420px, 100%); }
   .gl-readmore-demo { position: relative; width: 260px; height: 52px; }
 
   /* Page-specific */
@@ -228,7 +228,7 @@
 
         <div class="gl-sub" id="colour">
           <h3 class="gl-h3">Colour</h3>
-          <p class="gl-p">A black-and-white base with a family of greens and two navies. Where a colour has a token in <code>hhmi.css</code>, use the token.</p>
+          <p class="gl-p">A black-and-white base with a family of greens and a deep navy. Where a colour has a token in <code>hhmi.css</code>, use the token.</p>
           <div class="gl-swatches">
             <div><div class="gl-swatch-chip" style="background:#000"></div><p class="gl-swatch-name">Black</p><p class="gl-swatch-hex">#000000</p><p class="gl-swatch-hex">RGB 0, 0, 0</p><p class="gl-swatch-var">--page-bg, --tile</p><p class="gl-swatch-use">Page background, dark sections, menu tiles.</p></div>
             <div><div class="gl-swatch-chip" style="background:#fff"></div><p class="gl-swatch-name">White</p><p class="gl-swatch-hex">#FFFFFF</p><p class="gl-swatch-hex">RGB 255, 255, 255</p><p class="gl-swatch-var">--ink</p><p class="gl-swatch-use">Text and dividers on dark.</p></div>
@@ -237,11 +237,10 @@
             <div><div class="gl-swatch-chip" style="background:#7de050"></div><p class="gl-swatch-name">Light green</p><p class="gl-swatch-hex">#7DE050</p><p class="gl-swatch-hex">RGB 125, 224, 80</p><p class="gl-swatch-var">no token yet</p><p class="gl-swatch-use">Hover on text links over black (Learn More).</p></div>
             <div><div class="gl-swatch-chip" style="background:#00ac1d"></div><p class="gl-swatch-name">Green</p><p class="gl-swatch-hex">#00AC1D</p><p class="gl-swatch-hex">RGB 0, 172, 29</p><p class="gl-swatch-var">--green-2</p><p class="gl-swatch-use">Menu icon, deco squares, hover on mono links.</p></div>
             <div><div class="gl-swatch-chip" style="background:#006b2a"></div><p class="gl-swatch-name">Dark green</p><p class="gl-swatch-hex">#006B2A</p><p class="gl-swatch-hex">RGB 0, 107, 42</p><p class="gl-swatch-var">--green-3</p><p class="gl-swatch-use">Hover on light backgrounds, link underlines, WebGL duotone.</p></div>
-            <div><div class="gl-swatch-chip" style="background:#021341"></div><p class="gl-swatch-name">Navy</p><p class="gl-swatch-hex">#021341</p><p class="gl-swatch-hex">RGB 2, 19, 65</p><p class="gl-swatch-var">--hf-ink (Join only)</p><p class="gl-swatch-use">Text, CTAs and crosshairs on light sections.</p></div>
-            <div><div class="gl-swatch-chip" style="background:#000d42"></div><p class="gl-swatch-name">Deep navy</p><p class="gl-swatch-hex">#000D42</p><p class="gl-swatch-hex">RGB 0, 13, 66</p><p class="gl-swatch-var">--deco-2</p><p class="gl-swatch-use">Community cards, deco squares.</p></div>
+            <div><div class="gl-swatch-chip" style="background:#000d42"></div><p class="gl-swatch-name">Deep navy</p><p class="gl-swatch-hex">#000D42</p><p class="gl-swatch-hex">RGB 0, 13, 66</p><p class="gl-swatch-var">--deco-2, --hf-ink (Join)</p><p class="gl-swatch-use">Text, CTAs, dividers and crosshairs on light sections; community cards; deco squares.</p></div>
             <div><div class="gl-swatch-chip" style="background:#3fc2cd"></div><p class="gl-swatch-name">Cyan</p><p class="gl-swatch-hex">#3FC2CD</p><p class="gl-swatch-hex">RGB 63, 194, 205</p><p class="gl-swatch-var">--deco-1</p><p class="gl-swatch-use">Deco squares, Career path card bar.</p></div>
           </div>
-          <p class="gl-note" style="margin-top:20px">Off-white, light green and navy are used on several pages without a shared token. Good candidates for <code>--paper</code>, <code>--green-hover</code> and <code>--navy</code> in <code>hhmi.css</code>.</p>
+          <p class="gl-note" style="margin-top:20px">Off-white and light green are used on several pages without a shared token. Good candidates for <code>--paper</code> and <code>--green-hover</code> in <code>hhmi.css</code>.</p>
         </div>
 
         <div class="gl-sub" id="layout">
@@ -255,7 +254,7 @@
               <tr><td>Menu bar</td><td><code>--bar-h: 56px</code></td><td>Fixed and transparent. The first section needs room for it.</td></tr>
               <tr><td>Section spacing</td><td><code>120px</code> top and bottom; <code>80px</code> under 768px</td><td>AI@HHMI sections. Build 3 and Careers 2 vary by section.</td></tr>
               <tr><td>Heading to content</td><td><code>20–48px</code></td><td>Section heading margin depends on the module.</td></tr>
-              <tr><td>Dividers</td><td><code>1px solid</code></td><td>White on dark, navy (<code>var(--hf-ink)</code>) on light.</td></tr>
+              <tr><td>Dividers</td><td><code>1px solid</code></td><td>White on dark, deep navy (<code>var(--hf-ink)</code>) on light.</td></tr>
               <tr><td>Corners</td><td><code>0</code></td><td>Square everywhere, except the pill (<code>999px</code>) and the round CTA deco.</td></tr>
             </tbody>
           </table></div>
@@ -288,7 +287,7 @@
           <!--GL:code section-heading-->
 
           <h4 class="gl-h4">Crosshair corners</h4>
-          <p class="gl-note">Four 61px crosshairs mark the corners of a frame. White on dark; on light sections <code>.hfs .hf-x</code> swaps in navy.</p>
+          <p class="gl-note">Four 61px crosshairs mark the corners of a frame. White on dark; on light sections <code>.hfs .hf-x</code> swaps in deep navy.</p>
           <div class="gl-board">
             <span class="gl-board-label">Dark</span>
             <div class="gl-hframe-demo"><div class="hframe"><span aria-hidden="true" class="hf-x hf-tl"></span><span aria-hidden="true" class="hf-x hf-tr"></span><span aria-hidden="true" class="hf-x hf-bl"></span><span aria-hidden="true" class="hf-x hf-br"></span><p>Content</p></div></div>
@@ -384,7 +383,7 @@ text-transform: uppercase;</code></pre></div></div></div>
         <p class="gl-p">All call-to-actions are text with a mark: an arrow, a deco or an underline. There are no filled buttons. Hover never changes size; it changes colour, and arrows nudge right.</p>
 
         <h3 class="gl-h3">Arrow CTA</h3>
-        <p class="gl-note"><code>.cta</code> (shared). Navy uppercase label, round deco, arrow. Use for the main action of a section on light backgrounds. Add <code>.cta--light</code> on dark.</p>
+        <p class="gl-note"><code>.cta</code> (shared). Deep navy uppercase label, round deco, arrow. Use for the main action of a section on light backgrounds. Add <code>.cta--light</code> on dark.</p>
         <div class="gl-board gl-board--light"><span class="gl-board-label">Light · .cta</span><div class="gl-cta-demo"><!--GL:demo cta--></div></div>
         <!--GL:code cta-->
         <div class="gl-board"><span class="gl-board-label">Dark · .cta.cta--light</span><div class="gl-cta-demo"><!--GL:demo cta-light--></div></div>
@@ -396,7 +395,7 @@ text-transform: uppercase;</code></pre></div></div></div>
         <!--GL:code ai-who-cta-->
 
         <h3 class="gl-h3">Job list</h3>
-        <p class="gl-note"><code>ul.hfs-jobs</code> of <code>.cta</code> links. Bold job title over a detail line, arrow pinned right, navy dividers between rows, arrow nudge on hover.</p>
+        <p class="gl-note"><code>ul.hfs-jobs</code> of <code>.cta</code> links. Bold job title over a detail line, arrow pinned right, deep navy dividers between rows, arrow nudge on hover.</p>
         <div class="gl-board gl-board--light"><span class="gl-board-label">Light · .hfs-jobs</span><div class="gl-jobs-demo"><!--GL:demo jobs--></div></div>
         <!--GL:code jobs-->
 

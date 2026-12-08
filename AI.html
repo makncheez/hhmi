@@ -172,15 +172,15 @@
     align-items: center;
     gap: 18px;
     height: 30px;
-    color: #021341;
+    color: #000D42;
     text-decoration: none;
     font: 400 14px/1 var(--font-sans);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .cta:hover, .cta:focus-visible { color: #021341; }
-  .cta:focus-visible { outline: 2px solid #021341; outline-offset: 4px; }
+  .cta:hover, .cta:focus-visible { color: #000D42; }
+  .cta:focus-visible { outline: 2px solid #000D42; outline-offset: 4px; }
   .cta .deco {                       /* circle: navy / lime over cyan / green, in quarters */
     --deco-w: 24px;
     --deco-h: 24px;
@@ -303,7 +303,7 @@
   .jn-title {
     margin: 0;                        /* starts on the 12-column container's left edge */
     padding-right: 32px;
-    color: #021341;                   /* same treatment as .roles-title */
+    color: #000D42;                   /* same treatment as .roles-title */
     font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
     letter-spacing: -0.005em;
   }
@@ -324,7 +324,7 @@
      name, three points between dotted rules and an optional mono footnote. */
   .roles-title {
     margin: 0 0 16px;
-    color: #021341;
+    color: #000D42;
     font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
     letter-spacing: -0.005em;
     text-align: left;
@@ -333,7 +333,7 @@
     position: relative;
     max-width: 640px;
     margin: 0;
-    color: #021341;
+    color: #000D42;
   }
   /* Intro block: container width, #FBFBFB, with a full-width .deco band on top */
   .roles-intro {
@@ -361,7 +361,7 @@
     height: 100%;
     padding: 32px 24px 40px;
     background: #fbfbfb;           /* covers the grid behind the column */
-    color: #021341;
+    color: #000D42;
   }
   .role::before {                    /* colour bar behind the text */
     content: "";
@@ -385,11 +385,11 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px dotted #021341;
+    border-top: 1px dotted #000D42;
   }
   .role li {
     padding: 16px 0 22px;
-    border-bottom: 1px dotted #021341;
+    border-bottom: 1px dotted #000D42;
     font: 400 17px/1.35 var(--font-sans);   /* paragraph style */
     letter-spacing: normal;
   }
@@ -927,7 +927,7 @@
   }
   .ai-mid { background: #fbfbfb; }   /* middle sections go here */
   /* ---------- Highlighted Stories (from Build 1, on the light page background) ---------- */
-  .hs { padding: 120px 0 80px; background: #fbfbfb; color: #021341; }
+  .hs { padding: 120px 0 80px; background: #fbfbfb; color: #000D42; }
   .hs-title-main { margin: 0; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }
   .hs-title-main .unit-tag {         /* the agreed @HHMI pill (as in the hero and Build 1): half the heading's size, fully rounded, lime with black type */
     margin-left: 0.39em;
@@ -962,7 +962,7 @@
   .hs-track::after { content: ""; flex: 0 0 12px; }   /* end padding inside the scroller */
   @media (max-width: 1199.98px) { .hs-card { flex-basis: 33.333%; } }
   @media (max-width: 991.98px)  { .hs-card { flex-basis: 50%; } }
-  .hs-card::before, .hs-card::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #021341; }   /* navy lines on the light background */
+  .hs-card::before, .hs-card::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #000D42; }   /* navy lines on the light background */
   .hs-card::before { top: 0; bottom: 0; left: 18px; right: 18px; border-top-width: 1px; border-bottom-width: 1px; }
   .hs-card::after  { top: 23px; bottom: 12px; left: 0; right: 0; border-left-width: 1px; border-right-width: 1px; }
   .hs-card + .hs-card { margin-left: -1px; }   /* neighbours share one side line */
@@ -971,7 +971,7 @@
   .hs-link:hover .hs-img { background: #dadada; }
   .hs-link img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e6e6e6; -webkit-user-drag: none; transition: opacity .2s ease; }
   .hs-link:hover img { opacity: .8; }
-  .hs-link:focus-visible { outline: 2px solid #021341; outline-offset: -6px; }
+  .hs-link:focus-visible { outline: 2px solid #000D42; outline-offset: -6px; }
   .hs-title { margin: 28px 0 14px; font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--font-sans); }
   .hs-date { display: block; font: 400 12px/1.4 var(--font-mono); letter-spacing: .02em; }
   /* Gooey dots: the visible dots and a lime blob are drawn in .hs-goo under
@@ -980,19 +980,19 @@
      on top, transparent, for clicks and keyboard focus. */
   .hs-dots { --dot-gap: 12px; position: relative; display: flex; justify-content: center; gap: var(--dot-gap); margin-top: 40px; }
   .hs-dots button { position: relative; z-index: 1; width: 15px; height: 15px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
-  .hs-dots button:focus-visible { outline: 2px solid #021341; outline-offset: 3px; }
+  .hs-dots button:focus-visible { outline: 2px solid #000D42; outline-offset: 3px; }
   .hs-goo {
     position: absolute; left: 0; right: 0; top: -12px; bottom: -12px;
     display: flex; justify-content: center; align-items: center; gap: var(--dot-gap);
     pointer-events: none;
     filter: url(#hsGoo);
   }
-  .hs-goo i { width: 15px; height: 15px; border-radius: 50%; background: #021341; transition: transform .2s ease; }
+  .hs-goo i { width: 15px; height: 15px; border-radius: 50%; background: #000D42; transition: transform .2s ease; }
   .hs-goo i.is-hover { transform: scale(1.2); }
   .hs-goo b {
     position: absolute; top: 50%; left: 0;
     width: var(--blob, 19px); height: var(--blob, 19px);
-    border-radius: 50%; background: #021341;   /* dark blue too: the current page reads as the larger dot */
+    border-radius: 50%; background: #000D42;   /* dark blue too: the current page reads as the larger dot */
     transform: translate(calc(var(--bx, 0px) - 50%), -50%);
   }
   @media (max-width: 575.98px) { .hs-card { flex-basis: 85%; } }
@@ -1002,12 +1002,12 @@
   .hs-bar { display: flex; justify-content: flex-end; margin-top: 40px; }   /* the switch sits at the top right of the carousel / grid */
   @media (min-width: 992px) { .hs:not(.is-grid) .hs-bar { max-width: none; padding: 0 12px; } }   /* desktop carousel: the carousel runs full width, so does this row */
   .ai-mid .hs-viewport { margin-top: 16px; }   /* carousel / grid right under the switch */
-  .hs-view { display: inline-flex; flex: none; border: 1px solid #021341; border-radius: 999px; padding: 3px; }
-  .hs-view-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: none; color: #021341;
+  .hs-view { display: inline-flex; flex: none; border: 1px solid #000D42; border-radius: 999px; padding: 3px; }
+  .hs-view-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: none; color: #000D42;
     font: 700 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
   .hs-view-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
   .hs-view-btn:hover { color: #006b2a; }
-  .hs-view-btn[aria-pressed="true"] { background: #021341; color: #fff; cursor: default; }
+  .hs-view-btn[aria-pressed="true"] { background: #000D42; color: #fff; cursor: default; }
   .hs-view-btn:focus-visible { outline: 2px solid #006b2a; outline-offset: 2px; }
   @media (max-width: 991.98px) { .hs-bar { justify-content: flex-start; } }   /* iPad and phones: under the intro, left */
   /* Grid view: the same cards in rows inside the container (4 / 3 / 2 / 1 across), 8 at a time + Show More */
@@ -1042,8 +1042,8 @@
      Black, full width, 700px tall on desktop; a 50/50 .container. Left: a frame
      device: a navy crosshair at each corner (the grid crosshair, with longer
      30px arms and a 6px centre gap) and 1px edges between them. H / H / M / I in Diatype Semi-Mono sit outside the corners. */
-  .hfs { --hf-ink: #021341; position: relative; padding: 80px 0; background: #fbfbfb; color: var(--hf-ink); }   /* navy ink on the light background */
-  .hfs .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23021341' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* navy crosshairs */
+  .hfs { --hf-ink: #000D42; position: relative; padding: 80px 0; background: #fbfbfb; color: var(--hf-ink); }   /* navy ink on the light background */
+  .hfs .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23000D42' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* navy crosshairs */
   /* Deco bands across the top and bottom edges: straddling each edge,
      set a little left of centre (as in the mockup). */
   .hfs-band {
@@ -1227,7 +1227,7 @@
     margin-left: 0.39em;             /* same as Build 1; the normal space follows */
     padding: 0.08em 0.45em;
     border-radius: 0.12em;
-    background: #021341;             /* dark blue pill, white text */
+    background: #000D42;             /* dark blue pill, white text */
     color: #fff;
     font-size: 0.47em;
     line-height: 1;
@@ -1301,7 +1301,7 @@
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
   @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
   /* ---------- AI@HHMI community: the Careers entry-point cards (#000D42, white type, green top lines) on #FBFBFB ---------- */
-  .ai-cm { padding: 120px 0 26px; background: #fbfbfb; color: #021341; }   /* 26px below the slideshow, as on Careers */
+  .ai-cm { padding: 120px 0 26px; background: #fbfbfb; color: #000D42; }   /* 26px below the slideshow, as on Careers */
   @media (max-width: 767.98px) { .ai-cm { padding: 80px 0 26px; } }
   .ai-cm-title { margin-bottom: 48px; }
   .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
@@ -1673,17 +1673,17 @@
               <li><a class="cta" href="https://arc.hhmi.org/applicant/application/ais2026/home" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span><b>AI Scientist</b><br>All Fields<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#021341" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#021341"/></svg>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
               </a></li>
               <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Computational%20Chemistry.pdf" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span><b>AI Scientist</b><br>Computational Chemistry<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#021341" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#021341"/></svg>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
               </a></li>
               <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Protein_Structure_and_Function.pdf" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span><b>AI Scientist</b><br>Protein Structure and Function<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#021341" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#021341"/></svg>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
               </a></li>
             </ul>
           </div>
@@ -1864,7 +1864,7 @@ document.querySelectorAll('button.qa-more-btn').forEach(function (btn) {
   // Light background: the centre word is navy; neighbours ease to light grey,
   // farther words fade toward the #FBFBFB background.
   function colour(d) {
-    var NAVY = [2, 19, 65], GREY = 178, FAR = 226;
+    var NAVY = [0, 13, 66], GREY = 178, FAR = 226;
     if (d <= 0.3) return "rgb(" + NAVY.join(",") + ")";
     if (d < 1) {
       var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);

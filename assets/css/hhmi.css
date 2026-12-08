@@ -156,15 +156,15 @@ a.brand-tile:hover, a.brand-tile:focus-visible { color: var(--ink); }
     align-items: center;
     gap: 18px;
     height: 30px;
-    color: #021341;
+    color: #000D42;
     text-decoration: none;
     font: 400 14px/1 var(--font-sans);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
   }
-.cta:hover, .cta:focus-visible { color: #021341; }
-.cta:focus-visible { outline: 2px solid #021341; outline-offset: 4px; }
+.cta:hover, .cta:focus-visible { color: #000D42; }
+.cta:focus-visible { outline: 2px solid #000D42; outline-offset: 4px; }
 .cta-arrow { width: 26px; height: 27px; margin-left: -3px; flex: none; overflow: visible; }
 .cta, .unit-explore { cursor: pointer; }
 .nl {
@@ -263,7 +263,7 @@ a.brand-tile:hover, a.brand-tile:focus-visible { color: var(--ink); }
 
 .roles-title {
     margin: 0 0 16px;
-    color: #021341;
+    color: #000D42;
     font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
     letter-spacing: -0.005em;
     text-align: left;
@@ -272,7 +272,7 @@ a.brand-tile:hover, a.brand-tile:focus-visible { color: var(--ink); }
     position: relative;
     max-width: 640px;
     margin: 0;
-    color: #021341;
+    color: #000D42;
   }
 .roles-intro {
     position: relative;              /* paints above the crosshair grid */
@@ -301,7 +301,7 @@ a.brand-tile:hover, a.brand-tile:focus-visible { color: var(--ink); }
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 1px dotted #021341;
+    border-top: 1px dotted #000D42;
   }
 .role-note {
     margin: 16px 0 0;

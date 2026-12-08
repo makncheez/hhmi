@@ -258,7 +258,7 @@ def decls(body):
     return out
 
 DIFF_NOTES = {
-    '.unit-tag': 'Build 3 has the agreed pill. AI\'s base rule is an older navy tag, but every heading on AI overrides it with the agreed values (.ai-title, .hs-title-main, .hfs .unit-tag). Use Build 3\'s.',
+    '.unit-tag': 'Build 3 has the agreed pill. AI\'s base rule is an older deep navy tag, but every heading on AI overrides it with the agreed values (.ai-title, .hs-title-main, .hfs .unit-tag). Use Build 3\'s.',
     '.hs': 'Intentional: Build 3\'s stories sit on black, AI\'s projects on #fbfbfb. Becomes a light modifier when the carousel is shared.',
     '.hs-card::before, .hs-card::after': 'Follows the dark / light carousel difference.',
     '.hs-dots button:focus-visible': 'Follows the dark / light carousel difference.',
@@ -268,7 +268,7 @@ DIFF_NOTES = {
     '.hs-link img': 'Image placeholder colour: dark vs light carousel.',
     '.hs-link:hover .hs-img': 'Image placeholder colour: dark vs light carousel.',
     '.hs-link:focus-visible': 'Follows the dark / light carousel difference.',
-    '.hf-x': 'Same result: Build 3 draws navy crosshairs directly; AI draws white and switches to navy inside .hfs.',
+    '.hf-x': 'Same result: Build 3 draws deep navy crosshairs directly; AI draws white and switches to deep navy inside .hfs.',
     '.hfs-band': 'Colour band position on the Join section: 60% in on Build 3, from the left edge on AI. Pick one.',
     '.cfa-word': 'Drum word grey: AI is darker for the light Join section (agreed).',
     '.ep-acc': 'Card colour: AI\'s community cards are deep navy (agreed); Careers keeps black.',

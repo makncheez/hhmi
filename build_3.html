@@ -209,14 +209,14 @@
     font-size: 0.65em;               /* 65% of the tab's text size */
     letter-spacing: 0.02em;
   }
-  .units-tab[aria-selected="true"] { background: #a5f300; color: #021341; }   /* selected: lime with navy text, as before */
+  .units-tab[aria-selected="true"] { background: #a5f300; color: #000D42; }   /* selected: lime with navy text, as before */
   .units-tab { transition: background-color .25s ease, color .25s ease; }   /* hover and selection fade in */
   @media (hover: hover) {             /* mouse / trackpad only, so taps don't leave a stuck hover */
-    .units-tab:hover { background: #a5f300; color: #021341; }   /* hover: same look as the selected tab */
+    .units-tab:hover { background: #a5f300; color: #000D42; }   /* hover: same look as the selected tab */
   }
   @media (prefers-reduced-motion: reduce) { .units-tab { transition: none; } }
   .units-tab:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
-  .units-tab[aria-selected="true"]:focus-visible { outline-color: #021341; }
+  .units-tab[aria-selected="true"]:focus-visible { outline-color: #000D42; }
   .units-panel {
     position: relative;
     margin-inline: 12px;             /* inset from the screen edges */
@@ -407,7 +407,7 @@
     height: 100%;
     padding: 32px 24px 40px;
     background: #fbfbfb;           /* covers the grid behind the column */
-    color: #021341;
+    color: #000D42;
   }
   .role::before {                    /* colour bar behind the text */
     content: "";
@@ -422,7 +422,7 @@
 
   .role li {
     padding: 16px 0 22px;
-    border-bottom: 1px dotted #021341;
+    border-bottom: 1px dotted #000D42;
     font: 400 clamp(15px, 1.2vw, 19px)/1.35 var(--font-sans);
     letter-spacing: 0.01em;
   }
@@ -680,7 +680,7 @@
     height: 64px;
     transform: translate(-50%, -50%);
     background: #a5f300;
-    color: #021341;
+    color: #000D42;
     font: 400 18px/1 var(--font-mono);
     letter-spacing: 0.02em;
     text-decoration: none;
@@ -731,7 +731,7 @@
      #FBFBFB, full width, 700px tall on desktop; a 50/50 .container. Left: a frame
      device: a navy crosshair at each corner (the grid crosshair, with longer
      30px arms and a 6px centre gap) and 1px edges between them. H / H / M / I in Diatype Semi-Mono sit outside the corners. */
-  .hfs { --hf-ink: #021341; position: relative; padding: 80px 0; background: #fbfbfb; color: var(--hf-ink); }
+  .hfs { --hf-ink: #000D42; position: relative; padding: 80px 0; background: #fbfbfb; color: var(--hf-ink); }
   /* Deco bands across the top and bottom edges: straddling each edge,
      set a little left of centre (as in the mockup). */
   .hfs-band {
@@ -764,7 +764,7 @@
   .hf-x {                            /* longer corner crosshair: 6px centre gap, arms out to 30px */
     position: absolute;
     width: 61px; height: 61px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23021341' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E") no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23000D42' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E") no-repeat;
   }
   .hf-tl { top: -30px;    left: -30px; }
   .hf-tr { top: -30px;    right: -30px; }
@@ -1009,7 +1009,7 @@
   .lm-copy.is-copied .lm-copy-done { display: block; }
   .lm-copy[hidden] { display: none; }
   .lm-ext[hidden] { display: none; }
-  .lm-close:focus-visible { outline: 2px solid #021341; outline-offset: 2px; }
+  .lm-close:focus-visible { outline: 2px solid #000D42; outline-offset: 2px; }
   .lm-body { padding: 36px 24px 96px; }        /* tight sides, same as phones */
   .lm-head { display: grid; grid-template-columns: 41% 1fr; gap: 0 11%; align-items: center; }
   .lm-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: #ccc; }
@@ -1020,7 +1020,7 @@
   .lm-bio p { margin: 0 0 1.35em; }                       /* global 17px / 1.35 */
   .lm-bio a, .lm-media a, .lm-sec a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .lm-media { margin: 36px 0 0; text-align: right; }
-  .lm-sec { margin-top: 40px; padding-top: 24px; border-top: 1px solid #021341; }
+  .lm-sec { margin-top: 40px; padding-top: 24px; border-top: 1px solid #000D42; }
   .lm-label { margin: 0 0 24px; font: 400 16px/1.2 var(--font-mono); letter-spacing: 0.02em; }
   .lm-sec ul { margin: 0; padding-left: 20px; }
   .lm-stories {                      /* 250px cards in a sideways-scrolling row */
