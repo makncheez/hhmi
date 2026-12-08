@@ -2245,7 +2245,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 <script>
 /* HHMI node network (latest "Floating node diagram" build), fitted to its column:
    AI fixed in the centre; Theory, Tools and Biology slowly circle the frame clockwise (top left, top right,
-   bottom right, bottom left), a third of a lap apart, bouncing only off AI. A shape (black, so it shows only under the gallery) wraps every pill; 1px white lines join them all.
+   bottom right, bottom left), a third of a lap apart, now and then swooping in toward AI at random, bouncing only off AI. A shape (black, so it shows only under the gallery) wraps every pill; 1px white lines join them all.
    Clicking AI shows a 3-item gallery inside the shape (crossfade every 8 s) and reverses the AI pill.
    Runs only while on screen; still for reduced motion. */
 (function () {
@@ -2315,9 +2315,17 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   // Loop: each pill circles the frame clockwise, top left -> top right -> bottom right -> bottom left, on a
   // rounded-square path just inside the edges, with a little drift. The three are spaced a third of a lap apart.
   var LAP = 40;   // seconds per lap
+  // Now and then (every 6–14 s, at random) a pill swoops in toward AI and back out over 3–5 s,
+  // coming 35–65% of the way in (less on narrow screens). AI stays solid, so it never overlaps.
+  function dip(n) {
+    if (t >= n.dipAt + n.dipLen) { n.dipAt = t + 6 + Math.random() * 8; n.dipLen = 3 + Math.random() * 2; n.dipAmt = (0.35 + Math.random() * 0.3) * Math.min(1, W / 600); }   // shallower on narrow screens, where AI fills more of the width
+    if (t < n.dipAt) return 1;
+    var k = Math.sin(Math.PI * (t - n.dipAt) / n.dipLen);
+    return 1 - n.dipAmt * k * k;
+  }
   function onLoop(n) {
-    var a = n.phase * Math.PI * 2 - Math.PI * 3 / 4, c = Math.cos(a), si = Math.sin(a);
-    var rx = W / 2 - M - n.hw, ry = H / 2 - M - n.hh;
+    var a = n.phase * Math.PI * 2 - Math.PI * 3 / 4, c = Math.cos(a), si = Math.sin(a), d = dip(n);
+    var rx = (W / 2 - M - n.hw) * d, ry = (H / 2 - M - n.hh) * d;
     var x = W / 2 + rx * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), 0.5);   // power < 1 pulls the path out toward the corners
     var y = H / 2 + ry * (si < 0 ? -1 : 1) * Math.pow(Math.abs(si), 0.5);
     var wob = FS * 0.5;                                                     // gentle drift off the path
@@ -2326,7 +2334,11 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   }
   function placeOnLoop() {
     var start = Math.random();
-    movers.forEach(function (n, i) { n.phase = (start + i / movers.length) % 1; var p = onLoop(n); n.x = p.x; n.y = p.y; });
+    movers.forEach(function (n, i) {
+      n.phase = (start + i / movers.length) % 1;
+      n.dipAt = 3 + i * 4 + Math.random() * 6; n.dipLen = 4; n.dipAmt = 0.5 * Math.min(1, W / 600);   // first swoops staggered so they don't all come in together
+      var p = onLoop(n); n.x = p.x; n.y = p.y;
+    });
   }
   function collide() {   // only AI is solid; the other pills pass over each other
     movers.forEach(function (m) {
@@ -2366,6 +2378,12 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     collide();
     movers.forEach(function (n) {   // AI's push never takes a pill past the edge (keeps the shape whole)
       n.x = Math.min(Math.max(n.x, M + n.hw), W - M - n.hw); n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh);
+      // squeezed between AI and a side edge (narrow screens): slide above or below AI instead
+      var gx = Math.max(0, Math.abs(n.x - hub.x) - (n.L + hub.L)), min = n.r + hub.r;
+      if (gx < min && Math.abs(n.y - hub.y) < Math.sqrt(min * min - gx * gx)) {
+        n.y = hub.y + (n.y < hub.y ? -1 : 1) * (Math.sqrt(min * min - gx * gx) + 1);
+        n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh);
+      }
     });
   }
   function draw() {
