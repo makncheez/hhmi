@@ -1236,10 +1236,12 @@
   .hfs-jobs .cta > span:not(.deco) { line-height: 1.35; }   /* two lines: AI Scientist / field */
   .hfs-jobs li { padding: 16px 0; }
   .hfs-jobs li + li { border-top: 1px solid var(--hf-ink); }   /* divider line between openings */
-  .hfs-jobs .cta-arrow { transition: transform .25s cubic-bezier(.3, 0, .2, 1); }
-  .hfs-jobs .cta:hover .cta-arrow, .hfs-jobs .cta:focus-visible .cta-arrow { transform: translateX(6px); }   /* arrow nudges right */
-  .hfs-jobs .cta:active .cta-arrow { transform: translateX(10px); transition-duration: .1s; }              /* and a little further on click */
-  @media (prefers-reduced-motion: reduce) { .hfs-jobs .cta-arrow { transition: none; } }
+  /* Arrow nudge (job openings, "Meet our AI scientists"): the arrow slides right on hover/focus, a little further on click */
+  .hfs-jobs .cta-arrow, .ai-who-cta .cta-arrow { transition: transform .25s cubic-bezier(.3, 0, .2, 1); }
+  .hfs-jobs .cta:hover .cta-arrow, .hfs-jobs .cta:focus-visible .cta-arrow,
+  .ai-who-cta:hover .cta-arrow, .ai-who-cta:focus-visible .cta-arrow { transform: translateX(6px); }
+  .hfs-jobs .cta:active .cta-arrow, .ai-who-cta:active .cta-arrow { transform: translateX(10px); transition-duration: .1s; }
+  @media (prefers-reduced-motion: reduce) { .hfs-jobs .cta-arrow, .ai-who-cta .cta-arrow { transition: none; } }
   .hfs-cta { margin-top: 40px; }   /* the reusable arrow CTA */
   @media (max-width: 991.98px) {
     .hfs-copy { height: auto; margin-top: 56px; padding-left: 0; }
