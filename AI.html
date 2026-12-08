@@ -1243,9 +1243,24 @@
   .cta.cta--light, .cta.cta--light:hover, .cta.cta--light:focus-visible { color: #fff; }
   .cta--light .cta-arrow path { stroke: #fff; }
   .cta.cta--light:focus-visible { outline-color: #fff; }
-  .ai-qa-img { aspect-ratio: 4 / 5; background: #d9d9d9; }   /* placeholder image, right half */
-  @media (min-width: 992px) { .ai-qa-img { position: sticky; top: 100px; margin-left: 24px; } }   /* stays in view while the questions scroll */
-  @media (max-width: 991.98px) { .ai-qa-img { margin-top: 56px; aspect-ratio: 4 / 3; } }
+  /* "Who we are" (right half of the Open research questions section): heading, then a card with open-corner
+     white lines (as the project cards), Stephan's headshot, name and role, and a "Meet our AI scientists" link. */
+  @media (min-width: 992px) { .ai-who { margin-left: 24px; } }   /* top lines up with "Open research questions" */
+  @media (max-width: 991.98px) { .ai-who { margin-top: 72px; } }
+  .ai-who-card { position: relative; margin-top: 40px; padding: clamp(32px, 3.6vw, 52px); }
+  .ai-who-card::before, .ai-who-card::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #fff; }
+  .ai-who-card::before { top: 0; bottom: 0; left: 36px; right: 36px; border-top-width: 1px; border-bottom-width: 1px; }
+  .ai-who-card::after  { top: 18px; bottom: 12px; left: 0; right: 0; border-left-width: 1px; border-right-width: 1px; }
+  .ai-who-person { display: flex; align-items: center; gap: clamp(20px, 2.2vw, 32px); }
+  .ai-who-person img { flex: 0 0 48%; width: 48%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; background: #d9d9d9; }
+  .ai-who-name { margin: 0; font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans); }
+  .ai-who-role { margin: 14px 0 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
+  .ai-who-cta { margin-top: clamp(40px, 4.4vw, 64px); color: #fff; font-family: var(--font-mono); font-size: 15px; letter-spacing: .08em; }
+  .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #a5f300; }
+  .ai-who-cta:focus-visible { outline-color: #a5f300; }
+  .ai-who-cta .deco { border-radius: 0; }                       /* square, as in the mockup */
+  .ai-who-cta .cta-arrow path { stroke: currentColor; }
+  @media (max-width: 575.98px) { .ai-who-person { flex-direction: column; align-items: flex-start; } .ai-who-person img { width: 100%; flex-basis: auto; } }
   .qa .qa-lead { margin: 0; padding: 0 0 18px; font: 700 17px/1.35 var(--font-sans); }   /* bold, paragraph size; same spacing in every group (beats .mj-extra p) */   /* plain line above the questions, no answer */
   .qa-item { border-bottom: 1px solid #fff; }
   .qa-lead + .qa-item { border-top: 1px solid #fff; }
@@ -1551,12 +1566,12 @@
     <div class="deco hfs-band hfs-band--top" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="deco hfs-band hfs-band--bottom" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="container">
-      <div class="ai-qa-head">
-        <h2 class="hs-title-main" id="aiQaTitle">Open research questions</h2>
-        <p class="hs-lead">Explore some of the problems open to AI@HHMI’s scientists and engineers. Our AI Scientists lead their own research and take intellectual responsibility for the outcome.</p>
-      </div>
       <div class="row">
         <div class="col-12 col-lg-6">
+          <div class="ai-qa-head">
+            <h2 class="hs-title-main" id="aiQaTitle">Open research questions</h2>
+            <p class="hs-lead">Explore some of the problems open to AI@HHMI’s scientists and engineers. Our AI Scientists lead their own research and take intellectual responsibility for the outcome.</p>
+          </div>
           <div class="qa">
             <div class="qa-group">
               <p class="qa-lead">Can AI help build the tools the science depends on?</p>
@@ -1609,7 +1624,23 @@
           </div>
         </div>
         <div class="col-12 col-lg-6 ai-qa-right">
-          <div class="ai-qa-img" role="img" aria-label="Image to come"></div>   <!-- grey placeholder image -->
+          <section class="ai-who" aria-labelledby="aiWhoTitle">
+            <h2 class="hs-title-main" id="aiWhoTitle">Who we are</h2>
+            <div class="ai-who-card">
+              <div class="ai-who-person">
+                <img src="assets/leadership/stephan-saalfeld.webp" alt="Stephan Saalfeld" width="560" height="560" loading="lazy">
+                <div>
+                  <p class="ai-who-name">Stephan Saalfeld</p>
+                  <p class="ai-who-role">Head of AI@HHMI</p>
+                </div>
+              </div>
+              <a class="cta ai-who-cta">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span>Meet our AI scientists</span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
+              </a>
+            </div>
+          </section>
         </div>
       </div>
     </div>
