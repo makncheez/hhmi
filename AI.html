@@ -999,6 +999,16 @@
   /* ---------- Highlighted Stories (from Build 1, on the light page background) ---------- */
   .hs { padding: 120px 0 80px; background: #fbfbfb; color: #021341; }
   .hs-title-main { margin: 0; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }
+  .hs-title-main .unit-tag {         /* the agreed @HHMI pill (as in the hero and Build 1): half the heading's size, fully rounded, lime with black type */
+    margin-left: 0.39em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;
+    background: #a5f300;
+    color: #000;
+    font-size: 0.5em;
+    vertical-align: 0.47em;
+    letter-spacing: 0.01em;
+  }
   @media (max-width: 767.98px) { .hs { padding: 80px 0 56px; } }
   /* Highlighted Stories: 4 cards per view (3 / 2 / 1 on smaller screens), scroll-snap slider, dots.
      Cards use the leadership carousel's broken lines: top/bottom lines
