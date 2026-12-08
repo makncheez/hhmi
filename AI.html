@@ -1240,6 +1240,11 @@
   .ai-net-title { margin: 0; color: #fff; font: 400 clamp(25px, 2.35vw, 40px)/1.25 var(--font-sans); letter-spacing: -0.005em; }   /* same size as "AI@HHMI Projects" */
   .ai-net-list { margin: 48px 0 0; padding: 0; list-style: none; color: #fff; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; }
   .ai-net-list li + li { margin-top: 20px; padding-top: 20px; border-top: 1px solid #fff; }   /* white divider between items */
+  /* "Learn More" under each item: the Read More label (12px bold, uppercase, letter-spaced), white on black
+     with the light-green hover, as on Careers' black band. No link target yet. */
+  .ai-net-more { margin-top: 12px; color: #fff; text-decoration: none; }   /* a link, but no underline, like the Read More buttons */
+  .ai-net-more:hover, .ai-net-more:focus-visible { color: #7de050; }
+  .ai-net-more:focus-visible { outline-color: #7de050; }
   .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall on every screen */
   @media (min-width: 992px) { .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; } }
   .hhmi-net svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -1250,7 +1255,8 @@
   .hhmi-net .hn-contour { fill: #fbfbfb; }   /* the shape round the pills: page light grey; pills stay white */
   .hhmi-net .hn-photo { opacity: 0; transition: opacity .6s ease; }
   .hhmi-net.photo-on .hn-photo { opacity: 1; }
-  .hhmi-net .hn-shot { opacity: 0; transition: opacity 1.2s ease; }
+  .hhmi-net .hn-photo { position: absolute; inset: 0; pointer-events: none; }   /* HTML layer between the shape and the pills, clipped to the shape */
+  .hhmi-net .hn-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1.2s ease; }
   .hhmi-net .hn-shot.on { opacity: 1; }
   .hhmi-net .hn-hub .hn-pill, .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { transition: fill .6s ease; }
   .hhmi-net.photo-on .hn-hub .hn-pill { fill: #a5f300; }                          /* AI switched on: colours reversed */
@@ -1261,8 +1267,8 @@
   .hhmi-net .hn-toggle .hn-pill { transition: fill .3s ease; }
   .hhmi-net .hn-toggle.is-on .hn-pill { fill: #a5f300; }                          /* pill switched on: lime pill, black type */
   .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
-  .ai-net-list li > span:last-child { transition: color .3s ease; }
-  .ai-net-list li.is-on > span:last-child { color: #a5f300; }                     /* its collaborations item turns lime */
+  .ai-net-list .ai-net-desc { transition: color .3s ease; }
+  .ai-net-list li.is-on .ai-net-desc { color: #a5f300; }                     /* its collaborations item turns lime */
   /* Hover (mouse only): the pill itself takes the switched-on look; the list is unchanged */
   @media (hover: hover) {
     .hhmi-net .hn-toggle:hover .hn-pill, .hhmi-net .hn-hub:hover .hn-pill { fill: #a5f300; }
@@ -1364,11 +1370,11 @@
     <div class="ai-net-grid">
       <div class="ai-net-col">
         <span class="deco ai-net-band" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <h2 class="ai-net-title" id="aiNetTitle">Supporting work<br> throughout Janelia,<br> collaborations include:</h2>
+        <h2 class="ai-net-title" id="aiNetTitle">Supporting work throughout Janelia,<br> collaborations include:</h2>
         <ul class="ai-net-list">
-          <li id="aiCollabBiology"><span>With Biology:<br>automating image segmentation and annotation, developing automated pipelines for behavioral data collection and analysis</span></li>
-          <li id="aiCollabTheory"><span>With Theory@HHMI:<br>building high-quality datasets and models for abstraction</span></li>
-          <li id="aiCollabTools"><span>With Tools@HHMI:<br>innovating probes, sensors, and instrumentation</span></li>
+          <li id="aiCollabBiology"><span class="ai-net-desc">With Biology:<br>automating image segmentation and annotation, developing automated pipelines for behavioral data collection and analysis</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Biology</span></a></li>
+          <li id="aiCollabTheory"><span class="ai-net-desc">With Theory@HHMI:<br>building high-quality datasets and models for abstraction</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Theory@HHMI</span></a></li>
+          <li id="aiCollabTools"><span class="ai-net-desc">With Tools@HHMI:<br>innovating probes, sensors, and instrumentation</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Tools@HHMI</span></a></li>
         </ul>
       </div>
       <div class="ai-net-col">
@@ -2144,23 +2150,30 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 /* HHMI node network (latest "Floating node diagram" build), fitted to its column:
    AI fixed in the centre; Theory, Tools and Biology each drift near a home corner and every 5–10 s one
    moves to the empty corner, bouncing only off AI. A white shape wraps every pill; 1px lines join them all.
-   Clicking AI shows a 4-image gallery inside the shape (crossfade every 8 s) and reverses the AI pill.
+   Clicking AI shows a 3-item gallery inside the shape (crossfade every 8 s) and reverses the AI pill.
    Runs only while on screen; still for reduced motion. */
 (function () {
   var root = document.getElementById('aiNet');
   if (!root) return;
   var NS = 'http://www.w3.org/2000/svg';
-  var IMAGES = ['assets/theory_neurons-poster.jpg', 'assets/tools_fly_brain_neurons-poster.jpg',
-                'assets/danionella_skin_cells_calcium-poster.jpg', 'assets/ai_hemibrain_fib_sem-poster.jpg'];
+  // AI gallery, in order: a looping video (from lsd_particles.gif) and two stills
+  var GALLERY = [{ video: 'assets/ai-gallery/lsd_particles.mp4', poster: 'assets/ai-gallery/lsd_particles-poster.jpg' },
+                 { img: 'assets/ai-gallery/Connectome_AI_Model_2.jpg' },
+                 { img: 'assets/ai-gallery/Segmentation_closeup_2.jpg' }];
   function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); if (parent) parent.appendChild(e); return e; }
 
+  // three layers: the shape (back SVG), the gallery (HTML, clipped to the shape), lines and pills (front SVG)
   var svg = el('svg', null, root);
-  var defs = el('defs', null, svg), clip = el('clipPath', null, defs); clip.id = 'aiNetClip';
-  var clipPath = el('path', null, clip);
   var contour = el('path', 'hn-contour', svg);
-  var gPhoto = el('g', 'hn-photo', svg); gPhoto.setAttribute('clip-path', 'url(#aiNetClip)');
-  var shots = IMAGES.map(function (src) { var im = el('image', 'hn-shot', gPhoto); im.setAttribute('href', src); im.setAttribute('preserveAspectRatio', 'xMidYMid slice'); return im; });
-  var gLinks = el('g', null, svg), gNodes = el('g', null, svg);
+  var media = document.createElement('div'); media.className = 'hn-photo'; root.appendChild(media);
+  var shots = GALLERY.map(function (g) {
+    var m = document.createElement(g.video ? 'video' : 'img'); m.className = 'hn-shot'; m.setAttribute('aria-hidden', 'true');
+    if (g.video) { m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = g.poster; m.src = g.video; }
+    else { m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; m.src = g.img; }
+    media.appendChild(m); return m;
+  });
+  var front = el('svg', null, root);
+  var gLinks = el('g', null, front), gNodes = el('g', null, front);
 
   var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'Biology', noTag: true, item: 'aiCollabBiology' }, { id: 'AI', fixed: true, scale: 1.3 }];
   var movers = nodes.filter(function (n) { return !n.fixed; });
@@ -2234,7 +2247,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     FS = Math.max(22, Math.min(65, Math.min(W * 0.0425, H * 0.065)));
     M = Math.ceil(FS * 0.3) + 2;   // the contour's margin round each pill, so it is never cut off at the edges
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    shots.forEach(function (im) { im.setAttribute('x', 0); im.setAttribute('y', 0); im.setAttribute('width', W); im.setAttribute('height', H); });
+    front.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     nodes.forEach(layout);
     hub.x = W / 2; hub.y = H / 2;
     if (!laidOut) { placeInCorners(); laidOut = true; }
@@ -2276,24 +2289,33 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
       }
     });
     var hd = 'M' + hullOf(pts).map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join('L') + 'Z';
-    contour.setAttribute('d', hd); clipPath.setAttribute('d', hd);
+    contour.setAttribute('d', hd); media.style.clipPath = 'path("' + hd + '")';
     lines.forEach(function (l) {
       l.el.setAttribute('x1', l.a.x.toFixed(2)); l.el.setAttribute('y1', l.a.y.toFixed(2));
       l.el.setAttribute('x2', l.b.x.toFixed(2)); l.el.setAttribute('y2', l.b.y.toFixed(2));
     });
   }
 
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // AI pill toggles the gallery inside the shape
   hub.g.setAttribute('role', 'button'); hub.g.setAttribute('tabindex', '0');
   hub.g.setAttribute('aria-pressed', 'false'); hub.g.setAttribute('aria-label', 'AI: show or hide the images');
   var shot = 0, galleryTimer = 0;
   shots[0].classList.add('on');
-  function nextShot() { shots[shot].classList.remove('on'); shot = (shot + 1) % shots.length; shots[shot].classList.add('on'); }
+  function syncVideo() {   // a video plays only while it is the image showing (and not with reduced motion)
+    shots.forEach(function (m, i) {
+      if (m.tagName !== 'VIDEO') return;
+      if (root.classList.contains('photo-on') && i === shot && !reduced.matches) { var p = m.play(); if (p && p.catch) p.catch(function () {}); }
+      else m.pause();
+    });
+  }
+  function nextShot() { shots[shot].classList.remove('on'); shot = (shot + 1) % shots.length; shots[shot].classList.add('on'); syncVideo(); }
   function togglePhoto() {
     var on = root.classList.toggle('photo-on');
     hub.g.setAttribute('aria-pressed', on);
     clearInterval(galleryTimer);
     if (on) galleryTimer = setInterval(nextShot, 8000);
+    syncVideo();
   }
   hub.g.addEventListener('click', togglePhoto);
   hub.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhoto(); } });
@@ -2322,7 +2344,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   });
 
   // animate only while on screen; stay still with reduced motion
-  var reduced = matchMedia('(prefers-reduced-motion: reduce)'), visible = false, raf = 0, last = 0;
+  var visible = false, raf = 0, last = 0;
   function tick(now) { if (last) step(Math.min((now - last) / 1000, 0.05)); last = now; draw(); raf = requestAnimationFrame(tick); }
   function play() { if (!raf && visible && !reduced.matches) { last = 0; raf = requestAnimationFrame(tick); } }
   function pause() { cancelAnimationFrame(raf); raf = 0; }
