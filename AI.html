@@ -2315,10 +2315,19 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   // Loop: each pill circles the frame clockwise, top left -> top right -> bottom right -> bottom left, on a
   // rounded-square path just inside the edges, with a little drift. The three are spaced a third of a lap apart.
   var LAP = 40;   // seconds per lap
-  // Now and then (every 6–14 s, at random) a pill swoops in toward AI and back out over 3–5 s,
+  // Now and then (6–14 s after the last one, at random) a pill swoops in toward AI and back out,
   // coming 35–65% of the way in (less on narrow screens). AI stays solid, so it never overlaps.
+  // The swoop's length is set so it never moves faster than the pills travel round the loop.
+  function dipLength(n, amt) {
+    var rx = W / 2 - M - n.hw, ry = H / 2 - M - n.hh;
+    var loopSpeed = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2) / LAP;   // px per second round the loop
+    return Math.max(5, 1.3 * Math.PI * amt * Math.max(rx, ry) / loopSpeed);   // the swoop moves at about the loop's own pace
+  }
   function dip(n) {
-    if (t >= n.dipAt + n.dipLen) { n.dipAt = t + 6 + Math.random() * 8; n.dipLen = 3 + Math.random() * 2; n.dipAmt = (0.35 + Math.random() * 0.3) * Math.min(1, W / 600); }   // shallower on narrow screens, where AI fills more of the width
+    if (t >= n.dipAt + n.dipLen) {
+      n.dipAmt = (0.35 + Math.random() * 0.3) * Math.min(1, W / 600);         // shallower on narrow screens, where AI fills more of the width
+      n.dipAt = t + 6 + Math.random() * 8; n.dipLen = dipLength(n, n.dipAmt);
+    }
     if (t < n.dipAt) return 1;
     var k = Math.sin(Math.PI * (t - n.dipAt) / n.dipLen);
     return 1 - n.dipAmt * k * k;
@@ -2336,7 +2345,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     var start = Math.random();
     movers.forEach(function (n, i) {
       n.phase = (start + i / movers.length) % 1;
-      n.dipAt = 3 + i * 4 + Math.random() * 6; n.dipLen = 4; n.dipAmt = 0.5 * Math.min(1, W / 600);   // first swoops staggered so they don't all come in together
+      n.dipAt = 3 + i * 4 + Math.random() * 6; n.dipAmt = 0.5 * Math.min(1, W / 600); n.dipLen = dipLength(n, n.dipAmt);   // first swoops staggered so they don't all come in together
       var p = onLoop(n); n.x = p.x; n.y = p.y;
     });
   }
