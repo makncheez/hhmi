@@ -1079,14 +1079,22 @@
   @media (max-width: 575.98px) { .hs-head { flex-direction: column; } }   /* phones: switch under the intro */
   /* Grid view: the same cards in rows inside the container (4 / 3 / 2 / 1 across), 8 at a time + Show More */
   .hs.is-grid .hs-viewport { overflow: visible; scroll-snap-type: none; cursor: default; }
-  .hs.is-grid .hs-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; }
+  .hs.is-grid .hs-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0 1px 1px 0; }   /* no gaps: neighbours share their lines */
   .hs.is-grid .hs-track::after { content: none; }
-  .hs.is-grid .hs-card + .hs-card { margin-left: 0; }
+  .hs.is-grid .hs-card, .hs.is-grid .hs-card + .hs-card { margin: 0 -1px -1px 0; }   /* overlap by 1px right and below, so shared lines are single */
+  .hs.is-grid .hs-link { padding-bottom: 32px; }   /* less empty space under the shortened text */
+  .hs.is-grid .hs-title { min-height: 2.5em; }      /* room for two lines, so text lines up across a row */
+  @media (max-width: 575.98px) { .hs.is-grid .hs-title { min-height: 0; } }   /* one per row on phones: no need */
   .hs.is-grid .hs-card.is-more { display: none; }
+  .hs.is-grid .hs-desc {             /* grid: about four lines (a sentence or two), the last one fading out */
+    max-height: calc(1.4em * 4); overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em * 1.6), transparent);
+            mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em * 1.6), transparent);
+  }
   .hs.is-grid .hs-dots { display: none; }
-  @media (max-width: 1199.98px) { .hs.is-grid .hs-track { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 991.98px)  { .hs.is-grid .hs-track { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 575.98px)  { .hs.is-grid .hs-track { grid-template-columns: 1fr; } }
+  @media (max-width: 1199.98px) { .hs.is-grid .hs-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 991.98px)  { .hs.is-grid .hs-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 575.98px)  { .hs.is-grid .hs-track { grid-template-columns: minmax(0, 1fr); } }
   .hs-more-wrap { display: flex; justify-content: center; margin-top: 40px; }
   .hs-more-wrap[hidden] { display: none; }
   /* AI@HHMI project cards: grey image box, title, description; no links or dates yet */
