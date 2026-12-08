@@ -1301,9 +1301,12 @@
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
   @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
   /* ---------- AI@HHMI community: the Careers entry-point cards (#000D42, white type, green top lines) on #FBFBFB ---------- */
-  .ai-cm { padding: 120px 0; background: #fbfbfb; color: #021341; }
-  @media (max-width: 767.98px) { .ai-cm { padding: 80px 0; } }
+  .ai-cm { padding: 120px 0 26px; background: #fbfbfb; color: #021341; }   /* 26px below the slideshow, as on Careers */
+  @media (max-width: 767.98px) { .ai-cm { padding: 80px 0 26px; } }
   .ai-cm-title { margin-bottom: 48px; }
+  .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
+  .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
+  @media (max-width: 767.98px) { .ai-cm-title { margin-bottom: 32px; } .ep-stage { --ep-overlap: 60px; padding-bottom: 60px; } }
   .ep-front { position: relative; z-index: 1; }
   .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
   .ep-stack { display: flex; flex-direction: column; gap: 12px; }
@@ -1694,6 +1697,11 @@
     <div class="container">
       <h2 class="hs-title-main ai-cm-title" id="aiCmTitle">AI<span class="unit-tag">@HHMI</span> community</h2>
     </div>
+    <div class="ep-stage">
+      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#006B2A" data-contrast="2.2" data-soft="0" style="background:#000"
+           data-images="studies/webgl-bg/img/09.jpg, studies/webgl-bg/img/07.jpg, assets/careers/campus-aerial.webp, assets/careers/life/01-atrium.webp">
+        <img src="studies/webgl-bg/img/fallback.jpg" alt="">
+      </div>
       <div class="container ep-front">
         <div class="ep-grid">
           <div class="ep-acc">
@@ -1745,6 +1753,7 @@
           </div>
         </div>
       </div>
+    </div>
   </section>
 
 </div>
@@ -2674,5 +2683,6 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   });
 })();
 </script>
+<script src="studies/webgl-bg/webgl-bg.js" defer></script>
 </body>
 </html>
