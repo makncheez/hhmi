@@ -249,7 +249,7 @@
   .gl-meta code { color: inherit; }
   .gl-sec { padding: 80px 0 0; scroll-margin-top: calc(var(--bar-h) + 16px); }
   .gl-sub { scroll-margin-top: calc(var(--bar-h) + 16px); }
-  .gl-num { display: block; margin: 0 0 16px; padding-top: 24px; border-top: 1px solid #fff; color: #a5f300; font: 400 13px/1 var(--font-mono); letter-spacing: .08em; }
+  .gl-sec > .gl-h2 { padding-top: 24px; border-top: 1px solid #fff; }   /* white rule above each section */
   .gl-h2 { margin: 0 0 20px; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }
   .gl-h3 { margin: 56px 0 14px; font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--font-sans); }
   .gl-h4 { margin: 32px 0 10px; color: #8b8b8b; font: 400 12px/1.2 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -378,12 +378,11 @@
       <header>
         <h1 class="gl-title">Web Guidelines<span class="unit-tag">@HHMI</span></h1>
         <p class="gl-lead">The foundations, typography, CTAs and shared components behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
-        <p class="gl-meta">Built 8 December 2026 from commit <code>79ab6e1</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 399.</p>
+        <p class="gl-meta">Built 8 December 2026 from commit <code>97b6713</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 399.</p>
       </header>
 
       <!-- ============================================================ 01 -->
       <section class="gl-sec" id="start" aria-labelledby="startTitle">
-        <span class="gl-num">01</span>
         <h2 class="gl-h2" id="startTitle">Getting started</h2>
         <p class="gl-p">Pages are built from three layers. Shared files hold everything that is the same on every page; each page keeps only its own modules. GitHub Pages assembles the menu and footer into each page when it publishes, so visitors get one finished page.</p>
         <div class="gl-table-wrap"><table class="gl-table">
@@ -445,7 +444,6 @@
 
       <!-- ============================================================ 02 -->
       <section class="gl-sec" id="foundations" aria-labelledby="foundTitle">
-        <span class="gl-num">02</span>
         <h2 class="gl-h2" id="foundTitle">Foundations</h2>
 
         <div class="gl-sub" id="colour">
@@ -532,7 +530,6 @@
 
       <!-- ============================================================ 03 -->
       <section class="gl-sec" id="type" aria-labelledby="typeTitle">
-        <span class="gl-num">03</span>
         <h2 class="gl-h2" id="typeTitle">Typography</h2>
 
         <div class="gl-sub" id="fonts">
@@ -602,7 +599,6 @@ text-transform: uppercase;</code></pre></div></div></div>
 
       <!-- ============================================================ 04 -->
       <section class="gl-sec" id="cta" aria-labelledby="ctaTitle">
-        <span class="gl-num">04</span>
         <h2 class="gl-h2" id="ctaTitle">CTA buttons</h2>
         <p class="gl-p">All call-to-actions are text with a mark: an arrow, a deco or an underline. There are no filled buttons. Hover never changes size; it changes colour, and arrows nudge right.</p>
 
@@ -706,7 +702,6 @@ text-transform: uppercase;</code></pre></div></div></div>
 
       <!-- ============================================================ 05 -->
       <section class="gl-sec" id="shared" aria-labelledby="sharedTitle">
-        <span class="gl-num">05</span>
         <h2 class="gl-h2" id="sharedTitle">Shared components</h2>
         <p class="gl-p">These are written once and included on every page. The real ones are on this page: the menu bar is at the top, and Stay Connected and the footer are at the bottom.</p>
 
