@@ -1327,15 +1327,18 @@
   .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
   /* Selected item: a lime highlight sweeps across each line, left to right, one line after another (top to
      bottom), and the text turns black. The script wraps each visual line in .hl-line and sets its --d delay. */
+  @property --hl { syntax: '<color>'; inherits: false; initial-value: rgba(165, 243, 0, 0); }   /* lets the highlight colour fade */
   .ai-net-list .hl-line {
-    background: linear-gradient(#a5f300, #a5f300) no-repeat left center / 0% 100%;
-    transition: background-size .3s ease, color .15s ease;     /* switching off: all lines clear together */
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat left center / 100% 100%;
+    transition: --hl .5s ease, color .5s ease;                 /* switching off: the lime fades out, text back to white */
   }
   .ai-net-list li.is-on .hl-line {
-    background-size: 100% 100%; color: #000;
-    transition: background-size .45s cubic-bezier(.4, 0, .2, 1) var(--d, 0s), color .2s ease var(--d, 0s);
+    --hl: #a5f300; color: #000;
+    animation: hl-sweep .45s cubic-bezier(.4, 0, .2, 1) var(--d, 0s) backwards;   /* switching on: sweeps in, line by line */
+    transition: --hl 0s, color .2s ease var(--d, 0s);
   }
-  @media (prefers-reduced-motion: reduce) { .ai-net-list .hl-line, .ai-net-list li.is-on .hl-line { transition: none; } }
+  @keyframes hl-sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+  @media (prefers-reduced-motion: reduce) { .ai-net-list .hl-line, .ai-net-list li.is-on .hl-line { transition: none; animation: none; } }
   /* Hover (mouse only): the pill itself takes the switched-on look; the list is unchanged */
   @media (hover: hover) {
     .hhmi-net .hn-toggle:hover .hn-pill { fill: #a5f300; stroke: #000; }
