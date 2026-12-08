@@ -1316,17 +1316,17 @@
   .hhmi-net.photo-on .hn-hub .hn-word, .hhmi-net.photo-on .hn-hub .hn-tag { fill: #a5f300; }
   .hhmi-net .hn-line { stroke: #fff; stroke-width: 1; }                           /* white lines, also over the gallery */
   .hhmi-net .hn-hub, .hhmi-net .hn-toggle { cursor: pointer; outline: none; }
-  .hhmi-net .hn-toggle .hn-pill, .hhmi-net .hn-toggle .hn-word, .hhmi-net .hn-toggle .hn-tag { transition: fill .3s ease; }
-  .hhmi-net .hn-toggle.is-on .hn-pill { fill: #a5f300; }                          /* pill switched on: lime pill, black type */
+  .hhmi-net .hn-toggle .hn-pill, .hhmi-net .hn-toggle .hn-word, .hhmi-net .hn-toggle .hn-tag { transition: fill .3s ease, stroke .3s ease; }
+  .hhmi-net .hn-toggle.is-on .hn-pill { fill: #a5f300; stroke: #000; }            /* pill switched on: lime pill, black outline and type */
   .hhmi-net .hn-toggle.is-on .hn-word, .hhmi-net .hn-toggle.is-on .hn-tag { fill: #000; }
   .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
   .ai-net-list .ai-net-desc { transition: color .3s ease; }
   .ai-net-list li.is-on .ai-net-desc { color: #a5f300; }                     /* its collaborations item turns lime */
   /* Hover (mouse only): the pill itself takes the switched-on look; the list is unchanged */
   @media (hover: hover) {
-    .hhmi-net .hn-toggle:hover .hn-pill { fill: #a5f300; }
+    .hhmi-net .hn-toggle:hover .hn-pill { fill: #a5f300; stroke: #000; }
     .hhmi-net .hn-toggle:hover .hn-word, .hhmi-net .hn-toggle:hover .hn-tag { fill: #000; }
-    .hhmi-net .hn-hub:hover .hn-pill { fill: #000; }                                 /* AI: black with lime type, as when on */
+    .hhmi-net .hn-hub:hover .hn-pill { fill: #000; stroke: #fff; }                   /* AI hover: black with lime type and a white outline */
     .hhmi-net .hn-hub:hover .hn-word, .hhmi-net .hn-hub:hover .hn-tag { fill: #a5f300; }
   }
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
@@ -1433,7 +1433,7 @@
         </ul>
       </div>
       <div class="ai-net-col">
-        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words AI, Theory, Tools and Biology in white pills on a white shape that wraps them all, joined by thin lines. AI is fixed at the centre; the others drift near the corners. Select AI to show a gallery of images inside the shape."></div>
+        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Theory, Tools and Biology in black outlined pills and AI in a larger lime pill, joined by thin white lines. AI is fixed at the centre; the others drift near the corners. Select AI to show a gallery of images inside the shape."></div>
       </div>
     </div>
   </div>
@@ -2245,7 +2245,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 <script>
 /* HHMI node network (latest "Floating node diagram" build), fitted to its column:
    AI fixed in the centre; Theory, Tools and Biology each drift near a home corner and every 5–10 s one
-   moves to the empty corner, bouncing only off AI. A white shape wraps every pill; 1px lines join them all.
+   moves to the empty corner, bouncing only off AI. A shape (black, so it shows only under the gallery) wraps every pill; 1px white lines join them all.
    Clicking AI shows a 3-item gallery inside the shape (crossfade every 8 s) and reverses the AI pill.
    Runs only while on screen; still for reduced motion. */
 (function () {
