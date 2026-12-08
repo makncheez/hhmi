@@ -55,6 +55,13 @@
     aspect-ratio: 8 / 7;             /* a little wider than tall */
     margin: 40px;                    /* room for the corner arms and letters */
   }
+.hf-edge { position: absolute; background: var(--hf-ink); }
+.hf-t, .hf-b { left: 6px; right: 6px; height: 1px; }
+.hf-l, .hf-r { top: 6px; bottom: 6px; width: 1px; }
+.hf-t { top: 0; }
+.hf-b { bottom: 0; }
+.hf-l { left: 0; }
+.hf-r { right: 0; }
 .hf-x {                            /* longer corner crosshair: 6px centre gap, arms out to 30px */
     position: absolute;
     width: 61px; height: 61px;
@@ -64,8 +71,49 @@
 .hf-tr { top: -30px;    right: -30px; }
 .hf-bl { bottom: -30px; left: -30px; }
 .hf-br { bottom: -30px; right: -30px; }
+.hf-ch { position: absolute; font: 400 14px/1 var(--font-mono); }
+.hf-ch-tl { right: 100%; bottom: 100%; margin: 0 12px 12px 0; }
+.hf-ch-tr { left: 100%;  bottom: 100%; margin: 0 0 12px 12px; }
+.hf-ch-bl { right: 100%; top: 100%;    margin: 12px 12px 0 0; }
+.hf-ch-br { left: 100%;  top: 100%;    margin: 12px 0 0 12px; }
 .hframe { display: flex; align-items: center; }
 .hframe .cfa { position: relative; flex: 1 1 auto; min-width: 0; padding: 0 40px; }
+.cfa {
+    display: flex;
+    align-items: center;             /* label sits on the drum's centre line */
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+.cfa-label {
+    flex: none;
+    margin: 0;
+    font: 400 14px/1 var(--font-mono);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--hf-ink);
+  }
+.cfa-drum {
+    --cfa-size: 40px;
+    --cfa-row: 48px;
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: calc(var(--cfa-row) * 7);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%);
+  }
+.cfa-word {
+    position: absolute;
+    top: 0; left: 0;
+    display: flex;
+    align-items: center;
+    height: var(--cfa-row);
+    white-space: nowrap;
+    font: 400 var(--cfa-size)/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: hsl(0 0% 40%);
+    will-change: transform, color;
+  }
 @media (max-width: 575.98px) { .hframe .cfa { padding: 0 20px; } }
 /* from AI.html */
 .hs-title-main { margin: 0; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }
@@ -282,7 +330,7 @@
   .gl-font-chars { margin: 0 0 16px; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; }
 
   /* Decorations */
-  .gl-hframe-demo { width: min(360px, 100%); }
+  .gl-hframe-demo { width: min(420px, 100%); padding: 30px; }
   .gl-hframe-demo .hframe { margin: 0; aspect-ratio: 8 / 7; }
   .gl-hframe-demo .hframe p { margin: 0 auto; color: #8b8b8b; font: 400 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
   .gl-deco-demos { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
@@ -298,6 +346,9 @@
   .gl-jobs-demo { --hf-ink: #000D42; width: min(420px, 100%); }
   .gl-readmore-demo { position: relative; width: 260px; height: 52px; }
 
+  /* Drum example */
+  .gl-drum-demo { --hf-ink: #000D42; width: min(620px, 100%); padding: 4px 0; color: var(--hf-ink); }
+  @media (max-width: 575.98px) { .gl-drum-demo .hframe { margin: 34px 26px; } }
   /* Shared component images */
   .gl-shared-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 16px; }
   .gl-shared-shots img { display: block; width: 100%; height: auto; border: 1px solid #2b2b2b; }
@@ -305,7 +356,7 @@
 </head>
 <body class="page-guidelines">
 
-{% include site-header.html current="guidelines.html" %}
+{% include site-header.html current="guidelines.html" campus="Web Guideline" campus_href="guidelines.html" %}
 
 <main>
 {% raw %}
@@ -327,7 +378,7 @@
       <header>
         <h1 class="gl-title">Web Guidelines<span class="unit-tag">@HHMI</span></h1>
         <p class="gl-lead">The foundations, typography, CTAs and shared components behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
-        <p class="gl-meta">Built 8 December 2026 from commit <code>ea1cf45</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 399.</p>
+        <p class="gl-meta">Built 8 December 2026 from commit <code>79ab6e1</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 399.</p>
       </header>
 
       <!-- ============================================================ 01 -->
@@ -664,6 +715,7 @@ text-transform: uppercase;</code></pre></div></div></div>
         <p class="gl-p"><button class="cta cta--light" type="button" id="glOpenMenu" style="background:none;border:0;padding:0">Open the menu <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#fff" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke="#fff" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p>
         <div class="gl-shared-shots"><img src="assets/guidelines/shared-menu.webp" alt="The sidebar menu open over the Build 3 hero" loading="lazy" width="1200" height="833"></div>
         <div class="gl-code"><button class="gl-copy" type="button" data-copy="gl-code-include-header">Copy</button><pre><code id="gl-code-include-header">{% include site-header.html current=&quot;build_3.html&quot; %}</code></pre></div>
+        <p class="gl-note">A page can relabel the campus link, as this page does: <code>campus="Web Guideline" campus_href="guidelines.html"</code>. Without them it reads Janelia Research Campus and links to the Overview.</p>
         <p class="gl-note">Markup: <code>_includes/site-header.html</code> · Styles: <code>.site-bar</code>, <code>.brand-</code>, <code>.explore</code>, <code>.smenu</code>, <code>.sm-</code> in <code>hhmi.css</code> · Script: <code>assets/js/site-menu.js</code></p>
 
         <h3 class="gl-h3">Stay Connected and footer</h3>
@@ -674,13 +726,43 @@ text-transform: uppercase;</code></pre></div></div></div>
 {% include site-footer-stage.html %}</code></pre></div>
         <p class="gl-note">Markup: <code>_includes/site-footer.html</code>, <code>_includes/site-footer-stage.html</code> · Styles: <code>.nl</code>, <code>.nlx-</code>, <code>.mfoot</code>, <code>.mf-</code> in <code>hhmi.css</code> · Scripts: <code>assets/js/stay-connected.js</code>, <code>assets/js/site-footer.js</code></p>
 
+        <h3 class="gl-h3">Frame with drum</h3>
+        <p class="gl-note">The HHMI frame: thin edges, four crosshair corners and the letters H, H, M, I outside them. Inside, "Looking for" sits beside a drum of roles that turns upward forever. The centre word is deep navy and the others fade to grey; the words size themselves to fit the frame. Screen readers get the whole list as one sentence instead of the moving words. Used in the Join sections of Build 3 and AI@HHMI.</p>
+        <div class="gl-board gl-board--light"><span class="gl-board-label">Light · .hframe + .cfa</span><div class="hfs gl-drum-demo"><div class="hframe">
+  <span aria-hidden="true" class="hf-edge hf-t"></span><span aria-hidden="true" class="hf-edge hf-b"></span>
+  <span aria-hidden="true" class="hf-edge hf-l"></span><span aria-hidden="true" class="hf-edge hf-r"></span>
+  <span aria-hidden="true" class="hf-x hf-tl"></span><span aria-hidden="true" class="hf-x hf-tr"></span>
+  <span aria-hidden="true" class="hf-x hf-bl"></span><span aria-hidden="true" class="hf-x hf-br"></span>
+  <span aria-hidden="true" class="hf-ch hf-ch-tl">H</span><span aria-hidden="true" class="hf-ch hf-ch-tr">H</span>
+  <span aria-hidden="true" class="hf-ch hf-ch-bl">M</span><span aria-hidden="true" class="hf-ch hf-ch-br">I</span>
+  <section class="cfa" data-cfa aria-label="Call for applicants">
+    <p class="cfa-label">Looking for</p>
+    <p class="visually-hidden cfa-sr"></p>
+    <div class="cfa-drum" aria-hidden="true"></div>
+  </section>
+</div></div></div>
+        <div class="gl-code"><button class="gl-copy" type="button" data-copy="gl-code-drum">Copy</button><pre><code id="gl-code-drum">&lt;div class=&quot;hframe&quot;&gt;
+  &lt;span aria-hidden=&quot;true&quot; class=&quot;hf-edge hf-t&quot;&gt;&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;hf-edge hf-b&quot;&gt;&lt;/span&gt;
+  &lt;span aria-hidden=&quot;true&quot; class=&quot;hf-edge hf-l&quot;&gt;&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;hf-edge hf-r&quot;&gt;&lt;/span&gt;
+  &lt;span aria-hidden=&quot;true&quot; class=&quot;hf-x hf-tl&quot;&gt;&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;hf-x hf-tr&quot;&gt;&lt;/span&gt;
+  &lt;span aria-hidden=&quot;true&quot; class=&quot;hf-x hf-bl&quot;&gt;&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;hf-x hf-br&quot;&gt;&lt;/span&gt;
+  &lt;span aria-hidden=&quot;true&quot; class=&quot;hf-ch hf-ch-tl&quot;&gt;H&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;hf-ch hf-ch-tr&quot;&gt;H&lt;/span&gt;
+  &lt;span aria-hidden=&quot;true&quot; class=&quot;hf-ch hf-ch-bl&quot;&gt;M&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;hf-ch hf-ch-br&quot;&gt;I&lt;/span&gt;
+  &lt;section class=&quot;cfa&quot; data-cfa aria-label=&quot;Call for applicants&quot;&gt;
+    &lt;p class=&quot;cfa-label&quot;&gt;Looking for&lt;/p&gt;
+    &lt;p class=&quot;visually-hidden cfa-sr&quot;&gt;&lt;/p&gt;
+    &lt;div class=&quot;cfa-drum&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre></div>
+        <p class="gl-note">Styles: <code>.hframe</code>, <code>.hf-</code>, <code>.cfa-</code> (still in each page's own CSS). Script: the "Call for Applicants drum" block at the end of the page; the roles are the <code>WORDS</code> list at its top, and <code>START_INDEX</code> picks the word centred on load. One drum per page.</p>
+
         <h3 class="gl-h3">Shared, but still copied into pages</h3>
         <p class="gl-p">These modules appear on more than one page but haven't moved into the shared files yet. They'll move when AI@HHMI joins the shared setup.</p>
         <div class="gl-table-wrap"><table class="gl-table">
           <thead><tr><th>Module</th><th>Classes</th><th>On</th></tr></thead>
           <tbody>
             <tr><td>Stories / Projects carousel</td><td><code>.hs-</code></td><td>Build 3, AI@HHMI</td></tr>
-            <tr><td>Join / Call for Applications</td><td><code>.hfs-</code>, <code>.hf-</code>, <code>.cfa-</code>, <code>.hframe</code></td><td>Build 3, AI@HHMI</td></tr>
+            <tr><td>Join / Call for Applications, with the frame and drum</td><td><code>.hfs-</code>, <code>.hf-</code>, <code>.cfa-</code>, <code>.hframe</code></td><td>Build 3, AI@HHMI</td></tr>
             <tr><td>Community / Explore cards on WebGL stage</td><td><code>.ep-</code></td><td>Careers 2, AI@HHMI</td></tr>
             <tr><td>Arrow CTA variants</td><td><code>.cta .deco</code>, <code>.cta--light</code></td><td>Build 3, AI@HHMI</td></tr>
             <tr><td>@HHMI pill</td><td><code>.unit-tag</code></td><td>Build 3, AI@HHMI</td></tr>
@@ -699,6 +781,103 @@ text-transform: uppercase;</code></pre></div></div></div>
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
+<!-- from AI.html -->
+<script>
+// Call for Applicants drum (from studies/call-for-applicants.html), inside the HHMI frame.
+(function () {
+  var WORDS = [
+    "Project Scientists", "Optimists", "AI Engineers", "Data Scientists", "Futurists",
+    "Robotics Engineers", "AI Scientists"
+  ];
+  var START_INDEX = 0;          // word centred on load ("Project Scientists")
+  var SECONDS_PER_WORD = 1.8;   // time for one word to move up one row
+  var VISIBLE_ROWS = 7;         // rows visible in the drum (odd)
+  var LINE = 1.2;               // row height as a multiple of font size
+  var MIN_SIZE = 18, MAX_SIZE = 72;
+
+  var root = document.querySelector("[data-cfa]");
+  if (!root) return;
+  var drum = root.querySelector(".cfa-drum");
+  var frame = root.closest(".hframe");
+  root.querySelector(".cfa-sr").textContent = "Looking for: " + WORDS.join(", ") + ".";
+
+  var items = [];
+  var copies = Math.max(1, Math.ceil((VISIBLE_ROWS + 3) / WORDS.length));
+  for (var c = 0; c < copies; c++) {
+    WORDS.forEach(function (w) {
+      var el = document.createElement("span");
+      el.className = "cfa-word";
+      el.textContent = w;
+      drum.appendChild(el);
+      items.push(el);
+    });
+  }
+  var row = 48;
+  var phase = START_INDEX - VISIBLE_ROWS / 2 - 0.5;
+
+  // Fit the longest word to the drum's width, and the 7 rows to the frame's height.
+  var canvas = document.createElement("canvas").getContext("2d");
+  function measure() {
+    canvas.font = '400 100px "ABC Diatype", "Helvetica Neue", Arial, sans-serif';
+    var widest = 0;
+    WORDS.forEach(function (w) {
+      var width = canvas.measureText(w).width - w.length * 2;   // letter-spacing -0.02em
+      if (width > widest) widest = width;
+    });
+    var byWidth = (drum.clientWidth * 0.97) / (widest / 100);
+    var byHeight = frame ? (frame.clientHeight - 48) / (VISIBLE_ROWS * LINE) : MAX_SIZE;
+    var size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, byWidth, byHeight));
+    row = size * LINE;
+    drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
+    drum.style.setProperty("--cfa-row", row.toFixed(2) + "px");
+  }
+  // Light background: the centre word is navy; neighbours ease to light grey,
+  // farther words fade toward the #FBFBFB background.
+  function colour(d) {
+    var NAVY = [0, 13, 66], GREY = 178, FAR = 226;
+    if (d <= 0.3) return "rgb(" + NAVY.join(",") + ")";
+    if (d < 1) {
+      var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);
+      return "rgb(" + NAVY.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
+    }
+    var g = Math.round(Math.min(FAR, GREY + (d - 1) * 12));
+    return "rgb(" + g + "," + g + "," + g + ")";
+  }
+  function render() {
+    var total = items.length * row, center = (row * VISIBLE_ROWS) / 2, off = phase * row;
+    for (var i = 0; i < items.length; i++) {
+      var y = (((i * row - off) % total) + total) % total - row;
+      var d = Math.abs(y + row / 2 - center) / row;
+      items[i].style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
+      items[i].style.color = colour(d);
+    }
+  }
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var last = null, raf = 0, visible = false;
+  function tick(now) {
+    if (last !== null) {
+      var dt = Math.min(0.1, (now - last) / 1000);
+      phase = (phase + dt / SECONDS_PER_WORD) % items.length;
+    }
+    last = now; render();
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    cancelAnimationFrame(raf); last = null;
+    if (reduce.matches || !visible) { render(); return; }   // static list, middle word white
+    raf = requestAnimationFrame(tick);
+  }
+  if (reduce.addEventListener) reduce.addEventListener("change", start);
+  // Only animate while on screen.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; start(); }).observe(root);
+  } else { visible = true; }
+  measure(); render(); start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); render(); });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); render(); }).observe(drum);
+  else window.addEventListener("resize", function () { measure(); render(); });
+})();
+</script>
 <script>
   /* Guidelines: copy buttons, live type sizes, nav highlight, "Open the menu". */
   (function () {
