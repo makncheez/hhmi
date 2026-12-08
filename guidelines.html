@@ -381,7 +381,7 @@
       <header>
         <h1 class="gl-title">Web Guidelines<span class="unit-tag">@HHMI</span></h1>
         <p class="gl-lead">The foundations, typography, CTAs and shared components behind the Janelia pages, in one place. Every example here runs on the same shared files as the live pages, so what you see is what the site ships. Each example has the markup to copy.</p>
-        <p class="gl-meta">Built 8 December 2026 from commit <code>2d34e9a</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 321, Careers 2 183, AI@HHMI 404.</p>
+        <p class="gl-meta">Built 8 December 2026 from commit <code>11ca0c1</code>. 243 shared rules in <code>hhmi.css</code>; own rules: Build 3 326, Careers 2 183, AI@HHMI 404.</p>
       </header>
 
       <!-- ============================================================ 01 -->
@@ -725,7 +725,7 @@ text-transform: uppercase;</code></pre></div></div></div>
         <p class="gl-note">Markup: <code>_includes/site-footer.html</code>, <code>_includes/site-footer-stage.html</code> · Styles: <code>.nl</code>, <code>.nlx-</code>, <code>.mfoot</code>, <code>.mf-</code> in <code>hhmi.css</code> · Scripts: <code>assets/js/stay-connected.js</code>, <code>assets/js/site-footer.js</code></p>
 
         <h3 class="gl-h3">Frame with drum</h3>
-        <p class="gl-note">The HHMI frame: thin edges, four crosshair corners and the letters H, H, M, I outside them. Inside, "Looking for" sits beside a drum of roles that turns upward forever. The centre word is deep navy and the others fade to grey; the words size themselves to fit the frame. Screen readers get the whole list as one sentence instead of the moving words. Used in the Join sections of Build 3 and AI@HHMI.</p>
+        <p class="gl-note">The HHMI frame: thin edges, four crosshair corners and the letters H, H, M, I outside them. Inside, "Looking for" sits beside a drum of roles that turns upward forever. The centre word turns black and the others fade to grey; the words size themselves to fit the frame. Screen readers get the whole list as one sentence instead of the moving words. Used in the Join sections of Build 3 and AI@HHMI.</p>
         <div class="gl-board gl-board--light"><span class="gl-board-label">Light · .hframe + .cfa</span><div class="hfs gl-drum-demo"><div class="hframe">
   <span aria-hidden="true" class="hf-edge hf-t"></span><span aria-hidden="true" class="hf-edge hf-b"></span>
   <span aria-hidden="true" class="hf-edge hf-l"></span><span aria-hidden="true" class="hf-edge hf-r"></span>
@@ -834,14 +834,14 @@ text-transform: uppercase;</code></pre></div></div></div>
     drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
     drum.style.setProperty("--cfa-row", row.toFixed(2) + "px");
   }
-  // Light background: the centre word is navy; neighbours ease to light grey,
+  // Light background: the centre word is black; neighbours ease to light grey,
   // farther words fade toward the #FBFBFB background.
   function colour(d) {
-    var NAVY = [0, 13, 66], GREY = 178, FAR = 226;
-    if (d <= 0.3) return "rgb(" + NAVY.join(",") + ")";
+    var INK = [0, 0, 0], GREY = 178, FAR = 226;
+    if (d <= 0.3) return "rgb(" + INK.join(",") + ")";
     if (d < 1) {
       var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);
-      return "rgb(" + NAVY.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
+      return "rgb(" + INK.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
     }
     var g = Math.round(Math.min(FAR, GREY + (d - 1) * 12));
     return "rgb(" + g + "," + g + "," + g + ")";
@@ -867,7 +867,7 @@ text-transform: uppercase;</code></pre></div></div></div>
   }
   function start() {
     cancelAnimationFrame(raf); last = null;
-    if (reduce.matches || !visible) { render(); return; }   // static list, middle word white
+    if (reduce.matches || !visible) { render(); return; }   // static list, middle word black
     raf = requestAnimationFrame(tick);
   }
   if (reduce.addEventListener) reduce.addEventListener("change", start);

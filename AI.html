@@ -1089,7 +1089,7 @@
   .hf-ch-br { left: 100%;  top: 100%;    margin: 12px 0 0 12px; }
   /* Call for Applicants (from studies/call-for-applicants.html), inside the
      HHMI frame: "Looking for" + a revolving drum of roles scrolling upward
-     forever; the centre word is navy, the others fade to light grey. Words
+     forever; the centre word is black, the others fade to light grey. Words
      size themselves to fit the frame. Site fonts (Diatype Semi-Mono label,
      Diatype words) instead of the study's Space Mono / Space Grotesk. */
   .hframe { display: flex; align-items: center; }
@@ -1870,14 +1870,14 @@ document.querySelectorAll('button.qa-more-btn').forEach(function (btn) {
     drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
     drum.style.setProperty("--cfa-row", row.toFixed(2) + "px");
   }
-  // Light background: the centre word is navy; neighbours ease to light grey,
+  // Light background: the centre word is black; neighbours ease to light grey,
   // farther words fade toward the #FBFBFB background.
   function colour(d) {
-    var NAVY = [0, 13, 66], GREY = 178, FAR = 226;
-    if (d <= 0.3) return "rgb(" + NAVY.join(",") + ")";
+    var INK = [0, 0, 0], GREY = 178, FAR = 226;
+    if (d <= 0.3) return "rgb(" + INK.join(",") + ")";
     if (d < 1) {
       var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);
-      return "rgb(" + NAVY.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
+      return "rgb(" + INK.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
     }
     var g = Math.round(Math.min(FAR, GREY + (d - 1) * 12));
     return "rgb(" + g + "," + g + "," + g + ")";
@@ -1903,7 +1903,7 @@ document.querySelectorAll('button.qa-more-btn').forEach(function (btn) {
   }
   function start() {
     cancelAnimationFrame(raf); last = null;
-    if (reduce.matches || !visible) { render(); return; }   // static list, middle word white
+    if (reduce.matches || !visible) { render(); return; }   // static list, middle word black
     raf = requestAnimationFrame(tick);
   }
   if (reduce.addEventListener) reduce.addEventListener("change", start);
