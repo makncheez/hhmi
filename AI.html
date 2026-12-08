@@ -1301,31 +1301,33 @@
   .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall on every screen */
   @media (min-width: 992px) { .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; } }
   .hhmi-net svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .hhmi-net .hn-word, .hhmi-net .hn-tag { fill: #000; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; pointer-events: none; }
-  .hhmi-net .hn-pill { fill: #fff; stroke: #000; }
-  .hhmi-net .hn-hub .hn-pill { fill: #000; stroke: #00ac1d; }                     /* AI: black pill, HHMI green outline */
-  .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { fill: #a5f300; }        /* AI: HHMI lime type */
-  .hhmi-net .hn-contour { fill: #fbfbfb; }   /* the shape round the pills: page light grey; pills stay white */
+  .hhmi-net .hn-word, .hhmi-net .hn-tag { fill: #fff; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; pointer-events: none; }
+  .hhmi-net .hn-pill { fill: #000; stroke: #fff; }                                /* Theory, Tools, Biology: black pill, white outline and type */
+  .hhmi-net .hn-hub .hn-pill { fill: #a5f300; stroke: #00ac1d; }                  /* AI (1.3x larger): lime pill, HHMI green outline… */
+  .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { fill: #000; }           /* …and black type */
+  .hhmi-net .hn-contour { fill: #000; }      /* the shape round the pills: black, like the section */
   .hhmi-net .hn-photo { opacity: 0; transition: opacity .6s ease; }
   .hhmi-net.photo-on .hn-photo { opacity: 1; }
   .hhmi-net .hn-photo { position: absolute; inset: 0; pointer-events: none; }   /* HTML layer between the shape and the pills, clipped to the shape */
   .hhmi-net .hn-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1.2s ease; }
   .hhmi-net .hn-shot.on { opacity: 1; }
   .hhmi-net .hn-hub .hn-pill, .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { transition: fill .6s ease; }
-  .hhmi-net.photo-on .hn-hub .hn-pill { fill: #a5f300; }                          /* AI switched on: colours reversed */
-  .hhmi-net.photo-on .hn-hub .hn-word, .hhmi-net.photo-on .hn-hub .hn-tag { fill: #000; }
-  .hhmi-net .hn-line { stroke: #000; stroke-width: 1; transition: stroke .6s ease; }
-  .hhmi-net.photo-on .hn-line { stroke: #fff; mix-blend-mode: screen; }           /* lines glow on the photo */
+  .hhmi-net.photo-on .hn-hub .hn-pill { fill: #000; }                             /* AI switched on: black pill, lime type */
+  .hhmi-net.photo-on .hn-hub .hn-word, .hhmi-net.photo-on .hn-hub .hn-tag { fill: #a5f300; }
+  .hhmi-net .hn-line { stroke: #fff; stroke-width: 1; }                           /* white lines, also over the gallery */
   .hhmi-net .hn-hub, .hhmi-net .hn-toggle { cursor: pointer; outline: none; }
-  .hhmi-net .hn-toggle .hn-pill { transition: fill .3s ease; }
+  .hhmi-net .hn-toggle .hn-pill, .hhmi-net .hn-toggle .hn-word, .hhmi-net .hn-toggle .hn-tag { transition: fill .3s ease; }
   .hhmi-net .hn-toggle.is-on .hn-pill { fill: #a5f300; }                          /* pill switched on: lime pill, black type */
+  .hhmi-net .hn-toggle.is-on .hn-word, .hhmi-net .hn-toggle.is-on .hn-tag { fill: #000; }
   .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
   .ai-net-list .ai-net-desc { transition: color .3s ease; }
   .ai-net-list li.is-on .ai-net-desc { color: #a5f300; }                     /* its collaborations item turns lime */
   /* Hover (mouse only): the pill itself takes the switched-on look; the list is unchanged */
   @media (hover: hover) {
-    .hhmi-net .hn-toggle:hover .hn-pill, .hhmi-net .hn-hub:hover .hn-pill { fill: #a5f300; }
-    .hhmi-net .hn-hub:hover .hn-word, .hhmi-net .hn-hub:hover .hn-tag { fill: #000; }   /* AI: reversed, as when on */
+    .hhmi-net .hn-toggle:hover .hn-pill { fill: #a5f300; }
+    .hhmi-net .hn-toggle:hover .hn-word, .hhmi-net .hn-toggle:hover .hn-tag { fill: #000; }
+    .hhmi-net .hn-hub:hover .hn-pill { fill: #000; }                                 /* AI: black with lime type, as when on */
+    .hhmi-net .hn-hub:hover .hn-word, .hhmi-net .hn-hub:hover .hn-tag { fill: #a5f300; }
   }
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
   @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
