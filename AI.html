@@ -1720,26 +1720,34 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 
   var M = 12, W = 0, H = 0, FS = 40, laidOut = false, t = 0;
 
-  var STACK_BELOW = 576;   // network narrower than this (phones, most iPads, small laptops): @HHMI goes on its own line under the word
-  function layout(n) {   // pill round (0,0): the word, with @HHMI raised to the caps' top (or under it on phones)
-    var fs = FS * (n.scale || 1), cap = fs * 0.72, tfs = Math.max(10, fs * 0.32), tcap = tfs * 0.72;
+  // Pill sizes come from ABC Diatype's real letters: capitals rise 0.72 x the font size, g and y drop 0.23 below
+  // the line, and the @ of @HHMI drops 0.11. Every pill has the same clear space above its capitals and below its
+  // lowest letter. Theory, Tools and AI put @HHMI on its own line under the word, centred, on every screen; the gap
+  // between the word's lowest letter and @HHMI is the same for all three (as on Tools).
+  var CAP = 0.72, DESC = 0.23, AT_DESC = 0.11, VPAD = 0.265, HPAD = 0.55, LINE_GAP = 0.14;   // LINE_GAP: clear space under the word's lowest letter, x the base size
+  var meter = document.createElement('canvas').getContext('2d');
+  function dropOf(n, fs) {   // how far the word's own letters drop below the line (0 for AI, a little for Tools' s, more for Theory's y)
+    meter.font = '400 ' + fs + 'px ' + getComputedStyle(n.word).fontFamily;
+    var d = meter.measureText(n.id).actualBoundingBoxDescent;
+    return isFinite(d) ? Math.max(0, d) : (/[gjpqy]/.test(n.id) ? fs * DESC : 0);
+  }
+  function layout(n) {   // pill round (0,0)
+    var fs = FS * (n.scale || 1), cap = fs * CAP, tfs = Math.max(10, fs * 0.32), tcap = tfs * CAP;
     n.word.setAttribute('font-size', fs.toFixed(1)); n.tag.setAttribute('font-size', tfs.toFixed(1));
-    var ww = n.word.getComputedTextLength(), tw = n.noTag ? 0 : n.tag.getComputedTextLength(), tgap = n.noTag ? 0 : fs * 0.08;
-    var sw = n.fixed ? Math.max(2, fs * 0.022) : Math.max(1.5, fs * 0.016), pw, ph;
-    if (!n.noTag && W < STACK_BELOW) {   // two centred lines, same sizes: shorter pills that fit round the loop
-      var lgap = fs * 0.18, block = cap + lgap + tcap, top = -block / 2;
-      pw = Math.max(ww, tw) + fs * 1.1; ph = block + fs * 0.53;
-      n.word.setAttribute('text-anchor', 'middle'); n.tag.setAttribute('text-anchor', 'middle');
-      n.word.setAttribute('x', '0'); n.word.setAttribute('y', (top + cap).toFixed(1));
-      n.tag.setAttribute('x', '0'); n.tag.setAttribute('y', (top + cap + lgap + tcap).toFixed(1));
-    } else {
-      var padL = fs * 0.55, padR = n.noTag ? padL : fs * 0.7;
-      ph = fs * 1.25; pw = padL + ww + tgap + tw + padR;
-      var x0 = -pw / 2 + padL, base = cap / 2;
-      n.word.removeAttribute('text-anchor'); n.tag.removeAttribute('text-anchor');
-      n.word.setAttribute('x', x0.toFixed(1)); n.word.setAttribute('y', base.toFixed(1));
-      n.tag.setAttribute('x', (x0 + ww + tgap).toFixed(1)); n.tag.setAttribute('y', (base - cap + tcap).toFixed(1));
+    var ww = n.word.getComputedTextLength(), tw = n.noTag ? 0 : n.tag.getComputedTextLength();
+    var sw = n.fixed ? Math.max(2, fs * 0.022) : Math.max(1.5, fs * 0.016), pad = fs * VPAD, pw, ph, base;
+    n.word.setAttribute('text-anchor', 'middle'); n.tag.setAttribute('text-anchor', 'middle');
+    n.word.setAttribute('x', '0'); n.tag.setAttribute('x', '0');
+    if (n.noTag) {                       // one line (Biology): room for the g below the line
+      ph = pad + cap + Math.max(dropOf(n, fs), fs * DESC) + pad; pw = ww + fs * HPAD * 2;
+      base = -ph / 2 + pad + cap;
+    } else {                             // two lines: the word, then @HHMI clear of its descenders
+      var lgap = dropOf(n, fs) + FS * LINE_GAP;   // baseline to the top of @HHMI: the same clear gap under every word (Tools' spacing)
+      ph = pad + cap + lgap + tcap + tfs * AT_DESC + pad; pw = Math.max(ww, tw) + fs * HPAD * 2;
+      base = -ph / 2 + pad + cap;
+      n.tag.setAttribute('y', (base + lgap + tcap).toFixed(1));
     }
+    n.word.setAttribute('y', base.toFixed(1));
     n.pill.setAttribute('x', (-pw / 2).toFixed(1)); n.pill.setAttribute('y', (-ph / 2).toFixed(1));
     n.pill.setAttribute('width', pw.toFixed(1)); n.pill.setAttribute('height', ph.toFixed(1));
     n.pill.setAttribute('rx', (Math.min(pw, ph) / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
