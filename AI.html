@@ -677,8 +677,8 @@
   }
   .hfs-band--top { top: 0; transform: translateY(-50%); }
   .hfs-band--bottom { bottom: 0; transform: translateY(50%); }
-  @media (min-width: 992px) {        /* desktop: 700px tall, content centred */
-    .hfs { display: flex; align-items: center; height: 700px; padding: 0; }
+  @media (min-width: 992px) {        /* desktop: at least 700px tall, content centred, 120px clear above and below */
+    .hfs { display: flex; align-items: center; min-height: 700px; padding: 120px 0; }
     .hfs > .container { width: 100%; }
   }
   .hframe {
@@ -1531,9 +1531,11 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   window.addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; if (!section.classList.contains('is-grid')) build(); }); });
   build();
 
-  // View switch: Carousel (default) or Grid. The grid sits in the container and shows 8 cards,
-  // then 8 more per "Show More" until all are shown.
-  var STEP = 8, shown = STEP, moreWrap = section.querySelector('.hs-more-wrap'), moreBtn = document.getElementById('hsMore');
+  // View switch: Carousel (default) or Grid. The grid sits in the container and shows 8 cards
+  // (3 on phones), then 8 (3) more per "Show More" until all are shown.
+  var phone = window.matchMedia('(max-width: 575.98px)');
+  function step() { return phone.matches ? 3 : 8; }
+  var shown = step(), moreWrap = section.querySelector('.hs-more-wrap'), moreBtn = document.getElementById('hsMore');
   var viewBtns = [].slice.call(section.querySelectorAll('.hs-view-btn'));
   function layoutGrid() {
     cards.forEach(function (c, k) { c.classList.toggle('is-more', k >= shown); });
@@ -1545,13 +1547,13 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     section.classList.toggle('is-grid', grid);
     vp.classList.toggle('container', grid);   // grid: same width as the heading
     stopGlide();
-    if (grid) { shown = STEP; layoutGrid(); vp.scrollLeft = 0; }
+    if (grid) { shown = step(); layoutGrid(); vp.scrollLeft = 0; }
     else { cards.forEach(function (c) { c.classList.remove('is-more'); }); moreWrap.hidden = true; vp.scrollLeft = 0; build(); }
   }
   viewBtns.forEach(function (b) { b.addEventListener('click', function () { if (b.getAttribute('aria-pressed') !== 'true') setView(b.dataset.view); }); });
   moreBtn.addEventListener('click', function () {
     var first = cards[shown];
-    shown += STEP; layoutGrid();
+    shown += step(); layoutGrid();
     if (first) { var h = first.querySelector('.hs-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }   // keyboard: continue at the first new card
   });
 
