@@ -929,6 +929,8 @@
      Stills and looping videos; grey shows behind each until it loads. */
   .ai-lc { background: #fbfbfb; }
   .ai-lc .lc { width: 100%; margin: 0; }
+  .ai-lc-title { margin: 0 0 48px; color: #000D42; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }   /* section heading */
+  @media (max-width: 767.98px) { .ai-lc-title { margin-bottom: 32px; } }
   .ai-lc .lc-open { background: #d9d9d9; }
   .ai-lc .lc-open video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity .2s ease; }
   .ai-lc .lc-open:hover video { opacity: .85; }
@@ -1267,8 +1269,11 @@
   <!-- AI@HHMI photos: the Life at Janelia carousel from Careers, full window width. Stills and looping videos
        (the GIFs as MP4); videos play only while on screen. The list is repeated once so the loop has no seam;
        the copy is hidden from screen readers and the keyboard. Each item's viewer entry is in PHOTOS (script). -->
-  <section class="ai-lc" aria-label="Images of AI@HHMI research">
-    <div class="lc" role="region" aria-label="Images of AI@HHMI research">
+  <section class="ai-lc" aria-labelledby="aiLcTitle">
+    <div class="container">
+      <h2 class="ai-lc-title" id="aiLcTitle">Images On View</h2>
+    </div>
+    <div class="lc" role="region" aria-label="Images On View">
       <ul class="lc-track">
         <li class="lc-item" style="--ar:1.78; --gap:74"><button class="lc-open" type="button" data-i="0" aria-label="Open video 1 of 7"><video src="assets/ai-gallery/lsd_particles.mp4" poster="assets/ai-gallery/lsd_particles-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
         <li class="lc-item lc-light" style="--ar:1.48; --gap:61"><button class="lc-open" type="button" data-i="1" aria-label="Open image 2 of 7"><img src="assets/ai-photos/connectome-ai-model-3.webp" alt="" loading="lazy" decoding="async" width="1596" height="1080"></button></li>
@@ -2070,7 +2075,15 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   function measure() { half = track.scrollWidth / 2 || 1; }
   function wrap() { while (x <= -half) x += half; while (x > 0) x -= half; }
   function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
-  function paused() { return still || hover || lc.matches(':focus-within') || lc.classList.contains('is-paused') || !visible || document.hidden; }
+  // Keyboard focus pauses it: only when a photo was reached with Tab, not focus left behind by a click
+  // or handed back when the viewer closes (even with Esc).
+  var tabbed = false, keyIn = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') tabbed = true; }, true);
+  document.addEventListener('pointerdown', function () { tabbed = false; }, true);
+  lc.addEventListener('focusin', function () { keyIn = tabbed; });
+  lc.addEventListener('focusout', function (e) { if (!lc.contains(e.relatedTarget)) keyIn = false; });
+  function keyFocus() { return keyIn && lc.contains(document.activeElement); }
+  function paused() { return still || hover || keyFocus() || lc.classList.contains('is-paused') || !visible || document.hidden; }
   function tick(t) {
     var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
     if (!dragging) {

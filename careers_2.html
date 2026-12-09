@@ -1067,7 +1067,15 @@ document.querySelectorAll('button.ul-more, button.mj-inline-more').forEach(funct
   function measure() { half = track.scrollWidth / 2 || 1; }
   function wrap() { while (x <= -half) x += half; while (x > 0) x -= half; }
   function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
-  function paused() { return still || hover || lc.matches(':focus-within') || lc.classList.contains('is-paused') || !visible || document.hidden; }
+  // Keyboard focus pauses it: only when a photo was reached with Tab, not focus left behind by a click
+  // or handed back when the viewer closes (even with Esc).
+  var tabbed = false, keyIn = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') tabbed = true; }, true);
+  document.addEventListener('pointerdown', function () { tabbed = false; }, true);
+  lc.addEventListener('focusin', function () { keyIn = tabbed; });
+  lc.addEventListener('focusout', function (e) { if (!lc.contains(e.relatedTarget)) keyIn = false; });
+  function keyFocus() { return keyIn && lc.contains(document.activeElement); }
+  function paused() { return still || hover || keyFocus() || lc.classList.contains('is-paused') || !visible || document.hidden; }
   function tick(t) {
     var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
     if (!dragging) {
