@@ -907,8 +907,14 @@
      the chosen person's profile fills the right column (.cm-detail). Phones under 480px: tapping a
      row slides the whole profile in from the right (#cmSheet); the back arrow slides it away. */
   .cm-detail { display: none; }
+  /* the shared four-square deco (hhmi.css .deco) laid flat along the top of the box,
+     the Careers roles colours flipped: lime | navy over green | cyan. Its two columns
+     split where the profile column starts, so the bar matches the list | profile layout. */
+  .cm-deco { --deco-w: 100%; --deco-h: 14px; --deco-1: #a5f300; --deco-2: #000d42; --deco-3: #00ac1d; --deco-4: #3fc2cd; }
+  @media (min-width: 480px) { .cm-deco { grid-template-columns: calc(16px + (100% - 48px) * 2 / 5 + 16px) 1fr; } }   /* 2fr | 3fr, 16px gaps */
+  @media (min-width: 768px) { .cm-deco { grid-template-columns: calc(16px + (100% - 64px) * 5 / 11 + 24px) 1fr; } }   /* 5fr | 6fr, 24px gap */
   @media all {
-    .cm-grid { display: block; padding: 8px 16px 24px; border-top: 8px solid var(--green-2); background: #000D42; }
+    .cm-grid { display: block; padding: 8px 16px 24px; background: #000D42; }
     .cm-grid .cm-card { padding: 24px 0; border-top: 0; background: none; }
     .cm-grid .cm-card > :not(.cm-top) { display: none; }   /* rows show photo and name only */
     .cm-grid .cm-top { position: relative; align-items: center; gap: 16px; padding: 0; }
@@ -922,7 +928,7 @@
     .cm-grid .ep-acc:has(.ep-acc-btn:focus-visible) { outline: none; }   /* one ring per row: the button's */
   }
   @media (min-width: 480px) {
-    .cm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; padding: 8px 24px 48px 16px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); }
+    .cm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; padding: 8px 24px 48px 16px; background: #000D42; color: var(--ink); }
     .cm-wrap .cm-grid { padding: 0; border-top: 0; background: none; }
     .cm-wrap .cm-grid .cm-name-val { font-size: 22px; }
     .cm-wrap .cm-grid .cm-top { align-items: flex-start; }
@@ -1279,6 +1285,7 @@
       <h2 class="hs-title-main ai-cm-title" id="aiCmTitle">AI<span class="unit-tag">@HHMI</span> community</h2>
     </div>
     <div class="container cm-box">
+    <div class="deco cm-deco" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="cm-wrap">
     <div class="cm-grid" role="group" aria-label="AI@HHMI community members">
         <article class="ep-acc cm-card">
