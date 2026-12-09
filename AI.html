@@ -627,8 +627,8 @@
   .lm-authors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-bottom: 48px; }
   .lm-author { padding-top: 0; }
   .lm-author .cm-photo { width: 105px; border: 0; }   /* no ring around the authors' headshots */
-  .lm-author .cm-name { margin-top: 3px; border-top-color: #000; }
-  .lm-author .cm-name-val { margin-bottom: 8px; }
+  .lm-author .cm-name { margin-top: 3px; padding-top: 0; border-top: 0; }   /* no line or label above the name */
+  .lm-author .cm-name-val { margin: 0 0 8px; }
   .lm-author-role { margin: 0 0 12px; }
   .lm-topics { margin: 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--font-mono); letter-spacing: .04em; }
   @media (max-width: 1199.98px) { .lm-authors { grid-template-columns: 1fr; } }
@@ -1344,11 +1344,11 @@
       <div class="lm-authors">
         <div class="cm-top lm-author">
           <div class="cm-photo"><img src="assets/ai-photos/luke-lavis.webp" alt="" width="360" height="360"></div>
-          <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Luke D. Lavis</h3><p class="lm-author-role person-title">Janelia Senior Group Leader, Janelia Research Campus</p><ul class="lm-topics"><li>Chemical Biology</li><li>Cell Biology</li></ul></div>
+          <div class="cm-name"><h3 class="cm-name-val">Luke D. Lavis</h3><p class="lm-author-role person-title">Janelia Senior Group Leader, Janelia Research Campus</p><ul class="lm-topics"><li>Chemical Biology</li><li>Cell Biology</li></ul></div>
         </div>
         <div class="cm-top lm-author">
           <div class="cm-photo"><img src="assets/ai-photos/david-baker.webp" alt="" width="360" height="360"></div>
-          <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">David Baker</h3><p class="lm-author-role person-title">Investigator, University of Washington</p><ul class="lm-topics"><li>Biochemistry</li><li>Computational Biology</li></ul></div>
+          <div class="cm-name"><h3 class="cm-name-val">David Baker</h3><p class="lm-author-role person-title">Investigator, University of Washington</p><ul class="lm-topics"><li>Biochemistry</li><li>Computational Biology</li></ul></div>
         </div>
       </div>
       <div class="lm-schema">
