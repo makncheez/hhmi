@@ -876,7 +876,7 @@
   /* as the Careers cards, except: 8px HHMI-green top line (white on hover), white
      .ep-rule dividers; 10px padding, 20px .ep-pm plus (white here), 14px copy */
   .cm-card { position: relative; padding: 10px 10px 32px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); cursor: pointer; transition: border-top-color .3s ease; }   /* deep navy */
-  .cm-card:hover { border-top-color: var(--ink); }
+  .cm-card:hover { border-top-color: var(--green-3); }   /* hover: top line turns dark green */
   .cm-card .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }   /* white dividers on navy */
   .cm-top { display: flex; gap: 12px; align-items: flex-start; padding-top: 10px; }
   .cm-photo { flex: none; width: 120px; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; overflow: hidden; background: #d9d9d9; }
@@ -918,7 +918,8 @@
     .cm-grid .cm-name-val br { display: none; }   /* one line in the list */
     .cm-grid .cm-btn { inset: 0; width: 100%; height: 100%; }   /* the whole row is the button */
     .cm-grid .cm-btn .ep-pm { display: none; }
-    .cm-grid .cm-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .cm-grid .cm-btn:focus-visible { outline: 2px solid var(--green-3); outline-offset: 4px; }
+    .cm-grid .ep-acc:has(.ep-acc-btn:focus-visible) { outline: none; }   /* one ring per row: the button's */
   }
   @media (min-width: 480px) and (max-width: 991.98px) {
     .cm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; padding: 8px 24px 48px 16px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); }
@@ -951,7 +952,7 @@
   .cm-sheet-back { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .cm-sheet-back svg { width: 26px; height: 27px; transform: scaleX(-1); overflow: visible; }
   .cm-sheet-back path { stroke: var(--ink); }
-  .cm-sheet-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .cm-sheet-back:focus-visible { outline: 2px solid var(--green-3); outline-offset: 2px; }
   .cm-sheet .cm-card { padding: 0 16px 56px; border-top: 0; cursor: auto; }
   .cm-sheet .cm-card:hover { border-top-color: transparent; }
   .cm-sheet .cm-btn { display: none; }
