@@ -166,11 +166,7 @@
      90px below the last card. */
   .ep { position: relative; padding: 80px 0 26px; background: #000; color: #fff; }   /* black section, white text */
   .ep-title { margin: 0 0 48px; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }   /* section heading */
-  .ep-stage { --ep-overlap: 70px; position: relative; padding-bottom: 90px; min-height: 100px; }   /* slideshow height follows the cards */
-  .ep-bg { position: absolute; top: var(--ep-overlap); right: 20px; bottom: 0; left: 20px; }
-  .ep-front { position: relative; z-index: 1; }
-  .ep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
-  .ep-stack { display: flex; flex-direction: column; gap: 12px; }
+     /* slideshow height follows the cards */
 
   .ep-acc {
     min-height: 185px;
@@ -183,44 +179,34 @@
   .ep-acc--half { min-height: calc((185px - 12px) / 2); }
   .ep-acc:hover { border-top-color: #fff; }   /* hover: stays black; top line turns white */
   .ep-acc:has(.ep-acc-btn[aria-expanded="true"]) { background: #000; }   /* open: stays black */
-  .ep-acc:has(.ep-acc-btn:focus-visible) { outline: 2px solid #00ac1d; outline-offset: 3px; }
+  
   .ep-acc-btn {
     display: flex; align-items: flex-start; gap: 10px; width: 100%;
     padding: 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
     font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
   }
   .ep-acc--half .ep-acc-btn { min-height: calc((185px - 12px) / 2); align-items: center; }   /* short cards: title centred */
-  .ep-acc-btn:focus-visible { outline: none; }
-  .ep-lines > span { display: block; }
-  .ep-pm { flex: none; width: 20px; height: 20px; margin: calc((1.3em - 20px) / 2) 0 0 auto; overflow: visible; }   /* top-right; no transition */
-  .ep-acc--half .ep-pm { margin-top: 0; }
+
+     /* top-right; no transition */
+  
   .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
   .ep-pm path { transition: stroke .3s ease; }   /* colour fades; the icon itself doesn't move */
   .ep-acc:hover .ep-pm path { stroke: #fff; }   /* hover: plus / minus turns white */
   .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
-  .ep-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
-  .ep-acc-body > div { overflow: hidden; padding: 0 10px; }
-  .ep-acc-body.is-open { grid-template-rows: 1fr; }
-  .ep-acc-body.is-open > div { padding-bottom: 32px; }   /* room below Browse our open roles */
-  .ep-rule { margin: 32px 0 28px; border: 0; border-top: 1px solid #006b2a; opacity: 1; }
+
+     /* room below Browse our open roles */
+  
   .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
-  .ep-acc-body p:last-of-type { margin-bottom: 0; }
+  
   /* Browse our open roles: text link with a 1px HHMI green line under it, centred. */
-  .ep-browse {
-    display: block; width: fit-content; margin: 28px auto 0; padding: 0 0 6px;
-    border-bottom: 1px solid #006b2a;
-    color: #fff; text-decoration: none; text-transform: uppercase;
-    font: 400 15px/1 var(--font-mono); letter-spacing: 0.12em;
-    transition: color .2s ease, border-color .2s ease;
-  }
-  .ep-browse:hover, .ep-browse:focus-visible { color: #00ac1d; border-color: #006b2a; }   /* brighter green reads on black */
-  .ep-browse:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+  
+     /* brighter green reads on black */
+  
   @media (max-width: 767.98px) {
     .ep-title { margin-bottom: 32px; }
-    .ep-stage { --ep-overlap: 60px; padding-bottom: 60px; }
-    .ep-grid { grid-template-columns: 1fr; gap: 24px; }
+
     .ep-acc { min-height: 90px; }
-    .ep-stack { gap: 24px; }   /* same gap as between the other cards */
+       /* same gap as between the other cards */
   }
   @media (prefers-reduced-motion: reduce) {
     .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
@@ -265,36 +251,20 @@
   /* Moved by script: a slow drift left, plus drag / swipe (with a little glide on release). */
   .lc { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   .lc.is-dragging { cursor: grabbing; }
-  .lc.is-dragging .lc-open { cursor: grabbing; }
-  .lc-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; will-change: transform; }
+
   .lc-open img { -webkit-user-drag: none; pointer-events: none; }
-  .lc-item { --h: clamp(200px, 18.6vw, 360px); flex: none; height: var(--h); width: calc(var(--h) * var(--ar)); margin-right: calc(var(--gap) / 1680 * 100vw); }
-  .lc-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: zoom-in; }
+
   .lc-open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s ease; }
-  .lc-open:hover img { opacity: .85; }
-  .lc-open:focus-visible { outline: 2px solid #000d42; outline-offset: 3px; }
+
   @media (max-width: 767.98px) { .lc { margin-bottom: 48px; } }
 
   /* Photo viewer */
-  .lc-modal { width: 100vw; max-width: none; height: 100vh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
-  .lc-modal::backdrop { background: rgba(0, 0, 0, .88); }
-  .lc-modal[open] { display: grid; place-items: center; }
-  .lc-fig { margin: 0; max-width: min(1200px, 88vw); outline: none; }
-  .lc-big { display: block; max-width: 100%; max-height: 76vh; margin: 0 auto; object-fit: contain; }
-  .lc-cap { display: flex; gap: 16px; align-items: baseline; margin-top: 16px; font: 400 17px/1.35 var(--font-sans); }
-  .lc-count { flex: none; font: 400 13px/1 var(--font-mono); letter-spacing: .12em; opacity: .7; }
-  .lc-nav, .lc-close { position: fixed; border: 0; background: none; color: #fff; cursor: pointer; }
-  .lc-nav { top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 56px; height: 56px; padding: 0; }
-  .lc-prev { left: 12px; } .lc-next { right: 12px; }
-  .lc-close { top: 14px; right: 14px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; }
+
   /* Build 2's arrow (next; turned round for previous) and crosshair (turned 45 degrees into an X) */
-  .lc-ico { width: 30px; height: 31px; overflow: visible; }
+  
   .lc-ico path { stroke: currentColor; }
-  .lc-prev .lc-ico { transform: rotate(180deg); }
-  .lc-close .lc-ico { width: 26px; height: 26px; transform: rotate(45deg); }
+
   .lc-close .lc-ico path { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-  .lc-nav:hover, .lc-close:hover, .lc-nav:focus-visible, .lc-close:focus-visible { color: #A5F300; }
-  .lc-nav:focus-visible, .lc-close:focus-visible { outline: 2px solid #A5F300; outline-offset: 2px; }
 
   /* ---------- Top band schema grid (Build 2's Mission / Journey grid) ----------
      Same classes and text styles; here on the black band, lines in black.

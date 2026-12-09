@@ -139,7 +139,7 @@
   .gl-readmore-demo { position: relative; width: 260px; height: 52px; }
 
   /* Drum example */
-  .gl-drum-demo { --hf-ink: #000D42; width: min(620px, 100%); padding: 4px 0; color: var(--hf-ink); }
+  .gl-drum-demo { --hf-ink: #000D42; width: min(620px, 100%); padding: 4px 0; color: var(--hf-ink); position: static; background: none; }
   @media (max-width: 575.98px) { .gl-drum-demo .hframe { margin: 34px 26px; } }
   /* Shared component images */
   .gl-shared-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 16px; }
@@ -180,7 +180,7 @@
         <div class="gl-table-wrap"><table class="gl-table">
           <thead><tr><th>Layer</th><th>File</th><th>What goes in it</th></tr></thead>
           <tbody>
-            <tr><td>Shared styles</td><td><code>assets/css/hhmi.css</code></td><td>Colour and font tokens, base text, menu bar, sidebar menu, Stay Connected, footer, CTA base, deco bar, role cards, Read More expander.</td></tr>
+            <tr><td>Shared styles</td><td><code>assets/css/hhmi.css</code></td><td>Colour and font tokens, base text, menu bar, sidebar menu, Stay Connected, footer, CTA base, deco bar, role cards, Read More expander, and the shared parts of the Stories carousel, Join frame and drum, Explore cards, image carousel and CTA variants.</td></tr>
             <tr><td>Shared markup</td><td><code>_includes/site-header.html</code><br><code>_includes/site-footer.html</code><br><code>_includes/site-footer-stage.html</code></td><td>Menu bar + sidebar menu; Stay Connected + footer; the footer's particle logo. Edit once, every page updates.</td></tr>
             <tr><td>Shared scripts</td><td><code>assets/js/site-menu.js</code><br><code>assets/js/site-footer.js</code><br><code>assets/js/stay-connected.js</code></td><td>Menu open/close and Explore icon, footer behaviour, Stay Connected panel.</td></tr>
             <tr><td>Page styles</td><td>The page's own <code>&lt;style&gt;</code></td><td>Modules only that page has. Loads after <code>hhmi.css</code>, so it wins where the two overlap.</td></tr>
@@ -422,18 +422,19 @@ text-transform: uppercase;</code></pre></div></div></div>
         <p class="gl-note">The HHMI frame: thin edges, four crosshair corners and the letters H, H, M, I outside them. Inside, "Looking for" sits beside a drum of roles that turns upward forever. The centre word turns black and the others fade to grey; the words size themselves to fit the frame. Screen readers get the whole list as one sentence instead of the moving words. Used in the Join sections of Build 3 and AI@HHMI.</p>
         <div class="gl-board gl-board--light"><span class="gl-board-label">Light · .hframe + .cfa</span><div class="hfs gl-drum-demo"><!--GL:demo drum--></div></div>
         <!--GL:code drum-->
-        <p class="gl-note">Styles: <code>.hframe</code>, <code>.hf-</code>, <code>.cfa-</code> (still in each page's own CSS). Script: the "Call for Applicants drum" block at the end of the page; the roles are the <code>WORDS</code> list at its top, and <code>START_INDEX</code> picks the word centred on load. One drum per page.</p>
+        <p class="gl-note">Styles: <code>.hframe</code>, <code>.hf-</code>, <code>.cfa-</code>, mostly in <code>hhmi.css</code>; the stacked-layout sizes still sit in each page. Script: the "Call for Applicants drum" block at the end of the page; the roles are the <code>WORDS</code> list at its top, and <code>START_INDEX</code> picks the word centred on load. One drum per page.</p>
 
         <h3 class="gl-h3">Shared, but still copied into pages</h3>
-        <p class="gl-p">These modules appear on more than one page but still live in each page's own CSS. Moving them into <code>hhmi.css</code> is the next step.</p>
+        <p class="gl-p">Most of each module now lives in <code>hhmi.css</code>. These parts still differ between pages, or would change how a page looks if moved, so each page keeps its own copy for now.</p>
         <div class="gl-table-wrap"><table class="gl-table">
-          <thead><tr><th>Module</th><th>Classes</th><th>On</th></tr></thead>
+          <thead><tr><th>Module</th><th>Still in the page</th><th>On</th></tr></thead>
           <tbody>
-            <tr><td>Stories / Projects carousel</td><td><code>.hs-</code></td><td>Build 3, AI@HHMI</td></tr>
-            <tr><td>Join / Call for Applications, with the frame and drum</td><td><code>.hfs-</code>, <code>.hf-</code>, <code>.cfa-</code>, <code>.hframe</code></td><td>Build 3, AI@HHMI</td></tr>
-            <tr><td>Community / Explore cards on WebGL stage</td><td><code>.ep-</code></td><td>Careers 2, AI@HHMI</td></tr>
-            <tr><td>Arrow CTA variants</td><td><code>.cta .deco</code>, <code>.cta--light</code></td><td>Build 3, AI@HHMI</td></tr>
-            <tr><td>@HHMI pill</td><td><code>.unit-tag</code></td><td>Build 3, AI@HHMI</td></tr>
+            <tr><td>Stories / Projects carousel</td><td>Phone layout, card colours</td><td>Build 3, AI@HHMI</td></tr>
+            <tr><td>Join frame and drum</td><td>Band positions, stacked-layout frame shape, frame corner pieces, drum word grey</td><td>Build 3, AI@HHMI</td></tr>
+            <tr><td>Explore cards</td><td>Card colours, hover, half-height cards</td><td>Careers 2, AI@HHMI</td></tr>
+            <tr><td>Image carousel</td><td>Dragging state, close-button icon</td><td>Careers 2, AI@HHMI</td></tr>
+            <tr><td>Arrow CTA variants</td><td>Light arrow colour, deco</td><td>Build 3, AI@HHMI</td></tr>
+            <tr><td>@HHMI pill</td><td><code>.unit-tag</code> base</td><td>Build 3, AI@HHMI</td></tr>
           </tbody>
         </table></div>
       </section>
