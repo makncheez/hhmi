@@ -640,6 +640,8 @@
   .lm-schema { --grid-line: #000; --line-w: 1px; --gap-h: 12px; --cell-pad: clamp(20px, 2.6vw, 38px); }
   .lm-schema .mj-cell { justify-content: flex-start; padding: 32px var(--cell-pad); }
   .lm-schema .lm-name { margin-bottom: 0; }
+  .lm-schema .lm-s1 { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }   /* title left; icons right, level with its last line */
+  .lm-schema .lm-s1 .lm-actions { flex: none; margin: 0 -10px calc(clamp(24px, 2.4vw, 40px) * .575 - 22px) 0; }   /* icons centred on the title's last line (half its 1.15 line box, less half the 44px button); edges line up with the text column */
   .lm-schema .lm-label { margin-bottom: 20px; }
   .lm-take { margin: 0; }
   .lm-take li:last-child { margin-bottom: 0; }
@@ -1334,14 +1336,6 @@
   <dialog class="lmodal" id="aiProjPanel" aria-labelledby="aiProjName" tabindex="-1">
     <div class="deco lm-band" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="lm-bar">
-      <button class="lm-close lm-copy" type="button" aria-label="Copy link to this project">
-        <svg class="lm-copy-link" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <svg class="lm-copy-done" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <span class="visually-hidden lm-copy-status" aria-live="polite"></span>
-      <a class="lm-close lm-ext" href="https://www.hhmi.org/news/ai-protein-design-fluorescent-imaging-probes-novotag" target="_blank" rel="noopener" aria-label="Open the full story in a new window">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 11v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
       <button class="lm-close" type="button" aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
@@ -1360,6 +1354,16 @@
       <div class="lm-schema">
         <div class="mj-cell mj-row1 lm-s1">
           <h2 class="lm-name" id="aiProjName">Fluorophore Binder Design</h2>
+          <div class="lm-actions">
+            <button class="lm-close lm-copy" type="button" aria-label="Copy link to this project">
+              <svg class="lm-copy-link" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="lm-copy-done" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="visually-hidden lm-copy-status" aria-live="polite"></span>
+            <a class="lm-close lm-ext" href="https://www.hhmi.org/news/ai-protein-design-fluorescent-imaging-probes-novotag" target="_blank" rel="noopener" aria-label="Open the full story in a new window">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 11v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
         <div class="mj-cell lm-s2">
           <h3 class="lm-label">Key Takeaways</h3>
