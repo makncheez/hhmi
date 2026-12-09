@@ -633,7 +633,20 @@
   .lm-topics { margin: 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--font-mono); letter-spacing: .04em; }
   @media (max-width: 1199.98px) { .lm-authors { grid-template-columns: 1fr; } }
   @media (max-width: 479.98px) { .lm-author .cm-photo { width: 80px; } }
-  .lm-art { margin-top: 40px; padding-top: 24px; border-top: 1px solid #000D42; }   /* the story, under the same navy rule */
+  /* Project panel body: the Schema grid from Build 3 (hhmi.css .mj-cell), one column,
+     three rows: title + links | Key Takeaways | the story. Row lines stop 12px short
+     of the sides; sides break 10px either side of each row line. The story's side
+     legs are short stubs, and the copy runs on below them. */
+  .lm-schema { --grid-line: #000; --line-w: 1px; --gap-h: 12px; --cell-pad: clamp(20px, 2.6vw, 38px); }
+  .lm-schema .mj-cell { justify-content: flex-start; padding: 32px var(--cell-pad); }
+  .lm-schema .lm-name { margin-bottom: 0; }
+  .lm-schema .lm-label { margin-bottom: 20px; }
+  .lm-take { margin: 0; }
+  .lm-take li:last-child { margin-bottom: 0; }
+  .lm-schema .lm-s3::before { content: none; }                       /* no line under the story */
+  .lm-schema .lm-s3::after { bottom: auto; height: var(--lm-leg, 90px); }   /* legs as long as the title row's sides (set by the script) */
+  .lm-schema .lm-s3 { padding-bottom: 0; }
+  .lm-schema .lm-s3 > :first-child { margin-top: 0; }
   .lm-h { margin: 48px 0 20px; font: 400 clamp(22px, 1.9vw, 30px)/1.2 var(--font-sans); letter-spacing: -0.005em; }
   .lm-fig { margin: 0 0 28px; }
   .lm-fig-img { display: block; aspect-ratio: 3 / 2; background: #d9d9d9; }   /* image to come */
@@ -1317,6 +1330,14 @@
   <dialog class="lmodal" id="aiProjPanel" aria-labelledby="aiProjName" tabindex="-1">
     <div class="deco lm-band" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="lm-bar">
+      <button class="lm-close lm-copy" type="button" aria-label="Copy link to this project">
+        <svg class="lm-copy-link" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="lm-copy-done" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="visually-hidden lm-copy-status" aria-live="polite"></span>
+      <a class="lm-close lm-ext" href="https://www.hhmi.org/news/ai-protein-design-fluorescent-imaging-probes-novotag" target="_blank" rel="noopener" aria-label="Open the full story in a new window">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 11v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       <button class="lm-close" type="button" aria-label="Close">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
       </button>
@@ -1332,27 +1353,20 @@
           <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">David Baker</h3><p class="lm-author-role">Investigator, University of Washington</p><ul class="lm-topics"><li>Biochemistry</li><li>Computational Biology</li></ul></div>
         </div>
       </div>
-      <h2 class="lm-name" id="aiProjName">Fluorophore Binder Design</h2>
-      <div class="lm-actions">
-      <button class="lm-close lm-copy" type="button" aria-label="Copy link to this project">
-        <svg class="lm-copy-link" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <svg class="lm-copy-done" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <span class="visually-hidden lm-copy-status" aria-live="polite"></span>
-      <a class="lm-close lm-ext" href="https://www.hhmi.org/news/ai-protein-design-fluorescent-imaging-probes-novotag" target="_blank" rel="noopener" aria-label="Open the full story in a new window">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 11v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      </div>
-      <section class="lm-sec">
-        <h3 class="lm-label">Key Takeaways</h3>
-        <ul class="lm-take">
+      <div class="lm-schema">
+        <div class="mj-cell mj-row1 lm-s1">
+          <h2 class="lm-name" id="aiProjName">Fluorophore Binder Design</h2>
+        </div>
+        <div class="mj-cell lm-s2">
+          <h3 class="lm-label">Key Takeaways</h3>
+          <ul class="lm-take">
           <li>A team led by HHMI Investigator David Baker and Janelia Senior Group Leader Luke Lavis is using AI to create a new class of fluorescent imaging probes called NovoTags.</li>
           <li>The team is using an AI model developed by the Baker Lab to create novel, small proteins that bind to fluorescent dyes developed by the Lavis Lab, creating a suite of new probes for detecting proteins and structures inside cells.</li>
           <li>These next-generation tools will allow researchers worldwide to see many proteins at once over longer time periods — experiments that can’t be done with current probes, potentially helping to accelerate scientific discovery.</li>
           <li>The project is part of AI@HHMI, the institute’s $500 million initiative to support AI-driven projects and embed AI systems throughout the scientific process.</li>
         </ul>
-      </section>
-      <div class="lm-bio lm-art">
+        </div>
+        <div class="mj-cell lm-s3 lm-art">
         <p>Janelia Senior Group Leader Luke Lavis is famous for developing fluorescent dyes brighter than anything seen before. HHMI Investigator David Baker is renowned for creating proteins not found in nature.</p>
         <p>So, what happens when you combine the two?</p>
         <p>An AI@HHMI project to create new tools that will allow biologists to see the structures and processes happening inside cells with unprecedented clarity.</p>
@@ -1375,6 +1389,7 @@
         <p>In addition, the team plans to expand this work to create more advanced tools, including binders for dyes that change color or blink on and off. They are also leveraging Janelia’s expertise in fluorescent indicator design to make new probes that can measure specific physiological signals like calcium or metabolites.</p>
         <p>They plan to make the NovoTags available to the entire scientific community.</p>
         <p>“You can have this great imaging toolkit that could image several organelles, several proteins, several compartments, at once,” Tran says. “It will really capture a lot of biological interactions that HaloTag and SNAP-Tag and fluorescent proteins are currently not able to do.”</p>
+        </div>
       </div>
     </div>
     <div class="deco lm-band" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
@@ -1875,12 +1890,16 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
   });
+  // The story's side legs match the title row's sides, whatever the title's length.
+  var schema = dlg.querySelector('.lm-schema'), row1 = schema && schema.querySelector('.lm-s1');
+  function legs() { if (row1) schema.style.setProperty('--lm-leg', (row1.offsetHeight - 10) + 'px'); }
+  if (row1 && window.ResizeObserver) new ResizeObserver(legs).observe(row1);
   function open(btn) {
     opener = btn;
     history.replaceState(null, '', '#' + SLUG);                // the address bar shows this panel's link
     copyBtn.classList.remove('is-copied');
     document.documentElement.classList.add('lm-open');
-    dlg.showModal(); dlg.focus({ preventScroll: true }); dlg.scrollTop = 0;
+    dlg.showModal(); dlg.focus({ preventScroll: true }); dlg.scrollTop = 0; legs();
     requestAnimationFrame(function () { requestAnimationFrame(function () { dlg.classList.add('is-in'); }); });
   }
   function close() {
