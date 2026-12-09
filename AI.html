@@ -969,19 +969,23 @@
   .cm-wrap > :not(.cm-bg) { position: relative; z-index: 1; }
   .cm-wrap .cm-grid { background: transparent; }
   @media (max-width: 479.98px) { .cm-wrap > .cm-bg { display: none; } .cm-wrap .cm-grid { background: #000D42; } }   /* phones: plain navy list */
-  @media (prefers-reduced-motion: reduce) { .cm-wrap > .cm-bg { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .cm-wrap > .cm-bg, .cm-sheet-bgs > .cm-bg { transition: none; } }
   /* the profile view */
   .cm-sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
-              border: 0; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+              border: 0; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); overflow: hidden;
               transform: translateX(100%); transition: transform .35s ease; }
   .cm-sheet.is-in { transform: none; }
   .cm-sheet::backdrop { background: transparent; }
-  .cm-sheet-bar { position: sticky; top: 0; z-index: 1; padding: 12px 14px; background: #000D42; }
+  .cm-sheet-scroll { position: relative; z-index: 1; height: 100%; overflow-y: auto; overscroll-behavior: contain; }   /* the profile scrolls... */
+  .cm-sheet-bgs { position: absolute; inset: 0; z-index: 0; }   /* ...over the person's photo background, which stays put */
+  .cm-sheet-bgs > .cm-bg { position: absolute; inset: 0; background: #000D42; opacity: 0; transition: opacity .4s ease; }
+  .cm-sheet-bgs > .cm-bg.is-on { opacity: 1; }
+  .cm-sheet-bar { position: sticky; top: 0; z-index: 1; padding: 12px 14px; background: linear-gradient(#000D42 55%, rgba(0, 13, 66, 0)); }   /* fades into the photo */
   .cm-sheet-back { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .cm-sheet-back svg { width: 26px; height: 27px; transform: scaleX(-1); overflow: visible; }
   .cm-sheet-back path { stroke: var(--ink); }
   .cm-sheet-back:focus-visible { outline: 2px solid var(--green-3); outline-offset: 2px; }
-  .cm-sheet .cm-card { padding: 0 24px 56px; border-top: 0; cursor: auto; }
+  .cm-sheet .cm-card { padding: 0 24px 56px; border-top: 0; background: none; cursor: auto; }   /* see-through: the photo background shows */
   .cm-sheet .cm-card:hover { border-top-color: transparent; }
   .cm-sheet .cm-btn { display: none; }
   .cm-sheet .ep-acc-body { grid-template-rows: 1fr; }
@@ -1410,8 +1414,11 @@
     </div>
   </section>
   <dialog class="cm-sheet" id="cmSheet" aria-label="Profile">
+    <div class="cm-sheet-bgs" aria-hidden="true"></div>
+    <div class="cm-sheet-scroll">
     <div class="cm-sheet-bar"><button class="cm-sheet-back" type="button" aria-label="Back to the community"><svg viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     <div class="cm-sheet-body"></div>
+    </div>
   </dialog>
 
 </div>
@@ -2098,9 +2105,28 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     sheet.setAttribute('aria-label', nm && nm.textContent.trim() ? nm.textContent.trim() : 'Profile');
     from = it.btn;
     sheet.showModal();
-    sheet.scrollTop = 0;
+    sheet.querySelector('.cm-sheet-scroll').scrollTop = 0;
+    sheetBg(it.card.getAttribute('data-bg'));
     document.documentElement.classList.add('cm-lock');
     requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-in'); }); });
+  }
+  // The person's photo background behind the profile: made the first time their profile
+  // opens, from the same settings as the desktop one (.cm-wrap > .cm-bg).
+  function sheetBg(key) {
+    var box = sheet.querySelector('.cm-sheet-bgs'), mine = null;
+    if (key) {
+      mine = box.querySelector('[data-bg-for="' + key + '"]');
+      var src = document.querySelector('.cm-wrap > .cm-bg[data-bg-for="' + key + '"]');
+      if (!mine && src && window.WebGLBg) {
+        mine = src.cloneNode(false);                     // settings only, no canvas
+        mine.classList.remove('is-on');
+        var img = document.createElement('img'); img.src = src.getAttribute('data-images'); img.alt = '';
+        mine.appendChild(img);
+        box.appendChild(mine);
+        WebGLBg.init(mine);
+      }
+    }
+    [].forEach.call(box.children, function (b) { b.classList.toggle('is-on', b === mine); });
   }
   function closeSheet() {
     if (!sheet || !sheet.open) return;
