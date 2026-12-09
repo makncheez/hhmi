@@ -865,51 +865,93 @@
   .ai-cm { padding: 120px 0 26px; background: #fbfbfb; color: #000D42; }   /* 26px below the slideshow, as on Careers */
   @media (max-width: 767.98px) { .ai-cm { padding: 80px 0 26px; } }
   .ai-cm-title { margin-bottom: 48px; }
-     /* slideshow height follows the cards */
-  
   @media (max-width: 767.98px) { .ai-cm-title { margin-bottom: 32px; }  }
 
-  .ep-acc {
-    min-height: 185px;
-    border-top: 2px solid #006b2a;
-    background: #000d42;              /* navy cards on the light section, white type */
-    color: #fff;
-    cursor: pointer;
-    transition: background-color .2s ease, color .2s ease, border-top-color .3s ease;   /* subtle fade on hover */
+  /* AI@HHMI community: profile cards, four across the full width. Built on the shared
+     accordion in hhmi.css (.ep-acc, .ep-acc-btn, .ep-pm, .ep-acc-body: open/close,
+     focus ring, one card open at a time); only the card's look is set here. The first
+     card has the copy; the rest hold grey placeholders. */
+  .cm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: stretch; }   /* equal heights, as in the layout */
+  .cm-grid:has(.ep-acc-body.is-open) { align-items: start; }   /* one card open: only that card grows; the others keep their height */
+  /* as the Careers cards, except: 8px HHMI-green top line (white on hover), white
+     .ep-rule dividers; 10px padding, 20px .ep-pm plus (white here), 14px copy */
+  .cm-card { position: relative; padding: 10px 10px 32px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); cursor: pointer; transition: border-top-color .3s ease; }   /* deep navy */
+  .cm-card:hover { border-top-color: var(--ink); }
+  .cm-card .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }   /* white dividers on navy */
+  .cm-top { display: flex; gap: 12px; align-items: flex-end; padding-top: 10px; }
+  .cm-photo { flex: none; width: 165px; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; overflow: hidden; background: #d9d9d9; }
+  .cm-card--tbd .cm-photo { border-color: #d9d9d9; }
+  .cm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cm-name { flex: 1 1 auto; min-width: 0; margin-bottom: 34px; padding-top: 10px; border-top: 1px solid var(--ink); }   /* same line as the dividers */
+  .cm-name-val { margin: 12px 0 0; font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans); }   /* Careers card title size */
+  .cm-btn { position: absolute; top: 10px; right: 10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .cm-btn .ep-pm { display: block; margin: 0; }
+  .cm-card .ep-pm path { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }   /* white plus on navy */
+  .cm-btn[aria-expanded="true"] .qa-x-v { display: none; }
+  .cm-label { margin: 0 0 12px; font: 400 13px/1.2 var(--font-mono); letter-spacing: .04em; }
+  .cm-label--sans { margin-bottom: 0; font-family: var(--font-sans); letter-spacing: 0; }
+  .cm-val { margin: 0; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }   /* Careers card copy */
+  .cm-val--tbd, .cm-name-val:has(.cm-bar) { display: grid; gap: 8px; }
+  .cm-bar { display: block; height: 12px; border-radius: 2px; background: rgba(255,255,255,.18); }
+  .cm-bar:last-child:not(:only-child) { width: 60%; }
+  .cm-name-val .cm-bar { height: 16px; }
+  .cm-card .ep-acc-body > div { padding: 0; }
+  .cm-card .ep-acc-body.is-open > div { padding: 0; }
+  .cm-story { margin-top: 2.7em; }
+  .cm-story p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }   /* Careers card copy */
+  .cm-story p:last-child { margin-bottom: 0; }
+  .cm-story strong { font-weight: 700; }
+  @media (max-width: 1199.98px) { .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* iPad portrait and phones: the cards become one navy list of rows (photo, line,
+     Name, name); each row is one button. iPad portrait: the list sits on the left and
+     the chosen person's profile fills the right column (.cm-detail). Phones: tapping a
+     row slides the whole profile in from the right (#cmSheet); the back arrow slides it away. */
+  .cm-detail { display: none; }
+  @media (max-width: 991.98px) {
+    .cm-grid { display: block; padding: 8px 16px 24px; border-top: 8px solid var(--green-2); background: #000D42; }
+    .cm-grid .cm-card { padding: 24px 0; border-top: 0; background: none; }
+    .cm-grid .cm-card > :not(.cm-top) { display: none; }   /* rows show photo and name only */
+    .cm-grid .cm-top { position: relative; align-items: center; gap: 16px; padding: 0; }
+    .cm-grid .cm-photo { width: 105px; }
+    .cm-grid .cm-name { flex: 0 1 240px; margin: 0; }
+    .cm-grid .cm-name-val { font-size: 24px; }
+    .cm-grid .cm-name-val br { display: none; }   /* one line in the list */
+    .cm-grid .cm-btn { inset: 0; width: 100%; height: 100%; }   /* the whole row is the button */
+    .cm-grid .cm-btn .ep-pm { display: none; }
+    .cm-grid .cm-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   }
-  .ep-acc--half { min-height: calc((185px - 12px) / 2); }
-  .ep-acc:hover { border-top-color: #fff; }   /* hover: top line turns white */
-
-  .ep-acc-btn {
-    display: flex; align-items: flex-start; gap: 10px; width: 100%;
-    padding: 10px; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
-    font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans);
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    .cm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; padding: 8px 24px 48px 16px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); }
+    .cm-wrap .cm-grid { padding: 0; border-top: 0; background: none; }
+    .cm-wrap .cm-grid .cm-name-val { font-size: 22px; }
+    .cm-wrap .cm-grid .cm-top { align-items: flex-start; }
+    .cm-wrap .cm-grid .cm-name { margin-top: 24px; }   /* Name line 48px below the row top, whatever the name's length... */
+    .cm-detail { display: block; padding-top: 48px; }   /* ...and Education's line at the same height */
+    .cm-detail > .ep-rule:first-child { margin-top: 0; }
+    .cm-detail .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }
+    .cm-detail .ep-acc-body { display: block; }
+    .cm-detail .ep-acc-body > div { padding: 0; }
+    .cm-grid .cm-btn[aria-pressed="true"] ~ .cm-name .cm-name-val, .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-name-val { color: var(--green-2); }   /* chosen person: name in HHMI green */
   }
-  .ep-acc--half .ep-acc-btn { min-height: calc((185px - 12px) / 2); align-items: center; }   /* short cards: title centred */
-
-     /* top-right; no transition */
-  
-  .ep-pm path { stroke: #006b2a; stroke-width: 1; vector-effect: non-scaling-stroke; }   /* dark green */
-  .ep-pm path { transition: stroke .3s ease; }   /* colour fades; the icon itself doesn't move */
-  .ep-acc:hover .ep-pm path { stroke: #fff; }   /* hover: plus / minus turns white */
-  .ep-acc-btn[aria-expanded="true"] .qa-x-v { display: none; }
-
-     /* room below Browse our open roles */
-  
-  .ep-acc-body p { margin: 0 0 1.35em; font: 400 14px/1.35 var(--font-sans); max-width: 60ch; }
-  
-  /* Browse our open roles: text link with a 1px HHMI green line under it, centred. */
-  
-     /* brighter green reads on black */
-  
-  @media (max-width: 767.98px) {
-    
-    .ep-acc { min-height: 90px; }
-       /* same gap as between the other cards */
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ep-acc-body, .ep-acc, .ep-browse { transition: none; }
-  }
+  /* the profile view */
+  .cm-sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
+              border: 0; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
+              transform: translateX(100%); transition: transform .35s ease; }
+  .cm-sheet.is-in { transform: none; }
+  .cm-sheet::backdrop { background: transparent; }
+  .cm-sheet-bar { position: sticky; top: 0; z-index: 1; padding: 12px 6px; background: #000D42; }
+  .cm-sheet-back { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .cm-sheet-back svg { width: 26px; height: 27px; transform: scaleX(-1); overflow: visible; }
+  .cm-sheet-back path { stroke: var(--ink); }
+  .cm-sheet-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .cm-sheet .cm-card { padding: 0 16px 56px; border-top: 0; cursor: auto; }
+  .cm-sheet .cm-card:hover { border-top-color: transparent; }
+  .cm-sheet .cm-btn { display: none; }
+  .cm-sheet .ep-acc-body { grid-template-rows: 1fr; }
+  .cm-sheet .cm-top { padding-top: 0; }
+  @media (max-width: 575.98px) { .cm-sheet .cm-photo { width: 140px; } .cm-sheet .cm-name { margin-bottom: 6px; } }
+  html.cm-lock, html.cm-lock body { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .cm-card, .cm-card .ep-acc-body, .cm-sheet { transition: none; } }
 
 </style>
 </head>
@@ -1178,7 +1220,7 @@
     </div>
   </section>
 
-  <!-- AI@HHMI community: the Careers entry-point cards (container ep-front), copy to come -->
+  <!-- AI@HHMI community: profile cards, full width; first card has copy, the rest are placeholders -->
   <!-- AI@HHMI photos: the Life at Janelia carousel from Careers, full window width. Stills and looping videos
        (the GIFs as MP4); videos play only while on screen. The list is repeated once so the loop has no seam;
        the copy is hidden from screen readers and the keyboard. Each item's viewer entry is in PHOTOS (script). -->
@@ -1220,64 +1262,80 @@
     <div class="container">
       <h2 class="hs-title-main ai-cm-title" id="aiCmTitle">AI<span class="unit-tag">@HHMI</span> community</h2>
     </div>
-    <div class="ep-stage">
-      <div class="ep-bg" data-webgl-bg aria-hidden="true" data-colors="#000000,#006B2A" data-contrast="2.2" data-soft="0" style="background:#000"
-           data-images="studies/webgl-bg/img/09.jpg, studies/webgl-bg/img/07.jpg, assets/careers/campus-aerial.webp, assets/careers/life/01-atrium.webp">
-        <img src="studies/webgl-bg/img/fallback.jpg" alt="">
-      </div>
-      <div class="container ep-front">
-        <div class="ep-grid">
-          <div class="ep-acc">
-            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm1" aria-label="Community card 1 (copy to come)">
-              <span class="ep-lines"><span></span></span>
-              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-            </button>
-            <div class="ep-acc-body" id="aiCm1"><div>
-              <hr class="ep-rule">
-            </div></div>
+    <div class="cm-wrap">
+    <div class="cm-grid" role="group" aria-label="AI@HHMI community members">
+        <article class="ep-acc cm-card">
+          <div class="cm-top">
+            <div class="cm-photo"><img src="assets/ai-photos/magdalena-schneider.webp" alt="" width="160" height="166"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Magdalena <br>Schneider</h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm1" aria-label="More about Magdalena Schneider"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
           </div>
-          <div class="ep-stack">
-            <div class="ep-acc ep-acc--half">
-              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm2" aria-label="Community card 2 (copy to come)">
-                <span class="ep-lines"><span></span></span>
-                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-              </button>
-              <div class="ep-acc-body" id="aiCm2"><div>
-                <hr class="ep-rule">
-              </div></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val">BSc Technical Mathematics, MSc Biomedical Engineering, PhD Technical Physics</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val">Developing AI models for cryo-electron tomography and light microscopy, including adaptive optics and multi-view reconstruction, and exploring agentic microscopy for automated image acquisition</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val">Microscopists, biologists, AI and computational scientists</p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm1"><div>
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val">“Janelia is a great place to do AI for biology because we have great facilities, microscopes, and scientists who create great data to work with.”</p>
+            <div class="cm-story">
+              <p>What is the best training to become an AI Scientist? For Magdalena Schneider, it’s a diverse background that spans mathematics, biomedical engineering, and physics, and an innate desire to work alongside experts from many different fields who collaborate to move research forward.</p>
+              <p>Schneider partners with scientists across Janelia and the HHMI community to use AI to improve many aspects of microscopy, with ideas and projects often taking root over a cup of coffee or around the lunch table.</p>
+              <p>“Because my background is more interdisciplinary, I like that environment, working with a lot of people from different backgrounds and with different ideas,” Schneider says. “What drew me to this position is that it’s not the conventional hierarchy that you have at a university, but it’s more team-based science.”</p>
+              <p>As part of the <strong>Molecular Architecture of Protein Assemblies</strong> AI@HHMI project, Schneider works with HHMI Investigators and Janelia experts to develop AI models for interpreting cryo-electron tomography, enabling a better understanding of complex biological structures like synapses and chromatin.</p>
+              <p>She also collaborates with tool builders and biologists at Janelia to use AI to create clearer images, reconstruct sharper 3D images taken from multiple views, and automate image acquisition. Schneider says a diverse portfolio of projects keeps her work fresh and helps generate new ideas that may not otherwise surface.</p>
+              <p>“It’s helpful to not get stuck in one area or how people think about it in one specific field, but to try to look a little bit into other fields, and how they inform each other,” she says.</p>
             </div>
-            <div class="ep-acc ep-acc--half">
-              <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm3" aria-label="Community card 3 (copy to come)">
-                <span class="ep-lines"><span></span></span>
-                <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-              </button>
-              <div class="ep-acc-body" id="aiCm3"><div>
-                <hr class="ep-rule">
-              </div></div>
-            </div>
+          </div></div>
+        </article>
+        <article class="ep-acc cm-card cm-card--tbd">
+          <div class="cm-top">
+            <div class="cm-photo"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val"><span class="cm-bar"></span><span class="cm-bar"></span></h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm2" aria-label="Community member 2 (copy to come)"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
           </div>
-          <div class="ep-acc">
-            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm4" aria-label="Community card 4 (copy to come)">
-              <span class="ep-lines"><span></span></span>
-              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-            </button>
-            <div class="ep-acc-body" id="aiCm4"><div>
-              <hr class="ep-rule">
-            </div></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm2"><div>
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val cm-val--tbd" aria-label="More copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar cm-bar--short"></span></p>
+          </div></div>
+        </article>
+        <article class="ep-acc cm-card cm-card--tbd">
+          <div class="cm-top">
+            <div class="cm-photo"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val"><span class="cm-bar"></span><span class="cm-bar"></span></h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm3" aria-label="Community member 3 (copy to come)"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
           </div>
-          <div class="ep-acc">
-            <button class="ep-acc-btn" type="button" aria-expanded="false" aria-controls="aiCm5" aria-label="Community card 5 (copy to come)">
-              <span class="ep-lines"><span></span></span>
-              <svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg>
-            </button>
-            <div class="ep-acc-body" id="aiCm5"><div>
-              <hr class="ep-rule">
-            </div></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm3"><div>
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val cm-val--tbd" aria-label="More copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar cm-bar--short"></span></p>
+          </div></div>
+        </article>
+        <article class="ep-acc cm-card cm-card--tbd">
+          <div class="cm-top">
+            <div class="cm-photo"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val"><span class="cm-bar"></span><span class="cm-bar"></span></h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm4" aria-label="Community member 4 (copy to come)"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
           </div>
-        </div>
-      </div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm4"><div>
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val cm-val--tbd" aria-label="More copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar cm-bar--short"></span></p>
+          </div></div>
+        </article>
+    </div>
+    <div class="cm-detail" aria-live="polite"></div>
     </div>
   </section>
+  <dialog class="cm-sheet" id="cmSheet" aria-label="Profile">
+    <div class="cm-sheet-bar"><button class="cm-sheet-back" type="button" aria-label="Back to the community"><svg viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="cm-sheet-body"></div>
+  </dialog>
 
 </div>
 
@@ -1922,7 +1980,8 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
    open card. Each button is the control (keyboard, screen readers); a click
    anywhere else on its card toggles it too, unless it's on the Browse link or
    the visitor is selecting text. The slideshow behind grows on its own.
-   An open card closes once the page has scrolled 1000px from where it opened. */
+   An open card closes once it has scrolled completely off screen (the profiles
+   are long, so a fixed scroll distance would shut one mid-read). */
 (function () {
   var items = [].map.call(document.querySelectorAll('.ep-acc'), function (card) {
     var btn = card.querySelector('.ep-acc-btn');
@@ -1930,12 +1989,56 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     body.inert = btn.getAttribute('aria-expanded') !== 'true';   // a card can start open in the HTML
     return { card: card, btn: btn, body: body };
   });
-  var openIt = null, openY = 0, FAR = 1000;   // an open card folds shut once the page scrolls 1000px away
+  var openIt = null;
+  // Phones: the community cards are a list; a tap slides the
+  // whole profile in from the right, and the back arrow (or Esc) slides it away.
+  var listView = matchMedia('(max-width: 767.98px)');   // phones
+  // iPad portrait: list on the left, the chosen person's profile in the right column.
+  var splitView = matchMedia('(min-width: 768px) and (max-width: 991.98px)');
+  var detail = document.querySelector('.cm-detail');
+  function pick(it) {
+    if (!detail) return;
+    var parts = [].filter.call(it.card.children, function (el) { return !el.classList.contains('cm-top'); });
+    detail.replaceChildren.apply(detail, parts.map(function (el) {
+      var c = el.cloneNode(true);
+      [c].concat([].slice.call(c.querySelectorAll('[id]'))).forEach(function (n) { n.removeAttribute('id'); });
+      c.inert = false; c.querySelectorAll('[inert]').forEach(function (n) { n.inert = false; });
+      return c;
+    }));
+    document.querySelectorAll('.cm-grid .cm-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b === it.btn)); });
+  }
+  var sheet = document.getElementById('cmSheet'), sheetBody = sheet && sheet.querySelector('.cm-sheet-body'), from = null;
+  function openSheet(it) {
+    if (!sheet) return;
+    var copy = it.card.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    copy.querySelectorAll('[inert]').forEach(function (el) { el.inert = false; });
+    sheetBody.replaceChildren(copy);
+    var nm = it.card.querySelector('.cm-name-val');
+    sheet.setAttribute('aria-label', nm && nm.textContent.trim() ? nm.textContent.trim() : 'Profile');
+    from = it.btn;
+    sheet.showModal();
+    sheet.scrollTop = 0;
+    document.documentElement.classList.add('cm-lock');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-in'); }); });
+  }
+  function closeSheet() {
+    if (!sheet || !sheet.open) return;
+    sheet.classList.remove('is-in');
+    var done = function () { sheet.close(); document.documentElement.classList.remove('cm-lock'); if (from) from.focus({ preventScroll: true }); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
+    else sheet.addEventListener('transitionend', function te(e) { if (e.target !== sheet) return; sheet.removeEventListener('transitionend', te); done(); });
+  }
+  if (sheet) {
+    sheet.querySelector('.cm-sheet-back').addEventListener('click', closeSheet);
+    sheet.addEventListener('cancel', function (e) { e.preventDefault(); closeSheet(); });   // Esc: slide out too
+    listView.addEventListener('change', function () { if (!listView.matches && sheet.open) { sheet.classList.remove('is-in'); sheet.close(); document.documentElement.classList.remove('cm-lock'); } });
+  }
   function set(it, open) {
     it.btn.setAttribute('aria-expanded', String(open));
     it.body.classList.toggle('is-open', open);
     it.body.inert = !open;
-    if (open) { openIt = it; openY = window.scrollY; }
+    if (open) openIt = it;
     else if (openIt === it) openIt = null;
   }
   var ticking = false;
@@ -1945,7 +2048,9 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     requestAnimationFrame(function () {
       ticking = false;
       var it = openIt;
-      if (!it || Math.abs(window.scrollY - openY) < FAR) return;
+      if (!it) return;
+      var r = it.card.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) return;   // still on screen: stay open, however long the story
       if (it.card.getBoundingClientRect().top >= 0) { set(it, false); return; }   // top in view or below the screen: normal slide shut
       // Top already scrolled past: close instantly and hold what the visitor is reading still.
       var ref = document.querySelector('footer') || document.body.lastElementChild, before = ref.getBoundingClientRect().top;
@@ -1956,8 +2061,12 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
       it.body.style.transition = '';
     });
   }, { passive: true });
+  var firstCm = items.filter(function (it) { return it.card.classList.contains('cm-card'); })[0];
+  if (firstCm) pick(firstCm);   // iPad portrait opens on the first person
   items.forEach(function (it) {
     function toggle() {
+      if (it.card.classList.contains('cm-card') && listView.matches) { openSheet(it); return; }   // phones
+      if (it.card.classList.contains('cm-card') && splitView.matches) { pick(it); return; }      // iPad portrait
       var open = it.btn.getAttribute('aria-expanded') !== 'true';
       if (open) items.forEach(function (o) { if (o !== it) set(o, false); });
       set(it, open);
@@ -1971,7 +2080,6 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   });
 })();
 </script>
-<script src="studies/webgl-bg/webgl-bg.js" defer></script>
 <script>
 /* Life at Janelia carousel motion. The track holds the photos twice, so
    shifting it by half its width looks identical; the position wraps within
