@@ -877,7 +877,8 @@
   .ai-net-more { margin-top: 12px; color: #fff; text-decoration: none; }   /* a link, but no underline, like the Read More buttons */
   .ai-net-more:hover, .ai-net-more:focus-visible { color: #A5F300; }
   .ai-net-more:focus-visible { outline-color: #A5F300; }
-  .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall on every screen */
+  .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall; 230px on phones */
+  @media (max-width: 575.98px) { .hhmi-net { height: 230px; } }
   @media (min-width: 992px) { .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; } }
   .hhmi-net svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .hhmi-net .hn-word, .hhmi-net .hn-tag { fill: #fff; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; pointer-events: none; }
@@ -1719,7 +1720,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 
   var M = 12, W = 0, H = 0, FS = 40, laidOut = false, t = 0;
 
-  var STACK_BELOW = 576;   // network narrower than this (phones): @HHMI goes on its own line under the word
+  var STACK_BELOW = 576;   // network narrower than this (phones, most iPads, small laptops): @HHMI goes on its own line under the word
   function layout(n) {   // pill round (0,0): the word, with @HHMI raised to the caps' top (or under it on phones)
     var fs = FS * (n.scale || 1), cap = fs * 0.72, tfs = Math.max(10, fs * 0.32), tcap = tfs * 0.72;
     n.word.setAttribute('font-size', fs.toFixed(1)); n.tag.setAttribute('font-size', tfs.toFixed(1));
