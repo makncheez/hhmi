@@ -903,8 +903,8 @@
   .cm-story strong { font-weight: 700; }
   @media (max-width: 1199.98px) { .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* iPad portrait and phones: the cards become one navy list of rows (photo, line,
-     Name, name); each row is one button. iPad portrait: the list sits on the left and
-     the chosen person's profile fills the right column (.cm-detail). Phones: tapping a
+     Name, name); each row is one button. 480–991px (iPad portrait, small tablets): the list sits on the left and
+     the chosen person's profile fills the right column (.cm-detail). Phones under 480px: tapping a
      row slides the whole profile in from the right (#cmSheet); the back arrow slides it away. */
   .cm-detail { display: none; }
   @media (max-width: 991.98px) {
@@ -920,7 +920,7 @@
     .cm-grid .cm-btn .ep-pm { display: none; }
     .cm-grid .cm-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
   }
-  @media (min-width: 768px) and (max-width: 991.98px) {
+  @media (min-width: 480px) and (max-width: 991.98px) {
     .cm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; padding: 8px 24px 48px 16px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); }
     .cm-wrap .cm-grid { padding: 0; border-top: 0; background: none; }
     .cm-wrap .cm-grid .cm-name-val { font-size: 22px; }
@@ -931,7 +931,15 @@
     .cm-detail .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }
     .cm-detail .ep-acc-body { display: block; }
     .cm-detail .ep-acc-body > div { padding: 0; }
-    .cm-grid .cm-btn[aria-pressed="true"] ~ .cm-name .cm-name-val, .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-name-val { color: var(--green-2); }   /* chosen person: name in HHMI green */
+    .cm-wrap .cm-grid .cm-name-val { color: #8B8B8B; }   /* names grey... */
+    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-name-val { color: var(--ink); }   /* ...the chosen person in white */
+  }
+  @media (min-width: 480px) and (max-width: 767.98px) {   /* narrow two-column view: smaller photo and name */
+    .cm-wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; padding-right: 16px; }
+    .cm-wrap .cm-grid .cm-top { gap: 10px; }
+    .cm-wrap .cm-grid .cm-photo { width: 64px; }
+    .cm-wrap .cm-grid .cm-name-val { font-size: 17px; }
+    .cm-wrap .cm-grid .cm-name-val br { display: inline; }   /* first and last name on two lines */
   }
   /* the profile view */
   .cm-sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
@@ -2025,9 +2033,9 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var openIt = null;
   // Phones: the community cards are a list; a tap slides the
   // whole profile in from the right, and the back arrow (or Esc) slides it away.
-  var listView = matchMedia('(max-width: 767.98px)');   // phones
+  var listView = matchMedia('(max-width: 479.98px)');   // phones
   // iPad portrait: list on the left, the chosen person's profile in the right column.
-  var splitView = matchMedia('(min-width: 768px) and (max-width: 991.98px)');
+  var splitView = matchMedia('(min-width: 480px) and (max-width: 991.98px)');
   var detail = document.querySelector('.cm-detail');
   function pick(it) {
     if (!detail) return;
