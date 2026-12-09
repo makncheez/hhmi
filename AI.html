@@ -1719,18 +1719,30 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 
   var M = 12, W = 0, H = 0, FS = 40, laidOut = false, t = 0;
 
-  function layout(n) {   // pill round (0,0): the word, with @HHMI raised to the caps' top
-    var fs = FS * (n.scale || 1), cap = fs * 0.72, tfs = Math.max(10, fs * 0.32);
+  var STACK_BELOW = 576;   // network narrower than this (phones): @HHMI goes on its own line under the word
+  function layout(n) {   // pill round (0,0): the word, with @HHMI raised to the caps' top (or under it on phones)
+    var fs = FS * (n.scale || 1), cap = fs * 0.72, tfs = Math.max(10, fs * 0.32), tcap = tfs * 0.72;
     n.word.setAttribute('font-size', fs.toFixed(1)); n.tag.setAttribute('font-size', tfs.toFixed(1));
     var ww = n.word.getComputedTextLength(), tw = n.noTag ? 0 : n.tag.getComputedTextLength(), tgap = n.noTag ? 0 : fs * 0.08;
-    var padL = fs * 0.55, padR = n.noTag ? padL : fs * 0.7, ph = fs * 1.25, pw = padL + ww + tgap + tw + padR;
-    var x0 = -pw / 2 + padL, base = cap / 2, sw = n.fixed ? Math.max(2, fs * 0.022) : Math.max(1.5, fs * 0.016);
-    n.word.setAttribute('x', x0.toFixed(1)); n.word.setAttribute('y', base.toFixed(1));
-    n.tag.setAttribute('x', (x0 + ww + tgap).toFixed(1)); n.tag.setAttribute('y', (base - cap + tfs * 0.72).toFixed(1));
+    var sw = n.fixed ? Math.max(2, fs * 0.022) : Math.max(1.5, fs * 0.016), pw, ph;
+    if (!n.noTag && W < STACK_BELOW) {   // two centred lines, same sizes: shorter pills that fit round the loop
+      var lgap = fs * 0.18, block = cap + lgap + tcap, top = -block / 2;
+      pw = Math.max(ww, tw) + fs * 1.1; ph = block + fs * 0.53;
+      n.word.setAttribute('text-anchor', 'middle'); n.tag.setAttribute('text-anchor', 'middle');
+      n.word.setAttribute('x', '0'); n.word.setAttribute('y', (top + cap).toFixed(1));
+      n.tag.setAttribute('x', '0'); n.tag.setAttribute('y', (top + cap + lgap + tcap).toFixed(1));
+    } else {
+      var padL = fs * 0.55, padR = n.noTag ? padL : fs * 0.7;
+      ph = fs * 1.25; pw = padL + ww + tgap + tw + padR;
+      var x0 = -pw / 2 + padL, base = cap / 2;
+      n.word.removeAttribute('text-anchor'); n.tag.removeAttribute('text-anchor');
+      n.word.setAttribute('x', x0.toFixed(1)); n.word.setAttribute('y', base.toFixed(1));
+      n.tag.setAttribute('x', (x0 + ww + tgap).toFixed(1)); n.tag.setAttribute('y', (base - cap + tcap).toFixed(1));
+    }
     n.pill.setAttribute('x', (-pw / 2).toFixed(1)); n.pill.setAttribute('y', (-ph / 2).toFixed(1));
     n.pill.setAttribute('width', pw.toFixed(1)); n.pill.setAttribute('height', ph.toFixed(1));
-    n.pill.setAttribute('rx', (ph / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
-    n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = n.hh; n.L = n.hw - n.r;
+    n.pill.setAttribute('rx', (Math.min(pw, ph) / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
+    n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = Math.min(n.hw, n.hh); n.L = n.hw - n.r;
   }
   // Loop: each pill circles the frame clockwise, top left -> top right -> bottom right -> bottom left, on a
   // rounded-square path just inside the edges, with a little drift. The three are spaced a third of a lap apart.
