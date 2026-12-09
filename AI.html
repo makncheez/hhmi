@@ -820,7 +820,7 @@
   .ai-who-name { margin: 0; font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans); }
   .ai-who-role { margin: 14px 0 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
   .ai-who-cta { margin-top: clamp(40px, 4.4vw, 64px); color: #fff; font-family: var(--font-mono); font-size: 15px; letter-spacing: .08em; }
-  .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #a5f300; }
+  .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #fff; }   /* no colour change on hover: only the arrow nudges */
   .ai-who-cta:focus-visible { outline-color: #a5f300; }
   .ai-who-cta .cta-arrow path { stroke: currentColor; }
   @media (max-width: 575.98px) { .ai-who-person { flex-direction: column; align-items: flex-start; } .ai-who-person img { width: 100%; flex-basis: auto; } }
@@ -1605,7 +1605,8 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     return a;
   }
   // Also the "Explore" buttons, whose two side bars shuffle independently.
-  document.querySelectorAll('.cta, .unit-explore, .nlx').forEach(function (cta) {
+  // .ai-who-cta (Meet our AI scientists) keeps its colours on hover: only the arrow nudges.
+  document.querySelectorAll('.cta:not(.ai-who-cta), .unit-explore, .nlx').forEach(function (cta) {
     var decos = Array.prototype.slice.call(cta.querySelectorAll('.deco')).map(function (d) {
       return { el: d, cells: Array.prototype.slice.call(d.children), last: '' };
     }).filter(function (d) { return d.cells.length === 4; });
