@@ -823,3 +823,6 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
   .lm-head { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .lmodal { transition: none; } }
+
+/* Person title: a person's role under their name (Senior Leadership grid, project panel authors) */
+.person-title { font: 400 clamp(14px, 1.1vw, 16px)/1.4 var(--font-sans); }
