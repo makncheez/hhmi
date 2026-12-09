@@ -862,8 +862,8 @@
   .ai-lc .lc-open:hover video { opacity: .85; }
   .lc-big[hidden] { display: none; }
   .ai-lc .lc-light .lc-open { border: 1px solid #000; }   /* white images on the white background: a thin black edge */
-  .ai-cm { padding: 120px 0 26px; background: #fbfbfb; color: #000D42; }   /* 26px below the slideshow, as on Careers */
-  @media (max-width: 767.98px) { .ai-cm { padding: 80px 0 26px; } }
+  .ai-cm { padding: 120px 0; background: #fbfbfb; color: #000D42; }   /* same space above and below */
+  @media (max-width: 767.98px) { .ai-cm { padding: 80px 0; } }
   .ai-cm-title { margin-bottom: 48px; }
   @media (max-width: 767.98px) { .ai-cm-title { margin-bottom: 32px; }  }
 
@@ -2270,13 +2270,13 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
    screen, and stay on their poster with reduced motion. PHOTOS: one entry per item, in order; cap is the caption. */
 (function () {
   var PHOTOS = [
-    { video: 'assets/ai-gallery/lsd_particles.mp4', poster: 'assets/ai-gallery/lsd_particles-poster.jpg', alt: 'Animation of particles streaming through a volume of brain tissue.', cap: '' },
-    { src: 'assets/ai-photos/connectome-ai-model-3.webp', alt: 'A fly’s head with its visual system rendered in colour, beside a network diagram of hexagonal model neurons joined by fine lines.', cap: '' },
-    { video: 'assets/ai-photos/connectome-training.mp4', poster: 'assets/ai-photos/connectome-training-poster.webp', alt: 'A connectome-constrained model of the fly visual system: a video passes through retina, lamina, medulla and T-shaped cell layers, shown as hexagons, to a motion decoder.', cap: '' },
-    { src: 'assets/ai-gallery/Segmentation_closeup_2.jpg', alt: 'Electron-microscopy image of brain tissue with every cell segmented in its own colour.', cap: '' },
-    { video: 'assets/ai-photos/watershed.mp4', poster: 'assets/ai-photos/watershed-poster.webp', alt: 'Animation of thin yellow wireframe cubes on a light background.', cap: '' },
-    { src: 'assets/ai-gallery/Connectome_AI_Model_2.jpg', alt: 'A hexagonal map of model neuron activity laid out like a fly’s eye, in green, purple and amber.', cap: '' },
-    { video: 'assets/ai-photos/hemibrain.mp4', poster: 'assets/ai-photos/hemibrain-poster.webp', alt: 'Electron-microscopy video zooming from a stitched overview of the fly hemibrain down to individual cells.', cap: '' }
+    { video: 'assets/ai-gallery/lsd_particles.mp4', poster: 'assets/ai-gallery/lsd_particles-poster.jpg', alt: 'Animation of particles streaming through a volume of brain tissue.', cap: 'Captions go here' },
+    { src: 'assets/ai-photos/connectome-ai-model-3.webp', alt: 'A fly’s head with its visual system rendered in colour, beside a network diagram of hexagonal model neurons joined by fine lines.', cap: 'Captions go here' },
+    { video: 'assets/ai-photos/connectome-training.mp4', poster: 'assets/ai-photos/connectome-training-poster.webp', alt: 'A connectome-constrained model of the fly visual system: a video passes through retina, lamina, medulla and T-shaped cell layers, shown as hexagons, to a motion decoder.', cap: 'Captions go here' },
+    { src: 'assets/ai-gallery/Segmentation_closeup_2.jpg', alt: 'Electron-microscopy image of brain tissue with every cell segmented in its own colour.', cap: 'Captions go here' },
+    { video: 'assets/ai-photos/watershed.mp4', poster: 'assets/ai-photos/watershed-poster.webp', alt: 'Animation of thin yellow wireframe cubes on a light background.', cap: 'Captions go here' },
+    { src: 'assets/ai-gallery/Connectome_AI_Model_2.jpg', alt: 'A hexagonal map of model neuron activity laid out like a fly’s eye, in green, purple and amber.', cap: 'Captions go here' },
+    { video: 'assets/ai-photos/hemibrain.mp4', poster: 'assets/ai-photos/hemibrain-poster.webp', alt: 'Electron-microscopy video zooming from a stitched overview of the fly hemibrain down to individual cells.', cap: 'Captions go here' }
   ];
   var lc = document.querySelector('.ai-lc .lc'), dlg = document.getElementById('lcModal');
   if (!lc || !dlg || !dlg.showModal) return;
