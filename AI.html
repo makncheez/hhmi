@@ -878,11 +878,11 @@
   .cm-card { position: relative; padding: 10px 10px 32px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); cursor: pointer; transition: border-top-color .3s ease; }   /* deep navy */
   .cm-card:hover { border-top-color: var(--ink); }
   .cm-card .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }   /* white dividers on navy */
-  .cm-top { display: flex; gap: 12px; align-items: flex-end; padding-top: 10px; }
-  .cm-photo { flex: none; width: 165px; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; overflow: hidden; background: #d9d9d9; }
+  .cm-top { display: flex; gap: 12px; align-items: flex-start; padding-top: 10px; }
+  .cm-photo { flex: none; width: 120px; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; overflow: hidden; background: #d9d9d9; }
   .cm-card--tbd .cm-photo { border-color: #d9d9d9; }
   .cm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .cm-name { flex: 1 1 auto; min-width: 0; margin-bottom: 34px; padding-top: 10px; border-top: 1px solid var(--ink); }   /* same line as the dividers */
+  .cm-name { flex: 1 1 auto; min-width: 0; margin: 36px 0 0; padding-top: 10px; border-top: 1px solid var(--ink); }   /* same line as the dividers */
   .cm-name-val { margin: 12px 0 0; font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans); }   /* Careers card title size */
   .cm-btn { position: absolute; top: 10px; right: 10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
   .cm-btn .ep-pm { display: block; margin: 0; }
@@ -949,7 +949,7 @@
   .cm-sheet .cm-btn { display: none; }
   .cm-sheet .ep-acc-body { grid-template-rows: 1fr; }
   .cm-sheet .cm-top { padding-top: 0; }
-  @media (max-width: 575.98px) { .cm-sheet .cm-photo { width: 140px; } .cm-sheet .cm-name { margin-bottom: 6px; } }
+  @media (max-width: 575.98px) { .cm-sheet .cm-photo { width: 120px; } .cm-sheet .cm-name { margin-bottom: 6px; } }
   html.cm-lock, html.cm-lock body { overflow: hidden; }
   @media (prefers-reduced-motion: reduce) { .cm-card, .cm-card .ep-acc-body, .cm-sheet { transition: none; } }
 
@@ -1266,7 +1266,7 @@
     <div class="cm-grid" role="group" aria-label="AI@HHMI community members">
         <article class="ep-acc cm-card">
           <div class="cm-top">
-            <div class="cm-photo"><img src="assets/ai-photos/magdalena-schneider.webp" alt="" width="160" height="166"></div>
+            <div class="cm-photo"><img src="assets/ai-photos/magdalena-schneider.webp" alt="" width="480" height="480"></div>
             <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Magdalena <br>Schneider</h3></div>
             <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm1" aria-label="More about Magdalena Schneider"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
           </div>
@@ -1286,11 +1286,11 @@
             </div>
           </div></div>
         </article>
-        <article class="ep-acc cm-card cm-card--tbd">
+        <article class="ep-acc cm-card">
           <div class="cm-top">
-            <div class="cm-photo"></div>
-            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val"><span class="cm-bar"></span><span class="cm-bar"></span></h3></div>
-            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm2" aria-label="Community member 2 (copy to come)"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+            <div class="cm-photo"><img src="assets/ai-photos/carla-rodriguez.webp" alt="" width="480" height="480"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Carla <br>Rodriguez</h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm2" aria-label="More about Carla Rodriguez"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
           </div>
           <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
           <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
@@ -1300,11 +1300,11 @@
             <p class="cm-val cm-val--tbd" aria-label="More copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar cm-bar--short"></span></p>
           </div></div>
         </article>
-        <article class="ep-acc cm-card cm-card--tbd">
+        <article class="ep-acc cm-card">
           <div class="cm-top">
-            <div class="cm-photo"></div>
-            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val"><span class="cm-bar"></span><span class="cm-bar"></span></h3></div>
-            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm3" aria-label="Community member 3 (copy to come)"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+            <div class="cm-photo"><img src="assets/ai-photos/lili-karashchuk.webp" alt="" width="480" height="480"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Lili <br>Karashchuk</h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm3" aria-label="More about Lili Karashchuk"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
           </div>
           <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
           <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val cm-val--tbd" aria-label="Copy to come"><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span><span class="cm-bar"></span></p></div>
