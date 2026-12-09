@@ -648,8 +648,12 @@
   .lm-schema .lm-s3 { padding-bottom: 0; }
   .lm-schema .lm-s3 > :first-child { margin-top: 0; }
   .lm-h { margin: 48px 0 20px; font: 400 clamp(22px, 1.9vw, 30px)/1.2 var(--font-sans); letter-spacing: -0.005em; }
-  .lm-fig { margin: 0 0 28px; }
-  .lm-fig-img { display: block; aspect-ratio: 3 / 2; background: #d9d9d9; }   /* image to come */
+  .lm-fig { margin: 0 0 32px; }
+  .lm-fig img { display: block; width: 100%; height: auto; background: #d9d9d9; }
+  .lm-fig figcaption { margin: 12px 0 0; }
+  .lm-fig .lm-cap { display: block; font: 400 14px/1.4 var(--font-sans); }      /* caption */
+  .lm-fig .lm-by { display: block; margin-top: 6px; font: 400 12px/1.3 var(--font-mono); }   /* credit */
+  .lm-s3 > .lm-fig:first-child { margin-top: 0; }
   .ai-mid .hs-img { background: #d9d9d9; }
   .hs-desc { margin: 0; font-size: 15px; line-height: 1.4; }
   /* AI questions (from Build 2's AI@HHMI panel), on black */
@@ -1367,6 +1371,7 @@
         </ul>
         </div>
         <div class="mj-cell lm-s3 lm-art">
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-lavis-dyes.webp" alt="Luke Lavis pipettes glowing fluorescent dye under purple light, bottles of bright dye on the bench beside him." width="1000" height="667" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">Janelia Senior Group Leader Luke Lavis and his team created Janelia Fluor dyes — bright, photostable, cell-permeable dyes now being used in an AI@HHMI project aimed at enabling biological imaging experiments not possible with current systems.</span> <span class="lm-by">Credit: Toby Hayman / HHMI</span></figcaption></figure>
         <p>Janelia Senior Group Leader Luke Lavis is famous for developing fluorescent dyes brighter than anything seen before. HHMI Investigator David Baker is renowned for creating proteins not found in nature.</p>
         <p>So, what happens when you combine the two?</p>
         <p>An AI@HHMI project to create new tools that will allow biologists to see the structures and processes happening inside cells with unprecedented clarity.</p>
@@ -1374,17 +1379,19 @@
         <p>The team hopes that the combination of Baker’s groundbreaking AI technology for creating small protein binders from scratch and Lavis’s bright, photostable, and cell-permeable Janelia Fluor (JF) dyes will enable new biological imaging experiments that can’t be done with the currently available systems.</p>
         <p>“The AI@HHMI project allows David’s lab to push the frontier of de novo protein design, my lab to make next-generation dyes and then combine them in this project to make a robust and validated set of tools,” Lavis says. “We aim to develop labeling systems that are going to complement or replace existing ones.”</p>
         <h3 class="lm-h">Limits To What Biologists Can See</h3>
-        <figure class="lm-fig m-0"><span class="lm-fig-img" role="img" aria-label="Neon-colored dye samples glow under laboratory lighting on a lab bench lined with cuvettes and bottles."></span></figure>
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-dye-bottles.webp" alt="Neon-colored dye samples glow under laboratory lighting on a lab bench lined with cuvettes and bottles." width="1400" height="805" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">The Janelia Fluor dyes are part of a new imaging toolkit that could image several organelles, proteins, and cell compartments, at once.</span> <span class="lm-by">Credit: Toby Hayman / HHMI</span></figcaption></figure>
         <p>Fluorescent dyes are great for illuminating structures inside cells, but to image specific proteins, they need to be paired with a molecular tag — like HaloTag or SNAP-tag — that’s attached to the proteins the scientists want to study.</p>
         <p>These systems have enabled many biological discoveries, but because they each rely on the same chemical connector, researchers can only use one or two colors — and therefore only see one or two proteins — at a time. If they want to investigate a complicated signaling pathway involving many different proteins, they need to image a few proteins at a time over multiple experiments and then piece the information together.</p>
         <p>That limits biologists from truly seeing what is happening inside cells and how all the proteins interact to carry out their functions.</p>
         <p>“Right now, it’s a heroic experiment to do more than three or four colors,” Lavis says. “The imaging is hard but also just figuring out the labeling strategy is hard.”</p>
         <h3 class="lm-h">Designing AI-Powered Proteins</h3>
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-baker-lab.webp" alt="David Baker in his lab, standing by a window beside lab benches and a centrifuge." width="1400" height="1032" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">HHMI Investigator David Baker received the 2024 Nobel Prize in Chemistry for computational protein design. Through an AI@HHMI project, he is building on that work to develop new tools for visualizing cellular structures with unprecedented clarity.</span> <span class="lm-by">Credit: Michael Nalley / HHMI</span></figcaption></figure>
         <p>The AI@HHMI project aims to overcome this problem by employing AI to create NovoTags — a series of novel, small proteins that bind directly to different JF dyes, providing a platform for labeling without the requirement of traditional chemical connector. By creating independent NovoTags for each color JF dye, scientists can image many colors — and proteins — simultaneously.</p>
         <p>RFdiffusion, an AI model developed by the Baker Lab, enables the team to build new proteins not found in nature that bind to small molecules — in this case the JF dyes. Unlike naturally occurring proteins that need to be modified through many rounds of engineering to fit with a particular dye, RFdiffusion allows scientists to create a protein that tightly binds to a specific JF dye from the get-go, acting like a perfect catcher’s mitt for a particular dye molecule.</p>
         <p>The AI-powered tool predicts how a new protein will fold and bind to the dye and also generates thousands of possible designs to help researchers home in on which ones to create in the lab, says Long Tran, a graduate student in the Baker Lab who co-led recent research that forms the basis of the new AI@HHMI project.</p>
         <p>“Building a three-dimensional protein that surrounds a small molecule is just something you can’t do without AI,” Lavis says.</p>
         <h3 class="lm-h">A Suite of New Probes</h3>
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-designs.webp" alt="NovoTag designs for three Janelia Fluor dyes (JF494, JF596, JF657): each dye’s chemical structure, the designed protein binding it, a close-up of the binding pocket, and binding curves." width="1600" height="1011" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">NovoTag designs for the binding of three JF dyes — JF494 (A), JF596 (B), and JF657 (C) — showing each dye’s chemical structure, NovoTag design model with key dye-interacting residues highlighted, and fluorescence polarization titration results.</span> <span class="lm-by">Credit: Tran and Klein et al. PMID: 40950233</span></figcaption></figure>
         <p>The team recently showed that they can generate three unique proteins that selectively bind three different color JF dyes. They then worked with Julia Mahamid’s team at EMBL-Heidelberg to test these systems in advanced microscopy experiments. Next, they plan to develop a series of NovoTag probes for about a dozen different color dyes commonly used in microscopy, allowing scientists to potentially image many proteins at once.</p>
         <p>In addition, the team plans to expand this work to create more advanced tools, including binders for dyes that change color or blink on and off. They are also leveraging Janelia’s expertise in fluorescent indicator design to make new probes that can measure specific physiological signals like calcium or metabolites.</p>
         <p>They plan to make the NovoTags available to the entire scientific community.</p>
