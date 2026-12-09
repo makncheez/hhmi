@@ -955,6 +955,15 @@
     .cm-wrap .cm-grid .cm-name-val br { display: inline; }   /* first and last name on two lines */
   }
   @media (max-width: 991.98px) { .cm-box { max-width: none; padding: 0; } }   /* full width below desktop; in the page container from 992px */
+  /* a person can bring a background: their photo as a navy / royal-blue duotone with heavy
+     static grain (studies/webgl-bg), fading in behind the list and profile while they're chosen */
+  .cm-wrap { position: relative; }
+  .cm-wrap > .cm-bg { position: absolute; inset: 0; z-index: 0; background: #000D42; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+  .cm-wrap > .cm-bg.is-on { opacity: 1; }
+  .cm-wrap > :not(.cm-bg) { position: relative; z-index: 1; }
+  .cm-wrap .cm-grid { background: transparent; }
+  @media (max-width: 479.98px) { .cm-wrap > .cm-bg { display: none; } .cm-wrap .cm-grid { background: #000D42; } }   /* phones: plain navy list */
+  @media (prefers-reduced-motion: reduce) { .cm-wrap > .cm-bg { transition: none; } }
   /* the profile view */
   .cm-sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
               border: 0; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
@@ -1287,6 +1296,7 @@
     <div class="container cm-box">
     <div class="deco cm-deco" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="cm-wrap">
+    <div class="cm-bg" data-bg-for="carla" aria-hidden="true" data-webgl-bg data-images="assets/ai-photos/carla-rodriguez-desk.webp" data-colors="#000D42,#2F5BD6" data-gamma="1.3" data-soft="0" data-grain="0.45"><img src="assets/ai-photos/carla-rodriguez-desk.webp" alt=""></div>
     <div class="cm-grid" role="group" aria-label="AI@HHMI community members">
         <article class="ep-acc cm-card">
           <div class="cm-top">
@@ -1310,7 +1320,7 @@
             </div>
           </div></div>
         </article>
-        <article class="ep-acc cm-card">
+        <article class="ep-acc cm-card" data-bg="carla">
           <div class="cm-top">
             <div class="cm-photo"><img src="assets/ai-photos/carla-rodriguez.webp" alt="" width="480" height="480"></div>
             <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Carla <br>Rodriguez</h3></div>
@@ -1733,6 +1743,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
+<script src="studies/webgl-bg/webgl-bg.js" defer></script>
 <script>
 /* AI@HHMI hero: the Future video loops muted; with reduced motion it stays on its poster frame */
 (function () {
@@ -2064,6 +2075,8 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
       return c;
     }));
     document.querySelectorAll('.cm-grid .cm-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b === it.btn)); });
+    var bgKey = it.card.getAttribute('data-bg');
+    document.querySelectorAll('.cm-bg').forEach(function (bg) { bg.classList.toggle('is-on', bg.getAttribute('data-bg-for') === bgKey); });
   }
   var sheet = document.getElementById('cmSheet'), sheetBody = sheet && sheet.querySelector('.cm-sheet-body'), from = null;
   function openSheet(it) {
