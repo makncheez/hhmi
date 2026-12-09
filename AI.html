@@ -615,6 +615,28 @@
   .hs-more-wrap[hidden] { display: none; }
   /* AI@HHMI project cards: grey image box, title, description; no links or dates yet */
   .ai-mid .hs-link { cursor: inherit; }
+  /* Projects: a card can open the side panel (hhmi.css .lmodal). The button covers the
+     whole card; a drag on the carousel doesn't count as a click. */
+  .hs-open { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .hs-open:focus-visible { outline: 2px solid #000D42; outline-offset: -6px; }
+  .hs-card:has(.hs-open:hover) .hs-img { background: #cfcfcf; }
+  .lm-ph { display: block; aspect-ratio: 1 / 1; background: #d9d9d9; }   /* grey until the project has an image */
+  .lm-take li { margin-bottom: .6em; }
+  /* Authors at the top of a project panel: the community headshot rows (.cm-top, .cm-photo,
+     .cm-name, .cm-label, .cm-name-val) in black on the light panel. */
+  .lm-authors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-bottom: 48px; }
+  .lm-author { padding-top: 0; }
+  .lm-author .cm-photo { width: 105px; border-color: #000; }
+  .lm-author .cm-name { margin-top: 3px; border-top-color: #000; }
+  .lm-author .cm-name-val { margin-bottom: 8px; }
+  .lm-author-role { margin: 0 0 12px; }
+  .lm-topics { margin: 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--font-mono); letter-spacing: .04em; }
+  @media (max-width: 1199.98px) { .lm-authors { grid-template-columns: 1fr; } }
+  @media (max-width: 479.98px) { .lm-author .cm-photo { width: 80px; } }
+  .lm-art { margin-top: 40px; padding-top: 24px; border-top: 1px solid #000D42; }   /* the story, under the same navy rule */
+  .lm-h { margin: 48px 0 20px; font: 400 clamp(22px, 1.9vw, 30px)/1.2 var(--font-sans); letter-spacing: -0.005em; }
+  .lm-fig { margin: 0 0 28px; }
+  .lm-fig-img { display: block; aspect-ratio: 3 / 2; background: #d9d9d9; }   /* image to come */
   .ai-mid .hs-img { background: #d9d9d9; }
   .hs-desc { margin: 0; font-size: 15px; line-height: 1.4; }
   /* AI questions (from Build 2's AI@HHMI panel), on black */
@@ -1064,6 +1086,7 @@
           <div class="hs-link">
             <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
             <h3 class="hs-title">Fluorophore Binder Design</h3>
+            <button class="hs-open" type="button" aria-haspopup="dialog" aria-controls="aiProjPanel" aria-label="Fluorophore Binder Design: more about this project"></button>
             <p class="hs-desc">Luke Lavis, Head of Tools@HHMI and Senior Group Leader at Janelia, and David Baker, HHMI Investigator at the University of Washington, aim to expand the suite of fluorescent labels available for imaging experiments. Most fluorescent labeling systems use the same chemical linkers, limiting the ability to distinguish multiple proteins in the same experiment. Lavis and Baker are using AI-driven, de novo protein design to create specific protein binders for bright small-molecule fluorophores, enabling scientists to watch a dozen proteins at work inside a cell simultaneously.</p>
           </div>
         </article>
@@ -1289,6 +1312,63 @@
       </ul>
     </div>
   </section>
+
+  <!-- AI@HHMI project side panel: the Senior Leadership panel (.lmodal, styles in hhmi.css) -->
+  <dialog class="lmodal" id="aiProjPanel" aria-labelledby="aiProjName" tabindex="-1">
+    <div class="deco lm-band" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="lm-bar">
+      <button class="lm-close" type="button" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="lm-body">
+      <div class="lm-authors">
+        <div class="cm-top lm-author">
+          <div class="cm-photo"><img src="assets/ai-photos/luke-lavis.webp" alt="" width="360" height="360"></div>
+          <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Luke D. Lavis</h3><p class="lm-author-role">Janelia Senior Group Leader, Janelia Research Campus</p><ul class="lm-topics"><li>Chemical Biology</li><li>Cell Biology</li></ul></div>
+        </div>
+        <div class="cm-top lm-author">
+          <div class="cm-photo"><img src="assets/ai-photos/david-baker.webp" alt="" width="360" height="360"></div>
+          <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">David Baker</h3><p class="lm-author-role">Investigator, University of Washington</p><ul class="lm-topics"><li>Biochemistry</li><li>Computational Biology</li></ul></div>
+        </div>
+      </div>
+      <h2 class="lm-name" id="aiProjName">Fluorophore Binder Design</h2><p class="lm-role">AI@HHMI project</p>
+      <section class="lm-sec">
+        <h3 class="lm-label">Key Takeaways</h3>
+        <ul class="lm-take">
+          <li>A team led by HHMI Investigator David Baker and Janelia Senior Group Leader Luke Lavis is using AI to create a new class of fluorescent imaging probes called NovoTags.</li>
+          <li>The team is using an AI model developed by the Baker Lab to create novel, small proteins that bind to fluorescent dyes developed by the Lavis Lab, creating a suite of new probes for detecting proteins and structures inside cells.</li>
+          <li>These next-generation tools will allow researchers worldwide to see many proteins at once over longer time periods — experiments that can’t be done with current probes, potentially helping to accelerate scientific discovery.</li>
+          <li>The project is part of AI@HHMI, the institute’s $500 million initiative to support AI-driven projects and embed AI systems throughout the scientific process.</li>
+        </ul>
+      </section>
+      <div class="lm-bio lm-art">
+        <p>Janelia Senior Group Leader Luke Lavis is famous for developing fluorescent dyes brighter than anything seen before. HHMI Investigator David Baker is renowned for creating proteins not found in nature.</p>
+        <p>So, what happens when you combine the two?</p>
+        <p>An AI@HHMI project to create new tools that will allow biologists to see the structures and processes happening inside cells with unprecedented clarity.</p>
+        <p>Using an AI model developed by the Baker Lab, the team is creating novel proteins that bind to specific Janelia Fluor dyes pioneered by the Lavis Lab, producing a new type of fluorescent probe they call NovoTag.</p>
+        <p>The team hopes that the combination of Baker’s groundbreaking AI technology for creating small protein binders from scratch and Lavis’s bright, photostable, and cell-permeable Janelia Fluor (JF) dyes will enable new biological imaging experiments that can’t be done with the currently available systems.</p>
+        <p>“The AI@HHMI project allows David’s lab to push the frontier of de novo protein design, my lab to make next-generation dyes and then combine them in this project to make a robust and validated set of tools,” Lavis says. “We aim to develop labeling systems that are going to complement or replace existing ones.”</p>
+        <h3 class="lm-h">Limits To What Biologists Can See</h3>
+        <figure class="lm-fig m-0"><span class="lm-fig-img" role="img" aria-label="Neon-colored dye samples glow under laboratory lighting on a lab bench lined with cuvettes and bottles."></span></figure>
+        <p>Fluorescent dyes are great for illuminating structures inside cells, but to image specific proteins, they need to be paired with a molecular tag — like HaloTag or SNAP-tag — that’s attached to the proteins the scientists want to study.</p>
+        <p>These systems have enabled many biological discoveries, but because they each rely on the same chemical connector, researchers can only use one or two colors — and therefore only see one or two proteins — at a time. If they want to investigate a complicated signaling pathway involving many different proteins, they need to image a few proteins at a time over multiple experiments and then piece the information together.</p>
+        <p>That limits biologists from truly seeing what is happening inside cells and how all the proteins interact to carry out their functions.</p>
+        <p>“Right now, it’s a heroic experiment to do more than three or four colors,” Lavis says. “The imaging is hard but also just figuring out the labeling strategy is hard.”</p>
+        <h3 class="lm-h">Designing AI-Powered Proteins</h3>
+        <p>The AI@HHMI project aims to overcome this problem by employing AI to create NovoTags — a series of novel, small proteins that bind directly to different JF dyes, providing a platform for labeling without the requirement of traditional chemical connector. By creating independent NovoTags for each color JF dye, scientists can image many colors — and proteins — simultaneously.</p>
+        <p>RFdiffusion, an AI model developed by the Baker Lab, enables the team to build new proteins not found in nature that bind to small molecules — in this case the JF dyes. Unlike naturally occurring proteins that need to be modified through many rounds of engineering to fit with a particular dye, RFdiffusion allows scientists to create a protein that tightly binds to a specific JF dye from the get-go, acting like a perfect catcher’s mitt for a particular dye molecule.</p>
+        <p>The AI-powered tool predicts how a new protein will fold and bind to the dye and also generates thousands of possible designs to help researchers home in on which ones to create in the lab, says Long Tran, a graduate student in the Baker Lab who co-led recent research that forms the basis of the new AI@HHMI project.</p>
+        <p>“Building a three-dimensional protein that surrounds a small molecule is just something you can’t do without AI,” Lavis says.</p>
+        <h3 class="lm-h">A Suite of New Probes</h3>
+        <p>The team recently showed that they can generate three unique proteins that selectively bind three different color JF dyes. They then worked with Julia Mahamid’s team at EMBL-Heidelberg to test these systems in advanced microscopy experiments. Next, they plan to develop a series of NovoTag probes for about a dozen different color dyes commonly used in microscopy, allowing scientists to potentially image many proteins at once.</p>
+        <p>In addition, the team plans to expand this work to create more advanced tools, including binders for dyes that change color or blink on and off. They are also leveraging Janelia’s expertise in fluorescent indicator design to make new probes that can measure specific physiological signals like calcium or metabolites.</p>
+        <p>They plan to make the NovoTags available to the entire scientific community.</p>
+        <p>“You can have this great imaging toolkit that could image several organelles, several proteins, several compartments, at once,” Tran says. “It will really capture a lot of biological interactions that HaloTag and SNAP-Tag and fluorescent proteins are currently not able to do.”</p>
+      </div>
+    </div>
+    <div class="deco lm-band" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+  </dialog>
   <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
     <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
       <img class="lc-big" src="" alt="">
@@ -1759,6 +1839,36 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
+<script>
+/* AI@HHMI projects: a card with .hs-open opens the side panel from the Senior
+   Leadership page (same look and motion; styles in hhmi.css). Close: X, Esc or a
+   click on the dimmed page; focus goes back to the card. */
+(function () {
+  var dlg = document.getElementById('aiProjPanel');
+  if (!dlg) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, opener = null;
+  function open(btn) {
+    opener = btn;
+    document.documentElement.classList.add('lm-open');
+    dlg.showModal(); dlg.focus({ preventScroll: true }); dlg.scrollTop = 0;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { dlg.classList.add('is-in'); }); });
+  }
+  function close() {
+    if (!dlg.open) return;
+    dlg.classList.remove('is-in');
+    var done = function () { dlg.close(); document.documentElement.classList.remove('lm-open'); if (opener) opener.focus({ preventScroll: true }); };
+    if (reduce) done(); else setTimeout(done, 450);
+  }
+  document.querySelectorAll('.hs-open[aria-controls="aiProjPanel"]').forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn); });
+  });
+  dlg.querySelector('.lm-close').addEventListener('click', close);
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });         // Esc
+  dlg.addEventListener('click', function (e) {                                           // click on the dimmed page
+    if (e.clientX < dlg.getBoundingClientRect().left) close();
+  });
+})();
+</script>
 <script src="studies/webgl-bg/webgl-bg.js" defer></script>
 <script>
 /* AI@HHMI hero: the Future video loops muted; with reduced motion it stays on its poster frame */
