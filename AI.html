@@ -907,7 +907,7 @@
      the chosen person's profile fills the right column (.cm-detail). Phones under 480px: tapping a
      row slides the whole profile in from the right (#cmSheet); the back arrow slides it away. */
   .cm-detail { display: none; }
-  @media (max-width: 991.98px) {
+  @media all {
     .cm-grid { display: block; padding: 8px 16px 24px; border-top: 8px solid var(--green-2); background: #000D42; }
     .cm-grid .cm-card { padding: 24px 0; border-top: 0; background: none; }
     .cm-grid .cm-card > :not(.cm-top) { display: none; }   /* rows show photo and name only */
@@ -921,7 +921,7 @@
     .cm-grid .cm-btn:focus-visible { outline: 2px solid var(--green-3); outline-offset: 4px; }
     .cm-grid .ep-acc:has(.ep-acc-btn:focus-visible) { outline: none; }   /* one ring per row: the button's */
   }
-  @media (min-width: 480px) and (max-width: 991.98px) {
+  @media (min-width: 480px) {
     .cm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 24px; padding: 8px 24px 48px 16px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); }
     .cm-wrap .cm-grid { padding: 0; border-top: 0; background: none; }
     .cm-wrap .cm-grid .cm-name-val { font-size: 22px; }
@@ -932,8 +932,14 @@
     .cm-detail .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }
     .cm-detail .ep-acc-body { display: block; }
     .cm-detail .ep-acc-body > div { padding: 0; }
-    .cm-wrap .cm-grid .cm-name-val { color: #8B8B8B; }   /* names grey... */
-    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-name-val { color: var(--ink); }   /* ...the chosen person in white */
+    /* everyone grey (photo ring, line, Name, name)... */
+    .cm-wrap .cm-grid .cm-photo { border-color: #8B8B8B; }
+    .cm-wrap .cm-grid .cm-name { border-top-color: #8B8B8B; }
+    .cm-wrap .cm-grid .cm-label--sans, .cm-wrap .cm-grid .cm-name-val { color: #8B8B8B; }
+    /* ...the chosen person in white */
+    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-photo { border-color: var(--ink); }
+    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-name { border-top-color: var(--ink); }
+    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) :is(.cm-label--sans, .cm-name-val) { color: var(--ink); }
   }
   @media (min-width: 480px) and (max-width: 767.98px) {   /* narrow two-column view: smaller photo and name */
     .cm-wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; padding-right: 16px; }
@@ -942,6 +948,7 @@
     .cm-wrap .cm-grid .cm-name-val { font-size: 17px; }
     .cm-wrap .cm-grid .cm-name-val br { display: inline; }   /* first and last name on two lines */
   }
+  @media (max-width: 991.98px) { .cm-box { max-width: none; padding: 0; } }   /* full width below desktop; in the page container from 992px */
   /* the profile view */
   .cm-sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
               border: 0; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
@@ -1271,6 +1278,7 @@
     <div class="container">
       <h2 class="hs-title-main ai-cm-title" id="aiCmTitle">AI<span class="unit-tag">@HHMI</span> community</h2>
     </div>
+    <div class="container cm-box">
     <div class="cm-wrap">
     <div class="cm-grid" role="group" aria-label="AI@HHMI community members">
         <article class="ep-acc cm-card">
@@ -1372,6 +1380,7 @@
         </article>
     </div>
     <div class="cm-detail" aria-live="polite"></div>
+    </div>
     </div>
   </section>
   <dialog class="cm-sheet" id="cmSheet" aria-label="Profile">
@@ -2036,7 +2045,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   // whole profile in from the right, and the back arrow (or Esc) slides it away.
   var listView = matchMedia('(max-width: 479.98px)');   // phones
   // iPad portrait: list on the left, the chosen person's profile in the right column.
-  var splitView = matchMedia('(min-width: 480px) and (max-width: 991.98px)');
+  var splitView = matchMedia('(min-width: 480px)');
   var detail = document.querySelector('.cm-detail');
   function pick(it) {
     if (!detail) return;
