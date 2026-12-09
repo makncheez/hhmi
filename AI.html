@@ -924,6 +924,15 @@
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
   @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
   /* ---------- AI@HHMI community: the Careers entry-point cards (#000D42, white type, green top lines) on #FBFBFB ---------- */
+  /* ---------- AI@HHMI photo carousel (Careers' Life at Janelia carousel, between Join and Community) ----------
+     Uses the .lc / .lc-modal rules above unchanged; here it runs edge to edge on the light background.
+     Stills and looping videos; grey shows behind each until it loads. */
+  .ai-lc { background: #fbfbfb; }
+  .ai-lc .lc { width: 100%; margin: 0; }
+  .ai-lc .lc-open { background: #d9d9d9; }
+  .ai-lc .lc-open video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity .2s ease; }
+  .ai-lc .lc-open:hover video { opacity: .85; }
+  .lc-big[hidden] { display: none; }
   .ai-cm { padding: 120px 0 26px; background: #fbfbfb; color: #000D42; }   /* 26px below the slideshow, as on Careers */
   @media (max-width: 767.98px) { .ai-cm { padding: 80px 0 26px; } }
   .ai-cm-title { margin-bottom: 48px; }
@@ -1254,6 +1263,40 @@
   </section>
 
   <!-- AI@HHMI community: the Careers entry-point cards (container ep-front), copy to come -->
+  <!-- AI@HHMI photos: the Life at Janelia carousel from Careers, full window width. Stills and looping videos
+       (the GIFs as MP4); videos play only while on screen. The list is repeated once so the loop has no seam;
+       the copy is hidden from screen readers and the keyboard. Each item's viewer entry is in PHOTOS (script). -->
+  <section class="ai-lc" aria-label="Images of AI@HHMI research">
+    <div class="lc" role="region" aria-label="Images of AI@HHMI research">
+      <ul class="lc-track">
+        <li class="lc-item" style="--ar:1.78; --gap:74"><button class="lc-open" type="button" data-i="0" aria-label="Open video 1 of 7"><video src="assets/ai-gallery/lsd_particles.mp4" poster="assets/ai-gallery/lsd_particles-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.48; --gap:61"><button class="lc-open" type="button" data-i="1" aria-label="Open image 2 of 7"><img src="assets/ai-photos/connectome-ai-model-3.webp" alt="" loading="lazy" decoding="async" width="1596" height="1080"></button></li>
+        <li class="lc-item" style="--ar:2.14; --gap:99"><button class="lc-open" type="button" data-i="2" aria-label="Open video 3 of 7"><video src="assets/ai-photos/connectome-training.mp4" poster="assets/ai-photos/connectome-training-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.74; --gap:70"><button class="lc-open" type="button" data-i="3" aria-label="Open image 4 of 7"><img src="assets/ai-gallery/Segmentation_closeup_2.jpg" alt="" loading="lazy" decoding="async" width="1600" height="922"></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:86"><button class="lc-open" type="button" data-i="4" aria-label="Open video 5 of 7"><video src="assets/ai-photos/watershed.mp4" poster="assets/ai-photos/watershed-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:0.87; --gap:64"><button class="lc-open" type="button" data-i="5" aria-label="Open image 6 of 7"><img src="assets/ai-gallery/Connectome_AI_Model_2.jpg" alt="" loading="lazy" decoding="async" width="1394" height="1600"></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:80"><button class="lc-open" type="button" data-i="6" aria-label="Open video 7 of 7"><video src="assets/ai-photos/hemibrain.mp4" poster="assets/ai-photos/hemibrain-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><video src="assets/ai-gallery/lsd_particles.mp4" poster="assets/ai-gallery/lsd_particles-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.48; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/ai-photos/connectome-ai-model-3.webp" alt="" loading="lazy" decoding="async" width="1596" height="1080"></button></li>
+        <li class="lc-item" style="--ar:2.14; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><video src="assets/ai-photos/connectome-training.mp4" poster="assets/ai-photos/connectome-training-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.74; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/ai-gallery/Segmentation_closeup_2.jpg" alt="" loading="lazy" decoding="async" width="1600" height="922"></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:86"><button class="lc-open" type="button" data-i="4" aria-hidden="true" tabindex="-1"><video src="assets/ai-photos/watershed.mp4" poster="assets/ai-photos/watershed-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:0.87; --gap:64"><button class="lc-open" type="button" data-i="5" aria-hidden="true" tabindex="-1"><img src="assets/ai-gallery/Connectome_AI_Model_2.jpg" alt="" loading="lazy" decoding="async" width="1394" height="1600"></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:80"><button class="lc-open" type="button" data-i="6" aria-hidden="true" tabindex="-1"><video src="assets/ai-photos/hemibrain.mp4" poster="assets/ai-photos/hemibrain-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+      </ul>
+    </div>
+  </section>
+  <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
+    <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
+      <img class="lc-big" src="" alt="">
+      <video class="lc-big lc-big-vid" muted loop playsinline hidden></video>
+      <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
+    </figure>
+    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-nav lc-next" type="button" aria-label="Next photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+  </dialog>
+
   <section class="ai-cm" aria-labelledby="aiCmTitle">
     <div class="container">
       <h2 class="hs-title-main ai-cm-title" id="aiCmTitle">AI<span class="unit-tag">@HHMI</span> community</h2>
@@ -2010,5 +2053,137 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
 })();
 </script>
 <script src="studies/webgl-bg/webgl-bg.js" defer></script>
+<script>
+/* Life at Janelia carousel motion. The track holds the photos twice, so
+   shifting it by half its width looks identical; the position wraps within
+   that range forever. It drifts left (one loop per 70s), and can be dragged
+   with a mouse or swiped on touch, gliding briefly on release. A drag never
+   counts as a click on a photo. Paused on hover, keyboard focus, while the
+   viewer is open, off screen, or with reduced motion (drag still works). */
+(function () {
+  var lc = document.querySelector('.lc'), track = lc && lc.querySelector('.lc-track');
+  if (!track) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LOOP_S = 70, x = 0, half = 1, v = 0, last = 0, hover = false, visible = true;
+  var down = null, dragging = false, moved = 0, lastMove = 0, lastX = 0, swallowClick = false;
+  function measure() { half = track.scrollWidth / 2 || 1; }
+  function wrap() { while (x <= -half) x += half; while (x > 0) x -= half; }
+  function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function paused() { return still || hover || lc.matches(':focus-within') || lc.classList.contains('is-paused') || !visible || document.hidden; }
+  function tick(t) {
+    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+    if (!dragging) {
+      if (Math.abs(v) > 0.02) { x += v * dt * 60; v *= Math.pow(0.92, dt * 60); }   // glide after a fling
+      else { v = 0; if (!paused()) x -= half / LOOP_S * dt; }
+      wrap(); paint();
+    }
+    requestAnimationFrame(tick);
+  }
+  lc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY, pos: x, id: e.pointerId };
+    moved = 0; v = 0; lastX = e.clientX; lastMove = performance.now();
+  });
+  lc.addEventListener('pointermove', function (e) {
+    if (!down || e.pointerId !== down.id) return;
+    var dx = e.clientX - down.x;
+    if (!dragging) {
+      if (Math.abs(dx) < 5) return;                      // small wobble: still a click
+      if (Math.abs(e.clientY - down.y) > Math.abs(dx)) { down = null; return; }   // vertical: let the page scroll
+      dragging = true; lc.classList.add('is-dragging');
+      try { lc.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var now = performance.now(), step = e.clientX - lastX;
+    v = step / Math.max(now - lastMove, 1) * 16.7;      // px per frame, for the glide
+    lastX = e.clientX; lastMove = now;
+    moved = Math.abs(dx);
+    x = down.pos + dx; wrap(); paint();
+  });
+  function end(e) {
+    if (!down) return;
+    if (dragging) { swallowClick = moved > 5; if (performance.now() - lastMove > 80) v = 0; }
+    dragging = false; down = null; lc.classList.remove('is-dragging');
+  }
+  lc.addEventListener('pointerup', end);
+  lc.addEventListener('pointercancel', end);
+  lc.addEventListener('click', function (e) {             // a drag isn't a click on a photo
+    if (swallowClick) { e.preventDefault(); e.stopImmediatePropagation(); swallowClick = false; }
+  }, true);
+  lc.addEventListener('mouseenter', function () { hover = true; });
+  lc.addEventListener('mouseleave', function () { hover = false; });
+  // keep a keyboard-focused photo on screen
+  lc.addEventListener('focusin', function (e) {
+    var r = e.target.getBoundingClientRect(), box = lc.getBoundingClientRect();
+    if (r.left < box.left + 20) x += box.left + 20 - r.left;
+    else if (r.right > box.right - 20) x -= r.right - (box.right - 20);
+    wrap(); paint();
+  });
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(lc);
+  addEventListener('resize', function () { var f = x / half; measure(); x = f * half; wrap(); paint(); });
+  measure(); requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* AI@HHMI image carousel (from Careers): click an image or video to open the viewer (caption, previous / next,
+   Esc or click outside to close). The carousel pauses while the viewer is open. Video tiles play only while on
+   screen, and stay on their poster with reduced motion. PHOTOS: one entry per item, in order; cap is the caption. */
+(function () {
+  var PHOTOS = [
+    { video: 'assets/ai-gallery/lsd_particles.mp4', poster: 'assets/ai-gallery/lsd_particles-poster.jpg', alt: 'Animation of particles streaming through a volume of brain tissue.', cap: '' },
+    { src: 'assets/ai-photos/connectome-ai-model-3.webp', alt: 'A fly’s head with its visual system rendered in colour, beside a network diagram of hexagonal model neurons joined by fine lines.', cap: '' },
+    { video: 'assets/ai-photos/connectome-training.mp4', poster: 'assets/ai-photos/connectome-training-poster.webp', alt: 'A connectome-constrained model of the fly visual system: a video passes through retina, lamina, medulla and T-shaped cell layers, shown as hexagons, to a motion decoder.', cap: '' },
+    { src: 'assets/ai-gallery/Segmentation_closeup_2.jpg', alt: 'Electron-microscopy image of brain tissue with every cell segmented in its own colour.', cap: '' },
+    { video: 'assets/ai-photos/watershed.mp4', poster: 'assets/ai-photos/watershed-poster.webp', alt: 'Animation of thin yellow wireframe cubes on a light background.', cap: '' },
+    { src: 'assets/ai-gallery/Connectome_AI_Model_2.jpg', alt: 'A hexagonal map of model neuron activity laid out like a fly’s eye, in green, purple and amber.', cap: '' },
+    { video: 'assets/ai-photos/hemibrain.mp4', poster: 'assets/ai-photos/hemibrain-poster.webp', alt: 'Electron-microscopy video zooming from a stitched overview of the fly hemibrain down to individual cells.', cap: '' }
+  ];
+  var lc = document.querySelector('.ai-lc .lc'), dlg = document.getElementById('lcModal');
+  if (!lc || !dlg || !dlg.showModal) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // tiles: play each video while it is on screen
+  var vids = [].slice.call(lc.querySelectorAll('video'));
+  function playIf(v, on) { if (on && !reduce.matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { playIf(e.target, e.isIntersecting); }); });
+    vids.forEach(function (v) { io.observe(v); });
+  } else vids.forEach(function (v) { playIf(v, true); });
+  // viewer
+  var big = dlg.querySelector('img.lc-big'), bigVid = dlg.querySelector('.lc-big-vid');
+  var text = dlg.querySelector('.lc-text'), count = dlg.querySelector('.lc-count');
+  var cur = 0, opener = null;
+  function show(i) {
+    cur = (i + PHOTOS.length) % PHOTOS.length;
+    var p = PHOTOS[cur];
+    if (p.video) {
+      big.hidden = true; big.removeAttribute('src');
+      bigVid.hidden = false; bigVid.poster = p.poster; bigVid.src = p.video; bigVid.setAttribute('aria-label', p.alt);
+      playIf(bigVid, true);
+    } else {
+      bigVid.pause(); bigVid.hidden = true; bigVid.removeAttribute('src');
+      big.hidden = false; big.src = p.src; big.alt = p.alt;
+    }
+    text.textContent = p.cap;
+    count.textContent = (cur + 1) + ' / ' + PHOTOS.length;
+  }
+  lc.addEventListener('click', function (e) {
+    var b = e.target.closest('.lc-open'); if (!b) return;
+    opener = b; show(+b.dataset.i);
+    lc.classList.add('is-paused'); dlg.showModal();
+  });
+  dlg.querySelector('.lc-prev').addEventListener('click', function () { show(cur - 1); });
+  dlg.querySelector('.lc-next').addEventListener('click', function () { show(cur + 1); });
+  dlg.querySelector('.lc-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // backdrop
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  dlg.addEventListener('close', function () {
+    bigVid.pause();
+    lc.classList.remove('is-paused');
+    if (opener && opener.getAttribute('tabindex') !== '-1') opener.focus();
+  });
+})();
+</script>
 </body>
 </html>
