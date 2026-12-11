@@ -2037,7 +2037,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     n.pill.setAttribute('x', (-pw / 2).toFixed(1)); n.pill.setAttribute('y', (-ph / 2).toFixed(1));
     n.pill.setAttribute('width', pw.toFixed(1)); n.pill.setAttribute('height', ph.toFixed(1));
     n.pill.setAttribute('rx', (Math.min(pw, ph) / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
-    n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = Math.min(n.hw, n.hh); n.L = n.hw - n.r;
+    n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = Math.min(n.hw, n.hh); n.L = n.hw - n.r; n.sw = sw;
   }
   // Loop: each pill circles the frame clockwise, top left -> top right -> bottom right -> bottom left, on a
   // rounded-square path just inside the edges, with a little drift. The three are spaced a third of a lap apart.
@@ -2122,6 +2122,14 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
       }
     });
   }
+  // Lines stop short of each pill: a line ends where it meets the pill's outline grown outward by `g`
+  // (the pill is a stadium: a straight middle of half-length L, round ends), so the space between the
+  // line's end and the outline's outer edge is g at any angle.
+  function edge(n, ux, uy, g) {
+    var R = n.r - n.sw / 2 + g, ax = Math.abs(ux), ay = Math.abs(uy);   // n.r includes the whole stroke; its outer edge is half of it
+    if (ay > 1e-6) { var t = R / ay; if (t * ax <= n.L) return t; }        // through a straight side
+    return n.L * ax + Math.sqrt(Math.max(0, n.L * n.L * ax * ax - n.L * n.L + R * R));   // through a round end
+  }
   function draw() {
     var pad = FS * 0.3, pts = [];
     nodes.forEach(function (n) {
@@ -2134,9 +2142,14 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     });
     var hd = 'M' + hullOf(pts).map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join('L') + 'Z';
     contour.setAttribute('d', hd); media.style.clipPath = 'path("' + hd + '")';
+    var gap = 10;   // px between each line's end and the pill's outline
     lines.forEach(function (l) {
-      l.el.setAttribute('x1', l.a.x.toFixed(2)); l.el.setAttribute('y1', l.a.y.toFixed(2));
-      l.el.setAttribute('x2', l.b.x.toFixed(2)); l.el.setAttribute('y2', l.b.y.toFixed(2));
+      var dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+      var ta = edge(l.a, ux, uy, gap), tb = edge(l.b, -ux, -uy, gap);
+      if (ta + tb >= d) { l.el.setAttribute('visibility', 'hidden'); return; }   // pills too close: no room for a line
+      l.el.removeAttribute('visibility');
+      l.el.setAttribute('x1', (l.a.x + ux * ta).toFixed(2)); l.el.setAttribute('y1', (l.a.y + uy * ta).toFixed(2));
+      l.el.setAttribute('x2', (l.b.x - ux * tb).toFixed(2)); l.el.setAttribute('y2', (l.b.y - uy * tb).toFixed(2));
     });
   }
 
