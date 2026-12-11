@@ -620,10 +620,12 @@
   .hs-open { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
   .hs-open:focus-visible { outline: 2px solid #000D42; outline-offset: -6px; }
   .hs-card:has(.hs-open:hover) .hs-img { background: #cfcfcf; }
+  @media (min-width: 992px) { #aiProjPanel { width: 60vw; } }   /* project panel: 60% of the window on desktop (Senior Leadership stays at 50%) */
   .lm-ph { display: block; aspect-ratio: 1 / 1; background: #d9d9d9; }   /* grey until the project has an image */
   .lm-take li { margin-bottom: .6em; }
   /* Authors at the top of a project panel: the community headshot rows (.cm-top, .cm-photo,
      .cm-name, .cm-label, .cm-name-val) in black on the light panel. */
+  .lm-authors-label { margin: 0 0 20px; }   /* "From the Lab of", top left over the headshots */
   .lm-authors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-bottom: 48px; }
   .lm-author { padding-top: 0; }
   .lm-author .cm-photo { width: 105px; border: 0; }   /* no ring around the authors' headshots */
@@ -649,6 +651,12 @@
   .lm-schema .lm-s3::after { bottom: auto; height: var(--lm-leg, 90px); }   /* legs as long as the title row's sides (set by the script) */
   .lm-schema .lm-s3 { padding-bottom: 0; }
   .lm-schema .lm-s3 > :first-child { margin-top: 0; }
+  @media (max-width: 575.98px) {   /* phones: 12px page margin, 12px cell padding (Senior Leadership keeps its own) */
+    #aiProjPanel .lm-body { padding-left: 12px; padding-right: 12px; }
+    #aiProjPanel .lm-schema { --cell-pad: 12px; }
+    #aiProjPanel .lm-schema .mj-cell { padding: 12px var(--cell-pad); }
+    #aiProjPanel .lm-schema .lm-s3 { padding-bottom: 0; }
+  }
   .lm-h { margin: 48px 0 20px; font: 400 clamp(22px, 1.9vw, 30px)/1.2 var(--font-sans); letter-spacing: -0.005em; }
   .lm-fig { margin: 0 0 32px; }
   .lm-fig img { display: block; width: 100%; height: auto; background: #d9d9d9; }
@@ -1341,6 +1349,7 @@
       </button>
     </div>
     <div class="lm-body">
+      <h3 class="lm-label lm-authors-label">From the Lab of</h3>
       <div class="lm-authors">
         <div class="cm-top lm-author">
           <div class="cm-photo"><img src="assets/ai-photos/luke-lavis.webp" alt="" width="360" height="360"></div>
