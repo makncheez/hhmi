@@ -62,7 +62,7 @@ li,.colhd{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;align-items:cen
 .colhd{min-height:0;padding-block:8px;font-size:13px;color:var(--mute)}
 .colhd span:last-child,li .dt{text-align:right}
 li .dt{font-size:14px;color:var(--mute);white-space:nowrap}
-.empty{grid-template-columns:minmax(0,1fr)}
+.empty,.nodate{grid-template-columns:minmax(0,1fr)}
 li:last-child{border-bottom:0}
 li .nm{flex:1;display:flex;flex-direction:column}
 li .nm a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -77,7 +77,7 @@ li .nm span{font-size:13px;color:var(--mute)}
   <div class="sheet row g-0">
     <section class="col-12 col-md-6" aria-labelledby="hRev">
       <h2 id="hRev">In Review <small id="cRev"></small></h2>
-      <div class="colhd" aria-hidden="true"><span>Page</span><span>Review date</span></div>
+      <div class="colhd nodate" aria-hidden="true"><span>Page</span></div>
       <ul id="listRev"></ul>
     </section>
     <section class="col-12 col-md-6" aria-labelledby="hApp">
@@ -97,9 +97,10 @@ li .nm span{font-size:13px;color:var(--mute)}
   const fmt = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'}); };
   const link = p => p.url && /^https:\/\//.test(p.url) ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
   const row = p => `<li><div class="nm"><b>${link(p)}</b></div><span class="dt">${esc(fmt(p.moved))}</span></li>`;
+  const rowNoDate = p => `<li class="nodate"><div class="nm"><b>${link(p)}</b></div></li>`;   // In Review: no date column
   const empty = t => `<li class="empty"><div class="nm"><b>${t}</b></div></li>`;
   const r = state.pages.filter(p => p.status === 'review'), a = state.pages.filter(p => p.status === 'approved');
-  $('listRev').innerHTML = r.length ? r.map(row).join('') : empty('Nothing waiting for review.');
+  $('listRev').innerHTML = r.length ? r.map(rowNoDate).join('') : empty('Nothing waiting for review.');
   $('listApp').innerHTML = a.length ? a.map(row).join('') : empty('No pages approved yet.');
   $('nRev').textContent = r.length; $('nApp').textContent = a.length;
   $('cRev').textContent = r.length; $('cApp').textContent = a.length;
