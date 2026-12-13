@@ -513,7 +513,8 @@
   .ai-cols { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: clamp(24px, 3.5vh, 48px); }
   .ai-cols > .row { flex: 1; min-height: 0; row-gap: 56px; }
   .ai-col { display: flex; flex-direction: column; }
-  .ai-col h2 { margin: 0 0 14px; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }   /* same size as "Who we are" */
+  .ai-col h2, .ai-sub { margin: 0 0 14px; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }   /* same size as "Who we are"; .ai-sub = the line under the page title */
+  .ai-sub { margin: 0; }
   .ai-col p { margin: 0; max-width: 46em; font-size: 16px; line-height: 1.45; }
   .ai-fig { margin: 32px 0 0; }
   .ai-fig img, .ai-fig video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #222; }
@@ -1053,7 +1054,7 @@
 <main>
   <!-- Top band (above the fold): black, with the page title; content to come -->
 <div class="ch-top ai-top">
-  <div class="container"><h1 class="ai-title" id="chTitle">AI<span class="unit-tag">@HHMI</span></h1></div>   <!-- in the container: flush left with the Now column -->
+  <div class="container"><h1 class="ai-title" id="chTitle">AI<span class="unit-tag">@HHMI</span></h1><h2 class="ai-sub">Building AI methods and infrastructure that advance science.</h2></div>   <!-- in the container: flush left with the Now column -->
   <div class="container ai-cols">
     <div class="row gx-5">
       <section class="col-lg-6 ai-col" aria-labelledby="aiNow">
