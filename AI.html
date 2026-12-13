@@ -633,6 +633,13 @@
   .lm-author .cm-name { margin-top: 3px; padding-top: 0; border-top: 0; }   /* no line or label above the name */
   .lm-author .cm-name-val { margin: 0 0 8px; }
   .lm-author-role { margin: 0 0 12px; }
+  .lm-person-link { display: block; color: inherit; text-decoration: none; }   /* headshot + name link to the scientist's HHMI page */
+  .cm-name-val .lm-person-link { display: inline; }
+  .cm-name-val .lm-person-link:hover, .cm-name-val .lm-person-link:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
+  a.cm-photo.lm-person-link img { transition: opacity .2s; }
+  a.cm-photo.lm-person-link:hover img { opacity: .85; }
+  .lm-inline-link { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }   /* names in Key Takeaways */
+  .lm-inline-link:hover { text-decoration-thickness: 2px; }
   .lm-topics { margin: 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--font-mono); letter-spacing: .04em; }
   @media (max-width: 1199.98px) { .lm-authors { grid-template-columns: 1fr; } }
   @media (max-width: 479.98px) { .lm-author .cm-photo { width: 80px; } }
@@ -1353,12 +1360,12 @@
       <h3 class="lm-label lm-authors-label">From the Lab of</h3>
       <div class="lm-authors">
         <div class="cm-top lm-author">
-          <div class="cm-photo"><img src="assets/ai-photos/luke-lavis.webp" alt="" width="360" height="360"></div>
-          <div class="cm-name"><h3 class="cm-name-val">Luke D. Lavis</h3><p class="lm-author-role person-title">Janelia Senior Group Leader, Janelia Research Campus</p><ul class="lm-topics"><li>Chemical Biology</li><li>Cell Biology</li></ul></div>
+          <a class="cm-photo lm-person-link" href="https://www.hhmi.org/scientists/luke-d-lavis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/ai-photos/luke-lavis.webp" alt="" width="360" height="360"></a>
+          <div class="cm-name"><h3 class="cm-name-val"><a class="lm-person-link" href="https://www.hhmi.org/scientists/luke-d-lavis" target="_blank" rel="noopener">Luke D. Lavis</a></h3><p class="lm-author-role person-title">Janelia Senior Group Leader, Janelia Research Campus</p><ul class="lm-topics"><li>Chemical Biology</li><li>Cell Biology</li></ul></div>
         </div>
         <div class="cm-top lm-author">
-          <div class="cm-photo"><img src="assets/ai-photos/david-baker.webp" alt="" width="360" height="360"></div>
-          <div class="cm-name"><h3 class="cm-name-val">David Baker</h3><p class="lm-author-role person-title">Investigator, University of Washington</p><ul class="lm-topics"><li>Biochemistry</li><li>Computational Biology</li></ul></div>
+          <a class="cm-photo lm-person-link" href="https://www.hhmi.org/scientists/david-baker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/ai-photos/david-baker.webp" alt="" width="360" height="360"></a>
+          <div class="cm-name"><h3 class="cm-name-val"><a class="lm-person-link" href="https://www.hhmi.org/scientists/david-baker" target="_blank" rel="noopener">David Baker</a></h3><p class="lm-author-role person-title">Investigator, University of Washington</p><ul class="lm-topics"><li>Biochemistry</li><li>Computational Biology</li></ul></div>
         </div>
       </div>
       <div class="lm-schema">
@@ -1378,7 +1385,7 @@
         <div class="mj-cell lm-s2">
           <h3 class="lm-label">Key Takeaways</h3>
           <ul class="lm-take">
-          <li>A team led by HHMI Investigator David Baker and Janelia Senior Group Leader Luke Lavis is using AI to create a new class of fluorescent imaging probes called NovoTags.</li>
+          <li>A team led by HHMI Investigator <a class="lm-inline-link" href="https://www.hhmi.org/scientists/david-baker" target="_blank" rel="noopener">David Baker</a> and Janelia Senior Group Leader <a class="lm-inline-link" href="https://www.hhmi.org/scientists/luke-d-lavis" target="_blank" rel="noopener">Luke Lavis</a> is using AI to create a new class of fluorescent imaging probes called NovoTags.</li>
           <li>The team is using an AI model developed by the Baker Lab to create novel, small proteins that bind to fluorescent dyes developed by the Lavis Lab, creating a suite of new probes for detecting proteins and structures inside cells.</li>
           <li>These next-generation tools will allow researchers worldwide to see many proteins at once over longer time periods — experiments that can’t be done with current probes, potentially helping to accelerate scientific discovery.</li>
           <li>The project is part of AI@HHMI, the institute’s $500 million initiative to support AI-driven projects and embed AI systems throughout the scientific process.</li>
