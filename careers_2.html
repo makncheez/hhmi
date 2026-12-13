@@ -138,6 +138,10 @@
     letter-spacing: normal;
   }
   
+  /* a bulleted list inside a role's text (Lead scientist roles) */
+  .role .role-bullets { margin: 14px 0 0; padding: 0 0 0 1.1em; list-style: disc; border: 0; }
+  .role .role-bullets li { padding: 0; border: 0; }
+  .role .role-bullets li + li, .role .mj-extra .role-bullets { margin-top: .6em; }
   /* Careers: 4 across on desktop, 2 on tablets, 1 on phones */
   .roles { position: relative; padding: 124px 0 60px; background: #fbfbfb; }   /* light band inside the black top area */
   .roles .roles-intro { padding: 56px 0 72px; }
@@ -600,11 +604,17 @@
     <div class="row g-0 roles-row">   <!-- cards: full window width, one row on desktop -->
     <div class="col-md-6 col-lg-3">
       <article class="role">
-        <h3>Lab heads<br class="d-none d-lg-inline">&nbsp;</h3>   <!-- extra line on desktop so the four titles line up -->
+        <h3>Lead scientist<br class="d-none d-lg-inline"> roles</h3>   <!-- two lines on desktop, like the other three titles -->
         <ul>
-          <li>Janelia’s research is led by scientists who work in different ways. Principal Scientists bring deep expertise and hands-on skill to problems central to our grand challenge: understanding how a vertebrate brain generates behavior.
-            <div class="mj-extra" id="labMore"><div><p>AI Scientists lead the development of methods and systems for AI-in-the-Loop discovery, where AI is a partner in science. Group Leaders run small labs that take on big questions in biology, AI, theory, and tool building that support Janelia’s mission. Explore scientific leadership careers at Janelia.</p></div></div>
-            <button class="ul-more" type="button" aria-expanded="false" aria-controls="labMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about Lab heads</span></button>
+          <li>Janelia’s research is led by scientists who work in different ways. We recruit for each of these roles on an ongoing basis:
+            <ul class="role-bullets">
+              <li>Group Leaders run small labs that take on big questions in biology, AI, theory, and tool-building that support Janelia’s mission.</li>
+            </ul>
+            <div class="mj-extra" id="labMore"><div><ul class="role-bullets">
+              <li>AI Scientists lead the development of methods and systems for AI-in-the-Loop Discovery, in which AI is a partner in science.</li>
+              <li>Principal Scientists bring deep expertise and hands-on skill to problems central to our grand challenge.</li>
+            </ul></div></div>
+            <button class="ul-more" type="button" aria-expanded="false" aria-controls="labMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about Lead scientist roles</span></button>
           </li>
         </ul>
       </article>
