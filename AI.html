@@ -885,7 +885,7 @@
   .hhmi-net .hn-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1.2s ease; }
   .hhmi-net .hn-shot.on { opacity: 1; }
   .hhmi-net .hn-hub .hn-pill, .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { transition: fill .6s ease, stroke .6s ease; }
-  .hhmi-net.photo-on .hn-hub .hn-pill { fill: #a5f300; stroke: #fff; }           /* AI switched on: lime pill, white outline, black type */
+  .hhmi-net.photo-on .hn-hub .hn-pill { fill: #a5f300; stroke: #000; }           /* AI switched on: lime pill, black outline and type */
   .hhmi-net.photo-on .hn-hub .hn-word, .hhmi-net.photo-on .hn-hub .hn-tag { fill: #000; }
   .hhmi-net .hn-line { stroke: #fff; stroke-width: 1; }                           /* white lines, also over the gallery */
   .hhmi-net .hn-hub, .hhmi-net .hn-toggle { cursor: pointer; outline: none; }
@@ -911,7 +911,7 @@
   @media (hover: hover) {
     .hhmi-net .hn-toggle:hover .hn-pill { fill: #a5f300; stroke: #000; }
     .hhmi-net .hn-toggle:hover .hn-word, .hhmi-net .hn-toggle:hover .hn-tag { fill: #000; }
-    .hhmi-net .hn-hub:hover .hn-pill { fill: #a5f300; stroke: #fff; }                /* AI hover: same as switched on */
+    .hhmi-net .hn-hub:hover .hn-pill { fill: #a5f300; stroke: #000; }                /* AI hover: same as switched on */
     .hhmi-net .hn-hub:hover .hn-word, .hhmi-net .hn-hub:hover .hn-tag { fill: #000; }
   }
   .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
