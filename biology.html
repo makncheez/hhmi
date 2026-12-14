@@ -1,0 +1,2551 @@
+---
+# Built by Jekyll on GitHub Pages: the {% include %} tags pull in _includes/.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI@HHMI · HHMI Janelia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="preload" href="assets/ABCDiatype-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/css/hhmi.css">
+<style>
+
+  /* ---------- Fixed menu bar (transparent, stays transparent on scroll) ---------- */
+
+     /* past the hero: icon only */
+
+     /* pivots on its left end */
+    /* pivots on its right end */
+
+  /* "H" state: hover (mouse), keyboard focus, or tap on touch screens (.is-h).
+     Lines stay 2px thick throughout: top swings down into the left upright,
+     middle swings into the right upright, bottom rises and shortens into the crossbar. */
+
+  /* ---------- Decorative block: 4 divs in a 2 x 2 grid (reusable) ----------
+     Usage: <div class="deco"><div></div><div></div><div></div><div></div></div>
+     Order: top-left, top-right, bottom-left, bottom-right.
+     Override --deco-w / --deco-h (whole block) or --deco-1..4 per instance. */
+
+  /* ---------- CTA arrow label (reusable): 4-square .deco + label + arrow, 30px tall ---------- */
+
+  .cta .deco {                       /* circle: navy / lime over cyan / green, in quarters */
+    --deco-w: 24px;
+    --deco-h: 24px;
+    --deco-1: #000d42;
+    --deco-2: #a5f300;
+    --deco-3: #3fc2cd;
+    --deco-4: #00ac1d;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  
+     /* placeholder CTAs have no href yet; keep the hand cursor */
+
+  /* Hover / focus: the four colours are reshuffled at random every 0.8s
+     (script at the end of the page). Reduced motion: no shuffle. */
+
+  /* ---------- Newsletter banner (after Highlighted Stories, before the footer) ----------
+     Full width, 180px tall, black with one row of colour-wave crosshairs,
+     the white "Join Newsletter" button centred. On hover it grows to the
+     banner's height and shows "Stay Connected with HHMI" underneath. */
+
+  /* Colour-wave crosshair animation (shared with Build 2) */
+
+  /* Side colour bars on the Stay Connected button */
+
+  /* "Stay Connected with HHMI": a white button at rest. Hover (or tap on
+     touch screens) grows it into a light panel inside the 180px banner:
+     "Join Newsletter" + arrow on the left, a thin rule, and "Stay Social"
+     with six round social icons on the right. Colour bars shuffle on the
+     sides. Links and icons turn #00AC1D on hover / focus. */
+
+     /* opens on hover (mouse) or tap (touch) */
+
+     /* Simple Icons (CC0) brand marks, filled in currentColor */
+  
+     /* circle fills green, logo white */
+
+  /* ---------- Join Janelia: lime box in the container, heading hangs out on the left ----------
+     Box spans the middle 10 of 12 columns. Measured from the 1282px comp:
+     heading ~46px starting 72px left of the box; copy starts at 40% of the box. */
+  .below-hero { background: #fbfbfb; color: #000d42; }   /* plain, no crosshair grid */
+  .jn { position: relative; padding: 64px 0 120px; }   /* 64px below the grid; gap above the roles block */
+  .jn-box {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* 6 / 6 */
+    align-items: center;
+    padding: 62px 0;
+    background: #fbfbfb;            /* same as the page (was lime) */
+    color: #000d42;
+  }
+  .jn-title {
+    margin: 0;                        /* starts on the 12-column container's left edge */
+    padding-right: 32px;
+    color: #000D42;                   /* same treatment as .roles-title */
+    font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+    letter-spacing: -0.005em;
+  }
+  .jn-copy h3 { margin: 0 0 1.35em; font: 400 17px/1.35 var(--font-sans); }   /* same as the paragraphs */
+  .jn-copy p { margin: 0 0 22px; font-size: 17px; line-height: 1.35; }
+  .jn-copy p:last-child { margin-bottom: 0; }
+  .jn-copy .mj-extra p { margin: 22px 0 0; }   /* same gap as the visible paragraphs */
+  .jn-copy > p:has(+ .mj-extra) { margin-bottom: 0; }
+  .jn-copy .mj-inline-more { color: inherit; }
+  @media (max-width: 767.98px) {
+    .jn { padding-top: 48px; padding-bottom: 80px; }
+    .jn-box { grid-template-columns: 1fr; padding: 40px 0 44px; }
+    .jn-title { margin: 0 0 28px; padding-right: 0; }
+  }
+
+  /* ---------- Roles: "Find Your Scientific Role" with three columns ----------
+     Each column has a colour bar on its left edge behind the text, the role
+     name, three points between dotted rules and an optional mono footnote. */
+
+  /* Intro block: container width, #FBFBFB, with a full-width .deco band on top */
+
+     /* same 24px inset as the role columns' text */
+  .role {
+    --bar: #66bec9;                  /* all four cards: cyan */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 32px 24px 40px;
+    background: #fbfbfb;           /* covers the grid behind the column */
+    color: #000D42;
+  }
+  .role::before {                    /* colour bar behind the text */
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 75px;                     /* fixed at every screen size */
+    background: var(--bar);
+  }
+  
+  /* Bars, in card order: green, lime, gray, cyan */
+  .roles-row > :nth-child(1) .role { --bar: #2db44a; }
+  .roles-row > :nth-child(2) .role { --bar: #a5f300; }
+  .roles-row > :nth-child(3) .role { --bar: #d9d9d9; }
+  .roles-row > :nth-child(4) .role { --bar: #3fc2cd; }
+
+  .role li {
+    padding: 16px 0 22px;
+    border-bottom: 1px dotted #000D42;
+    font: 400 17px/1.35 var(--font-sans);   /* paragraph style */
+    letter-spacing: normal;
+  }
+  
+  /* Careers: 4 across on desktop, 2 on tablets, 1 on phones */
+  .roles { position: relative; padding: 124px 0 60px; background: #fbfbfb; }   /* light band inside the black top area */
+  .roles .roles-intro { padding: 56px 0 72px; }
+  .roles .roles-title { max-width: 900px; margin: 0; text-align: left; }   /* left edge of the 12-column container */
+  .roles-row { row-gap: 48px; }   /* 4 across on desktop; 2 x 2 on tablets, 1 per row on phones */
+
+  /* Role cards: first two sentences, then "Read More" on the next line opens the
+     rest in place. Text only, styled like Build 2's Biology panel label,
+     in dark ink with the light-page green hover. */
+  .ul-more {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 16px; padding: 0; border: 0; background: none;
+    color: #000d42; font: 700 12px/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; transition: color .2s ease;
+  }
+  .ul-more:hover, .ul-more:focus-visible { color: #006b2a; }
+  .ul-more:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+
+  /* ---------- Benefits ----------
+     Measured from the 1316px comp: #EEEEEE box in the container; labels
+     right-aligned in the first 27% (ABC Diatype Bold), text 28px to their
+     right with 40px on the right. Spacing kept as drawn: 64px top, 270px after
+     Life in Janelia, ~80px and ~100px between the next rows, 300px at the
+     bottom (room for elements to come). Phones: label above text, gaps halved. */
+  .benefits { padding: 0 0 120px; color: #000d42; overflow-x: clip; }   /* plain #FBFBFB page; the carousel runs edge to edge */
+  .benefits-box { padding: 64px 40px 64px 0; background: #eee; }
+  .benefits-row { display: grid; grid-template-columns: 27% 1fr; column-gap: 28px; }
+  .benefits-row--life   { margin-bottom: 84px; }
+  .benefits-row--intl   { margin-bottom: 80px; }
+  .benefits-row--access { margin-bottom: 100px; }
+  .benefits-label { margin: 0; text-align: right; font: 700 17px/1.35 var(--font-sans); }
+  .benefits-text p { margin: 0 0 22px; font-size: 17px; line-height: 1.35; }
+  .benefits-text p:last-child { margin-bottom: 0; }
+  .benefits-text .benefits-intro { margin-bottom: 0; }   /* the list follows straight on */
+  .benefits-list { margin: 0 0 22px; padding-left: 30px; font-size: 17px; line-height: 1.35; }
+  .benefits-cta { margin-top: 6px; font-family: var(--font-mono); }   /* Build 2's Learn More CTA, label in ABC Diatype Semi-Mono */
+  @media (max-width: 767.98px) {
+    .benefits { padding-bottom: 80px; }
+    .benefits-box { padding: 40px 24px; }
+    .benefits-row { grid-template-columns: 1fr; row-gap: 12px; }
+    .benefits-label { text-align: left; }
+    .benefits-row--life   { margin-bottom: 48px; }
+    .benefits-row--intl   { margin-bottom: 40px; }
+    .benefits-row--access { margin-bottom: 50px; }
+  }
+
+  /* ---------- Life at Janelia carousel ----------
+     From the 1680px comp: photos 18.6% of the window width tall (200-360px),
+     mixed widths (each photo's --ar), uneven gaps (--gap, px at 1680 wide).
+     Runs the full window width out of the box; drifts left at a slow, even
+     speed and can be dragged or swiped either way; pauses on hover, keyboard
+     focus or while the viewer is open. Reduced motion: no drift, drag still works. */
+  .lc { position: relative; width: 100vw; margin: 0 0 90px calc(50% + 20px - 50vw); overflow: hidden; }   /* +20px: the box has 40px padding on the right only */
+  @media (max-width: 767.98px) { .lc { margin-left: calc(50% - 50vw); } }
+  /* Moved by script: a slow drift left, plus drag / swipe (with a little glide on release). */
+  .lc { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .lc.is-dragging { cursor: grabbing; }
+
+  .lc-open img { -webkit-user-drag: none; pointer-events: none; }
+
+  .lc-open img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s ease; }
+
+  @media (max-width: 767.98px) { .lc { margin-bottom: 48px; } }
+
+  /* Photo viewer */
+
+  /* Build 2's arrow (next; turned round for previous) and crosshair (turned 45 degrees into an X) */
+  
+  .lc-ico path { stroke: currentColor; }
+
+  .lc-close .lc-ico path { stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+  /* ---------- Top band schema grid (Build 2's Mission / Journey grid) ----------
+     Same classes and text styles; here on the black band, lines in black.
+     Rows: Life in Janelia, the carousel row, Benefits. */
+
+                      /* first row: sides start at the top */
+                   /* last row: sides run to the bottom, no row line */
+              /* (middle rows, .mj-rowm, keep the defaults) */
+
+              /* paragraph font: global 17px / 1.35 */
+     /* blank line between paragraphs */
+  /* Read More: on the line below the visible paragraph; it sits after the hidden
+     text, so once open "Read Less" follows the last paragraph. Biology-panel
+     label (15px uppercase, letter-spaced), text only (site rule: no arrow). */
+  .mj-inline-more {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;          /* left-aligned with the text */
+    width: fit-content;
+    margin: 16px auto 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000;
+    font: 700 12px/1 var(--font-sans);   /* Read More: 12px bold */
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+  .mj-inline-more:hover, .mj-inline-more:focus-visible { color: #006b2a; }   /* dark green on the light background */
+  .mj-inline-more:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+  
+  .ch-top .mj-section { --grid-line: #000; padding: 48px 0 0; background: transparent; color: #fff; }
+  .ch-top .mj-inline-more { color: #fff; }
+  .ch-top .mj-inline-more:hover, .ch-top .mj-inline-more:focus-visible { color: #A5F300; }
+  .ch-top .mj-inline-more:focus-visible { outline-color: #A5F300; }
+  .mj-text + .mj-list { margin-top: 4px; padding-left: 1.2em; }   /* the list follows its intro line directly */
+  /* Benefits list: four-square marker (green, cyan / lime, navy) beside each item */
+  .mj-text + .mj-ticks { margin-top: 32px; padding-left: 0; list-style: none; }
+  .mj-ticks li { display: flex; align-items: flex-start; gap: 24px; }
+  .mj-ticks li + li { margin-top: 24px; }
+  .mj-ticks .deco { --deco-w: 15px; --deco-h: 15px; --deco-1: #00ac1d; --deco-2: #3fc2cd; --deco-3: #a5f300; --deco-4: #000d42; margin-top: calc((1.35em - 15px) / 2); border-radius: 50%; overflow: hidden; }   /* the four colours as quarters of a circle */
+  /* Middle row: tall enough for the Life at Janelia carousel (photo height + 48px
+     above and below), which is laid over it and runs the full window width. */
+  .ch-top { overflow-x: clip; --lc-row: calc(clamp(200px, 18.6vw, 360px) + 96px); }
+  .mj-blank { height: var(--lc-row); }
+  .mj-lc { position: relative; z-index: 1; display: flex; align-items: center; height: var(--lc-row); margin-top: calc(-1 * var(--lc-row)); }
+  .ch-top { container: chtop / inline-size; }   /* 100cqw = the band's width (no scrollbar) */
+  .mj-lc .lc { flex: none; width: 100cqw; margin: 0 0 0 calc(50% - 50cqw); }   /* edge to edge */
+  @media (max-width: 991.98px) { .mj-blank.mj-body { display: none; } }
+
+  /* ---------- Footer (from studies/footer.html) ----------
+     Black mega footer: one column per site section, then "Back to top".
+     The page lifts away like a curtain to uncover a particle HHMI wordmark
+     fixed underneath, which scatters from the pointer. Fonts: ABC Diatype. */
+     /* the curtain */
+     /* no border */
+  
+     /* the Schema boxes run full width, 12px in from each side */
+  /* Footer menu inside one Schema cell (1 x 1): the box's lines break at
+     the corners like the Janelia at a Glance grid (top/bottom stop 12px short
+     of the sides, sides stop 10px short of top/bottom). The menu's five groups
+     sit in columns inside; Back to top in the bottom-right corner. */
+     /* 22px in from the lines, like the Highlighted Stories cards */
+     /* room for the Back to top box */
+     /* white grid */
+     /* no top line; the bottom line is the row line */
+
+  /* Back to top: a 50px corner box like Read More's (.mj-more-box), tucked
+     into the bottom-right corner of the menu box: lines on its top and left. */
+     /* tucked against the frame's right line */
+  /* Second row of the Schema (1 col): shares the first box's bottom line,
+     so only its own bottom line is drawn; its sides break at the row line. */
+     /* 2 cells: links | copyright */
+  
+  /* Middle line + where it meets the row line: a three-armed crosshair
+     (left, right, down) with a 6px gap at the centre, like the frame's
+     crosshairs: the row line is cut 6px either side, the middle line starts
+     6px below. Open at the bottom. */
+  
+     /* cuts the row line at the junction */
+     /* last row: no bottom line */
+     /* open outer edges, as in the Schema: sides run to the top / bottom */
+
+  .mfoot .mf-legal li a:hover, .mfoot .mf-legal li a:focus-visible { color: #A5F300; text-decoration: none; }   /* hover: lime, no underline */
+
+     /* regular Diatype, 15px like everything in the footer */
+  .mfoot .mf-col h3 a:hover, .mfoot .mf-col h3 a:focus-visible { color: #A5F300; }
+  
+     /* tighter list: 25px per item */
+  .mfoot .mf-col li > a:hover, .mfoot .mf-col li > a:focus-visible { color: #A5F300; }   /* hover: lime, no underline (beats Bootstrap's placeholder-link rule) */
+
+     /* right side = the frame line (breaks 10px above the row line); bottom = the row line */
+
+  /* ---------- Sidebar menu (opened by Explore) ----------
+     A <dialog> flush right: 480px on desktop, full width on phones. It
+     appears instantly over a dimmed page (no fade, no movement). Dark by default; the switch
+     in the top-left turns the sidebar (only) light, remembered per browser.
+     Rows use the CTA arrow: down for sections (up when open), right for updates. */
+
+     /* locking the scroll never shifts the header, so the close H stays on the Explore H */
+  
+     /* stays put while the list scrolls under it */
+
+  /* Light-mode switch */
+
+  /* Close: the Explore icon itself in its "H" (hover) state, placed by JS
+     exactly over the header's Explore icon. */
+  
+     /* a real 32x27 hit area (an inline span had none) */
+
+  /* Two panels side by side in .sm-slide (200% wide). Default shows the
+     Janelia panel (right); "Main" slides the main panel in from the left.
+     Each panel's rules bleed past the side the other panel lives on. */
+     /* no bottom padding: the News colour bars sit flush on the sidebar's bottom edge */
+  
+  /* The line under the top bar belongs to the (sticky) bar, so it stays put
+     while the menu scrolls. It still bleeds toward the other panel: off the
+     right edge on the Janelia panel, off the left edge on the main panel,
+     and slides across with the panels. */
+
+  /* "Main →" / "← Back" share the top-left slot */
+
+     /* "View Main Menu" / "View Janelia Menu": Semi-Mono 20px, no arrow */
+  /* Janelia panel */
+
+  /* Main panel */
+
+     /* crosshair plus; minus when open */
+
+  /* Search: looks exactly like the other rows; click it and you can type
+     (a stand-in for now, nothing is submitted). */
+
+     /* no box: the caret shows it's active */
+
+     /* open: the vertical stroke drops out, leaving a minus */
+  /* Sub-menus (open under a section): green group headings, links indented */
+
+     /* Janelia links share the sub-menu style */
+
+  /* News & Updates: framed by colour bars and corner crosshairs; follows the menu */
+
+     /* pushed to the bottom; follows the menu when it is longer */
+  /* News sits inside the careers section's HHMI frame (.hframe): edges,
+     long corner crosshairs and H / H / M / I at the corners, drawn here in
+     the sidebar's ink (white in dark, black in light). */
+     /* 56px below: room for the M / I letters before the switch */
+  
+  /* Dark/light switch: bottom-left corner of the sidebar, always in view
+     (sticks to the bottom while the menu scrolls). */
+  
+     /* dark/light switch: just above the News box, top right */
+
+  /* Hover colour by mode: lime in dark, dark green in light. Text and arrows
+     both pick it up (arrows draw in currentColor); nothing moves. */
+  
+     /* rules and colour bars run to the edge */
+  
+     /* current page (Overview): lime in dark, #006B2A in light */
+  
+     /* beats Bootstrap's a:not([href]):not([class]):hover */
+  /* Close H: white in dark mode, black in light (not the header's greens) */
+
+     /* the visible width (100vw would include a scrollbar gutter and push the panel off the left edge) */
+  
+  /* Real links in the footer columns keep the footer colours */
+  
+  /* ---------- Careers hero: grid background + photo collage ----------
+     Section is a size container; every collage measurement is in cqw so the
+     whole composition scales with the window, as measured from the 1668px comp.
+     The aerial photo is always centered (margin: auto); the label and three
+     photos are absolutely positioned on top of it in % of its box. */
+  body.page-careers { background: #dadada; }
+
+  .cgrid {                         /* gray crosshair surface shared by the hero and "Join Janelia" */
+    --row: 100px;
+    --col: calc((100% - 56px) / 12);
+    --step: 1;
+    --xhair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23000' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -10V-2.25M0 2.25V10M-10 0H-2.25M2.25 0H10'/%3E%3C/svg%3E%3C/svg%3E");
+    position: relative;
+    background: #dadada;
+    color: #000d42;
+    overflow: clip;
+  }
+  .ch-wrap { background: #000; }   /* Find your place + collage, on black under the title */
+  .ch-wrap .jn-box { background: transparent; color: #fff; }
+  .ch-wrap .jn-title { color: #fff; }
+  .ch-wrap > .ch { padding-top: 48px; }   /* collage under the title */
+  .ch-wrap .ch-layer img { filter: brightness(.5); }   /* dimmed so the headline reads on top */
+  .ch-headline {                     /* big copy centred on the collage, above every photo */
+    position: absolute; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0; padding: 0 2%;
+    color: #fff; text-align: center; pointer-events: none;
+    font: 400 clamp(26px, 3.4cqw, 64px)/1.1 var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+  .ch-wrap .jn { padding: 16px 0 72px; color: #fff; }   /* Join Janelia copy below the collage */
+  .jn-col { padding: 0 clamp(20px, 2.6vw, 38px); }   /* same inset as the Life in Janelia text (--cell-pad) */
+
+  .ch-top { padding: calc(var(--bar-h) + 40px) 0 48px; background: #000; }   /* black band with the title */
+  .ch-top .ch-title { display: inline-block; margin-left: 4px; }   /* box 4px in, text 14px: flush with the logo */
+  .ch {
+    position: relative;
+    container-type: inline-size;
+    padding: 0 0 8.2cqw;             /* no padding: only room for the photos that hang below the aerial */
+    overflow: clip;
+  }
+  /* Static gray crosshairs on the Bootstrap container's column lines, rows every 100px */
+  .cgrid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: #8f8f8f;
+    -webkit-mask: var(--xhair) center 0 / calc(var(--col) * var(--step)) var(--row) repeat;
+            mask: var(--xhair) center 0 / calc(var(--col) * var(--step)) var(--row) repeat;
+    -webkit-mask-position: round(nearest, 50%, 1px) 0;
+            mask-position: round(nearest, 50%, 1px) 0;
+  }
+  /* Same column spacing as Build 2's grid section; phones and small tablets: every 3rd line */
+  @media (min-width: 576px)  { .cgrid { --col: 43px; } }
+  @media (min-width: 768px)  { .cgrid { --col: 58px; } }
+  @media (min-width: 992px)  { .cgrid { --col: 78px; } }
+  @media (min-width: 1200px) { .cgrid { --col: 93px; } }
+  @media (min-width: 1400px) { .cgrid { --col: 108px; } }
+  @media (max-width: 767.98px) { .cgrid { --step: 3; } }
+
+  /* The collage */
+  .ch-stage {
+    position: relative;
+    width: 60cqw;                  /* smaller than the comp (77.76cqw) */
+    aspect-ratio: 1297 / 655;
+    margin: 0 auto;                /* the big image is always centered */
+  }
+  /* Load: photos are hidden (class set in <head>) until decoded, then fade in
+     while rising 16px into place with a tiny overshoot, 0.1s apart.
+     Reduced motion: fade only. The label has no animation. */
+  .ch-js .ch-layer:not(.ch-label) { opacity: 0; }
+  .ch-layer { position: absolute; }
+  @keyframes ch-pop  { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes ch-fade { from { opacity: 0; } to { opacity: 1; } }
+  .ch-stage.is-in .ch-layer:not(.ch-label) { animation: ch-pop .6s cubic-bezier(.34, 1.3, .64, 1) both; }
+  .ch-stage.is-in .ch-layer.ch-sculpt { animation-delay: .1s; }
+  .ch-stage.is-in .ch-layer.ch-tweez  { animation-delay: .2s; }
+  .ch-stage.is-in .ch-layer.ch-people { animation-delay: .3s; }
+  @media (prefers-reduced-motion: reduce) {
+    .ch-stage.is-in .ch-layer:not(.ch-label) { animation: ch-fade .5s ease-out both; animation-delay: 0s; }
+  }
+  .ch-layer img { display: block; width: 100%; height: 100%; object-fit: cover;  }
+  .ch-main   { inset: 0;                                                 z-index: 1; }
+  .ch-main img { object-position: center top; }   /* trim only from the bottom, keep the sky */
+  .ch-sculpt { left: -9.64%; top: 28.24%; width: 37.01%; height: 43.51%; z-index: 2; }
+  .ch-tweez  { left: 87.43%; top:  8.24%; width: 22.05%; height: 35.27%; z-index: 3; }
+  .ch-tweez img { object-position: 62% 70%; }      /* keep the tips and the cylinder in frame */
+  .ch-people { left: 57.44%; top: 61.07%; width: 32.61%; height: 60.00%; z-index: 4; }
+  .ch-people img { object-position: 50% 40%; }
+  .ch-label  { left: calc(var(--logo-x, 14px) - (100cqw - 60cqw) / 2); top: -8.09%; z-index: 5; }   /* flush left with the HHMI logo */
+
+  .ch-title {
+    margin: 0;
+    color: #fff;                     /* white on a black box, one line */
+    background: #000;
+    font: 400 clamp(1.75rem, 2.64vw, 3rem)/1.18 var(--font-sans);   /* 28px phones, 38px at 1440, 48px max; follows the browser text size */
+    letter-spacing: -0.005em;
+    padding: 10px;
+    white-space: nowrap;
+  }
+
+  /* Phones: a bigger aerial photo so the pieces stay legible */
+  @media (max-width: 575.98px) {
+    .ch { padding-top: 0; padding-bottom: 10cqw; }
+    .ch-stage { width: 86cqw; }
+    .ch-label { left: calc(var(--logo-x, 14px) - (100cqw - 86cqw) / 2); top: -22%; }
+    .ch-sculpt { left: -5%; }
+    .ch-tweez { left: 80%; }
+  }
+  /* ---------- AI@HHMI page (work in progress) ---------- */
+  /* AI@HHMI hero: big title, then Now / Future in two container columns, all above the fold.
+     Desktop: the band is one screen tall and the images take whatever height is left.
+     Below 992px the columns stack and the images keep a 4:3 shape. */
+  .ai-top { display: flex; flex-direction: column; min-height: 100svh; padding-bottom: 40px; color: #fff; }
+  .ai-title {
+    margin: 0;                       /* in the container, flush left with the Now column */
+    font: 400 clamp(2.8rem, 4.224vw, 4.8rem)/1.18 var(--font-sans);   /* 1.6x the Careers title: 45px phones, 61px at 1440, 77px max */
+    letter-spacing: -0.005em;
+    padding: 10px 0;
+  }
+  .ai-title .unit-tag {              /* same pill as Build 1: half the name's size, fully rounded, lime on black */
+    margin-left: 0.39em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;
+    background: #a5f300;
+    color: #000;
+    font-size: 0.5em;
+    vertical-align: 0.47em;
+    letter-spacing: 0.01em;
+  }
+  .ai-cols { display: flex; flex-direction: column; flex: 1; min-height: 0; margin-top: clamp(24px, 3.5vh, 48px); }
+  .ai-cols > .row { flex: 1; min-height: 0; row-gap: 56px; }
+  .ai-col { display: flex; flex-direction: column; }
+  .ai-col h2 { margin: 0 0 14px; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }   /* same size as "Who we are" */
+  .ai-sub { margin: 0 0 clamp(24px, 2.8vw, 40px); max-width: 46em; font: 400 16px/1.45 var(--font-sans); }   /* line under the page title: paragraph style, as the Now / The Future text; space before those headings */
+  .ai-col p { margin: 0; max-width: 46em; font-size: 16px; line-height: 1.45; }
+  .ai-fig { margin: 32px 0 0; }
+  .ai-fig img, .ai-fig video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: #222; }
+  .ai-fig--people img { object-position: 50% 12%; }   /* keep heads in frame when the photo is cropped short */
+  @media (min-width: 992px) {
+    .ai-top { height: 100svh; min-height: 640px; }   /* exactly one screen; very short windows scroll */
+    /* Shared rows (subgrid): both headings, paragraphs and images line up across the columns */
+    .ai-cols > .row { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto minmax(160px, 1fr); gap: 0 48px; margin: 0; }
+    .ai-col { display: grid; grid-row: span 3; grid-template-rows: subgrid; width: auto; padding: 0; }
+    .ai-fig { min-height: 0; margin-top: clamp(24px, 4vh, 56px); }
+    .ai-fig img, .ai-fig video { height: 100%; aspect-ratio: auto; }   /* fill what's left of the screen */
+  }
+  .ai-mid { background: #fbfbfb; }   /* middle sections go here */
+  /* ---------- Highlighted Stories (from Build 1, on the light page background) ---------- */
+  .hs { padding: 120px 0 80px; background: #fbfbfb; color: #000D42; }
+  
+  .hs-title-main .unit-tag {         /* the agreed @HHMI pill (as in the hero and Build 1): half the heading's size, fully rounded, lime with black type */
+    margin-left: 0.39em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;
+    background: #a5f300;
+    color: #000;
+    font-size: 0.5em;
+    vertical-align: 0.47em;
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 767.98px) { .hs { padding: 80px 0 56px; } }
+  /* Highlighted Stories: 4 cards per view (3 / 2 / 1 on smaller screens), scroll-snap slider, dots.
+     Cards use the leadership carousel's broken lines: top/bottom lines
+     inset 18px from the sides, side lines stop short of the corners. */
+
+  /* Cursor: pointer over a story (it opens in a new tab); a closed hand while
+     the mouse button is held down to drag. */
+
+     /* 4 per view */
+     /* end padding inside the scroller */
+
+  .hs-card::before, .hs-card::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #000D42; }   /* navy lines on the light background */
+  .hs-card::before { top: 0; bottom: 0; left: 18px; right: 18px; border-top-width: 1px; border-bottom-width: 1px; }
+  .hs-card::after  { top: 23px; bottom: 12px; left: 0; right: 0; border-left-width: 1px; border-right-width: 1px; }
+     /* neighbours share one side line */
+  
+  .hs-img { display: block; width: 100%; aspect-ratio: 3 / 2; background: #e6e6e6; }   /* image; a dark placeholder until one is added */
+  .hs-link:hover .hs-img { background: #dadada; }
+  .hs-link img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #e6e6e6; -webkit-user-drag: none; transition: opacity .2s ease; }
+  
+  .hs-link:focus-visible { outline: 2px solid #000D42; outline-offset: -6px; }
+
+  /* Gooey dots: the visible dots and a lime blob are drawn in .hs-goo under
+     a "goo" SVG filter (blur + alpha threshold), so the blob melts into each
+     dot it passes. The blob follows the scroll position. The real buttons sit
+     on top, transparent, for clicks and keyboard focus. */
+
+     /* tap area larger than the 7.5px dot */
+  .hs-dots button:focus-visible { outline: 2px solid #000D42; outline-offset: 3px; }
+  
+  .hs-goo i { width: 7.5px; height: 7.5px; border-radius: 50%; background: #000D42; transition: transform .2s ease; }
+  
+  .hs-goo b {
+    position: absolute; top: 50%; left: 0;
+    width: var(--blob, 9.5px); height: var(--blob, 9.5px);
+    border-radius: 50%; background: #000D42;   /* dark blue too: the current page reads as the larger dot */
+    transform: translate(calc(var(--bx, 0px) - 50%), -50%);
+  }
+  
+  .hs-lead { max-width: 640px; margin: 24px 0 0; }   /* intro paragraph under the heading (body text style) */
+  /* View switch (top right of the Projects heading): Carousel / Grid icons (names for screen readers only), navy outline; the chosen one is filled */
+  .hs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .hs-bar { display: flex; justify-content: flex-end; margin-top: 40px; }   /* the switch sits at the top right of the carousel / grid */
+  @media (min-width: 992px) { .hs:not(.is-grid) .hs-bar { max-width: none; padding: 0 12px; } }   /* desktop carousel: the carousel runs full width, so does this row */
+  .ai-mid .hs-viewport { margin-top: 16px; }   /* carousel / grid right under the switch */
+  .hs-view { display: inline-flex; flex: none; border: 1px solid #000D42; border-radius: 999px; padding: 3px; }
+  .hs-view-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 34px; padding: 0; border: 0; border-radius: 999px; background: none; color: #000D42;
+    font: 700 12px/1 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .hs-view-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .hs-view-btn:hover { color: #006b2a; }
+  .hs-view-btn[aria-pressed="true"] { background: #000D42; color: #fff; cursor: default; }
+  .hs-view-btn:focus-visible { outline: 2px solid #006b2a; outline-offset: 2px; }
+  @media (max-width: 991.98px) { .hs-bar { justify-content: flex-start; } }   /* iPad and phones: under the intro, left */
+  /* Grid view: the same cards in rows inside the container (4 / 3 / 2 / 1 across), 8 at a time + Show More */
+  .hs.is-grid .hs-viewport { overflow: visible; scroll-snap-type: none; cursor: default; }
+  .hs.is-grid .hs-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0 1px 1px 0; }   /* no gaps: neighbours share their lines */
+  .hs.is-grid .hs-track::after { content: none; }
+  .hs.is-grid .hs-card, .hs.is-grid .hs-card + .hs-card { margin: 0 -1px -1px 0; }   /* overlap by 1px right and below, so shared lines are single */
+  .hs.is-grid .hs-link { padding-bottom: 32px; }   /* less empty space under the shortened text */
+  .hs.is-grid .hs-title { min-height: 2.5em; }      /* room for two lines, so text lines up across a row */
+  @media (max-width: 575.98px) { .hs.is-grid .hs-title { min-height: 0; } }   /* one per row on phones: no need */
+  .hs.is-grid .hs-card.is-more { display: none; }
+  .hs.is-grid .hs-desc {             /* grid: about four lines (a sentence or two), the last one fading out */
+    max-height: calc(1.4em * 4); overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em * 1.6), transparent);
+            mask-image: linear-gradient(to bottom, #000 calc(100% - 1.4em * 1.6), transparent);
+  }
+  .hs.is-grid .hs-dots { display: none; }
+  @media (max-width: 1199.98px) { .hs.is-grid .hs-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 991.98px)  { .hs.is-grid .hs-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 575.98px)  { .hs.is-grid .hs-track { grid-template-columns: minmax(0, 1fr); } }
+  .hs-more-wrap { display: flex; justify-content: center; margin-top: 40px; }
+  .hs-more-wrap[hidden] { display: none; }
+  /* AI@HHMI project cards: grey image box, title, description; no links or dates yet */
+  .ai-mid .hs-link { cursor: inherit; }
+  /* Projects: a card can open the side panel (hhmi.css .lmodal). The button covers the
+     whole card; a drag on the carousel doesn't count as a click. */
+  .hs-open { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .hs-open:focus-visible { outline: 2px solid #000D42; outline-offset: -6px; }
+  .hs-card:has(.hs-open:hover) .hs-img { background: #cfcfcf; }
+  @media (min-width: 992px) { #aiProjPanel { width: 60vw; } }   /* project panel: 60% of the window on desktop (Senior Leadership stays at 50%) */
+  .lm-ph { display: block; aspect-ratio: 1 / 1; background: #d9d9d9; }   /* grey until the project has an image */
+  .lm-take li { margin-bottom: .6em; }
+  /* Authors at the top of a project panel: the community headshot rows (.cm-top, .cm-photo,
+     .cm-name, .cm-label, .cm-name-val) in black on the light panel. */
+  .lm-authors-label { margin: 0 0 20px; }   /* "From the Lab of", top left over the headshots */
+  .lm-authors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; margin-bottom: 48px; }
+  .lm-author { padding-top: 0; }
+  .lm-author .cm-photo { width: 105px; border: 0; }   /* no ring around the authors' headshots */
+  .lm-author .cm-name { margin-top: 3px; padding-top: 0; border-top: 0; }   /* no line or label above the name */
+  .lm-author .cm-name-val { margin: 0 0 8px; }
+  .lm-author-role { margin: 0 0 12px; }
+  .lm-person-link { display: block; color: inherit; text-decoration: none; }   /* headshot + name link to the scientist's HHMI page */
+  .cm-name-val .lm-person-link { display: inline; }
+  .cm-name-val .lm-person-link:hover, .cm-name-val .lm-person-link:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }
+  a.cm-photo.lm-person-link img { transition: opacity .2s; }
+  a.cm-photo.lm-person-link:hover img { opacity: .85; }
+  .lm-inline-link { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }   /* names in Key Takeaways */
+  .lm-inline-link:hover { text-decoration-thickness: 2px; }
+  .lm-topics { margin: 0; padding: 0; list-style: none; font: 400 13px/1.5 var(--font-mono); letter-spacing: .04em; }
+  @media (max-width: 1199.98px) { .lm-authors { grid-template-columns: 1fr; } }
+  @media (max-width: 479.98px) { .lm-author .cm-photo { width: 80px; } }
+  /* Project panel body: the Schema grid from Build 3 (hhmi.css .mj-cell), one column,
+     three rows: title + links | Key Takeaways | the story. Row lines stop 12px short
+     of the sides; sides break 10px either side of each row line. The story's side
+     legs are short stubs, and the copy runs on below them. */
+  .lm-schema { --grid-line: #000; --line-w: 1px; --gap-h: 12px; --cell-pad: clamp(20px, 2.6vw, 38px); }
+  .lm-schema .mj-cell { justify-content: flex-start; padding: 32px var(--cell-pad); }
+  .lm-schema .lm-name { margin-bottom: 0; }
+  .lm-schema .lm-s1 { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 16px; }   /* title left; icons right, level with its last line */
+  .lm-schema .lm-s1 .lm-actions { flex: none; margin: 0 -10px calc(clamp(24px, 2.4vw, 40px) * .575 - 22px) 0; }   /* icons centred on the title's last line (half its 1.15 line box, less half the 44px button); edges line up with the text column */
+  .lm-schema .lm-label { margin-bottom: 20px; }
+  .lm-take { margin: 0; }
+  .lm-take li:last-child { margin-bottom: 0; }
+  .lm-schema .lm-s3::before { content: none; }                       /* no line under the story */
+  .lm-schema .lm-s3::after { bottom: auto; height: var(--lm-leg, 90px); }   /* legs as long as the title row's sides (set by the script) */
+  .lm-schema .lm-s3 { padding-bottom: 0; }
+  .lm-schema .lm-s3 > :first-child { margin-top: 0; }
+  @media (max-width: 575.98px) {   /* phones: 12px page margin, 12px cell padding (Senior Leadership keeps its own) */
+    #aiProjPanel .lm-body { padding-left: 12px; padding-right: 12px; }
+    #aiProjPanel .lm-schema { --cell-pad: 12px; }
+    #aiProjPanel .lm-schema .mj-cell { padding: 12px var(--cell-pad); }
+    #aiProjPanel .lm-schema .lm-s3 { padding-bottom: 0; }
+  }
+  .lm-h { margin: 48px 0 20px; font: 400 clamp(22px, 1.9vw, 30px)/1.2 var(--font-sans); letter-spacing: -0.005em; }
+  .lm-fig { margin: 0 0 32px; }
+  .lm-fig img { display: block; width: 100%; height: auto; background: #d9d9d9; }
+  .lm-fig figcaption { margin: 12px 0 0; }
+  .lm-fig .lm-cap { display: block; font: 400 14px/1.4 var(--font-sans); }      /* caption */
+  .lm-fig .lm-by { display: block; margin-top: 6px; font: 400 12px/1.3 var(--font-mono); }   /* credit */
+  .lm-s3 > .lm-fig:first-child { margin-top: 0; }
+  .ai-mid .hs-img { background: #d9d9d9; }
+  .hs-desc { margin: 0; font-size: 15px; line-height: 1.4; }
+  /* AI questions (from Build 2's AI@HHMI panel), on black */
+  .ai-qa { position: relative; padding: 120px 0; background: #000; color: #fff; }   /* holds the colour bands on its top and bottom edges */
+  @media (max-width: 767.98px) { .ai-qa { padding: 80px 0; } }
+  .ai-qa-head { margin-bottom: 56px; }   /* "Open research questions" + intro, styled like the Projects heading and intro, in white */
+  /* ---------- Call For Applications (from Build 1), on black ----------
+     Black, full width, 700px tall on desktop; a 50/50 .container. Left: a frame
+     device: a navy crosshair at each corner (the grid crosshair, with longer
+     30px arms and a 6px centre gap) and 1px edges between them. H / H / M / I in Diatype Semi-Mono sit outside the corners. */
+     /* navy ink on the light background */
+  .hfs .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23000D42' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* navy crosshairs */
+  /* Deco bands across the top and bottom edges: straddling each edge,
+     set a little left of centre (as in the mockup). */
+  .hfs-band {
+    --deco-w: clamp(90px, 10vw, 165px);   /* top and bottom bands, half the old width */
+    --deco-h: 18px;                  /* two 9px rows */
+    --deco-1: #00ac1d;               /* top-left: green */
+    --deco-2: #3fc2cd;               /* top-right: cyan */
+    --deco-3: #a5f300;               /* bottom-left: lime */
+    --deco-4: #000d42;               /* bottom-right: navy */
+    position: absolute;
+    left: 0;                         /* flush with the left edge of the page */
+    z-index: 2;
+  }
+  .hfs-band--top { top: 0; transform: translateY(-50%); }
+  .hfs-band--bottom { bottom: 0; transform: translateY(50%); }
+  @media (min-width: 992px) {        /* desktop: at least 700px tall, content centred, 120px clear above and below */
+    .hfs { display: flex; align-items: center; min-height: 700px; padding: 120px 0; }
+    
+  }
+  .hframe {
+    position: relative;
+    aspect-ratio: 8 / 7;             /* a little wider than tall */
+    margin: 40px;                    /* room for the corner arms and letters */
+  }
+  .hf-edge { position: absolute; background: var(--hf-ink); }
+  .hf-t, .hf-b { left: 6px; right: 6px; height: 1px; }    /* edges start at the crosshair's 6px centre gap */
+  .hf-l, .hf-r { top: 6px; bottom: 6px; width: 1px; }
+  .hf-t { top: 0; }  .hf-b { bottom: 0; }
+  .hf-l { left: 0; } .hf-r { right: 0; }
+  .hf-x {                            /* longer corner crosshair: 6px centre gap, arms out to 30px */
+    position: absolute;
+    width: 61px; height: 61px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23ffffff' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E") no-repeat;
+  }
+  .hf-tl { top: -30px;    left: -30px; }
+  .hf-tr { top: -30px;    right: -30px; }
+  .hf-bl { bottom: -30px; left: -30px; }
+  .hf-br { bottom: -30px; right: -30px; }
+  .hf-ch { position: absolute; font: 400 14px/1 var(--font-mono); }
+  .hf-ch-tl { right: 100%; bottom: 100%; margin: 0 12px 12px 0; }
+  .hf-ch-tr { left: 100%;  bottom: 100%; margin: 0 0 12px 12px; }
+  .hf-ch-bl { right: 100%; top: 100%;    margin: 12px 12px 0 0; }
+  .hf-ch-br { left: 100%;  top: 100%;    margin: 12px 0 0 12px; }
+  /* Call for Applicants (from studies/call-for-applicants.html), inside the
+     HHMI frame: "Looking for" + a revolving drum of roles scrolling upward
+     forever; the centre word is black, the others fade to light grey. Words
+     size themselves to fit the frame. Site fonts (Diatype Semi-Mono label,
+     Diatype words) instead of the study's Space Mono / Space Grotesk. */
+  .hframe { display: flex; align-items: center; }
+
+  .cfa-word {
+    position: absolute;
+    top: 0; left: 0;
+    display: flex;
+    align-items: center;
+    height: var(--cfa-row);
+    white-space: nowrap;
+    font: 400 var(--cfa-size)/1 var(--font-sans);
+    letter-spacing: -0.02em;
+    color: hsl(0 0% 40%);
+    will-change: transform, color;
+  }
+  
+  @media (max-width: 991.98px) {     /* stacked: a shorter, wider frame and 5 rows, so the words can be bigger */
+    .hfs .hframe { aspect-ratio: 16 / 9; }
+    
+  }
+  @media (max-width: 575.98px) {     /* phones: "Looking for" above the drum, so the words get the full width */
+    .hfs .hframe { aspect-ratio: 4 / 3; }
+
+  }
+  /* Right column: heading + paragraph, then the Apply button. */
+
+     /* paragraph font, 17px / 1.35 */
+  .hfs-text + .hfs-text { margin-top: 1.35em; }   /* one line between paragraphs */
+  .hfs .unit-tag {                   /* the agreed @HHMI pill (as in the hero, Projects and Build 1): half the heading's size, fully rounded, lime with black type */
+    margin-left: 0.39em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;
+    background: #a5f300;
+    color: #000;
+    font-size: 0.5em;
+    vertical-align: 0.47em;
+    letter-spacing: 0.01em;
+  }
+  .ai-net-title .unit-tag {          /* the agreed @HHMI pill, as in the hero, Projects and Join headings */
+    margin-left: 0.39em;
+    padding: 0.12em 0.6em;
+    border-radius: 999px;
+    background: #a5f300;
+    color: #000;
+    font-size: 0.5em;
+    vertical-align: 0.47em;
+    letter-spacing: 0.01em;
+  }
+  .hfs-sub { margin: 40px 0 0; font: 400 17px/1.35 var(--font-sans); }   /* "Current AI@HHMI Openings", regular weight */
+  .hfs-jobs { display: inline-grid; list-style: none; margin: 4px 0 0; padding: 0; }   /* as wide as the longest job; every row the same width */
+  .hfs-jobs .cta { display: flex; width: 100%; }
+  .hfs-jobs .cta-arrow { margin-left: auto; }   /* arrows line up on the right */
+  .hfs-jobs .cta { white-space: normal; height: auto; min-height: 30px; }   /* long titles may wrap on phones */
+  .hfs-jobs .cta b { font-weight: 700; }
+  .hfs-jobs .cta > span:not(.deco) { line-height: 1.35; }   /* two lines: AI Scientist / field */
+  .hfs-jobs li { padding: 16px 0; }
+  .hfs-jobs li + li { border-top: 1px solid var(--hf-ink); }   /* divider line between openings */
+  /* Arrow nudge (job openings, "Meet our AI scientists"): the arrow slides right on hover/focus, a little further on click */
+  .hfs-jobs .cta-arrow, .ai-who-cta .cta-arrow { transition: transform .25s cubic-bezier(.3, 0, .2, 1); }
+  .hfs-jobs .cta:hover .cta-arrow, .hfs-jobs .cta:focus-visible .cta-arrow,
+  .ai-who-cta:hover .cta-arrow, .ai-who-cta:focus-visible .cta-arrow { transform: translateX(6px); }
+  .hfs-jobs .cta:active .cta-arrow, .ai-who-cta:active .cta-arrow { transform: translateX(10px); transition-duration: .1s; }
+  @media (prefers-reduced-motion: reduce) { .hfs-jobs .cta-arrow, .ai-who-cta .cta-arrow { transition: none; } }
+     /* the reusable arrow CTA */
+  
+  /* White arrow CTA on dark (as in Build 1), with the four-colour circle */
+  
+  .cta--light .cta-arrow path { stroke: #fff; }
+  
+  /* "Who we are" (right half of the Open research questions section): heading, then a card with open-corner
+     white lines (as the project cards), Stephan's headshot, name and role, and a "Meet our AI scientists" link. */
+  @media (min-width: 992px) { .ai-who { margin-left: 24px; } }   /* top lines up with "Open research questions" */
+  @media (max-width: 991.98px) { .ai-who { margin-top: 72px; } }
+  .ai-who-card { position: relative; margin-top: 40px; padding: clamp(32px, 3.6vw, 52px); }
+  .ai-who-card::before, .ai-who-card::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #fff; }
+  .ai-who-card::before { top: 0; bottom: 0; left: 18px; right: 18px; border-top-width: 1px; border-bottom-width: 1px; }   /* same open corners as the project cards */
+  .ai-who-card::after  { top: 23px; bottom: 12px; left: 0; right: 0; border-left-width: 1px; border-right-width: 1px; }
+  .ai-who-person { display: flex; align-items: center; gap: clamp(20px, 2.2vw, 32px); }
+  .ai-who-person img { flex: 0 0 48%; width: 48%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; background: #d9d9d9; }
+  .ai-who-name { margin: 0; font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans); }
+  .ai-who-role { margin: 14px 0 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
+  .ai-who-cta { margin-top: clamp(40px, 4.4vw, 64px); color: #fff; font-family: var(--font-mono); font-size: 15px; letter-spacing: .08em; }
+  .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #fff; }   /* no colour change on hover: only the arrow nudges */
+  .ai-who-cta:focus-visible { outline-color: #a5f300; }
+  .ai-who-cta .cta-arrow path { stroke: currentColor; }
+  @media (max-width: 575.98px) { .ai-who-person { flex-direction: column; align-items: flex-start; } .ai-who-person img { width: 100%; flex-basis: auto; } }
+  .qa .qa-lead { margin: 0; padding: 0 0 18px; font: 700 17px/1.35 var(--font-sans); }   /* bold, paragraph size; same spacing in every group (beats .mj-extra p) */   /* plain line above the questions, no answer */
+  .qa-item { border-bottom: 1px solid #fff; }
+  .qa-lead + .qa-item { border-top: 1px solid #fff; }
+  .qa-group + .qa-group, .qa-more .qa-group:first-child { margin-top: 48px; }
+  .qa-h { margin: 0; font: inherit; }
+  .qa-q {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    width: 100%; padding: 18px 0; border: 0; background: none;
+    color: #fff; font: 400 17px/1.35 var(--font-sans); text-align: left; cursor: pointer;   /* paragraph size */
+    transition: color .2s ease;
+  }
+  /* Plus: the grid crosshair (20px, 1px arms, 4.5px centre gap); open = minus (vertical arms hidden) */
+  .qa-q .qa-x { flex: none; width: 20px; height: 20px; overflow: visible; }
+  .qa-q .qa-x path { stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .qa-q[aria-expanded="true"] .qa-x-v { display: none; }
+  .qa-q:hover, .qa-q:focus-visible { color: #A5F300; }
+  .qa-q:focus-visible { outline: 2px solid #A5F300; outline-offset: 2px; }
+  .qa-a p { margin: 0; padding: 0 48px 22px 0; }   /* paragraph style, 17px / 1.35 */
+  .qa-more .qa-group:first-child { margin-top: 48px; }   /* hidden third group keeps the group gap */
+  .ai-qa .qa-more-btn { margin-top: 28px; color: #fff; }   /* Read More under the second group; white on black */
+  .ai-qa .qa-more-btn:hover, .ai-qa .qa-more-btn:focus-visible { color: #A5F300; }
+  .ai-qa .qa-more-btn:focus-visible { outline-color: #A5F300; }
+  /* "@HHMI" tag (from Build 1's .unit-name): white on a dark blue pill, top aligned with the cap height.
+     The name itself stays navy here, since lime text wouldn't read on #FBFBFB. */
+  .unit-tag {
+    display: inline-block;
+    margin-left: 0.39em;             /* same as Build 1; the normal space follows */
+    padding: 0.08em 0.45em;
+    border-radius: 0.12em;
+    background: #000D42;             /* dark blue pill, white text */
+    color: #fff;
+    font-size: 0.47em;
+    line-height: 1;
+    vertical-align: 0.56em;
+    letter-spacing: 0.01em;
+  }
+  /* ---------- AI@HHMI network section: two columns like the hero, visuals only ----------
+     Left: heading. Right: the HHMI node network (from the "Floating node diagram" build) fitted to its column. Network 450px tall on every screen; columns stack below 992px. */
+  .ai-net { background: #000; padding: 120px 0; }   /* same as the Projects section's top padding; 80px on phones */
+  @media (max-width: 767.98px) { .ai-net { padding: 80px 0; } }
+  .ai-net-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+  .ai-net-col { min-height: 0; }
+  /* Left panel (from the mockup): four-colour band, one large heading, then label / description items split by white lines */
+  .ai-net-band { --deco-w: 128px; --deco-h: 14px; --deco-1: #000d42; --deco-2: #a5f300; --deco-3: #3fc2cd; --deco-4: #00ac1d; display: grid; margin-bottom: 48px; }
+  .ai-net-title { max-width: 16em;   /* a width that grows with the text: the line ends after "Janelia," on its own */
+    margin: 0; color: #fff; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }   /* section heading: same as "AI@HHMI Projects" */
+  .ai-net-list { margin: 48px 0 0; padding: 0; list-style: none; color: #fff; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.45; }
+  .ai-net-list li + li { margin-top: 20px; padding-top: 20px; border-top: 1px solid #fff; }   /* white divider between items */
+  /* "Learn More" under each item: the Read More label (12px bold, uppercase, letter-spaced), white on black
+     with the light-green hover, as on Careers' black band. No link target yet. */
+  .ai-net-more { margin-top: 12px; color: #fff; text-decoration: none; }   /* a link, but no underline, like the Read More buttons */
+  .ai-net-more:hover, .ai-net-more:focus-visible { color: #A5F300; }
+  .ai-net-more:focus-visible { outline-color: #A5F300; }
+  .hhmi-net { position: relative; width: 100%; height: 450px; overflow: hidden; background: #000; }   /* 450px tall; 230px on phones */
+  @media (max-width: 575.98px) { .hhmi-net { height: 230px; } }
+  @media (min-width: 992px) { .ai-net-grid { grid-template-columns: 1fr 1fr; gap: 0 48px; } }
+  .hhmi-net svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hhmi-net .hn-word, .hhmi-net .hn-tag { fill: #fff; font-family: var(--font-sans); font-weight: 400; letter-spacing: -0.02em; pointer-events: none; }
+  .hhmi-net .hn-pill { fill: #000; stroke: #fff; }                                /* Theory, Tools, Biology: black pill, white outline and type */
+  .hhmi-net .hn-hub .hn-pill { fill: #000; stroke: #a5f300; }                     /* AI (1.6x the others): black pill, lime outline… */
+  .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { fill: #a5f300; }        /* …and lime type */
+  .hhmi-net .hn-contour { fill: #000; }      /* the shape round the pills: black, like the section */
+  .hhmi-net .hn-photo { opacity: 0; transition: opacity .6s ease; }
+  .hhmi-net.photo-on .hn-photo { opacity: 1; }
+  .hhmi-net .hn-photo { position: absolute; inset: 0; pointer-events: none; }   /* HTML layer between the shape and the pills, clipped to the shape */
+  .hhmi-net .hn-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 1.2s ease; }
+  .hhmi-net .hn-shot.on { opacity: 1; }
+  .hhmi-net .hn-hub .hn-pill, .hhmi-net .hn-hub .hn-word, .hhmi-net .hn-hub .hn-tag { transition: fill .6s ease, stroke .6s ease; }
+  .hhmi-net.photo-on .hn-hub .hn-pill { fill: #a5f300; stroke: #000; }           /* AI switched on: lime pill, black outline and type */
+  .hhmi-net.photo-on .hn-hub .hn-word, .hhmi-net.photo-on .hn-hub .hn-tag { fill: #000; }
+  .hhmi-net .hn-line { stroke: #fff; stroke-width: 1; }                           /* white lines, also over the gallery */
+  .hhmi-net .hn-hub, .hhmi-net .hn-toggle { cursor: pointer; outline: none; }
+  .hhmi-net .hn-toggle .hn-pill, .hhmi-net .hn-toggle .hn-word, .hhmi-net .hn-toggle .hn-tag { transition: fill .3s ease, stroke .3s ease; }
+  .hhmi-net .hn-toggle.is-on .hn-pill { fill: #a5f300; stroke: #000; }            /* pill switched on: lime pill, black outline and type */
+  .hhmi-net .hn-toggle.is-on .hn-word, .hhmi-net .hn-toggle.is-on .hn-tag { fill: #000; }
+  .hhmi-net .hn-toggle:focus-visible .hn-pill { stroke: #a5f300; stroke-width: 3; }
+  /* Selected item: a lime highlight sweeps across each line, left to right, one line after another (top to
+     bottom), and the text turns black. The script wraps each visual line in .hl-line and sets its --d delay. */
+  @property --hl { syntax: '<color>'; inherits: false; initial-value: rgba(165, 243, 0, 0); }   /* lets the highlight colour fade */
+  .ai-net-list .hl-line {
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat left center / 100% 100%;
+    transition: --hl .5s ease, color .5s ease;                 /* switching off: the lime fades out, text back to white */
+  }
+  .ai-net-list li.is-on .hl-line {
+    --hl: #a5f300; color: #000;
+    animation: hl-sweep .45s cubic-bezier(.4, 0, .2, 1) var(--d, 0s) backwards;   /* switching on: sweeps in, line by line */
+    transition: --hl 0s, color .2s ease var(--d, 0s);
+  }
+  @keyframes hl-sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+  @media (prefers-reduced-motion: reduce) { .ai-net-list .hl-line, .ai-net-list li.is-on .hl-line { transition: none; animation: none; } }
+  /* Hover (mouse only): the pill itself takes the switched-on look; the list is unchanged */
+  @media (hover: hover) {
+    .hhmi-net .hn-toggle:hover .hn-pill { fill: #a5f300; stroke: #000; }
+    .hhmi-net .hn-toggle:hover .hn-word, .hhmi-net .hn-toggle:hover .hn-tag { fill: #000; }
+    .hhmi-net .hn-hub:hover .hn-pill { fill: #a5f300; stroke: #000; }                /* AI hover: same as switched on */
+    .hhmi-net .hn-hub:hover .hn-word, .hhmi-net .hn-hub:hover .hn-tag { fill: #000; }
+  }
+  .hhmi-net .hn-hub:focus-visible .hn-pill { stroke: #fff; stroke-width: 3; }
+  @media (prefers-reduced-motion: reduce) { .hhmi-net * { transition: none !important; } }
+  /* ---------- AI@HHMI community: the Careers entry-point cards (#000D42, white type, green top lines) on #FBFBFB ---------- */
+  /* ---------- AI@HHMI photo carousel (Careers' Life at Janelia carousel, between Join and Community) ----------
+     Uses the .lc / .lc-modal rules above unchanged; here it runs edge to edge on the light background.
+     Stills and looping videos; grey shows behind each until it loads. */
+  .ai-lc { background: #fbfbfb; }
+  .ai-lc .lc { width: 100%; margin: 0; }
+  .ai-lc-title { margin: 0 0 48px; color: #000D42; font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans); letter-spacing: -0.005em; }   /* section heading */
+  @media (max-width: 767.98px) { .ai-lc-title { margin-bottom: 32px; } }
+  .ai-lc .lc-open { background: #d9d9d9; }
+  .ai-lc .lc-open video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: opacity .2s ease; }
+  .ai-lc .lc-open:hover video { opacity: .85; }
+  .lc-big[hidden] { display: none; }
+  .ai-lc .lc-light .lc-open { border: 1px solid #000; }   /* white images on the white background: a thin black edge */
+  .ai-cm { padding: 120px 0; background: #fbfbfb; color: #000D42; }   /* same space above and below */
+  @media (max-width: 767.98px) { .ai-cm { padding: 80px 0; } }
+  .ai-cm-title { margin-bottom: 48px; }
+  @media (max-width: 767.98px) { .ai-cm-title { margin-bottom: 32px; }  }
+
+  /* AI@HHMI community: profile cards, four across the full width. Built on the shared
+     accordion in hhmi.css (.ep-acc, .ep-acc-btn, .ep-pm, .ep-acc-body: open/close,
+     focus ring, one card open at a time); only the card's look is set here. The first
+     card has the copy; the rest hold grey placeholders. */
+  .cm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: stretch; }   /* equal heights, as in the layout */
+  .cm-grid:has(.ep-acc-body.is-open) { align-items: start; }   /* one card open: only that card grows; the others keep their height */
+  /* as the Careers cards, except: 8px HHMI-green top line (white on hover), white
+     .ep-rule dividers; 10px padding, 20px .ep-pm plus (white here), 14px copy */
+  .cm-card { position: relative; padding: 10px 10px 32px; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); cursor: pointer; transition: border-top-color .3s ease; }   /* deep navy */
+  .cm-card:hover { border-top-color: var(--green-3); }   /* hover: top line turns dark green */
+  .cm-card .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }   /* white dividers on navy */
+  .cm-top { display: flex; gap: 12px; align-items: flex-start; padding-top: 10px; }
+  .cm-photo { flex: none; width: 120px; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; overflow: hidden; background: #d9d9d9; }
+  .cm-card--tbd .cm-photo { border-color: #d9d9d9; }
+  .cm-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .cm-name { flex: 1 1 auto; min-width: 0; margin: 36px 0 0; padding-top: 10px; border-top: 1px solid var(--ink); }   /* same line as the dividers */
+  .cm-name-val { margin: 12px 0 0; font: 400 clamp(18px, 1.4vw, 24px)/1.3 var(--font-sans); }   /* Careers card title size */
+  .cm-btn { position: absolute; top: 10px; right: 10px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .cm-btn .ep-pm { display: block; margin: 0; }
+  .cm-card .ep-pm path { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }   /* white plus on navy */
+  .cm-btn[aria-expanded="true"] .qa-x-v { display: none; }
+  .cm-label { margin: 0 0 12px; font: 400 13px/1.2 var(--font-mono); letter-spacing: .04em; }
+  .cm-label--sans { margin-bottom: 0; font-family: var(--font-sans); letter-spacing: 0; }
+  .cm-val { margin: 0; }   /* type from hhmi.css: the body paragraph, 17px/1.35; runs the full column */
+  .cm-val--tbd, .cm-name-val:has(.cm-bar) { display: grid; gap: 8px; }
+  .cm-bar { display: block; height: 12px; border-radius: 2px; background: rgba(255,255,255,.18); }
+  .cm-bar:last-child:not(:only-child) { width: 60%; }
+  .cm-name-val .cm-bar { height: 16px; }
+  .cm-card .ep-acc-body > div { padding: 0; }
+  .cm-card .ep-acc-body.is-open > div { padding: 0; }
+  .cm-story { margin-top: 2.7em; }
+  .cm-story p { margin: 0 0 1.35em; }   /* type from hhmi.css: the body paragraph, 17px/1.35; runs the full column */
+  .cm-story p:last-child { margin-bottom: 0; }
+  .cm-story strong { font-weight: 700; }
+  @media (max-width: 1199.98px) { .cm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* iPad portrait and phones: the cards become one navy list of rows (photo, line,
+     Name, name); each row is one button. 480–991px (iPad portrait, small tablets): the list sits on the left and
+     the chosen person's profile fills the right column (.cm-detail). Phones under 480px: tapping a
+     row slides the whole profile in from the right (#cmSheet); the back arrow slides it away. */
+  .cm-detail { display: none; }
+  /* the shared four-square deco (hhmi.css .deco) laid flat along the top of the box,
+     the Careers roles colours flipped: lime | navy over green | cyan. Its two columns
+     split where the profile column starts, so the bar matches the list | profile layout. */
+  .cm-deco { --deco-w: 100%; --deco-h: 14px; --deco-1: #a5f300; --deco-2: #000d42; --deco-3: #00ac1d; --deco-4: #3fc2cd; }
+  .cm-deco { grid-template-columns: calc(24px + 105px + 16px) 1fr; }   /* phones: photo | name (24px pad, 105px photo, 16px gap) */
+  @media (min-width: 480px) { .cm-deco { grid-template-columns: calc(24px + (100% - 64px) * 2 / 5 + 16px) 1fr; } }   /* 24px pads, 2fr | 3fr, 16px gap */
+  @media (min-width: 768px) { .cm-deco { grid-template-columns: calc(40px + (100% - 104px) * 3 / 10 + 24px) 1fr; } }   /* 40px pads, 3fr | 7fr, 24px gap */
+  @media all {
+    .cm-grid { display: block; padding: 8px 24px 24px; background: #000D42; }
+    .cm-grid .cm-card { padding: 24px 0; border-top: 0; background: none; }
+    .cm-grid .cm-card > :not(.cm-top) { display: none; }   /* rows show photo and name only */
+    .cm-grid .cm-top { position: relative; align-items: flex-start; gap: 16px; padding: 0; }
+    .cm-grid .cm-photo { width: 105px; }
+    .cm-grid .cm-name { flex: 0 1 240px; margin: 3px 0 0; }   /* line level with the top of the headshot */
+    .cm-grid .cm-name-val { font-size: 24px; }
+    .cm-grid .cm-name-val br { display: none; }   /* one line in the list */
+    .cm-grid .cm-btn { inset: 0; width: 100%; height: 100%; }   /* the whole row is the button */
+    .cm-grid .cm-btn .ep-pm { display: none; }
+    .cm-grid .cm-btn:focus-visible { outline: 2px solid var(--green-3); outline-offset: 4px; }
+    .cm-grid .ep-acc:has(.ep-acc-btn:focus-visible) { outline: none; }   /* one ring per row: the button's */
+  }
+  @media (min-width: 480px) {
+    .cm-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); column-gap: 24px; padding: 8px 40px 48px; background: #000D42; color: var(--ink); }
+    .cm-wrap .cm-grid { padding: 0; border-top: 0; background: none; }
+    .cm-wrap .cm-grid .cm-name-val { font-size: 22px; }
+    .cm-wrap .cm-grid .cm-top { align-items: flex-start; }
+    .cm-wrap .cm-grid .cm-name { margin-top: 3px; }   /* Name line 27px below the row top, whatever the name's length... */
+    .cm-detail { display: block; padding-top: 27px; }   /* ...and Education's line at the same height */
+    .cm-detail > .ep-rule:first-child { margin-top: 0; }
+    .cm-detail .ep-rule { margin: 24px 0 10px; border-top-color: var(--ink); }
+    .cm-detail .ep-acc-body { display: block; }
+    .cm-detail .ep-acc-body > div { padding: 0; }
+    /* everyone grey (photo ring, line, Name, name)... */
+    .cm-wrap .cm-grid .cm-photo { border-color: #8B8B8B; }
+    .cm-wrap .cm-grid .cm-name { border-top-color: #8B8B8B; }
+    .cm-wrap .cm-grid .cm-label--sans, .cm-wrap .cm-grid .cm-name-val { color: #8B8B8B; }
+    /* ...the chosen person in white */
+    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-photo { border-color: var(--ink); }
+    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) .cm-name { border-top-color: var(--ink); }
+    .cm-wrap .cm-grid .cm-top:has(.cm-btn[aria-pressed="true"]) :is(.cm-label--sans, .cm-name-val) { color: var(--ink); }
+  }
+  @media (min-width: 768px) and (max-width: 1199.98px) {   /* 30% list column on iPad / small desktop: smaller photo and name */
+    .cm-wrap .cm-grid .cm-photo { width: 80px; }
+    .cm-wrap .cm-grid .cm-top { gap: 12px; }
+    .cm-wrap .cm-grid .cm-name-val { font-size: 18px; }
+  }
+  @media (min-width: 480px) and (max-width: 767.98px) {   /* narrow two-column view: smaller photo and name */
+    .cm-wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; padding-left: 24px; padding-right: 24px; }
+    .cm-wrap .cm-grid .cm-top { gap: 10px; }
+    .cm-wrap .cm-grid .cm-photo { width: 64px; }
+    .cm-wrap .cm-grid .cm-name-val { font-size: 16px; }
+    .cm-wrap .cm-grid .cm-name-val br { display: inline; }   /* first and last name on two lines */
+  }
+  @media (max-width: 991.98px) { .cm-box { max-width: none; padding: 0; } }   /* full width below desktop; in the page container from 992px */
+  /* a person can bring a background: their photo as a navy / royal-blue duotone with heavy
+     static grain (studies/webgl-bg), fading in behind the list and profile while they're chosen */
+  .cm-wrap { position: relative; }
+  .cm-wrap > .cm-bg { position: absolute; inset: 0; z-index: 0; background: #000D42; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+  .cm-wrap > .cm-bg.is-on { opacity: 1; }
+  .cm-wrap > :not(.cm-bg) { position: relative; z-index: 1; }
+  .cm-wrap .cm-grid { background: transparent; }
+  @media (max-width: 479.98px) { .cm-wrap > .cm-bg { display: none; } .cm-wrap .cm-grid { background: #000D42; } }   /* phones: plain navy list */
+  @media (prefers-reduced-motion: reduce) { .cm-wrap > .cm-bg, .cm-sheet-bgs > .cm-bg { transition: none; } }
+  /* the profile view */
+  .cm-sheet { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0;
+              border: 0; border-top: 8px solid var(--green-2); background: #000D42; color: var(--ink); overflow: hidden;
+              transform: translateX(100%); transition: transform .35s ease; }
+  .cm-sheet.is-in { transform: none; }
+  .cm-sheet::backdrop { background: transparent; }
+  .cm-sheet-scroll { position: relative; z-index: 1; height: 100%; overflow-y: auto; overscroll-behavior: contain; }   /* the profile scrolls... */
+  .cm-sheet-bgs { position: absolute; inset: 0; z-index: 0; }   /* ...over the person's photo background, which stays put */
+  .cm-sheet-bgs > .cm-bg { position: absolute; inset: 0; background: #000D42; opacity: 0; transition: opacity .4s ease; }
+  .cm-sheet-bgs > .cm-bg.is-on { opacity: 1; }
+  .cm-sheet-bar { position: sticky; top: 0; z-index: 1; padding: 12px 14px; background: linear-gradient(#000D42 55%, rgba(0, 13, 66, 0)); }   /* fades into the photo */
+  .cm-sheet-back { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .cm-sheet-back svg { width: 26px; height: 27px; transform: scaleX(-1); overflow: visible; }
+  .cm-sheet-back path { stroke: var(--ink); }
+  .cm-sheet-back:focus-visible { outline: 2px solid var(--green-3); outline-offset: 2px; }
+  .cm-sheet .cm-card { padding: 0 24px 56px; border-top: 0; background: none; cursor: auto; }   /* see-through: the photo background shows */
+  .cm-sheet .cm-card:hover { border-top-color: transparent; }
+  .cm-sheet .cm-btn { display: none; }
+  .cm-sheet .ep-acc-body { grid-template-rows: 1fr; }
+  .cm-sheet .cm-top { padding-top: 0; }
+  .cm-sheet .cm-name { margin-top: 3px; }   /* line level with the top of the headshot */
+  @media (max-width: 575.98px) { .cm-sheet .cm-photo { width: 120px; } .cm-sheet .cm-name { margin-bottom: 6px; } }
+  html.cm-lock, html.cm-lock body { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { .cm-card, .cm-card .ep-acc-body, .cm-sheet { transition: none; } }
+
+</style>
+</head>
+<body class="page-careers">
+
+{% include site-header.html current="AI.html" %}
+
+<main>
+  <!-- Top band (above the fold): black, with the page title; content to come -->
+<div class="ch-top ai-top">
+  <div class="container"><h1 class="ai-title" id="chTitle">AI<span class="unit-tag">@HHMI</span></h1><p class="ai-sub">Building AI methods and infrastructure that advance science.</p></div>   <!-- in the container: flush left with the Now column -->
+  <div class="container ai-cols">
+    <div class="row gx-5">
+      <section class="col-lg-6 ai-col" aria-labelledby="aiNow">
+        <h2 id="aiNow">Now</h2>
+        <p>Our AI scientists, computational scientists, engineers, and robotics experts use AI systems and computational frameworks to analyze complex data, model data, and help design molecules, instruments, and processes. AI-powered image segmentation made it possible to trace the 166,000 neurons of the fruit fly central nervous system, and a physics-based simulation developed by AI@HHMI scientists can now model how a fruit fly moves through 3D space.</p>
+        <figure class="ai-fig ai-fig--people"><img src="assets/Janelia_033126_2A4A4439.jpg" alt="Janelia scientists talking in a corridor beneath the building's exposed pipes and cable trays" width="1600" height="1066"></figure>
+      </section>
+      <section class="col-lg-6 ai-col" aria-labelledby="aiFuture">
+        <h2 id="aiFuture">The Future</h2>
+        <p>We’re partnering with researchers on AI-in-the-Loop Discovery — building AI systems that will be able to efficiently explore experimental spaces. While AI identifies which experiments to run based on a deep knowledgebase, runs experiments through automated pipelines, collects high-quality data, infers underlying principles, and adjusts to test new aspects, scientists continue to make decisions, evaluate data, and interpret results.</p>
+        <figure class="ai-fig"><video id="aiFutureVid" src="assets/video/ai_hemibrain_fib_sem.mp4" poster="assets/ai_hemibrain_fib_sem-poster.jpg" width="888" height="576" muted loop playsinline preload="metadata" aria-label="Electron microscopy footage moving through fruit fly brain tissue"></video></figure>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- Network section: heading (left), node network (right) -->
+<section class="ai-net" aria-labelledby="aiNetTitle">
+  <div class="container">
+    <div class="ai-net-grid">
+      <div class="ai-net-col">
+        <span class="deco ai-net-band" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <h2 class="ai-net-title" id="aiNetTitle">AI<span class="unit-tag">@HHMI</span> supports work throughout Janelia. Collaborations include:</h2>
+        <ul class="ai-net-list">
+          <li id="aiCollabBiology"><span class="ai-net-desc">With Biology:<br>Automating image segmentation and annotation, developing automated pipelines for behavioral data collection and analysis</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Biology</span></a></li>
+          <li id="aiCollabTheory"><span class="ai-net-desc">With Theory@HHMI:<br>Building high-quality datasets and models for abstraction</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Theory@HHMI</span></a></li>
+          <li id="aiCollabTools"><span class="ai-net-desc">With Tools@HHMI:<br>Innovating probes, sensors, and instrumentation</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Tools@HHMI</span></a></li>
+        </ul>
+      </div>
+      <div class="ai-net-col">
+        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Theory, Tools and Biology in black outlined pills and AI in a larger lime pill, joined by thin white lines. AI is fixed at the centre; the others slowly circle around it. Select AI to show a gallery of images inside the shape."></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Middle of the page: sections go here -->
+<div class="ai-mid">
+  <section class="hs" aria-labelledby="hsTitle">
+    <div class="container">
+      <div class="hs-head">
+        <div>
+        <h2 class="hs-title-main" id="hsTitle">AI<span class="unit-tag">@HHMI</span> Projects</h2>
+        <p class="hs-lead">AI@HHMI projects use AI to tackle a specific biological problem. They are led by Janelia scientists, HHMI Investigators, or joint teams. Some advance Janelia’s core mission, while others extend to science across the HHMI community. Outcomes — including datasets, models, methods, and tools — are shared broadly.</p>
+        </div>
+      </div>
+    </div>
+    <div class="container hs-bar">
+    <div class="hs-view" role="group" aria-label="Show projects as">   <!-- carousel / grid switch -->
+      <button type="button" class="hs-view-btn" data-view="carousel" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6.5" width="5" height="11"/><rect x="9.5" y="6.5" width="5" height="11"/><rect x="17.5" y="6.5" width="5" height="11"/></svg><span class="visually-hidden">Carousel</span></button>
+      <button type="button" class="hs-view-btn" data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="8" height="8"/><rect x="13.5" y="2.5" width="8" height="8"/><rect x="2.5" y="13.5" width="8" height="8"/><rect x="13.5" y="13.5" width="8" height="8"/></svg><span class="visually-hidden">Grid</span></button>
+    </div>
+    </div>
+    <div class="hs-viewport" id="hsViewport">
+      <div class="hs-track">
+        <article class="hs-card">
+          <div class="hs-link">
+            <img src="assets/ai-projects/novotag-lavis-dyes-thumb.webp" alt="" width="720" height="480" loading="lazy">
+            <h3 class="hs-title">Fluorophore Binder Design</h3>
+            <button class="hs-open" type="button" aria-haspopup="dialog" aria-controls="aiProjPanel" aria-label="Fluorophore Binder Design: more about this project"></button>
+            <p class="hs-desc">Luke Lavis, Head of Tools@HHMI and Senior Group Leader at Janelia, and David Baker, HHMI Investigator at the University of Washington, aim to expand the suite of fluorescent labels available for imaging experiments. Most fluorescent labeling systems use the same chemical linkers, limiting the ability to distinguish multiple proteins in the same experiment. Lavis and Baker are using AI-driven, de novo protein design to create specific protein binders for bright small-molecule fluorophores, enabling scientists to watch a dozen proteins at work inside a cell simultaneously.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Functional Protein Evolution</h3>
+            <p class="hs-desc">Erick Matsen and Jesse Bloom, HHMI Investigators at the Fred Hutchinson Cancer Research Center, want to develop AI models that predict how protein sequences evolve over time. Their models will be trained on vast datasets and could have broad implications for immunology, virology, and protein design.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">High-Throughput Connectomics</h3>
+            <p class="hs-desc">Gerry Rubin, Head of Biology and Senior Group Leader at Janelia, is leading a project to accelerate production of molecularly annotated connectomes in fruit fly and fish brains by physically expanding tissue samples to achieve nanoscale resolution with light microscopy and using AI to analyze the images.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Metabolic Sensor Design</h3>
+            <p class="hs-desc">Alison Tebo, Group Leader, and Srini Turaga, Senior Group Leader at Janelia, aim to make designing genetically encoded biosensors easier and more efficient. They are developing AI models that predict the function of potential biosensors from their sequences to focus the range of biosensors tested in the lab. Their goal is to optimize sensors for key metabolic targets while establishing a generalizable framework that dramatically reduces biosensor development time.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Microscopy Image Analysis</h3>
+            <p class="hs-desc">Jakob Troidl, AI Scientist at Janelia, is leading a team of scientists and engineers in developing AI-driven tools to analyze microscopy images, aiming to shorten the path from raw data to results. His team curates and assembles AI-ready datasets that combine images from different imaging methods and develops pre-trained models for analyzing microscopy images that require far less human annotation. They are also designing models that generalize across many types of microscopy data, rather than using a separate model for each dataset.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Molecular Architecture of Protein Assemblies</h3>
+            <p class="hs-desc">Eric Gouaux and Mike Rosen, HHMI Investigators at Oregon Health &amp; Science University and The University of Texas Southwestern Medical Center, respectively, plan to combine AI and new labeling strategies with cryo-electron tomography to learn more about the structure and function of elusive protein complexes like synapses and chromatin. Ultimately, their goal is to produce a set of methods that biologists anywhere could use to label and resolve many kinds of molecular structures inside cells.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">RNA Structure Prediction</h3>
+            <p class="hs-desc">Rhiju Das, HHMI Investigator at Stanford University, leads a project to predict the 3D structure of RNA from its chemical sequence and to design new RNAs not found in nature. Deep learning has done this for proteins, but RNA is harder: it has a smaller alphabet and its structures are flexible. The team is now training AI models with newly determined RNA structures, with the ultimate goal of developing foundational models for RNA structure and design.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Roboticizing Fly Experiments</h3>
+            <p class="hs-desc">Michael Reiser, Senior Group Leader at Janelia, and Mark J. Schnitzer, HHMI Investigator at Stanford University, are developing robotic systems to run fruit fly experiments autonomously with human input. The goal is to create a platform that removes the bottlenecks of running experiments manually so that labs can run large-scale screens across genetics, behavior, and neural function.</p>
+          </div>
+        </article>
+        <article class="hs-card">
+          <div class="hs-link">
+            <div class="hs-img" aria-hidden="true"></div>   <!-- grey image placeholder -->
+            <h3 class="hs-title">Zebrafish Brain-Body and Learning</h3>
+            <p class="hs-desc">Misha Ahrens, Senior Group Leader at Janelia, leads a team of researchers using AI to build biologically grounded models of larval zebrafish that link cellular activity in the brain and body with neural connectomes, behavior, and learning correlates. These models will help determine how cellular activity across a whole animal contributes to behavior in a developing vertebrate.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="hs-dots" id="hsDots" role="group" aria-label="Choose story"></div>
+    <div class="container hs-more-wrap" hidden><button class="ul-more hs-more" type="button" id="hsMore"><span class="mj-more-label">Show More</span><span class="visually-hidden"> projects</span></button></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="hsGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+    </svg>
+  </section>
+  <!-- AI questions: black, full width; 6 / 6 on the 12-column grid (questions left, right panel to come) -->
+  <section class="ai-qa" aria-labelledby="aiQaTitle">
+    <div class="deco hfs-band hfs-band--top" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="deco hfs-band hfs-band--bottom" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-6">
+          <div class="ai-qa-head">
+            <h2 class="hs-title-main" id="aiQaTitle">Open research questions</h2>
+            <p class="hs-lead">Explore some of the problems open to AI@HHMI’s scientists and engineers. Our AI Scientists lead their own research and take intellectual responsibility for the outcome.</p>
+          </div>
+          <div class="qa">
+            <div class="qa-group">
+              <p class="qa-lead">Can AI help build the tools the science depends on?</p>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ1"><span>Can AI predict what a designed protein sensor will do, not just how it folds?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ1"><div><p>AI does a good job predicting whether a designed protein sensor folds and binds its target. Predicting how it will perform as a sensor is much harder: how fast it responds, how bright it is, how long it survives illumination, and how it behaves inside a living animal. Doing so will require better datasets and physics-informed models.</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ2"><span>Can AI design a better microscope?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ2"><div><p>To develop an optical instrument and the system that controls it, simulators would need to combine what’s known of optical physics and buildable designs with real-world constraints for calibration and optimization. Real measurements will provide the feedback.</p></div></div>
+              </div>
+            </div>
+            <div class="qa-group">
+              <p class="qa-lead">How do we learn and verify mechanism from measurement?</p>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ3"><span>Can one model explain a whole animal, from molecule to behavior?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ3"><div><p>The challenge is to build a whole system from partial and imperfect measurements. Can we build one model that incorporates synaptic connections, gene expression, neuronal activity, body physiology, and behavior in a way that captures how the system really works?</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ4"><span>Can we build simulated animals that could stand in for live ones in an experiment?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ4"><div><p>A model trained to reproduce an animal’s neural activity and behavior could, in principle, be studied like an experimental system in which every variable is visible and any part can be changed. What would make a “digital twin” that stays faithful across scales, from molecules to movement and from circuit dynamics to states such as motivation and arousal?</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ5"><span>When can data reveal a mechanism?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ5"><div><p>When can a system’s structure be recovered from its activity? What are the observations, measurements, tasks, or perturbations that would resolve the issue? Could a model design the experiment to tell us what it needs to make the distinction?</p></div></div>
+              </div>
+            </div>
+            <div class="mj-extra qa-more" id="aiMore"><div>
+            <div class="qa-group">
+              <p class="qa-lead">How do we build AI agents that can advance open-ended research?</p>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ6"><span>How do we steer an AI research agent toward results that matter, and know when it gets there?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ6"><div><p>An agentic research loop can generate activity without advancing the science. Doing the right thing means choosing the most informative experiment to run next and weighing its cost, while leaving room for the exploration that finds the unexpected. Knowing whether it worked is a separate problem that requires detecting drift while the loop runs and evaluating performance when the goal is discovery.</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ7"><span>How can experts share the know-how they never write down?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ7"><div><p>For the result in one project to inform an experiment in another, we need a structured, searchable knowledge base that is open to researchers and agents alike. This shared record must include practical know-how as well as negative results. The record is for the scientists doing the work. They contribute to it and keep making the decisions.</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ8"><span>How should scientists and AI agents work together?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ8"><div><p>What interfaces let an agent get the context it needs and report back in a form researchers can use? This is a problem in how people and AI systems work together as much as in the AI itself: the interface, in both directions, is what makes AI agents usable as research tools.</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ9"><span>How do we keep research accountable when AI agents help run it?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="aiQ9"><div><p>Janelia scientists will continue to make the decisions and interpret the results. AI@HHMI is still building and testing agents that help design and run experiments. If those agents come to run many steps in parallel, more than a person can check one by one, scientists will need a record they can trust. How do we keep an agentic pipeline’s reasoning and evidence auditable, and its claims accountable to the experiments that should settle them? And how should that record be shared openly, from the details needed to reproduce a single experiment to the reasoning behind each paradigm and analysis?</p></div></div>
+              </div>
+            </div>
+            </div></div>
+            <button class="ul-more qa-more-btn" type="button" aria-expanded="false" aria-controls="aiMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> AI@HHMI questions</span></button>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 ai-qa-right">
+          <section class="ai-who" aria-labelledby="aiWhoTitle">
+            <h2 class="hs-title-main" id="aiWhoTitle">Who we are</h2>
+            <div class="ai-who-card">
+              <div class="ai-who-person">
+                <img src="assets/leadership/stephan-saalfeld.webp" alt="Stephan Saalfeld" width="560" height="560" loading="lazy">
+                <div>
+                  <p class="ai-who-name">Stephan Saalfeld</p>
+                  <p class="ai-who-role">Head of AI@HHMI</p>
+                </div>
+              </div>
+              <a class="cta ai-who-cta">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span>Meet our AI scientists</span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="hfs" aria-label="Join AI@HHMI">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-7">
+          <div class="hframe">
+            <span aria-hidden="true" class="hf-edge hf-t"></span><span aria-hidden="true" class="hf-edge hf-b"></span>
+            <span aria-hidden="true" class="hf-edge hf-l"></span><span aria-hidden="true" class="hf-edge hf-r"></span>
+            <span aria-hidden="true" class="hf-x hf-tl"></span><span aria-hidden="true" class="hf-x hf-tr"></span>
+            <span aria-hidden="true" class="hf-x hf-bl"></span><span aria-hidden="true" class="hf-x hf-br"></span>
+            <span aria-hidden="true" class="hf-ch hf-ch-tl">H</span><span aria-hidden="true" class="hf-ch hf-ch-tr">H</span>
+            <span aria-hidden="true" class="hf-ch hf-ch-bl">M</span><span aria-hidden="true" class="hf-ch hf-ch-br">I</span>
+            <section class="cfa" data-cfa aria-label="Call for applicants">
+              <p class="cfa-label">Looking for</p>
+              <p class="visually-hidden cfa-sr"></p>
+              <div class="cfa-drum" aria-hidden="true"></div>
+            </section>
+          </div>
+        </div>
+        <div class="col-12 col-lg-5">
+          <div class="hfs-copy">
+            <h2 class="hfs-title">Join AI<span class="unit-tag">@HHMI</span></h2>
+            <p class="hfs-text">We’re hiring a dedicated team of Project Scientists, AI scientists, AI engineers, robotics engineers, and data scientists.</p>
+            <p class="hfs-text">Desired areas of expertise include machine learning, computation, control systems, inverse design, statistical modeling, data integration, scientific simulation, statistical learning theory, dynamical systems, AI agents and evaluation, decision theory, knowledge representation, AI agents, information science, human-computer interaction, user experience design, AI safety and evaluation, and software engineering.</p>
+            <p class="hfs-sub">Current AI@HHMI Openings</p>
+            <ul class="hfs-jobs">
+              <li><a class="cta" href="https://arc.hhmi.org/applicant/application/ais2026/home" target="_blank" rel="noopener">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span><b>AI Scientist</b><br>All Fields<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
+              </a></li>
+              <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Computational%20Chemistry.pdf" target="_blank" rel="noopener">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span><b>AI Scientist</b><br>Computational Chemistry<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
+              </a></li>
+              <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Protein_Structure_and_Function.pdf" target="_blank" rel="noopener">
+                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span><b>AI Scientist</b><br>Protein Structure and Function<span class="visually-hidden"> (opens in a new tab)</span></span>
+                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
+              </a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI@HHMI community: profile cards, full width; first card has copy, the rest are placeholders -->
+  <!-- AI@HHMI photos: the Life at Janelia carousel from Careers, full window width. Stills and looping videos
+       (the GIFs as MP4); videos play only while on screen. The list is repeated once so the loop has no seam;
+       the copy is hidden from screen readers and the keyboard. Each item's viewer entry is in PHOTOS (script). -->
+  <section class="ai-lc" aria-labelledby="aiLcTitle">
+    <div class="container">
+      <h2 class="ai-lc-title" id="aiLcTitle">Research images on view</h2>
+    </div>
+    <div class="lc" role="region" aria-label="Research images on view">
+      <ul class="lc-track">
+        <li class="lc-item" style="--ar:1.78; --gap:74"><button class="lc-open" type="button" data-i="0" aria-label="Open video 1 of 7"><video src="assets/ai-gallery/lsd_particles.mp4" poster="assets/ai-gallery/lsd_particles-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item lc-light" style="--ar:1.48; --gap:61"><button class="lc-open" type="button" data-i="1" aria-label="Open image 2 of 7"><img src="assets/ai-photos/connectome-ai-model-3.webp" alt="" loading="lazy" decoding="async" width="1596" height="1080"></button></li>
+        <li class="lc-item lc-light" style="--ar:2.14; --gap:99"><button class="lc-open" type="button" data-i="2" aria-label="Open video 3 of 7"><video src="assets/ai-photos/connectome-training.mp4" poster="assets/ai-photos/connectome-training-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.74; --gap:70"><button class="lc-open" type="button" data-i="3" aria-label="Open image 4 of 7"><img src="assets/ai-gallery/Segmentation_closeup_2.jpg" alt="" loading="lazy" decoding="async" width="1600" height="922"></button></li>
+        <li class="lc-item lc-light" style="--ar:1.78; --gap:86"><button class="lc-open" type="button" data-i="4" aria-label="Open video 5 of 7"><video src="assets/ai-photos/watershed.mp4" poster="assets/ai-photos/watershed-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:0.87; --gap:64"><button class="lc-open" type="button" data-i="5" aria-label="Open image 6 of 7"><img src="assets/ai-gallery/Connectome_AI_Model_2.jpg" alt="" loading="lazy" decoding="async" width="1394" height="1600"></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:80"><button class="lc-open" type="button" data-i="6" aria-label="Open video 7 of 7"><video src="assets/ai-photos/hemibrain.mp4" poster="assets/ai-photos/hemibrain-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><video src="assets/ai-gallery/lsd_particles.mp4" poster="assets/ai-gallery/lsd_particles-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item lc-light" style="--ar:1.48; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/ai-photos/connectome-ai-model-3.webp" alt="" loading="lazy" decoding="async" width="1596" height="1080"></button></li>
+        <li class="lc-item lc-light" style="--ar:2.14; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><video src="assets/ai-photos/connectome-training.mp4" poster="assets/ai-photos/connectome-training-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:1.74; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/ai-gallery/Segmentation_closeup_2.jpg" alt="" loading="lazy" decoding="async" width="1600" height="922"></button></li>
+        <li class="lc-item lc-light" style="--ar:1.78; --gap:86"><button class="lc-open" type="button" data-i="4" aria-hidden="true" tabindex="-1"><video src="assets/ai-photos/watershed.mp4" poster="assets/ai-photos/watershed-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+        <li class="lc-item" style="--ar:0.87; --gap:64"><button class="lc-open" type="button" data-i="5" aria-hidden="true" tabindex="-1"><img src="assets/ai-gallery/Connectome_AI_Model_2.jpg" alt="" loading="lazy" decoding="async" width="1394" height="1600"></button></li>
+        <li class="lc-item" style="--ar:1.78; --gap:80"><button class="lc-open" type="button" data-i="6" aria-hidden="true" tabindex="-1"><video src="assets/ai-photos/hemibrain.mp4" poster="assets/ai-photos/hemibrain-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AI@HHMI project side panel: the Senior Leadership panel (.lmodal, styles in hhmi.css) -->
+  <dialog class="lmodal" id="aiProjPanel" aria-labelledby="aiProjName" tabindex="-1">
+    <div class="deco lm-band" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="lm-bar">
+      <button class="lm-close" type="button" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="lm-body">
+      <h3 class="lm-label lm-authors-label">From the Lab of</h3>
+      <div class="lm-authors">
+        <div class="cm-top lm-author">
+          <a class="cm-photo lm-person-link" href="https://www.hhmi.org/scientists/luke-d-lavis" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/ai-photos/luke-lavis.webp" alt="" width="360" height="360"></a>
+          <div class="cm-name"><h3 class="cm-name-val"><a class="lm-person-link" href="https://www.hhmi.org/scientists/luke-d-lavis" target="_blank" rel="noopener">Luke D. Lavis</a></h3><p class="lm-author-role person-title">Janelia Senior Group Leader, Janelia Research Campus</p><ul class="lm-topics"><li>Chemical Biology</li><li>Cell Biology</li></ul></div>
+        </div>
+        <div class="cm-top lm-author">
+          <a class="cm-photo lm-person-link" href="https://www.hhmi.org/scientists/david-baker" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/ai-photos/david-baker.webp" alt="" width="360" height="360"></a>
+          <div class="cm-name"><h3 class="cm-name-val"><a class="lm-person-link" href="https://www.hhmi.org/scientists/david-baker" target="_blank" rel="noopener">David Baker</a></h3><p class="lm-author-role person-title">Investigator, University of Washington</p><ul class="lm-topics"><li>Biochemistry</li><li>Computational Biology</li></ul></div>
+        </div>
+      </div>
+      <div class="lm-schema">
+        <div class="mj-cell mj-row1 lm-s1">
+          <h2 class="lm-name" id="aiProjName">Fluorophore Binder Design</h2>
+          <div class="lm-actions">
+            <button class="lm-close lm-copy" type="button" aria-label="Copy link to this project">
+              <svg class="lm-copy-link" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="lm-copy-done" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="visually-hidden lm-copy-status" aria-live="polite"></span>
+            <a class="lm-close lm-ext" href="https://www.hhmi.org/news/ai-protein-design-fluorescent-imaging-probes-novotag" target="_blank" rel="noopener" aria-label="Open the full story in a new window">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 11v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="mj-cell lm-s2">
+          <h3 class="lm-label">Key Takeaways</h3>
+          <ul class="lm-take">
+          <li>A team led by HHMI Investigator <a class="lm-inline-link" href="https://www.hhmi.org/scientists/david-baker" target="_blank" rel="noopener">David Baker</a> and Janelia Senior Group Leader <a class="lm-inline-link" href="https://www.hhmi.org/scientists/luke-d-lavis" target="_blank" rel="noopener">Luke Lavis</a> is using AI to create a new class of fluorescent imaging probes called NovoTags.</li>
+          <li>The team is using an AI model developed by the Baker Lab to create novel, small proteins that bind to fluorescent dyes developed by the Lavis Lab, creating a suite of new probes for detecting proteins and structures inside cells.</li>
+          <li>These next-generation tools will allow researchers worldwide to see many proteins at once over longer time periods — experiments that can’t be done with current probes, potentially helping to accelerate scientific discovery.</li>
+          <li>The project is part of AI@HHMI, the institute’s $500 million initiative to support AI-driven projects and embed AI systems throughout the scientific process.</li>
+        </ul>
+        </div>
+        <div class="mj-cell lm-s3 lm-art">
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-lavis-dyes.webp" alt="Luke Lavis pipettes glowing fluorescent dye under purple light, bottles of bright dye on the bench beside him." width="1000" height="667" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">Janelia Senior Group Leader Luke Lavis and his team created Janelia Fluor dyes — bright, photostable, cell-permeable dyes now being used in an AI@HHMI project aimed at enabling biological imaging experiments not possible with current systems.</span> <span class="lm-by">Credit: Toby Hayman / HHMI</span></figcaption></figure>
+        <p>Janelia Senior Group Leader Luke Lavis is famous for developing fluorescent dyes brighter than anything seen before. HHMI Investigator David Baker is renowned for creating proteins not found in nature.</p>
+        <p>So, what happens when you combine the two?</p>
+        <p>An AI@HHMI project to create new tools that will allow biologists to see the structures and processes happening inside cells with unprecedented clarity.</p>
+        <p>Using an AI model developed by the Baker Lab, the team is creating novel proteins that bind to specific Janelia Fluor dyes pioneered by the Lavis Lab, producing a new type of fluorescent probe they call NovoTag.</p>
+        <p>The team hopes that the combination of Baker’s groundbreaking AI technology for creating small protein binders from scratch and Lavis’s bright, photostable, and cell-permeable Janelia Fluor (JF) dyes will enable new biological imaging experiments that can’t be done with the currently available systems.</p>
+        <p>“The AI@HHMI project allows David’s lab to push the frontier of de novo protein design, my lab to make next-generation dyes and then combine them in this project to make a robust and validated set of tools,” Lavis says. “We aim to develop labeling systems that are going to complement or replace existing ones.”</p>
+        <h3 class="lm-h">Limits To What Biologists Can See</h3>
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-dye-bottles.webp" alt="Neon-colored dye samples glow under laboratory lighting on a lab bench lined with cuvettes and bottles." width="1400" height="805" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">The Janelia Fluor dyes are part of a new imaging toolkit that could image several organelles, proteins, and cell compartments, at once.</span> <span class="lm-by">Credit: Toby Hayman / HHMI</span></figcaption></figure>
+        <p>Fluorescent dyes are great for illuminating structures inside cells, but to image specific proteins, they need to be paired with a molecular tag — like HaloTag or SNAP-tag — that’s attached to the proteins the scientists want to study.</p>
+        <p>These systems have enabled many biological discoveries, but because they each rely on the same chemical connector, researchers can only use one or two colors — and therefore only see one or two proteins — at a time. If they want to investigate a complicated signaling pathway involving many different proteins, they need to image a few proteins at a time over multiple experiments and then piece the information together.</p>
+        <p>That limits biologists from truly seeing what is happening inside cells and how all the proteins interact to carry out their functions.</p>
+        <p>“Right now, it’s a heroic experiment to do more than three or four colors,” Lavis says. “The imaging is hard but also just figuring out the labeling strategy is hard.”</p>
+        <h3 class="lm-h">Designing AI-Powered Proteins</h3>
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-baker-lab.webp" alt="David Baker in his lab, standing by a window beside lab benches and a centrifuge." width="1400" height="1032" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">HHMI Investigator David Baker received the 2024 Nobel Prize in Chemistry for computational protein design. Through an AI@HHMI project, he is building on that work to develop new tools for visualizing cellular structures with unprecedented clarity.</span> <span class="lm-by">Credit: Michael Nalley / HHMI</span></figcaption></figure>
+        <p>The AI@HHMI project aims to overcome this problem by employing AI to create NovoTags — a series of novel, small proteins that bind directly to different JF dyes, providing a platform for labeling without the requirement of traditional chemical connector. By creating independent NovoTags for each color JF dye, scientists can image many colors — and proteins — simultaneously.</p>
+        <p>RFdiffusion, an AI model developed by the Baker Lab, enables the team to build new proteins not found in nature that bind to small molecules — in this case the JF dyes. Unlike naturally occurring proteins that need to be modified through many rounds of engineering to fit with a particular dye, RFdiffusion allows scientists to create a protein that tightly binds to a specific JF dye from the get-go, acting like a perfect catcher’s mitt for a particular dye molecule.</p>
+        <p>The AI-powered tool predicts how a new protein will fold and bind to the dye and also generates thousands of possible designs to help researchers home in on which ones to create in the lab, says Long Tran, a graduate student in the Baker Lab who co-led recent research that forms the basis of the new AI@HHMI project.</p>
+        <p>“Building a three-dimensional protein that surrounds a small molecule is just something you can’t do without AI,” Lavis says.</p>
+        <h3 class="lm-h">A Suite of New Probes</h3>
+        <figure class="lm-fig"><img src="assets/ai-projects/novotag-designs.webp" alt="NovoTag designs for three Janelia Fluor dyes (JF494, JF596, JF657): each dye’s chemical structure, the designed protein binding it, a close-up of the binding pocket, and binding curves." width="1600" height="1011" loading="lazy"><figcaption class="lm-credit"><span class="lm-cap">NovoTag designs for the binding of three JF dyes — JF494 (A), JF596 (B), and JF657 (C) — showing each dye’s chemical structure, NovoTag design model with key dye-interacting residues highlighted, and fluorescence polarization titration results.</span> <span class="lm-by">Credit: Tran and Klein et al. PMID: 40950233</span></figcaption></figure>
+        <p>The team recently showed that they can generate three unique proteins that selectively bind three different color JF dyes. They then worked with Julia Mahamid’s team at EMBL-Heidelberg to test these systems in advanced microscopy experiments. Next, they plan to develop a series of NovoTag probes for about a dozen different color dyes commonly used in microscopy, allowing scientists to potentially image many proteins at once.</p>
+        <p>In addition, the team plans to expand this work to create more advanced tools, including binders for dyes that change color or blink on and off. They are also leveraging Janelia’s expertise in fluorescent indicator design to make new probes that can measure specific physiological signals like calcium or metabolites.</p>
+        <p>They plan to make the NovoTags available to the entire scientific community.</p>
+        <p>“You can have this great imaging toolkit that could image several organelles, several proteins, several compartments, at once,” Tran says. “It will really capture a lot of biological interactions that HaloTag and SNAP-Tag and fluorescent proteins are currently not able to do.”</p>
+        </div>
+      </div>
+    </div>
+    <div class="deco lm-band" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+  </dialog>
+  <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
+    <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
+      <img class="lc-big" src="" alt="">
+      <video class="lc-big lc-big-vid" muted loop playsinline hidden></video>
+      <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
+    </figure>
+    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-nav lc-next" type="button" aria-label="Next photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+  </dialog>
+
+  <section class="ai-cm" aria-labelledby="aiCmTitle">
+    <div class="container">
+      <h2 class="hs-title-main ai-cm-title" id="aiCmTitle">AI<span class="unit-tag">@HHMI</span> community</h2>
+    </div>
+    <div class="container cm-box">
+    <div class="deco cm-deco" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="cm-wrap">
+    <div class="cm-bg" data-bg-for="carla" aria-hidden="true" data-webgl-bg data-images="assets/ai-photos/carla-rodriguez-desk.webp" data-colors="#000D42,#2F5BD6" data-gamma="1.3" data-soft="0" data-grain="0.45" data-contrast="0.4"><img src="assets/ai-photos/carla-rodriguez-desk.webp" alt=""></div>
+    <div class="cm-bg" data-bg-for="magdalena" aria-hidden="true" data-webgl-bg data-images="assets/ai-photos/magdalena-schneider-desk.webp" data-colors="#000D42,#2F5BD6" data-gamma="1.3" data-soft="0" data-grain="0.45" data-contrast="0.4"><img src="assets/ai-photos/magdalena-schneider-desk.webp" alt=""></div>
+    <div class="cm-bg" data-bg-for="lili" aria-hidden="true" data-webgl-bg data-images="assets/ai-photos/lili-karashchuk-desk.webp" data-colors="#000D42,#2F5BD6" data-gamma="1.3" data-soft="0" data-grain="0.45" data-contrast="0.4"><img src="assets/ai-photos/lili-karashchuk-desk.webp" alt=""></div>
+    <div class="cm-grid" role="group" aria-label="AI@HHMI community members">
+        <article class="ep-acc cm-card" data-bg="magdalena">
+          <div class="cm-top">
+            <div class="cm-photo"><img src="assets/ai-photos/magdalena-schneider.webp" alt="" width="480" height="480"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Magdalena <br>Schneider</h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm1" aria-label="More about Magdalena Schneider"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+          </div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val">BSc Technical Mathematics, MSc Biomedical Engineering, PhD Technical Physics</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val">Developing AI models for cryo-electron tomography and light microscopy, including adaptive optics and multi-view reconstruction, and exploring agentic microscopy for automated image acquisition</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val">Microscopists, biologists, AI and computational scientists</p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm1"><div>
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val">“Janelia is a great place to do AI for biology because we have great facilities, microscopes, and scientists who create great data to work with.”</p>
+            <div class="cm-story">
+              <p>What is the best training to become an AI Scientist? For Magdalena Schneider, it’s a diverse background that spans mathematics, biomedical engineering, and physics, and an innate desire to work alongside experts from many different fields who collaborate to move research forward.</p>
+              <p>Schneider partners with scientists across Janelia and the HHMI community to use AI to improve many aspects of microscopy, with ideas and projects often taking root over a cup of coffee or around the lunch table.</p>
+              <p>“Because my background is more interdisciplinary, I like that environment, working with a lot of people from different backgrounds and with different ideas,” Schneider says. “What drew me to this position is that it’s not the conventional hierarchy that you have at a university, but it’s more team-based science.”</p>
+              <p>As part of the <strong>Molecular Architecture of Protein Assemblies</strong> AI@HHMI project, Schneider works with HHMI Investigators and Janelia experts to develop AI models for interpreting cryo-electron tomography, enabling a better understanding of complex biological structures like synapses and chromatin.</p>
+              <p>She also collaborates with tool builders and biologists at Janelia to use AI to create clearer images, reconstruct sharper 3D images taken from multiple views, and automate image acquisition. Schneider says a diverse portfolio of projects keeps her work fresh and helps generate new ideas that may not otherwise surface.</p>
+              <p>“It’s helpful to not get stuck in one area or how people think about it in one specific field, but to try to look a little bit into other fields, and how they inform each other,” she says.</p>
+            </div>
+          </div></div>
+        </article>
+        <article class="ep-acc cm-card" data-bg="carla">
+          <div class="cm-top">
+            <div class="cm-photo"><img src="assets/ai-photos/carla-rodriguez.webp" alt="" width="480" height="480"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Carla <br>Rodriguez</h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm2" aria-label="More about Carla Rodriguez"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+          </div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val">BS Physics, MS Photonics, PhD Physics</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val">Improving state-of-the-art neuron segmentation methods for connectomics and developing new segmentation methods that require less ground truth.</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val">AI scientists, microscopists, biologists, image annotation experts.</p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm2"><div>
+            <p class="cm-label">Background</p>
+            <p class="cm-val">Designing and building optical tools to improve contrast in biological samples and creating software to design better microscopes and accelerate experimentation pipelines.</p>
+            <hr class="ep-rule">
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val">“One of the things that you crave as a scientist is wanting to see the impact of your research in the bigger picture, and you can see that here. That’s one of the main things that Janelia has that other places do not.”</p>
+            <div class="cm-story">
+              <p>When Carla Rodriguez was a high school student she was fascinated by the brain, pursuing a research project on neurodegenerative diseases and reading every book on neuroscience she could get her hands on.</p>
+              <p>As her studies progressed, Rodriguez switched her focus to physics, but she always looked for ways to contribute to biology. Now, as an AI Scientist at Janelia, Rodriguez is using her skills to accelerate neuroscience research.</p>
+              <p>Rodriguez is currently collaborating on the <strong>High-Throughput Connectomics</strong> AI@HHMI project to improve connectomics research, developing ways to improve neuron segmentation methods and create new methods that require less training data.</p>
+              <p>Her expertise in high-performance computing gave her an entry point into a field she hadn’t worked in before. “I think it wouldn’t be possible for me to do that in other settings,” Rodriguez says. “Here, you can really transfer your skillset and learn a lot.”</p>
+              <p>Working alongside the scientists who generate samples, image them, annotate the ground truth data, and proofread the results lets her see how her work fits into the bigger picture. It also brings constant feedback on what researchers need and how her methods could be better, helping her develop them faster.</p>
+              <p>“A lot of people told me this is a highly collaborative environment, but when you actually work here you realize it’s completely different; this is next level,” Rodriguez says. “Here, you really see the impact at every stage.”</p>
+            </div>
+          </div></div>
+        </article>
+        <article class="ep-acc cm-card" data-bg="lili">
+          <div class="cm-top">
+            <div class="cm-photo"><img src="assets/ai-photos/lili-karashchuk.webp" alt="" width="480" height="480"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Lili <br>Karashchuk</h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm3" aria-label="More about Lili Karashchuk"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+          </div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val">BA Statistics and Computer Science; PhD Neuroscience</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val">Developing computer vision methods, including point tracking and universal pose models, that dramatically reduce the manual annotation needed to track animal behavior</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val">Experimental neuroscientists, other AI Scientists, computer vision researchers</p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm3"><div>
+            <p class="cm-label">Background</p>
+            <p class="cm-val">Creating methods for 3D pose estimation of animal behavior from multiple camera views</p>
+            <hr class="ep-rule">
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val">“The resources you have here are unparalleled for doing AI for biology … and I find it really amazing to work in this environment with other AI scientists.”</p>
+            <div class="cm-story">
+              <p>As a neuroscientist, Lili Karashchuk knows what it’s like to spend months manually labeling thousands of images to train a neural network.</p>
+              <p>Over the past decade, she has been developing tools to alleviate that frustration. At Janelia, she’s creating state-of-the-art computer vision models for precisely tracking naturally behaving animals in 3D that require minimal labeling, vastly cutting down the time researchers need to spend annotating their data.</p>
+              <p>“We could spend hours and hours annotating, but maybe we could spend those hours developing stronger experiments and collecting even more data,” Karashchuk says. “I really think we could push the complexity of what we can do in the lab if we just have better access to tools to sift through all the data.”</p>
+              <p>Now, Karashchuk is pushing her ideas even further, developing universal models that require little to no labeling and capture many types of behavior under different experimental conditions automatically. Next, she hopes to apply these same ideas to reduce the up-front manual annotation needed to identify structures in microscopy images.</p>
+              <p>Karashchuk says Janelia’s computing resources allow her to be more ambitious with her ideas, and she’s inspired by close collaborations with the research campus’s biologists, who are eager to help train and test her models on real-world data.</p>
+              <p>“People at Janelia are very ambitious and that excites me because now I can really help them out with these tools that I’m developing or potentially come up with new ideas,” Karashchuk says. “I really feel like I am at the frontier.”</p>
+            </div>
+          </div></div>
+        </article>
+        <article class="ep-acc cm-card cm-card--tbd">
+          <div class="cm-top">
+            <div class="cm-photo"></div>
+            <div class="cm-name"><p class="cm-label cm-label--sans">Name</p><h3 class="cm-name-val">Jakob <br>Troidl</h3></div>
+            <button class="ep-acc-btn cm-btn" type="button" aria-expanded="false" aria-controls="aiCm4" aria-label="More about Jakob Troidl"><svg class="ep-pm qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+          </div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Education</p><p class="cm-val">BSc and MSc Computer Science, PhD Computer Science</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Current projects</p><p class="cm-val">Leading the Microscopy Image Analysis AI@HHMI project to build foundational data sets and models for microscopy image analysis using self-supervised learning and exploring whether models can learn shared representations across imaging modalities.</p></div>
+          <hr class="ep-rule"><div class="cm-field"><p class="cm-label">Collaborators</p><p class="cm-val">AI Scientists, engineers, data scientists, image annotation experts, microscopists, biologists.</p></div><hr class="ep-rule">
+          <div class="ep-acc-body cm-more" id="aiCm4"><div>
+            <p class="cm-label">Background</p>
+            <p class="cm-val">Developing computational methods for connectomics to study circuit motifs, identify cell types, and improve the proofreading process.</p>
+            <hr class="ep-rule">
+            <p class="cm-label">Why Janelia</p>
+            <p class="cm-val">“It’s a sweet spot between the benefits of scientific freedom, but also the benefits of a very focused industry-like environment. Everyone has their scientific interest and can really contribute their own ideas to the project while also being able to be quite ambitious in what they’re trying to achieve.”</p>
+            <div class="cm-story">
+              <p>Jakob Troidl first heard about HHMI’s Janelia Research Campus when he attended a neuroscience conference as a computer science PhD student and presented a poster on developing AI methods for connectomics.</p>
+              <p>“All the people that asked the most interesting questions, they were Janelians, and I was like, what is this place?” Troidl says.</p>
+              <p>Troidl quickly learned about the AI work at Janelia, which led to a summer internship in the Turaga Lab. When an AI Scientist position opened, it was a great fit for his background applying AI to biomedical research.</p>
+              <p>Today, Troidl is leading the <strong>Microscopy Image Analysis</strong> AI@HHMI project to build foundational data sets and models for microscopy image analysis. The team is developing self-supervised learning methods to annotate microscopy data without human-curated labels, with the goal of creating a generalist model for the scientific community. He’s also training models to recognize the same structures across imaging modalities.</p>
+              <p>Troidl says these types of projects benefit from Janelia’s decades of imaging data, experts in microscopy, AI, and image annotation, and high-performance computing. He also appreciates Janelia’s collaborative, interdisciplinary spirit and its focus on long-term, fundamental research that will benefit the biological community.</p>
+              <p>“Computer scientists have this tendency to work on toy problems, and working in neuroscience, you have to get over that — you need to build things that are actually useful for people,” Troidl says. “Being at Janelia, it’s part of the fun to be challenged in that way — you can’t just perfectly constrain your problem and then all the solutions are beautiful. That’s not how it works if you have to engage with real, messy data from the world and especially the brain.”</p>
+            </div>
+          </div></div>
+        </article>
+    </div>
+    <div class="cm-detail" aria-live="polite"></div>
+    </div>
+    </div>
+  </section>
+  <dialog class="cm-sheet" id="cmSheet" aria-label="Profile">
+    <div class="cm-sheet-bgs" aria-hidden="true"></div>
+    <div class="cm-sheet-scroll">
+    <div class="cm-sheet-bar"><button class="cm-sheet-back" type="button" aria-label="Back to the community"><svg viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="cm-sheet-body"></div>
+    </div>
+  </dialog>
+
+</div>
+
+  {% include site-footer.html %}
+</main>
+{% include site-footer-stage.html %}
+
+<script>
+// AI questions: "Read More" shows the third group (and switches to "Read Less").
+document.querySelectorAll('button.qa-more-btn').forEach(function (btn) {
+  var panel = document.getElementById(btn.getAttribute('aria-controls'));
+  panel.inert = true;
+  btn.addEventListener('click', function () {
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    panel.classList.toggle('is-open', open);
+    panel.inert = !open;
+    btn.querySelector('.mj-more-label').textContent = open ? 'Read Less' : 'Read More';
+    if (!open) panel.querySelectorAll('.qa-q[aria-expanded="true"]').forEach(function (q) { q.click(); });   // close any answer left open inside
+  });
+});
+</script>
+<script>
+// Call for Applicants drum (from studies/call-for-applicants.html), inside the HHMI frame.
+(function () {
+  var WORDS = [
+    "Project Scientists", "Optimists", "AI Engineers", "Data Scientists", "Futurists",
+    "Robotics Engineers", "AI Scientists"
+  ];
+  var START_INDEX = 0;          // word centred on load ("Project Scientists")
+  var SECONDS_PER_WORD = 1.8;   // time for one word to move up one row
+  var VISIBLE_ROWS = 7;         // rows visible in the drum (odd); CSS can change it with --cfa-rows
+  var LINE = 1.2;               // row height as a multiple of font size
+  var MIN_SIZE = 18, MAX_SIZE = 72;
+
+  var root = document.querySelector("[data-cfa]");
+  if (!root) return;
+  var drum = root.querySelector(".cfa-drum");
+  var frame = root.closest(".hframe");
+  root.querySelector(".cfa-sr").textContent = "Looking for: " + WORDS.join(", ") + ".";
+
+  var items = [];
+  var copies = Math.max(1, Math.ceil((VISIBLE_ROWS + 3) / WORDS.length));
+  for (var c = 0; c < copies; c++) {
+    WORDS.forEach(function (w) {
+      var el = document.createElement("span");
+      el.className = "cfa-word";
+      el.textContent = w;
+      drum.appendChild(el);
+      items.push(el);
+    });
+  }
+  var row = 48;
+  var phase = START_INDEX - VISIBLE_ROWS / 2 - 0.5;
+
+  // Fit the longest word to the drum's width, and the rows to the frame's height.
+  var canvas = document.createElement("canvas").getContext("2d");
+  var label = root.querySelector(".cfa-label");
+  function measure() {
+    var rows = parseInt(getComputedStyle(drum).getPropertyValue("--cfa-rows"), 10) || 7;
+    if (rows !== VISIBLE_ROWS) { phase += (VISIBLE_ROWS - rows) / 2; VISIBLE_ROWS = rows; }   // keep the same word centred
+    var stacked = getComputedStyle(root).flexDirection === "column";   // phones: label above the drum
+    var spare = stacked ? label.offsetHeight + parseFloat(getComputedStyle(root).rowGap || 0) : 0;
+    canvas.font = '400 100px "ABC Diatype", "Helvetica Neue", Arial, sans-serif';
+    var widest = 0;
+    WORDS.forEach(function (w) {
+      var width = canvas.measureText(w).width - w.length * 2;   // letter-spacing -0.02em
+      if (width > widest) widest = width;
+    });
+    var byWidth = (drum.clientWidth * 0.97) / (widest / 100);
+    var byHeight = frame ? (frame.clientHeight - 48 - spare) / (VISIBLE_ROWS * LINE) : MAX_SIZE;
+    var size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, byWidth, byHeight));
+    row = size * LINE;
+    drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
+    drum.style.setProperty("--cfa-row", row.toFixed(2) + "px");
+  }
+  // Light background: the centre word is black; neighbours ease to light grey,
+  // farther words fade toward the #FBFBFB background.
+  function colour(d) {
+    var INK = [0, 0, 0], GREY = 178, FAR = 226;
+    if (d <= 0.3) return "rgb(" + INK.join(",") + ")";
+    if (d < 1) {
+      var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);
+      return "rgb(" + INK.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
+    }
+    var g = Math.round(Math.min(FAR, GREY + (d - 1) * 12));
+    return "rgb(" + g + "," + g + "," + g + ")";
+  }
+  function render() {
+    var total = items.length * row, center = (row * VISIBLE_ROWS) / 2, off = phase * row;
+    for (var i = 0; i < items.length; i++) {
+      var y = (((i * row - off) % total) + total) % total - row;
+      var d = Math.abs(y + row / 2 - center) / row;
+      items[i].style.transform = "translate3d(0," + y.toFixed(2) + "px,0)";
+      items[i].style.color = colour(d);
+    }
+  }
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var last = null, raf = 0, visible = false;
+  function tick(now) {
+    if (last !== null) {
+      var dt = Math.min(0.1, (now - last) / 1000);
+      phase = (phase + dt / SECONDS_PER_WORD) % items.length;
+    }
+    last = now; render();
+    raf = requestAnimationFrame(tick);
+  }
+  function start() {
+    cancelAnimationFrame(raf); last = null;
+    if (reduce.matches || !visible) { render(); return; }   // static list, middle word black
+    raf = requestAnimationFrame(tick);
+  }
+  if (reduce.addEventListener) reduce.addEventListener("change", start);
+  // Only animate while on screen.
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; start(); }).observe(root);
+  } else { visible = true; }
+  measure(); render(); start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); render(); });
+  if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); render(); }).observe(drum);
+  else window.addEventListener("resize", function () { measure(); render(); });
+})();
+</script>
+<script>
+// AI questions: each question opens / closes its answer; one open at a time.
+document.querySelectorAll('.qa-q').forEach(function (q) {
+  var a = document.getElementById(q.getAttribute('aria-controls'));
+  a.inert = true;
+  q.addEventListener('click', function () {
+    var open = q.getAttribute('aria-expanded') !== 'true';
+    if (open) document.querySelectorAll('.qa-q[aria-expanded="true"]').forEach(function (o) { o.click(); });   // one open at a time
+    q.setAttribute('aria-expanded', String(open));
+    a.classList.toggle('is-open', open);
+    a.inert = !open;
+  });
+});
+</script>
+<script>
+/* AI@HHMI projects carousel (Build 1's Highlighted Stories): one dot per page of
+   cards (4 per view on desktop: 9 cards = 3 dots; phones: one per card). Dots, swipe, mouse drag. */
+(function () {
+  var vp = document.getElementById('hsViewport'), dots = document.getElementById('hsDots');
+  if (!vp) return;
+  var cards = [].slice.call(vp.querySelectorAll('.hs-card'));
+  var section = vp.closest('.hs');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var stops = [], btns = [];
+  function pos(c) { return c.getBoundingClientRect().left - vp.getBoundingClientRect().left + vp.scrollLeft - 12; }
+  function max() { return vp.scrollWidth - vp.clientWidth; }
+  // Eased glide to a position (snap is switched off while it runs, so the
+  // browser's own snapping can't fight the animation).
+  var raf = 0;
+  function stopGlide() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  function go(x) {
+    x = Math.max(0, Math.min(x, max()));
+    stopGlide();
+    var from = vp.scrollLeft, d = x - from;
+    if (reduce.matches || Math.abs(d) < 1) { vp.scrollLeft = x; vp.classList.remove('is-dragging', 'is-gliding'); return; }
+    var dur = Math.min(750, 320 + Math.abs(d) * 0.35), t0 = performance.now();
+    vp.classList.remove('is-dragging'); vp.classList.add('is-gliding');
+    (function frame(now) {
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);   // ease-out cubic
+      vp.scrollLeft = from + d * e;
+      if (t < 1) raf = requestAnimationFrame(frame);
+      else { raf = 0; vp.classList.remove('is-gliding'); }
+    })(t0);
+  }
+  function build() {
+    var per = Math.max(1, Math.round((vp.clientWidth - 24) / cards[0].getBoundingClientRect().width));
+    var pages = Math.ceil(cards.length / per);
+    stops = [];
+    for (var k = 0; k < pages; k++) stops.push(Math.min(pos(cards[k * per]), max()));
+    dots.innerHTML = '';
+    goo = document.createElement('div'); goo.className = 'hs-goo'; goo.setAttribute('aria-hidden', 'true');
+    btns = stops.map(function (x, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Page ' + (k + 1) + ' of ' + pages);
+      b.addEventListener('click', function () { go(stops[k]); });
+      var dot = document.createElement('i'); goo.appendChild(dot);
+      b.addEventListener('mouseenter', function () { dot.classList.add('is-hover'); });
+      b.addEventListener('mouseleave', function () { dot.classList.remove('is-hover'); });
+      dots.appendChild(b);
+      return b;
+    });
+    blob = document.createElement('b'); goo.appendChild(blob);
+    dots.insertBefore(goo, dots.firstChild);
+    dots.hidden = pages < 2;
+    sync();
+  }
+  var goo = null, blob = null;
+  function sync() {
+    var cur = 0, d = 1e9, x = vp.scrollLeft;
+    stops.forEach(function (sx, k) { var e = Math.abs(sx - x); if (e < d) { d = e; cur = k; } });
+    btns.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    if (!blob || !btns.length) return;
+    // Position along the dots: piecewise between page stops, so the blob
+    // travels dot to dot as the cards scroll; it slims a little mid-way.
+    var f = 0;
+    for (var k = 0; k < stops.length - 1; k++) {
+      if (x >= stops[k + 1]) { f = k + 1; continue; }
+      var span = stops[k + 1] - stops[k];
+      f = k + (span > 0 ? Math.max(0, x - stops[k]) / span : 0);
+      break;
+    }
+    var i = Math.min(Math.floor(f), btns.length - 1), t = f - i;
+    var a = btns[i], c = btns[Math.min(i + 1, btns.length - 1)];
+    var ax = a.offsetLeft + a.offsetWidth / 2, cx = c.offsetLeft + c.offsetWidth / 2;
+    blob.style.setProperty('--bx', (ax + (cx - ax) * t) + 'px');
+    blob.style.setProperty('--blob', (9.5 - 3 * Math.sin(Math.PI * t)) + 'px');
+  }
+  vp.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+  var rq = 0;
+  window.addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; if (!section.classList.contains('is-grid')) build(); }); });
+  build();
+
+  // View switch: Carousel (default) or Grid. The grid sits in the container and shows 8 cards
+  // (3 on phones), then 8 (3) more per "Show More" until all are shown.
+  var phone = window.matchMedia('(max-width: 575.98px)');
+  function step() { return phone.matches ? 3 : 8; }
+  var shown = step(), moreWrap = section.querySelector('.hs-more-wrap'), moreBtn = document.getElementById('hsMore');
+  var viewBtns = [].slice.call(section.querySelectorAll('.hs-view-btn'));
+  function layoutGrid() {
+    cards.forEach(function (c, k) { c.classList.toggle('is-more', k >= shown); });
+    moreWrap.hidden = shown >= cards.length;
+  }
+  function setView(v) {
+    var grid = v === 'grid';
+    viewBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === v ? 'true' : 'false'); });
+    section.classList.toggle('is-grid', grid);
+    vp.classList.toggle('container', grid);   // grid: same width as the heading
+    stopGlide();
+    if (grid) { shown = step(); layoutGrid(); vp.scrollLeft = 0; }
+    else { cards.forEach(function (c) { c.classList.remove('is-more'); }); moreWrap.hidden = true; vp.scrollLeft = 0; build(); }
+  }
+  viewBtns.forEach(function (b) { b.addEventListener('click', function () { if (b.getAttribute('aria-pressed') !== 'true') setView(b.dataset.view); }); });
+  moreBtn.addEventListener('click', function () {
+    var first = cards[shown];
+    shown += step(); layoutGrid();
+    if (first) { var h = first.querySelector('.hs-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }   // keyboard: continue at the first new card
+  });
+
+  // Mouse drag with momentum: the track follows the pointer 1:1; on release
+  // it keeps the throw's speed and glides (ease-out) to the card nearest to
+  // where that momentum would carry it. Touch uses the native swipe + snap.
+  var down = false, x0 = 0, s0 = 0, moved = false, samples = [];
+  vp.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || section.classList.contains('is-grid')) return;
+    stopGlide();
+    down = true; moved = false; x0 = e.clientX; s0 = vp.scrollLeft;
+    vp.classList.add('is-holding');
+    samples = [{ x: e.clientX, t: e.timeStamp }];
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 4) { moved = true; vp.classList.add('is-dragging'); }
+    if (!moved) return;
+    vp.scrollLeft = s0 - dx;
+    samples.push({ x: e.clientX, t: e.timeStamp });
+    if (samples.length > 6) samples.shift();
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!down) return; down = false;
+    vp.classList.remove('is-holding');
+    if (!moved) return;
+    // Throw speed (px/ms) over the last ~100ms of movement
+    var last = samples[samples.length - 1], first = samples[0];
+    for (var i = samples.length - 1; i >= 0; i--) { if (last.t - samples[i].t > 100) break; first = samples[i]; }
+    var v = (last.t - first.t) > 0 ? (last.x - first.x) / (last.t - first.t) : 0;
+    if (e.timeStamp - last.t > 80) v = 0;                   // held still before letting go: no throw
+    var target = vp.scrollLeft - v * 260;                    // where the momentum would carry it
+    var best = 0, d = 1e9;
+    cards.map(pos).concat(max()).forEach(function (x) { var k = Math.abs(x - target); if (k < d) { d = k; best = x; } });
+    go(best);
+  });
+  vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+})();
+</script>
+<script>
+
+
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var DECO_STEP = 800;   // ms between colour changes
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  // Also the "Explore" buttons, whose two side bars shuffle independently.
+  // .ai-who-cta (Meet our AI scientists) keeps its colours on hover: only the arrow nudges.
+  document.querySelectorAll('.cta:not(.ai-who-cta), .unit-explore, .nlx').forEach(function (cta) {
+    var decos = Array.prototype.slice.call(cta.querySelectorAll('.deco')).map(function (d) {
+      return { el: d, cells: Array.prototype.slice.call(d.children), last: '' };
+    }).filter(function (d) { return d.cells.length === 4; });
+    if (!decos.length) return;
+    var timer = null;
+    function step() {
+      decos.forEach(function (d) {
+        var cs = getComputedStyle(d.el);
+        var colours = [1, 2, 3, 4].map(function (n) { return cs.getPropertyValue('--deco-' + n).trim(); });
+        var order;
+        do { order = shuffle(colours.slice()); } while (order.join() === d.last || order.join() === colours.join());
+        d.last = order.join();
+        d.cells.forEach(function (c, i) { c.style.backgroundColor = order[i]; });
+      });
+    }
+    function start() { if (!timer) { step(); timer = setInterval(step, DECO_STEP); } }
+    function stop() {
+      clearInterval(timer); timer = null;
+      decos.forEach(function (d) { d.last = ''; d.cells.forEach(function (c) { c.style.backgroundColor = ''; }); });
+    }
+    if (cta.classList.contains('nlx') || cta.classList.contains('unit-explore')) {   // Stay Connected / Explore: shuffle while open (click to open)
+      cta.addEventListener('deco:start', start);
+      cta.addEventListener('deco:stop', stop);
+      return;
+    }
+    cta.addEventListener('mouseenter', start);
+    cta.addEventListener('mouseleave', stop);
+    cta.addEventListener('focus', function () { if (cta.matches(':focus-visible')) start(); });
+    cta.addEventListener('blur', stop);
+  });
+})();
+
+// Video Grid and Schema (from studies/grid.html): videos play only while on
+
+(function () {
+  var btn = document.querySelector('.explore'), hero = document.querySelector('.ch-top');
+  if (!btn || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    btn.classList.toggle('is-compact', !e[0].isIntersecting);
+  }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);   // gone once the hero's bottom passes under the header
+})();
+</script>
+<script src="assets/js/site-footer.js"></script>
+<script src="assets/js/site-menu.js"></script>
+<script src="assets/js/stay-connected.js"></script>
+<script>
+/* AI@HHMI projects: a card with .hs-open opens the side panel from the Senior
+   Leadership page (same look and motion; styles in hhmi.css). Close: X, Esc or a
+   click on the dimmed page; focus goes back to the card. */
+(function () {
+  var dlg = document.getElementById('aiProjPanel');
+  if (!dlg) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, opener = null;
+  var SLUG = 'fluorophore-binder-design';
+  var copyBtn = dlg.querySelector('.lm-copy'), copyStatus = dlg.querySelector('.lm-copy-status'), copyTimer = 0;
+  function link() { return location.href.split('#')[0] + '#' + SLUG; }
+  copyBtn.addEventListener('click', function () {             // same as the Senior Leadership panel
+    var url = link();
+    function done() {
+      copyBtn.classList.add('is-copied'); copyStatus.textContent = 'Link copied';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { copyBtn.classList.remove('is-copied'); copyStatus.textContent = ''; }, 1500);
+    }
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0'; dlg.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      t.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
+  });
+  // The story's side legs match the title row's sides, whatever the title's length.
+  var schema = dlg.querySelector('.lm-schema'), row1 = schema && schema.querySelector('.lm-s1');
+  function legs() { if (row1) schema.style.setProperty('--lm-leg', (row1.offsetHeight - 10) + 'px'); }
+  if (row1 && window.ResizeObserver) new ResizeObserver(legs).observe(row1);
+  function open(btn) {
+    opener = btn;
+    history.replaceState(null, '', '#' + SLUG);                // the address bar shows this panel's link
+    copyBtn.classList.remove('is-copied');
+    document.documentElement.classList.add('lm-open');
+    dlg.showModal(); dlg.focus({ preventScroll: true }); dlg.scrollTop = 0; legs();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { dlg.classList.add('is-in'); }); });
+  }
+  function close() {
+    if (!dlg.open) return;
+    dlg.classList.remove('is-in');
+    var done = function () {
+      dlg.close(); document.documentElement.classList.remove('lm-open');
+      if (location.hash === '#' + SLUG) history.replaceState(null, '', location.pathname + location.search);
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    if (reduce) done(); else setTimeout(done, 450);
+  }
+  document.querySelectorAll('.hs-open[aria-controls="aiProjPanel"]').forEach(function (btn) {
+    btn.addEventListener('click', function () { open(btn); });
+  });
+  dlg.querySelector('.lm-close:not(.lm-copy):not(.lm-ext)').addEventListener('click', close);
+  function fromHash() {                                        // arriving with (or changing to) #fluorophore-binder-design opens it
+    if (location.hash !== '#' + SLUG || dlg.open) return;
+    var btn = document.querySelector('.hs-open[aria-controls="aiProjPanel"]');
+    if (btn) { btn.closest('.hs').scrollIntoView(); open(btn); }
+  }
+  window.addEventListener('hashchange', fromHash);
+  if (document.readyState === 'complete') fromHash(); else window.addEventListener('load', fromHash);
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });         // Esc
+  dlg.addEventListener('click', function (e) {                                           // click on the dimmed page
+    if (e.clientX < dlg.getBoundingClientRect().left) close();
+  });
+})();
+</script>
+<script src="studies/webgl-bg/webgl-bg.js" defer></script>
+<script>
+/* AI@HHMI hero: the Future video loops muted; with reduced motion it stays on its poster frame */
+(function () {
+  var v = document.getElementById('aiFutureVid');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
+</script>
+<script>
+/* HHMI node network (latest "Floating node diagram" build), fitted to its column:
+   AI fixed in the centre; Theory, Tools and Biology slowly circle the frame clockwise (top left, top right,
+   bottom right, bottom left), a third of a lap apart, now and then swooping in toward AI at random, bouncing only off AI. A shape (black, so it shows only under the gallery) wraps every pill; 1px white lines join them all.
+   Clicking AI shows a 3-item gallery inside the shape (crossfade every 8 s) and reverses the AI pill.
+   Runs only while on screen; still for reduced motion. */
+(function () {
+  var root = document.getElementById('aiNet');
+  if (!root) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  // AI gallery, in order: a looping video (from lsd_particles.gif) and two stills
+  var GALLERY = [{ video: 'assets/ai-gallery/lsd_particles.mp4', poster: 'assets/ai-gallery/lsd_particles-poster.jpg' },
+                 { img: 'assets/ai-gallery/Connectome_AI_Model_2.jpg' },
+                 { img: 'assets/ai-gallery/Segmentation_closeup_2.jpg' }];
+  function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); if (parent) parent.appendChild(e); return e; }
+
+  // three layers: the shape (back SVG), the gallery (HTML, clipped to the shape), lines and pills (front SVG)
+  var svg = el('svg', null, root);
+  var contour = el('path', 'hn-contour', svg);
+  var media = document.createElement('div'); media.className = 'hn-photo'; root.appendChild(media);
+  var shots = GALLERY.map(function (g) {
+    var m = document.createElement(g.video ? 'video' : 'img'); m.className = 'hn-shot'; m.setAttribute('aria-hidden', 'true');
+    if (g.video) { m.muted = true; m.loop = true; m.playsInline = true; m.preload = 'none'; m.poster = g.poster; m.src = g.video; }
+    else { m.alt = ''; m.loading = 'lazy'; m.decoding = 'async'; m.src = g.img; }
+    media.appendChild(m); return m;
+  });
+  var front = el('svg', null, root);
+  var gLinks = el('g', null, front), gNodes = el('g', null, front);
+
+  var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'Biology', noTag: true, item: 'aiCollabBiology' }, { id: 'AI', fixed: true, scale: 1.6 }];
+  var movers = nodes.filter(function (n) { return !n.fixed; });
+  var hub = nodes.filter(function (n) { return n.fixed; })[0];
+  var pairs = [];
+  for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) pairs.push([nodes[i], nodes[j]]);
+  var lines = pairs.map(function (p) { return { a: p[0], b: p[1], el: el('line', 'hn-line', gLinks) }; });
+
+  nodes.forEach(function (n) {
+    n.g = el('g', n.fixed ? 'hn-hub' : null, gNodes);
+    n.pill = el('rect', 'hn-pill', n.g);
+    n.word = el('text', 'hn-word', n.g); n.word.textContent = n.id;
+    n.tag = el('text', 'hn-tag', n.g); n.tag.textContent = n.noTag ? '' : '@HHMI';
+    n.seed = Math.random() * 300; n.rate = 0.8 + Math.random() * 0.4;
+    n.heading = Math.random() * Math.PI * 2; n.vx = 0; n.vy = 0; n.x = 0; n.y = 0;
+  });
+
+  var cross = function (o, a, b) { return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); };
+  function hullOf(pts) {
+    var p = pts.slice().sort(function (a, b) { return a.x - b.x || a.y - b.y; }), lo = [], up = [], k;
+    for (k = 0; k < p.length; k++) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], p[k]) <= 0) lo.pop(); lo.push(p[k]); }
+    for (k = p.length - 1; k >= 0; k--) { while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], p[k]) <= 0) up.pop(); up.push(p[k]); }
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+  var grads = []; for (i = 0; i < 512; i++) grads.push(Math.random() * 2 - 1);
+  function noise(x) { var i = Math.floor(x), f = x - i, g0 = grads[i & 511], g1 = grads[(i + 1) & 511], u = f * f * f * (f * (f * 6 - 15) + 10); return (g0 * f + (g1 * (f - 1) - g0 * f) * u) * 2; }
+
+  var M = 12, W = 0, H = 0, FS = 40, laidOut = false, t = 0;
+
+  // Pill sizes come from ABC Diatype's real letters: capitals rise 0.72 x the font size, g and y drop 0.23 below
+  // the line, and the @ of @HHMI drops 0.11. Every pill has the same clear space above its capitals and below its
+  // lowest letter. Theory, Tools and AI put @HHMI on its own line under the word, centred, on every screen; the gap
+  // between the word's lowest letter and @HHMI is the same for all three (as on Tools).
+  var CAP = 0.72, DESC = 0.23, AT_DESC = 0.11, VPAD = 0.265, HPAD = 0.55, LINE_GAP = 0.14;   // LINE_GAP: clear space under the word's lowest letter, x the base size
+  var meter = document.createElement('canvas').getContext('2d');
+  function dropOf(n, fs) {   // how far the word's own letters drop below the line (0 for AI, a little for Tools' s, more for Theory's y)
+    meter.font = '400 ' + fs + 'px ' + getComputedStyle(n.word).fontFamily;
+    var d = meter.measureText(n.id).actualBoundingBoxDescent;
+    return isFinite(d) ? Math.max(0, d) : (/[gjpqy]/.test(n.id) ? fs * DESC : 0);
+  }
+  function layout(n) {   // pill round (0,0)
+    var fs = FS * (n.scale || 1), cap = fs * CAP, tfs = Math.max(10, fs * 0.32), tcap = tfs * CAP;
+    n.word.setAttribute('font-size', fs.toFixed(1)); n.tag.setAttribute('font-size', tfs.toFixed(1));
+    var ww = n.word.getComputedTextLength(), tw = n.noTag ? 0 : n.tag.getComputedTextLength();
+    var sw = n.fixed ? Math.max(2, fs * 0.022) : Math.max(1.5, fs * 0.016), pad = fs * VPAD, pw, ph, base;
+    n.word.setAttribute('text-anchor', 'middle'); n.tag.setAttribute('text-anchor', 'middle');
+    n.word.setAttribute('x', '0'); n.tag.setAttribute('x', '0');
+    if (n.noTag) {                       // one line (Biology): room for the g below the line
+      ph = pad + cap + Math.max(dropOf(n, fs), fs * DESC) + pad; pw = ww + fs * HPAD * 2;
+      base = -ph / 2 + pad + cap;
+    } else {                             // two lines: the word, then @HHMI clear of its descenders
+      var lgap = dropOf(n, fs) + FS * LINE_GAP;   // baseline to the top of @HHMI: the same clear gap under every word (Tools' spacing)
+      ph = pad + cap + lgap + tcap + tfs * AT_DESC + pad; pw = Math.max(ww, tw) + fs * HPAD * 2;
+      base = -ph / 2 + pad + cap;
+      n.tag.setAttribute('y', (base + lgap + tcap).toFixed(1));
+    }
+    n.word.setAttribute('y', base.toFixed(1));
+    n.pill.setAttribute('x', (-pw / 2).toFixed(1)); n.pill.setAttribute('y', (-ph / 2).toFixed(1));
+    n.pill.setAttribute('width', pw.toFixed(1)); n.pill.setAttribute('height', ph.toFixed(1));
+    n.pill.setAttribute('rx', (Math.min(pw, ph) / 2).toFixed(1)); n.pill.setAttribute('stroke-width', sw.toFixed(2));
+    n.hw = pw / 2 + sw; n.hh = ph / 2 + sw; n.r = Math.min(n.hw, n.hh); n.L = n.hw - n.r; n.sw = sw;
+  }
+  // Loop: each pill circles the frame clockwise, top left -> top right -> bottom right -> bottom left, on a
+  // rounded-square path just inside the edges, with a little drift. The three are spaced a third of a lap apart.
+  var LAP = 40;   // seconds per lap
+  // Now and then (6–14 s after the last one, at random) a pill swoops in toward AI and back out,
+  // coming 35–65% of the way in (less on narrow screens). AI stays solid, so it never overlaps.
+  // The swoop's length is set so it never moves faster than the pills travel round the loop.
+  function dipLength(n, amt) {
+    var rx = W / 2 - M - n.hw, ry = H / 2 - M - n.hh;
+    var loopSpeed = 2 * Math.PI * Math.sqrt((rx * rx + ry * ry) / 2) / LAP;   // px per second round the loop
+    return Math.max(5, 1.3 * Math.PI * amt * Math.max(rx, ry) / loopSpeed);   // the swoop moves at about the loop's own pace
+  }
+  function dip(n) {
+    if (t >= n.dipAt + n.dipLen) {
+      n.dipAmt = (0.35 + Math.random() * 0.3) * Math.min(1, W / 600);         // shallower on narrow screens, where AI fills more of the width
+      n.dipAt = t + 6 + Math.random() * 8; n.dipLen = dipLength(n, n.dipAmt);
+    }
+    if (t < n.dipAt) return 1;
+    var k = Math.sin(Math.PI * (t - n.dipAt) / n.dipLen);
+    return 1 - n.dipAmt * k * k;
+  }
+  function onLoop(n) {
+    var a = n.phase * Math.PI * 2 - Math.PI * 3 / 4, c = Math.cos(a), si = Math.sin(a), d = dip(n);
+    var rx = (W / 2 - M - n.hw) * d, ry = (H / 2 - M - n.hh) * d;
+    var x = W / 2 + rx * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), 0.5);   // power < 1 pulls the path out toward the corners
+    var y = H / 2 + ry * (si < 0 ? -1 : 1) * Math.pow(Math.abs(si), 0.5);
+    var wob = FS * 0.5;                                                     // gentle drift off the path
+    x += noise(n.seed + t * 0.15) * wob; y += noise(n.seed + 97 + t * 0.15) * wob;
+    return { x: Math.min(Math.max(x, M + n.hw), W - M - n.hw), y: Math.min(Math.max(y, M + n.hh), H - M - n.hh) };
+  }
+  function placeOnLoop() {
+    var start = Math.random();
+    movers.forEach(function (n, i) {
+      n.phase = (start + i / movers.length) % 1;
+      n.dipAt = 3 + i * 4 + Math.random() * 6; n.dipAmt = 0.5 * Math.min(1, W / 600); n.dipLen = dipLength(n, n.dipAmt);   // first swoops staggered so they don't all come in together
+      var p = onLoop(n); n.x = p.x; n.y = p.y;
+    });
+  }
+  function collide() {   // only AI is solid; the other pills pass over each other
+    movers.forEach(function (m) {
+      var dx = m.x - hub.x, dy = m.y - hub.y;
+      var gx = Math.max(0, Math.abs(dx) - (m.L + hub.L)) * (dx < 0 ? -1 : 1);
+      var d = Math.sqrt(gx * gx + dy * dy), min = m.r + hub.r;
+      if (d >= min) return;
+      var nx = d ? gx / d : 0, ny = d ? dy / d : 1;
+      m.x += nx * (min - d); m.y += ny * (min - d);
+      var vn = m.vx * nx + m.vy * ny;
+      if (vn < 0) { m.vx -= 2 * vn * nx; m.vy -= 2 * vn * ny; m.heading = Math.atan2(m.vy, m.vx); }
+    });
+  }
+  function resize() {
+    W = root.clientWidth; H = root.clientHeight;
+    if (!W || !H) return;
+    FS = Math.max(22, Math.min(65, Math.min(W * 0.0425, H * 0.065)));
+    M = Math.ceil(FS * 0.3) + 2;   // the contour's margin round each pill, so it is never cut off at the edges
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    front.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    nodes.forEach(layout);
+    hub.x = W / 2; hub.y = H / 2;
+    if (!laidOut) { placeOnLoop(); laidOut = true; }
+    else movers.forEach(function (n) { var p = onLoop(n); n.x = p.x; n.y = p.y; });
+    movers.forEach(function (n) { n.x = Math.min(Math.max(n.x, M + n.hw), W - M - n.hw); n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh); });
+    collide(); draw();
+  }
+  function step(dt) {
+    t += dt;
+    movers.forEach(function (n) {
+      if (n.held) { n.vx = 0; n.vy = 0; return; }   // under the mouse: hold still (and keep its place on the loop)
+      n.phase = (n.phase + dt / LAP) % 1;
+      var p = onLoop(n), k = Math.min(dt * 4, 1);    // ease toward the loop point (smooth after a hover)
+      n.vx = (p.x - n.x) * k / dt; n.vy = (p.y - n.y) * k / dt;
+      n.x += (p.x - n.x) * k; n.y += (p.y - n.y) * k;
+    });
+    collide();
+    movers.forEach(function (n) {   // AI's push never takes a pill past the edge (keeps the shape whole)
+      n.x = Math.min(Math.max(n.x, M + n.hw), W - M - n.hw); n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh);
+      // squeezed between AI and a side edge (narrow screens): slide above or below AI instead
+      var gx = Math.max(0, Math.abs(n.x - hub.x) - (n.L + hub.L)), min = n.r + hub.r;
+      if (gx < min && Math.abs(n.y - hub.y) < Math.sqrt(min * min - gx * gx)) {
+        n.y = hub.y + (n.y < hub.y ? -1 : 1) * (Math.sqrt(min * min - gx * gx) + 1);
+        n.y = Math.min(Math.max(n.y, M + n.hh), H - M - n.hh);
+      }
+    });
+  }
+  // Lines stop short of each pill: a line ends where it meets the pill's outline grown outward by `g`
+  // (the pill is a stadium: a straight middle of half-length L, round ends), so the space between the
+  // line's end and the outline's outer edge is g at any angle.
+  function edge(n, ux, uy, g) {
+    var R = n.r - n.sw / 2 + g, ax = Math.abs(ux), ay = Math.abs(uy);   // n.r includes the whole stroke; its outer edge is half of it
+    if (ay > 1e-6) { var t = R / ay; if (t * ax <= n.L) return t; }        // through a straight side
+    return n.L * ax + Math.sqrt(Math.max(0, n.L * n.L * ax * ax - n.L * n.L + R * R));   // through a round end
+  }
+  function draw() {
+    var pad = FS * 0.3, pts = [];
+    nodes.forEach(function (n) {
+      n.g.setAttribute('transform', 'translate(' + n.x.toFixed(2) + ',' + n.y.toFixed(2) + ')');
+      var rr = n.r + pad;
+      for (var i = 0; i <= 24; i++) {
+        var a = -Math.PI / 2 + i / 24 * Math.PI, cx = Math.cos(a) * rr, cy = n.y + Math.sin(a) * rr;
+        pts.push({ x: n.x + n.L + cx, y: cy }, { x: n.x - n.L - cx, y: cy });
+      }
+    });
+    var hd = 'M' + hullOf(pts).map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join('L') + 'Z';
+    contour.setAttribute('d', hd); media.style.clipPath = 'path("' + hd + '")';
+    var gap = 10;   // px between each line's end and the pill's outline
+    lines.forEach(function (l) {
+      var dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+      var ta = edge(l.a, ux, uy, gap), tb = edge(l.b, -ux, -uy, gap);
+      if (ta + tb >= d) { l.el.setAttribute('visibility', 'hidden'); return; }   // pills too close: no room for a line
+      l.el.removeAttribute('visibility');
+      l.el.setAttribute('x1', (l.a.x + ux * ta).toFixed(2)); l.el.setAttribute('y1', (l.a.y + uy * ta).toFixed(2));
+      l.el.setAttribute('x2', (l.b.x - ux * tb).toFixed(2)); l.el.setAttribute('y2', (l.b.y - uy * tb).toFixed(2));
+    });
+  }
+
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  // AI pill toggles the gallery inside the shape
+  hub.g.setAttribute('role', 'button'); hub.g.setAttribute('tabindex', '0');
+  hub.g.setAttribute('aria-pressed', 'false'); hub.g.setAttribute('aria-label', 'AI: show or hide the images');
+  var shot = 0, galleryTimer = 0;
+  shots[0].classList.add('on');
+  function syncVideo() {   // a video plays only while it is the image showing (and not with reduced motion)
+    shots.forEach(function (m, i) {
+      if (m.tagName !== 'VIDEO') return;
+      if (root.classList.contains('photo-on') && i === shot && !reduced.matches) { var p = m.play(); if (p && p.catch) p.catch(function () {}); }
+      else m.pause();
+    });
+  }
+  function nextShot() { shots[shot].classList.remove('on'); shot = (shot + 1) % shots.length; shots[shot].classList.add('on'); syncVideo(); }
+  function togglePhoto() {
+    var on = root.classList.toggle('photo-on');
+    hub.g.setAttribute('aria-pressed', on);
+    clearInterval(galleryTimer);
+    if (on) galleryTimer = setInterval(nextShot, 8000);
+    syncVideo();
+  }
+  hub.g.addEventListener('click', togglePhoto);
+  hub.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhoto(); } });
+
+  // Pills linked to a collaborations item (Theory, Tools, Biology): clicking turns the pill lime and its item's text lime.
+  // Only one at a time: switching one on switches the others off. (AI's gallery is separate.)
+  var linked = nodes.filter(function (n) { return n.item && document.getElementById(n.item); });
+  function setOn(n, on) {
+    n.g.setAttribute('aria-pressed', on); n.g.classList.toggle('is-on', on);
+    document.getElementById(n.item).classList.toggle('is-on', on);
+  }
+  linked.forEach(function (n) {
+    n.g.setAttribute('class', 'hn-toggle'); n.g.setAttribute('role', 'button'); n.g.setAttribute('tabindex', '0');
+    n.g.setAttribute('aria-pressed', 'false'); n.g.setAttribute('aria-label', n.id + (n.noTag ? '' : '@HHMI') + ': highlight its collaborations in the list');
+    function toggle() {
+      var on = n.g.getAttribute('aria-pressed') !== 'true';
+      linked.forEach(function (o) { if (o !== n) setOn(o, false); });
+      setOn(n, on);
+    }
+    n.g.addEventListener('click', toggle);
+    n.g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    // hover (mouse only): the pill alone turns lime (CSS); hold it still while the mouse is on it
+    n.g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') n.held = true; });
+    n.g.addEventListener('pointerleave', function () { n.held = false; });
+
+  });
+
+  // animate only while on screen; stay still with reduced motion
+  var visible = false, raf = 0, last = 0;
+  function tick(now) { if (last) step(Math.min((now - last) / 1000, 0.05)); last = now; draw(); raf = requestAnimationFrame(tick); }
+  function play() { if (!raf && visible && !reduced.matches) { last = 0; raf = requestAnimationFrame(tick); } }
+  function pause() { cancelAnimationFrame(raf); raf = 0; }
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(root); else addEventListener('resize', resize);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? play() : pause(); }).observe(root);
+  else { visible = true; }
+  resize();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);   // re-measure with ABC Diatype
+  play();
+})();
+</script>
+<script>
+/* Collaborations list: wrap each visual line of an item's text in <span class="hl-line">, so the lime highlight
+   can sweep line by line. Re-measured when the column changes width (the lines change too). */
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.ai-net-list .ai-net-desc'));
+  if (!items.length) return;
+  var STEP = 0.3;   // seconds between one line starting and the next
+  items.forEach(function (el) {
+    el._tokens = [];   // words and forced breaks, from the original text
+    [].slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeName === 'BR') el._tokens.push(null);
+      else n.textContent.split(/\s+/).forEach(function (w) { if (w) el._tokens.push(w); });
+    });
+  });
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function split(el) {
+    // 1) one span per word, to see where the browser breaks the lines
+    el.innerHTML = el._tokens.map(function (w) { return w === null ? '<br>' : '<span class="w">' + esc(w) + '</span>'; }).join(' ');
+    var lines = [], cur = [], top = null;
+    [].slice.call(el.childNodes).forEach(function (n) {
+      if (n.nodeName === 'BR') { if (cur.length) lines.push(cur); lines.push(null); cur = []; top = null; return; }
+      if (n.nodeType !== 1) return;
+      var y = n.offsetTop;
+      if (top !== null && Math.abs(y - top) > 2) { lines.push(cur); cur = []; }
+      top = y; cur.push(n.textContent);
+    });
+    if (cur.length) lines.push(cur);
+    // 2) one span per line, each starting a little after the one above
+    var k = 0;
+    el.innerHTML = lines.map(function (l) {
+      if (l === null) return '<br>';
+      return '<span class="hl-line" style="--d:' + (k++ * STEP).toFixed(2) + 's">' + l.map(esc).join(' ') + '</span>';
+    }).join(' ').replace(/ <br> /g, '<br>');
+  }
+  var lastW = 0, rq = 0;
+  function all() { var w = items[0].parentNode.clientWidth; if (w === lastW) return; lastW = w; items.forEach(split); }
+  all();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { lastW = 0; all(); });
+  addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; all(); }); });
+})();
+</script>
+<script>
+/* Entry points: one card open at a time. Opening a card closes any other
+   open card. Each button is the control (keyboard, screen readers); a click
+   anywhere else on its card toggles it too, unless it's on the Browse link or
+   the visitor is selecting text. The slideshow behind grows on its own.
+   An open card closes once it has scrolled completely off screen (the profiles
+   are long, so a fixed scroll distance would shut one mid-read). */
+(function () {
+  var items = [].map.call(document.querySelectorAll('.ep-acc'), function (card) {
+    var btn = card.querySelector('.ep-acc-btn');
+    var body = document.getElementById(btn.getAttribute('aria-controls'));
+    body.inert = btn.getAttribute('aria-expanded') !== 'true';   // a card can start open in the HTML
+    return { card: card, btn: btn, body: body };
+  });
+  var openIt = null;
+  // Phones: the community cards are a list; a tap slides the
+  // whole profile in from the right, and the back arrow (or Esc) slides it away.
+  var listView = matchMedia('(max-width: 479.98px)');   // phones
+  // iPad portrait: list on the left, the chosen person's profile in the right column.
+  var splitView = matchMedia('(min-width: 480px)');
+  var detail = document.querySelector('.cm-detail');
+  function pick(it) {
+    if (!detail) return;
+    var parts = [].filter.call(it.card.children, function (el) { return !el.classList.contains('cm-top'); });
+    detail.replaceChildren.apply(detail, parts.map(function (el) {
+      var c = el.cloneNode(true);
+      [c].concat([].slice.call(c.querySelectorAll('[id]'))).forEach(function (n) { n.removeAttribute('id'); });
+      c.inert = false; c.querySelectorAll('[inert]').forEach(function (n) { n.inert = false; });
+      return c;
+    }));
+    document.querySelectorAll('.cm-grid .cm-btn').forEach(function (b) { b.setAttribute('aria-pressed', String(b === it.btn)); });
+    var bgKey = it.card.getAttribute('data-bg');
+    document.querySelectorAll('.cm-bg').forEach(function (bg) { bg.classList.toggle('is-on', bg.getAttribute('data-bg-for') === bgKey); });
+  }
+  var sheet = document.getElementById('cmSheet'), sheetBody = sheet && sheet.querySelector('.cm-sheet-body'), from = null;
+  function openSheet(it) {
+    if (!sheet) return;
+    var copy = it.card.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    copy.querySelectorAll('[inert]').forEach(function (el) { el.inert = false; });
+    sheetBody.replaceChildren(copy);
+    var nm = it.card.querySelector('.cm-name-val');
+    sheet.setAttribute('aria-label', nm && nm.textContent.trim() ? nm.textContent.trim() : 'Profile');
+    from = it.btn;
+    sheet.showModal();
+    sheet.querySelector('.cm-sheet-scroll').scrollTop = 0;
+    sheetBg(it.card.getAttribute('data-bg'));
+    document.documentElement.classList.add('cm-lock');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-in'); }); });
+  }
+  // The person's photo background behind the profile: made the first time their profile
+  // opens, from the same settings as the desktop one (.cm-wrap > .cm-bg).
+  function sheetBg(key) {
+    var box = sheet.querySelector('.cm-sheet-bgs'), mine = null;
+    if (key) {
+      mine = box.querySelector('[data-bg-for="' + key + '"]');
+      var src = document.querySelector('.cm-wrap > .cm-bg[data-bg-for="' + key + '"]');
+      if (!mine && src && window.WebGLBg) {
+        mine = src.cloneNode(false);                     // settings only, no canvas
+        mine.classList.remove('is-on');
+        var img = document.createElement('img'); img.src = src.getAttribute('data-images'); img.alt = '';
+        mine.appendChild(img);
+        box.appendChild(mine);
+        WebGLBg.init(mine);
+      }
+    }
+    [].forEach.call(box.children, function (b) { b.classList.toggle('is-on', b === mine); });
+  }
+  function closeSheet() {
+    if (!sheet || !sheet.open) return;
+    sheet.classList.remove('is-in');
+    var done = function () { sheet.close(); document.documentElement.classList.remove('cm-lock'); if (from) from.focus({ preventScroll: true }); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
+    else sheet.addEventListener('transitionend', function te(e) { if (e.target !== sheet) return; sheet.removeEventListener('transitionend', te); done(); });
+  }
+  if (sheet) {
+    sheet.querySelector('.cm-sheet-back').addEventListener('click', closeSheet);
+    sheet.addEventListener('cancel', function (e) { e.preventDefault(); closeSheet(); });   // Esc: slide out too
+    listView.addEventListener('change', function () { if (!listView.matches && sheet.open) { sheet.classList.remove('is-in'); sheet.close(); document.documentElement.classList.remove('cm-lock'); } });
+  }
+  function set(it, open) {
+    it.btn.setAttribute('aria-expanded', String(open));
+    it.body.classList.toggle('is-open', open);
+    it.body.inert = !open;
+    if (open) openIt = it;
+    else if (openIt === it) openIt = null;
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!openIt || ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      ticking = false;
+      var it = openIt;
+      if (!it) return;
+      var r = it.card.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) return;   // still on screen: stay open, however long the story
+      if (it.card.getBoundingClientRect().top >= 0) { set(it, false); return; }   // top in view or below the screen: normal slide shut
+      // Top already scrolled past: close instantly and hold what the visitor is reading still.
+      var ref = document.querySelector('footer') || document.body.lastElementChild, before = ref.getBoundingClientRect().top;
+      it.body.style.transition = 'none';
+      set(it, false);
+      window.scrollBy({ top: ref.getBoundingClientRect().top - before, behavior: 'instant' });   // not smooth (Bootstrap sets smooth scrolling)
+      it.body.offsetHeight;
+      it.body.style.transition = '';
+    });
+  }, { passive: true });
+  var firstCm = items.filter(function (it) { return it.card.classList.contains('cm-card'); })[0];
+  if (firstCm) pick(firstCm);   // iPad portrait opens on the first person
+  items.forEach(function (it) {
+    function toggle() {
+      if (it.card.classList.contains('cm-card') && listView.matches) { openSheet(it); return; }   // phones
+      if (it.card.classList.contains('cm-card') && splitView.matches) { pick(it); return; }      // iPad portrait
+      var open = it.btn.getAttribute('aria-expanded') !== 'true';
+      if (open) items.forEach(function (o) { if (o !== it) set(o, false); });
+      set(it, open);
+    }
+    it.btn.addEventListener('click', toggle);
+    it.card.addEventListener('click', function (e) {
+      if (it.btn.contains(e.target) || e.target.closest('a')) return;
+      if (String(window.getSelection && getSelection())) return;
+      toggle();
+    });
+  });
+})();
+</script>
+<script>
+/* Life at Janelia carousel motion. The track holds the photos twice, so
+   shifting it by half its width looks identical; the position wraps within
+   that range forever. It drifts left (one loop per 70s), and can be dragged
+   with a mouse or swiped on touch, gliding briefly on release. A drag never
+   counts as a click on a photo. Paused on hover, keyboard focus, while the
+   viewer is open, off screen, or with reduced motion (drag still works). */
+(function () {
+  var lc = document.querySelector('.lc'), track = lc && lc.querySelector('.lc-track');
+  if (!track) return;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LOOP_S = 70, x = 0, half = 1, v = 0, last = 0, hover = false, visible = true;
+  var down = null, dragging = false, moved = 0, lastMove = 0, lastX = 0, swallowClick = false;
+  function measure() { half = track.scrollWidth / 2 || 1; }
+  function wrap() { while (x <= -half) x += half; while (x > 0) x -= half; }
+  function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  // Keyboard focus pauses it: only when a photo was reached with Tab, not focus left behind by a click
+  // or handed back when the viewer closes (even with Esc).
+  var tabbed = false, keyIn = false;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') tabbed = true; }, true);
+  document.addEventListener('pointerdown', function () { tabbed = false; }, true);
+  lc.addEventListener('focusin', function () { keyIn = tabbed; });
+  lc.addEventListener('focusout', function (e) { if (!lc.contains(e.relatedTarget)) keyIn = false; });
+  function keyFocus() { return keyIn && lc.contains(document.activeElement); }
+  function paused() { return still || hover || keyFocus() || lc.classList.contains('is-paused') || !visible || document.hidden; }
+  function tick(t) {
+    var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+    if (!dragging) {
+      if (Math.abs(v) > 0.02) { x += v * dt * 60; v *= Math.pow(0.92, dt * 60); }   // glide after a fling
+      else { v = 0; if (!paused()) x -= half / LOOP_S * dt; }
+      wrap(); paint();
+    }
+    requestAnimationFrame(tick);
+  }
+  lc.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    down = { x: e.clientX, y: e.clientY, pos: x, id: e.pointerId };
+    moved = 0; v = 0; lastX = e.clientX; lastMove = performance.now();
+  });
+  lc.addEventListener('pointermove', function (e) {
+    if (!down || e.pointerId !== down.id) return;
+    var dx = e.clientX - down.x;
+    if (!dragging) {
+      if (Math.abs(dx) < 5) return;                      // small wobble: still a click
+      if (Math.abs(e.clientY - down.y) > Math.abs(dx)) { down = null; return; }   // vertical: let the page scroll
+      dragging = true; lc.classList.add('is-dragging');
+      try { lc.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var now = performance.now(), step = e.clientX - lastX;
+    v = step / Math.max(now - lastMove, 1) * 16.7;      // px per frame, for the glide
+    lastX = e.clientX; lastMove = now;
+    moved = Math.abs(dx);
+    x = down.pos + dx; wrap(); paint();
+  });
+  function end(e) {
+    if (!down) return;
+    if (dragging) { swallowClick = moved > 5; if (performance.now() - lastMove > 80) v = 0; }
+    dragging = false; down = null; lc.classList.remove('is-dragging');
+  }
+  lc.addEventListener('pointerup', end);
+  lc.addEventListener('pointercancel', end);
+  lc.addEventListener('click', function (e) {             // a drag isn't a click on a photo
+    if (swallowClick) { e.preventDefault(); e.stopImmediatePropagation(); swallowClick = false; }
+  }, true);
+  lc.addEventListener('mouseenter', function () { hover = true; });
+  lc.addEventListener('mouseleave', function () { hover = false; });
+  // keep a keyboard-focused photo on screen
+  lc.addEventListener('focusin', function (e) {
+    var r = e.target.getBoundingClientRect(), box = lc.getBoundingClientRect();
+    if (r.left < box.left + 20) x += box.left + 20 - r.left;
+    else if (r.right > box.right - 20) x -= r.right - (box.right - 20);
+    wrap(); paint();
+  });
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(lc);
+  addEventListener('resize', function () { var f = x / half; measure(); x = f * half; wrap(); paint(); });
+  measure(); requestAnimationFrame(tick);
+})();
+</script>
+<script>
+/* AI@HHMI image carousel (from Careers): click an image or video to open the viewer (caption, previous / next,
+   Esc or click outside to close). The carousel pauses while the viewer is open. Video tiles play only while on
+   screen, and stay on their poster with reduced motion. PHOTOS: one entry per item, in order; cap is the caption. */
+(function () {
+  var PHOTOS = [
+    { video: 'assets/ai-gallery/lsd_particles.mp4', poster: 'assets/ai-gallery/lsd_particles-poster.jpg', alt: 'Animation of particles streaming through a volume of brain tissue.', cap: 'Captions go here' },
+    { src: 'assets/ai-photos/connectome-ai-model-3.webp', alt: 'A fly’s head with its visual system rendered in colour, beside a network diagram of hexagonal model neurons joined by fine lines.', cap: 'Captions go here' },
+    { video: 'assets/ai-photos/connectome-training.mp4', poster: 'assets/ai-photos/connectome-training-poster.webp', alt: 'A connectome-constrained model of the fly visual system: a video passes through retina, lamina, medulla and T-shaped cell layers, shown as hexagons, to a motion decoder.', cap: 'Captions go here' },
+    { src: 'assets/ai-gallery/Segmentation_closeup_2.jpg', alt: 'Electron-microscopy image of brain tissue with every cell segmented in its own colour.', cap: 'Captions go here' },
+    { video: 'assets/ai-photos/watershed.mp4', poster: 'assets/ai-photos/watershed-poster.webp', alt: 'Animation of thin yellow wireframe cubes on a light background.', cap: 'Captions go here' },
+    { src: 'assets/ai-gallery/Connectome_AI_Model_2.jpg', alt: 'A hexagonal map of model neuron activity laid out like a fly’s eye, in green, purple and amber.', cap: 'Captions go here' },
+    { video: 'assets/ai-photos/hemibrain.mp4', poster: 'assets/ai-photos/hemibrain-poster.webp', alt: 'Electron-microscopy video zooming from a stitched overview of the fly hemibrain down to individual cells.', cap: 'Captions go here' }
+  ];
+  var lc = document.querySelector('.ai-lc .lc'), dlg = document.getElementById('lcModal');
+  if (!lc || !dlg || !dlg.showModal) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // tiles: play each video while it is on screen
+  var vids = [].slice.call(lc.querySelectorAll('video'));
+  function playIf(v, on) { if (on && !reduce.matches) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { playIf(e.target, e.isIntersecting); }); });
+    vids.forEach(function (v) { io.observe(v); });
+  } else vids.forEach(function (v) { playIf(v, true); });
+  // viewer
+  var big = dlg.querySelector('img.lc-big'), bigVid = dlg.querySelector('.lc-big-vid');
+  var text = dlg.querySelector('.lc-text'), count = dlg.querySelector('.lc-count');
+  var cur = 0, opener = null;
+  function show(i) {
+    cur = (i + PHOTOS.length) % PHOTOS.length;
+    var p = PHOTOS[cur];
+    if (p.video) {
+      big.hidden = true; big.removeAttribute('src');
+      bigVid.hidden = false; bigVid.poster = p.poster; bigVid.src = p.video; bigVid.setAttribute('aria-label', p.alt);
+      playIf(bigVid, true);
+    } else {
+      bigVid.pause(); bigVid.hidden = true; bigVid.removeAttribute('src');
+      big.hidden = false; big.src = p.src; big.alt = p.alt;
+    }
+    text.textContent = p.cap;
+    count.textContent = (cur + 1) + ' / ' + PHOTOS.length;
+  }
+  lc.addEventListener('click', function (e) {
+    var b = e.target.closest('.lc-open'); if (!b) return;
+    opener = b; show(+b.dataset.i);
+    lc.classList.add('is-paused'); dlg.showModal();
+  });
+  dlg.querySelector('.lc-prev').addEventListener('click', function () { show(cur - 1); });
+  dlg.querySelector('.lc-next').addEventListener('click', function () { show(cur + 1); });
+  dlg.querySelector('.lc-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // backdrop
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  dlg.addEventListener('close', function () {
+    bigVid.pause();
+    lc.classList.remove('is-paused');
+    if (opener && opener.getAttribute('tabindex') !== '-1') opener.focus();
+  });
+})();
+</script>
+</body>
+</html>
