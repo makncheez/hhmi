@@ -100,6 +100,38 @@
     .lead-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
+  /* Desktop: split 40 / 60. Heading and paragraph on the left, the headshots three across on the right (3 x 3). */
+  @media (min-width: 992px) {
+    .lead-split { display: grid; grid-template-columns: 40% 60%; align-items: start; }
+    .lead-head {                     /* pinned while the headshots scroll; Highlighted Stories pushes it up at the end */
+      position: sticky;
+      top: calc(var(--bar-h) + 40px);
+      padding-right: clamp(24px, 3vw, 48px);
+    }
+    .lead-intro { margin-bottom: 0; }
+    .lead-set { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* Highlighted Stories, full width under the leadership grid: as on Build 3 (shared parts in hhmi.css) */
+  .hs { padding: 120px 0 80px; background: #000; color: #fff; }
+  @media (max-width: 767.98px) { .hs { padding: 80px 0 56px; } }
+  .hs-card::before, .hs-card::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #fff; }
+  .hs-card::before { top: 0; bottom: 0; left: 18px; right: 18px; border-top-width: 1px; border-bottom-width: 1px; }
+  .hs-card::after  { top: 23px; bottom: 12px; left: 0; right: 0; border-left-width: 1px; border-right-width: 1px; }
+  .hs-img { display: block; width: 100%; aspect-ratio: 3 / 2; background: #1a1a1a; }
+  .hs-link:hover .hs-img { background: #222; }
+  .hs-link img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #222; -webkit-user-drag: none; transition: opacity .2s ease; }
+  .hs-link:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
+  .hs-dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .hs-goo i { width: 7.5px; height: 7.5px; border-radius: 50%; background: #00AC1D; transition: transform .2s ease; }
+  .hs-goo b {
+    position: absolute; top: 50%; left: 0;
+    width: var(--blob, 9.5px); height: var(--blob, 9.5px);
+    border-radius: 50%; background: #A5F300;
+    transform: translate(calc(var(--bx, 0px) - 50%), -50%);
+  }
+  .lead + .hs { padding-top: 0; }    /* the leadership section's bottom space is the gap */
+
   /* Side panel (.lmodal, .lm-*): in hhmi.css */
 </style>
 </head>
@@ -110,8 +142,11 @@
 <main>
   <section class="lead" aria-labelledby="leadTitle">
     <div class="container">
+      <div class="lead-split">
+      <div class="lead-head">
       <h1 class="lead-title" id="leadTitle">Janelia Senior Leadership</h1>
       <p class="lead-intro">Working with HHMI senior leadership, Janelia’s senior leaders oversee Janelia Research Campus operations, research areas, and programs, including day-to-day management.</p>
+      </div>
       <div class="lead-set">
         <div class="lcell"><button class="person" type="button" aria-haspopup="dialog" data-leader="8">
             <img src="assets/leadership/erin-oshea.webp" alt="Erin O’Shea" width="560" height="560">
@@ -159,7 +194,98 @@
             <span class="person-title">Senior Director, Scientific Programs &amp; Training</span>
           </button></div>
       </div>
+      </div>
     </div>
+  </section>
+  <section class="hs" aria-labelledby="hsTitle">
+    <div class="container">
+      <h2 class="hs-title-main" id="hsTitle">Highlighted Stories</h2>
+    </div>
+    <div class="hs-viewport" id="hsViewport">
+      <div class="hs-track">
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/wholistic-whole-organism-cellular-imaging-zebrafish" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-wholistic.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">A ‘WHOLISTIC’ View of Cellular Communication Across an Entire Animal</h3>
+            <time class="hs-date" datetime="2026-09-10">September 10, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/scientists-complete-full-map-fruit-fly-brain-connectome" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-connectome.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">Completing the Connectome: How Pursuing a Map of the Fly Brain Rewired Neuroscience</h3>
+            <time class="hs-date" datetime="2026-09-03">September 3, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/how-one-postdocs-problem-solving-changing-way-scientists-work" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-postdoc.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">How One Postdoc’s Problem Solving is Changing the Way Scientists Work</h3>
+            <time class="hs-date" datetime="2026-08-27">August 27, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/meet-ann-hermundstad-leader-janelias-newest-research-area-theory" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-hermundstad.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">Meet Ann Hermundstad, Leader of HHMI Janelia’s Newest Initiative, Theory@HHMI</h3>
+            <time class="hs-date" datetime="2026-08-10">August 10, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/janelias-two-big-bets-decoding-brain-and-reinventing-how-science-done" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-two-big-bets.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">Janelia’s Two Big Bets: Decoding the Brain and Reinventing How Science is Done</h3>
+            <time class="hs-date" datetime="2026-06-16">June 16, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/bigger-rewards-speed-up-learning-dopamine-study" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-bigger-reward.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">The Bigger the Reward, the Faster We Learn</h3>
+            <time class="hs-date" datetime="2026-05-21">May 21, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/ai-protein-design-fluorescent-imaging-probes-novotag" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-novotag.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">AI@HHMI: Lighting Up Life Inside Cells With AI-Designed Proteins</h3>
+            <time class="hs-date" datetime="2026-05-13">May 13, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/blood-brain-barrier-proteins-drug-delivery" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-bouncer.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">In or Out? Researchers Uncover New Controls on the Brain’s ‘Bouncer’</h3>
+            <time class="hs-date" datetime="2026-04-09">April 9, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/how-ai-is-advancing-cryo-electron-tomography" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-cryo-et.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">AI@HHMI: AI Takes Imaging to the Molecular Level</h3>
+            <time class="hs-date" datetime="2026-04-02">April 2, 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/david-clapham-ion-channels-life-in-science" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-clapham.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">David Clapham: A Life in Science Chasing Ion Channels</h3>
+            <time class="hs-date" datetime="2026-02">February 2026</time>
+          </a>
+        </article>
+        <article class="hs-card">
+          <a class="hs-link" href="https://www.hhmi.org/news/ai-hhmi-accelerates-biosensor-development" target="_blank" rel="noopener">
+            <img class="hs-img" src="assets/stories/thumb-biosensors.webp" alt="" width="1000" height="667" loading="lazy" draggable="false">
+            <h3 class="hs-title">AI@HHMI: Accelerating the Development of New Biological Sensors</h3>
+            <time class="hs-date" datetime="2026-01-22">January 22, 2026</time>
+          </a>
+        </article>
+      </div>
+    </div>
+    <div class="hs-dots" id="hsDots" role="group" aria-label="Choose story"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="hsGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+    </svg>
   </section>
 
   <dialog class="lmodal" aria-labelledby="lmName" tabindex="-1">
@@ -188,6 +314,120 @@
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
+<script>
+/* Highlighted Stories: one dot per page of cards (4 per view on desktop:
+   8 cards = 2 dots; phones: one per card). Dots, swipe, mouse drag. */
+(function () {
+  var vp = document.getElementById('hsViewport'), dots = document.getElementById('hsDots');
+  if (!vp) return;
+  var cards = [].slice.call(vp.querySelectorAll('.hs-card'));
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var stops = [], btns = [];
+  function pos(c) { return c.getBoundingClientRect().left - vp.getBoundingClientRect().left + vp.scrollLeft - 12; }
+  function max() { return vp.scrollWidth - vp.clientWidth; }
+  // Eased glide to a position (snap is switched off while it runs, so the
+  // browser's own snapping can't fight the animation).
+  var raf = 0;
+  function stopGlide() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+  function go(x) {
+    x = Math.max(0, Math.min(x, max()));
+    stopGlide();
+    var from = vp.scrollLeft, d = x - from;
+    if (reduce.matches || Math.abs(d) < 1) { vp.scrollLeft = x; vp.classList.remove('is-dragging', 'is-gliding'); return; }
+    var dur = Math.min(750, 320 + Math.abs(d) * 0.35), t0 = performance.now();
+    vp.classList.remove('is-dragging'); vp.classList.add('is-gliding');
+    (function frame(now) {
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);   // ease-out cubic
+      vp.scrollLeft = from + d * e;
+      if (t < 1) raf = requestAnimationFrame(frame);
+      else { raf = 0; vp.classList.remove('is-gliding'); }
+    })(t0);
+  }
+  function build() {
+    var per = Math.max(1, Math.round((vp.clientWidth - 24) / cards[0].getBoundingClientRect().width));
+    var pages = Math.ceil(cards.length / per);
+    stops = [];
+    for (var k = 0; k < pages; k++) stops.push(Math.min(pos(cards[k * per]), max()));
+    dots.innerHTML = '';
+    goo = document.createElement('div'); goo.className = 'hs-goo'; goo.setAttribute('aria-hidden', 'true');
+    btns = stops.map(function (x, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Page ' + (k + 1) + ' of ' + pages);
+      b.addEventListener('click', function () { go(stops[k]); });
+      var dot = document.createElement('i'); goo.appendChild(dot);
+      b.addEventListener('mouseenter', function () { dot.classList.add('is-hover'); });
+      b.addEventListener('mouseleave', function () { dot.classList.remove('is-hover'); });
+      dots.appendChild(b);
+      return b;
+    });
+    blob = document.createElement('b'); goo.appendChild(blob);
+    dots.insertBefore(goo, dots.firstChild);
+    dots.hidden = pages < 2;
+    sync();
+  }
+  var goo = null, blob = null;
+  function sync() {
+    var cur = 0, d = 1e9, x = vp.scrollLeft;
+    stops.forEach(function (sx, k) { var e = Math.abs(sx - x); if (e < d) { d = e; cur = k; } });
+    btns.forEach(function (b, k) { b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    if (!blob || !btns.length) return;
+    // Position along the dots: piecewise between page stops, so the blob
+    // travels dot to dot as the cards scroll; it slims a little mid-way.
+    var f = 0;
+    for (var k = 0; k < stops.length - 1; k++) {
+      if (x >= stops[k + 1]) { f = k + 1; continue; }
+      var span = stops[k + 1] - stops[k];
+      f = k + (span > 0 ? Math.max(0, x - stops[k]) / span : 0);
+      break;
+    }
+    var i = Math.min(Math.floor(f), btns.length - 1), t = f - i;
+    var a = btns[i], c = btns[Math.min(i + 1, btns.length - 1)];
+    var ax = a.offsetLeft + a.offsetWidth / 2, cx = c.offsetLeft + c.offsetWidth / 2;
+    blob.style.setProperty('--bx', (ax + (cx - ax) * t) + 'px');
+    blob.style.setProperty('--blob', (9.5 - 3 * Math.sin(Math.PI * t)) + 'px');
+  }
+  vp.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+  var rq = 0;
+  window.addEventListener('resize', function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; build(); }); });
+  build();
+  // Mouse drag with momentum: the track follows the pointer 1:1; on release
+  // it keeps the throw's speed and glides (ease-out) to the card nearest to
+  // where that momentum would carry it. Touch uses the native swipe + snap.
+  var down = false, x0 = 0, s0 = 0, moved = false, samples = [];
+  vp.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    stopGlide();
+    down = true; moved = false; x0 = e.clientX; s0 = vp.scrollLeft;
+    vp.classList.add('is-holding');
+    samples = [{ x: e.clientX, t: e.timeStamp }];
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!down) return;
+    var dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 4) { moved = true; vp.classList.add('is-dragging'); }
+    if (!moved) return;
+    vp.scrollLeft = s0 - dx;
+    samples.push({ x: e.clientX, t: e.timeStamp });
+    if (samples.length > 6) samples.shift();
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!down) return; down = false;
+    vp.classList.remove('is-holding');
+    if (!moved) return;
+    // Throw speed (px/ms) over the last ~100ms of movement
+    var last = samples[samples.length - 1], first = samples[0];
+    for (var i = samples.length - 1; i >= 0; i--) { if (last.t - samples[i].t > 100) break; first = samples[i]; }
+    var v = (last.t - first.t) > 0 ? (last.x - first.x) / (last.t - first.t) : 0;
+    if (e.timeStamp - last.t > 80) v = 0;                   // held still before letting go: no throw
+    var target = vp.scrollLeft - v * 260;                    // where the momentum would carry it
+    var best = 0, d = 1e9;
+    cards.map(pos).concat(max()).forEach(function (x) { var k = Math.abs(x - target); if (k < d) { d = k; best = x; } });
+    go(best);
+  });
+  vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+})();
+</script>
 <script>
 // Deco colour shuffle on CTAs and Stay Connected (from Build 3).
 (function () {
