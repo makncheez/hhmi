@@ -793,7 +793,7 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
 .lm-role { margin: 0; font: 400 1em/1.25 var(--font-sans); letter-spacing: 0.04em; }
 .lm-bio { margin-top: 48px; }
 .lm-bio p { margin: 0 0 1.35em; }                       /* global 17px / 1.35 */
-.lm-bio a, .lm-media a, .lm-sec a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.lm-bio a, .lm-media a, .lm-sec a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }   /* same underline as .text-link */
 .lm-media { margin: 36px 0 0; text-align: right; }
 .lm-sec { margin-top: 40px; padding-top: 24px; border-top: 1px solid #000D42; }
 .lm-label { margin: 0 0 24px; font: 400 16px/1.2 var(--font-mono); letter-spacing: 0.02em; }
@@ -828,6 +828,5 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
 .person-title { font: 400 clamp(14px, 1.1vw, 16px)/1.4 var(--font-sans); }
 
 /* Text link: an underlined link inside running text, in the text's own colour (Biology top section, and any page that needs one) */
-.text-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.text-link:hover { text-decoration-thickness: 2px; }
+.text-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }   /* 1px line, 2px below the text, unchanged on hover; same as the side-panel bio links */
 .text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
