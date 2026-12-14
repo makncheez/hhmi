@@ -1081,7 +1081,7 @@
       </section>
       <section class="col-lg-6 ai-col" aria-labelledby="aiFuture">
         <h2 id="aiFuture">The Future</h2>
-        <p>In larval zebrafish, we’ll study how brain-wide activity coordinates sensation, movement, internal state, and learning, and we’ll hone the experimental and AI-based methods for collecting and analyzing whole-brain data. Danionella is where earlier learning will culminate. A tiny fish that, unlike zebrafish, stays optically clear throughout its life, Danionella will allow us to study brain activity, body physiology, sensory input, and behavior simultaneously in a freely moving, adult vertebrate. Over the next decade, we aim to build the imaging systems, molecular and genetic tools, behavioral platforms, and AI methods needed to make this possible.</p>
+        <p>In larval zebrafish, we’ll study how brain-wide activity coordinates sensation, movement, internal state, and learning, and we’ll hone the experimental and AI-based methods for collecting and analyzing whole-brain data. <i>Danionella</i> is where earlier learning will culminate. A tiny fish that, unlike zebrafish, stays optically clear throughout its life, <i>Danionella</i> will allow us to study brain activity, body physiology, sensory input, and behavior simultaneously in a freely moving, adult vertebrate. Over the next decade, we aim to build the imaging systems, molecular and genetic tools, behavioral platforms, and AI methods needed to make this possible.</p>
         <figure class="ai-fig"><video id="aiFutureVid" src="assets/video/ai_hemibrain_fib_sem.mp4" poster="assets/ai_hemibrain_fib_sem-poster.jpg" width="888" height="576" muted loop playsinline preload="metadata" aria-label="Electron microscopy footage moving through fruit fly brain tissue"></video></figure>
       </section>
     </div>
@@ -1094,15 +1094,15 @@
     <div class="ai-net-grid">
       <div class="ai-net-col">
         <span class="deco ai-net-band" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <h2 class="ai-net-title" id="aiNetTitle">AI<span class="unit-tag">@HHMI</span> supports work throughout Janelia. Collaborations include:</h2>
+        <h2 class="ai-net-title" id="aiNetTitle">Biology supports work throughout Janelia. Collaborations include:</h2>
         <ul class="ai-net-list">
-          <li id="aiCollabBiology"><span class="ai-net-desc">With Biology:<br>Automating image segmentation and annotation, developing automated pipelines for behavioral data collection and analysis</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Biology</span></a></li>
-          <li id="aiCollabTheory"><span class="ai-net-desc">With Theory@HHMI:<br>Building high-quality datasets and models for abstraction</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Theory@HHMI</span></a></li>
-          <li id="aiCollabTools"><span class="ai-net-desc">With Tools@HHMI:<br>Innovating probes, sensors, and instrumentation</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about AI@HHMI with Tools@HHMI</span></a></li>
+          <li id="aiCollabAI"><span class="ai-net-desc">With AI@HHMI:<br>Automating image segmentation and annotation, and developing automated pipelines for behavioral data collection and analysis.</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about Biology with AI@HHMI</span></a></li>
+          <li id="aiCollabTheory"><span class="ai-net-desc">With Theory@HHMI:<br>Building models of how circuits produce behavior, and testing them against behavior, neural recordings, and connectomes.</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about Biology with Theory@HHMI</span></a></li>
+          <li id="aiCollabTools"><span class="ai-net-desc">With Tools@HHMI:<br>Designing probes, sensors, and instruments to further Janelia’s grand challenge.</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about Biology with Tools@HHMI</span></a></li>
         </ul>
       </div>
       <div class="ai-net-col">
-        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Theory, Tools and Biology in black outlined pills and AI in a larger lime pill, joined by thin white lines. AI is fixed at the centre; the others slowly circle around it. Select AI to show a gallery of images inside the shape."></div>
+        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Theory, Tools and AI in white outlined pills and Biology in a larger pill with a lime outline, joined by thin white lines. Biology is fixed at the centre; the others slowly circle around it. Select Biology to show a gallery of images inside the shape; select Theory, Tools or AI to highlight its collaboration."></div>
       </div>
     </div>
   </div>
@@ -2005,7 +2005,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var front = el('svg', null, root);
   var gLinks = el('g', null, front), gNodes = el('g', null, front);
 
-  var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'Biology', noTag: true, item: 'aiCollabBiology' }, { id: 'AI', fixed: true, scale: 1.6 }];
+  var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'AI', item: 'aiCollabAI' }, { id: 'Biology', noTag: true, fixed: true, scale: 1.6 }];   // Biology page: Biology is the fixed centre pill
   var movers = nodes.filter(function (n) { return !n.fixed; });
   var hub = nodes.filter(function (n) { return n.fixed; })[0];
   var pairs = [];
@@ -2183,7 +2183,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
   // AI pill toggles the gallery inside the shape
   hub.g.setAttribute('role', 'button'); hub.g.setAttribute('tabindex', '0');
-  hub.g.setAttribute('aria-pressed', 'false'); hub.g.setAttribute('aria-label', 'AI: show or hide the images');
+  hub.g.setAttribute('aria-pressed', 'false'); hub.g.setAttribute('aria-label', 'Biology: show or hide the images');
   var shot = 0, galleryTimer = 0;
   shots[0].classList.add('on');
   function syncVideo() {   // a video plays only while it is the image showing (and not with reduced motion)
