@@ -100,9 +100,9 @@
     .lead-set { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  /* Desktop: split 40 / 60. Heading and paragraph on the left, the headshots three across on the right (3 x 3). */
+  /* Desktop: split 30 / 70. Heading and paragraph on the left, the headshots three across on the right (3 x 3). */
   @media (min-width: 992px) {
-    .lead-split { display: grid; grid-template-columns: 40% 60%; align-items: start; }
+    .lead-split { display: grid; grid-template-columns: 30% 70%; align-items: start; }
     .lead-head {                     /* pinned while the headshots scroll; Highlighted Stories pushes it up at the end */
       position: sticky;
       top: calc(var(--bar-h) + 40px);
