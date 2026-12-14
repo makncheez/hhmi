@@ -29,9 +29,14 @@
     color: #fff;
   }
   .lead-title {                      /* section heading */
-    margin: 0 0 56px;
+    margin: 0 0 14px;
     font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
     letter-spacing: -0.005em;
+  }
+  .lead-intro {                      /* paragraph under the heading: same style as the AI page's body text */
+    margin: 0 0 56px;
+    max-width: 46em;
+    font: 400 16px/1.45 var(--font-sans);
   }
   .lead-set {
     display: grid;
@@ -106,6 +111,7 @@
   <section class="lead" aria-labelledby="leadTitle">
     <div class="container">
       <h1 class="lead-title" id="leadTitle">Janelia Senior Leadership</h1>
+      <p class="lead-intro">Working with HHMI senior leadership, Janelia’s senior leaders oversee Janelia Research Campus operations, research areas, and programs, including day-to-day management.</p>
       <div class="lead-set">
         <div class="lcell"><button class="person" type="button" aria-haspopup="dialog" data-leader="8">
             <img src="assets/leadership/erin-oshea.webp" alt="Erin O’Shea" width="560" height="560">
