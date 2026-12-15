@@ -2005,7 +2005,7 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var front = el('svg', null, root);
   var gLinks = el('g', null, front), gNodes = el('g', null, front);
 
-  var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'AI', item: 'aiCollabAI' }, { id: 'Biology', noTag: true, fixed: true, scale: 1.6 }];   // Biology page: Biology is the fixed centre pill
+  var nodes = [{ id: 'Theory', item: 'aiCollabTheory' }, { id: 'Tools', item: 'aiCollabTools' }, { id: 'AI', item: 'aiCollabAI' }, { id: 'Biology', noTag: true, fixed: true, scale: 1.25 }];   // Biology page: Biology is the fixed centre pill
   var movers = nodes.filter(function (n) { return !n.fixed; });
   var hub = nodes.filter(function (n) { return n.fixed; })[0];
   var pairs = [];
