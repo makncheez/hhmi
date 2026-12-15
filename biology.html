@@ -839,6 +839,19 @@
   .ai-qa .qa-more-btn { margin-top: 28px; color: #fff; }   /* Read More under the second group; white on black */
   .ai-qa .qa-more-btn:hover, .ai-qa .qa-more-btn:focus-visible { color: #A5F300; }
   .ai-qa .qa-more-btn:focus-visible { outline-color: #A5F300; }
+  /* Biology page: Open research questions on light grey, navy type; hover and focus in dark green (lime is unreadable on light) */
+  .ai-qa { background: #fbfbfb; color: #000d42; }
+  .ai-qa .qa-item { border-bottom-color: #000d42; }
+  .ai-qa .qa-lead + .qa-item { border-top-color: #000d42; }
+  .ai-qa .qa-q { color: #000d42; }
+  .ai-qa .qa-q:hover, .ai-qa .qa-q:focus-visible { color: #006b2a; }
+  .ai-qa .qa-q:focus-visible { outline-color: #006b2a; }
+  .ai-qa .qa-more-btn { color: #000d42; }
+  .ai-qa .qa-more-btn:hover, .ai-qa .qa-more-btn:focus-visible { color: #006b2a; }
+  .ai-qa .qa-more-btn:focus-visible { outline-color: #006b2a; }
+  .ai-who-card::before, .ai-who-card::after { border-color: #000d42; }
+  .ai-who-cta, .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #000d42; }
+  .ai-who-cta:focus-visible { outline-color: #006b2a; }
   /* "@HHMI" tag (from Build 1's .unit-name): white on a dark blue pill, top aligned with the cap height.
      The name itself stays navy here, since lime text wouldn't read on #FBFBFB. */
   .unit-tag {
@@ -1118,7 +1131,8 @@
 
 <!-- Middle of the page: sections go here -->
 <div class="ai-mid">
-  <section class="hs" aria-labelledby="hsTitle">
+  <!-- AI@HHMI Projects: hidden on the Biology page for now (remove "hidden" to show it again) -->
+  <section class="hs" aria-labelledby="hsTitle" hidden>
     <div class="container">
       <div class="hs-head">
         <div>
@@ -1216,57 +1230,61 @@
         <div class="col-12 col-lg-6">
           <div class="ai-qa-head">
             <h2 class="hs-title-main" id="aiQaTitle">Open research questions</h2>
-            <p class="hs-lead">Explore some of the problems open to AI@HHMI’s scientists and engineers. Our AI Scientists lead their own research and take intellectual responsibility for the outcome.</p>
+            <p class="hs-lead">Explore the problems open to Biology’s scientists.</p>
           </div>
           <div class="qa">
             <div class="qa-group">
-              <p class="qa-lead">Can AI help build the tools the science depends on?</p>
+              <p class="qa-lead">How do neural circuits process information and guide behavior?</p>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ1"><span>Can AI predict what a designed protein sensor will do, not just how it folds?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ1"><div><p>AI does a good job predicting whether a designed protein sensor folds and binds its target. Predicting how it will perform as a sensor is much harder: how fast it responds, how bright it is, how long it survives illumination, and how it behaves inside a living animal. Doing so will require better datasets and physics-informed models.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ1"><span>What does a circuit actually compute?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ1"><div><p>Knowing which neurons fire during a behavior is not the same as knowing what they compute. For each brain circuit, we want to determine the algorithm it implements, the input-output transformation it performs, and the problem it solves for the animal.</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ2"><span>Can AI design a better microscope?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ2"><div><p>To develop an optical instrument and the system that controls it, simulators would need to combine what’s known of optical physics and buildable designs with real-world constraints for calibration and optimization. Real measurements will provide the feedback.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ2"><span>Which neurons contribute to behavior?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ2"><div><p>We want to determine which neurons participate in behaviorally relevant visual computations. We know a lot about how flies detect motion, but we still do not know how hundreds of different cell types in the fly visual system contribute to the detection of color, objects, looming threats, polarized light, and social cues.</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ3"><span>How does the brain keep internal models aligned with the outside world?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ3"><div><p>The brain keeps an internal sense of heading that must align with what it sees in a changing environment. We want to know which neuromodulators and plasticity rules change synapses in the fly’s internal compass, how cells and synapses implement them, and whether the process holds in vertebrates.</p></div></div>
               </div>
             </div>
             <div class="qa-group">
-              <p class="qa-lead">How do we learn and verify mechanism from measurement?</p>
+              <p class="qa-lead">How do cells and molecules process and store information?</p>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ3"><span>Can one model explain a whole animal, from molecule to behavior?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ3"><div><p>The challenge is to build a whole system from partial and imperfect measurements. Can we build one model that incorporates synaptic connections, gene expression, neuronal activity, body physiology, and behavior in a way that captures how the system really works?</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ4"><span>What changes inside a neuron when a memory forms?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ4"><div><p>We want to trace a memory from behavior to circuit to synaptic molecules. What molecular machinery changes when a memory forms, and how do these changes connect quantitatively to circuit-level learning algorithms?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ4"><span>Can we build simulated animals that could stand in for live ones in an experiment?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ4"><div><p>A model trained to reproduce an animal’s neural activity and behavior could, in principle, be studied like an experimental system in which every variable is visible and any part can be changed. What would make a “digital twin” that stays faithful across scales, from molecules to movement and from circuit dynamics to states such as motivation and arousal?</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ5"><span>What cellular and synaptic properties underlie the neural compass?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ5"><div><p>We know what the fly’s heading circuit computes, but we don’t yet know how these circuit dynamics link to cellular properties, including ion channels, feedback loops, intracellular calcium dynamics, and synaptic structures.</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ5"><span>When can data reveal a mechanism?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ5"><div><p>When can a system’s structure be recovered from its activity? What are the observations, measurements, tasks, or perturbations that would resolve the issue? Could a model design the experiment to tell us what it needs to make the distinction?</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ6"><span>How can a single experience create a memory?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ6"><div><p>Most familiar forms of synaptic plasticity work over milliseconds and require repetition. In mammals, behavioral timescale synaptic plasticity (BTSP) allows hippocampal neurons to form place fields in a single experience, over a period of seconds. What are the molecular and signaling mechanisms driving BTSP?</p></div></div>
               </div>
             </div>
-            <div class="mj-extra qa-more" id="aiMore"><div>
+            <div class="mj-extra qa-more" id="bioMore"><div>
             <div class="qa-group">
-              <p class="qa-lead">How do we build AI agents that can advance open-ended research?</p>
+              <p class="qa-lead">How does a whole vertebrate brain and body generate behavior?</p>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ6"><span>How do we steer an AI research agent toward results that matter, and know when it gets there?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ6"><div><p>An agentic research loop can generate activity without advancing the science. Doing the right thing means choosing the most informative experiment to run next and weighing its cost, while leaving room for the exploration that finds the unexpected. Knowing whether it worked is a separate problem that requires detecting drift while the loop runs and evaluating performance when the goal is discovery.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ7"><span>How does the brain transform sensory input into movement?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ7"><div><p>In larval zebrafish, we can now produce single-cell-resolution recordings of neural activity during behavior. That makes it possible to observe what happens across the brain during sensorimotor events and how motor learning rewrites brain-wide activity patterns. What can we learn in larval zebrafish that can be applied to adult <i>Danionella</i>, a small fish that stays transparent into adulthood?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ7"><span>How can experts share the know-how they never write down?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ7"><div><p>For the result in one project to inform an experiment in another, we need a structured, searchable knowledge base that is open to researchers and agents alike. This shared record must include practical know-how as well as negative results. The record is for the scientists doing the work. They contribute to it and keep making the decisions.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ8"><span>How do internal states arise from and affect whole-brain activity?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ8"><div><p>The same animal responds differently to the same situation depending on its internal state: anger, arousal, hunger, passivity. Can we use behavioral paradigms, whole-brain recordings, and computational approaches to determine the brain basis for affective states and how they affect the brain and body?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ8"><span>How should scientists and AI agents work together?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ8"><div><p>What interfaces let an agent get the context it needs and report back in a form researchers can use? This is a problem in how people and AI systems work together as much as in the AI itself: the interface, in both directions, is what makes AI agents usable as research tools.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ9"><span>How does a brain generate complex social behavior?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ9"><div><p>What brain-wide activity patterns underlie a social decision, and how do environment and internal state affect it? Janelia’s 10-year goal is a mechanistic account of how a vertebrate brain generates a complex behavior.</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="aiQ9"><span>How do we keep research accountable when AI agents help run it?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="aiQ9"><div><p>Janelia scientists will continue to make the decisions and interpret the results. AI@HHMI is still building and testing agents that help design and run experiments. If those agents come to run many steps in parallel, more than a person can check one by one, scientists will need a record they can trust. How do we keep an agentic pipeline’s reasoning and evidence auditable, and its claims accountable to the experiments that should settle them? And how should that record be shared openly, from the details needed to reproduce a single experiment to the reasoning behind each paradigm and analysis?</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ10"><span>Which circuit principles and molecular mechanisms translate from fly to fish?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="bioQ10"><div><p>What generalizes across the invertebrate–vertebrate divide? We want to determine which circuit principles and molecular mechanisms found in flies also hold in vertebrate brains, and what is uniquely vertebrate.</p></div></div>
               </div>
             </div>
             </div></div>
-            <button class="ul-more qa-more-btn" type="button" aria-expanded="false" aria-controls="aiMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> AI@HHMI questions</span></button>
+            <button class="ul-more qa-more-btn" type="button" aria-expanded="false" aria-controls="bioMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> Biology questions</span></button>
           </div>
         </div>
         <div class="col-12 col-lg-6 ai-qa-right">
