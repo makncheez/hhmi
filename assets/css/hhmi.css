@@ -830,3 +830,59 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
 /* Text link: an underlined link inside running text, in the text's own colour (Biology top section, and any page that needs one) */
 .text-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }   /* 1px line, 2px below the text, unchanged on hover; same as the side-panel bio links */
 .text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+
+/* Person cell: one headshot cell with broken lines (Senior Leadership grid; Biology "Who we are").
+   Lines and focus ring in --lcell-line (white by default); set it to navy on light backgrounds.
+   The person is a <button> (opens a panel) or an <a> (links to a page). */
+.lcell { position: relative; }
+.lcell::before, .lcell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--lcell-line, #fff); }
+.lcell::before {                   /* top and bottom lines */
+  top: calc(var(--line-w, 1px) / -2); bottom: calc(var(--line-w, 1px) / -2);
+  left: var(--gap-h, 12px); right: var(--gap-h, 12px);
+  border-top-width: var(--line-w, 1px); border-bottom-width: var(--line-w, 1px);
+}
+.lcell::after {                    /* side lines */
+  top: var(--gap-v-top, 24px); bottom: var(--gap-v-bottom, 12px);
+  left: calc(var(--line-w, 1px) / -2); right: calc(var(--line-w, 1px) / -2);
+  border-left-width: var(--line-w, 1px); border-right-width: var(--line-w, 1px);
+}
+.lcell .person {
+  display: flex;                   /* stack from the top: photos and names line up across cards */
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 10% 10% var(--cell-pad, clamp(20px, 2.6vw, 38px));
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lcell .person img { transition: opacity .2s ease; }
+.lcell button.person:hover img, .lcell a.person:hover img { opacity: .8; }
+.lcell .person--static { cursor: inherit; }
+.lcell .person:focus-visible { outline: 2px solid var(--lcell-line, #fff); outline-offset: -6px; }
+.lcell .person img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #333;
+}
+.lcell .person-name {
+  display: block;
+  min-height: 2.4em;               /* room for two lines, so every title starts on the same line */
+  margin: clamp(24px, 3vw, 40px) 0 12px;
+  font: 400 clamp(18px, 1.6vw, 22px)/1.2 var(--font-sans);   /* Diatype Regular, like the title */
+}
+.lcell .person-title {             /* type: .person-title */
+  display: block;
+  margin: 0 auto;
+  max-width: 18em;
+  text-wrap: balance;
+}

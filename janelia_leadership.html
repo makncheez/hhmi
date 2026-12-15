@@ -43,57 +43,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: 1px 0;                  /* room for the cells' top and bottom lines */
   }
-  .lcell { position: relative; }
-  .lcell::before, .lcell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid #fff; }
-  .lcell::before {                   /* top and bottom lines */
-    top: calc(var(--line-w) / -2); bottom: calc(var(--line-w) / -2);
-    left: var(--gap-h); right: var(--gap-h);
-    border-top-width: var(--line-w); border-bottom-width: var(--line-w);
-  }
-  .lcell::after {                    /* side lines */
-    top: var(--gap-v-top); bottom: var(--gap-v-bottom);
-    left: calc(var(--line-w) / -2); right: calc(var(--line-w) / -2);
-    border-left-width: var(--line-w); border-right-width: var(--line-w);
-  }
-  .lead .person {
-    display: flex;                   /* stack from the top: photos and names line up across cards */
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: stretch;
-    width: 100%;
-    height: 100%;
-    padding: 10% 10% var(--cell-pad);
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: center;
-    cursor: pointer;
-  }
-  .lead .person img { transition: opacity .2s ease; }
-  .lead button.person:hover img { opacity: .8; }
-  .lead .person--static { cursor: inherit; }
-  .lead .person:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
-  .lead .person img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    background: #333;
-  }
-  .lead .person-name {
-    display: block;
-    min-height: 2.4em;               /* room for two lines, so every title starts on the same line */
-    margin: clamp(24px, 3vw, 40px) 0 12px;
-    font: 400 clamp(18px, 1.6vw, 22px)/1.2 var(--font-sans);   /* Diatype Regular, like the title */
-  }
-  .lead .person-title {               /* type: hhmi.css .person-title */
-    display: block;
-    margin: 0 auto;
-    max-width: 18em;
-    text-wrap: balance;
-  }
+  /* Person cells (.lcell, .person): in hhmi.css */
   @media (max-width: 991.98px) { .lead-set { grid-template-columns: repeat(3, minmax(0, 1fr)); } }   /* tablets: three across */
   @media (max-width: 767.98px) {     /* phones: two across */
     .lead { padding: calc(var(--bar-h) + 48px) 0 80px; }
