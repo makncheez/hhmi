@@ -812,6 +812,13 @@
   .ai-who-person img { flex: 0 0 48%; width: 48%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; background: #d9d9d9; }
   .ai-who-name { margin: 0; font: 400 clamp(22px, 1.8vw, 28px)/1.2 var(--font-sans); }
   .ai-who-role { margin: 14px 0 0; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.35; }
+  @media (min-width: 992px) {        /* questions 60%, Who we are 40% */
+    .ai-qa-row > .col-lg-6 { width: 60%; }
+    .ai-qa-row > .col-lg-6.ai-qa-right { width: 40%; }
+  }
+  .ai-qa-right .ai-who { width: min(100%, 340px); margin-left: auto; margin-right: auto; }   /* Who we are: a block as wide as the cell, centred in its column; contents stay left-aligned */
+  .ai-who-cell { width: 100%; margin-top: 40px; }   /* one headshot cell, built like the Senior Leadership grid (hhmi.css .lcell); white lines on black */
+  .ai-who-cell + .ai-who-cta { display: inline-flex; margin-top: 32px; }   /* "Meet our AI scientists" sits under the cell */
   .ai-who-cta { margin-top: clamp(40px, 4.4vw, 64px); color: #fff; font-family: var(--font-mono); font-size: 15px; letter-spacing: .08em; }
   .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #fff; }   /* no colour change on hover: only the arrow nudges */
   .ai-who-cta:focus-visible { outline-color: #a5f300; }
@@ -1212,7 +1219,7 @@
     <div class="deco hfs-band hfs-band--top" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="deco hfs-band hfs-band--bottom" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
     <div class="container">
-      <div class="row">
+      <div class="row ai-qa-row">
         <div class="col-12 col-lg-6">
           <div class="ai-qa-head">
             <h2 class="hs-title-main" id="aiQaTitle">Open research questions</h2>
@@ -1272,20 +1279,18 @@
         <div class="col-12 col-lg-6 ai-qa-right">
           <section class="ai-who" aria-labelledby="aiWhoTitle">
             <h2 class="hs-title-main" id="aiWhoTitle">Who we are</h2>
-            <div class="ai-who-card">
-              <div class="ai-who-person">
-                <img src="assets/leadership/stephan-saalfeld.webp" alt="Stephan Saalfeld" width="560" height="560" loading="lazy">
-                <div>
-                  <p class="ai-who-name">Stephan Saalfeld</p>
-                  <p class="ai-who-role">Head of AI@HHMI</p>
-                </div>
-              </div>
-              <a class="cta ai-who-cta">
+            <div class="lcell ai-who-cell">
+              <a class="person" href="janelia_leadership.html#stephan-saalfeld">
+                <img src="assets/leadership/stephan-saalfeld.webp" alt="" width="560" height="560" loading="lazy">
+                <span class="person-name">Stephan Saalfeld</span>
+                <span class="person-title">Head of AI@HHMI</span>
+              </a>
+            </div>
+            <a class="cta ai-who-cta">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span>Meet our AI scientists</span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
-              </a>
-            </div>
+            </a>
           </section>
         </div>
       </div>
