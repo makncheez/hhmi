@@ -974,3 +974,21 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
   .fw-cell--body { padding-block: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .fw-area::before { animation: none; background: #fff; } }
+
+/* ---------- Page transitions (View Transitions API) ----------
+   Moving between pages that load this stylesheet: the old page fades out, then the new one fades in (about 0.3s in all).
+   The black menu bar stays still. Browsers without support (Firefox today) change pages instantly, as before;
+   so do visitors who ask for reduced motion. */
+@view-transition { navigation: auto; }
+.site-bar { view-transition-name: site-bar; }
+::view-transition-old(root) { animation: vt-fade-out .15s ease both; }                 /* old page fades out… */
+::view-transition-new(root) { animation: vt-fade-in .2s ease .12s both; }             /* …then the new page fades in, without overlapping text */
+::view-transition { background: #000; }                                              /* the moment between pages is black, like the menu bar */
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+::view-transition-group(site-bar) { animation: none; }
+::view-transition-old(site-bar) { display: none; }
+::view-transition-new(site-bar) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
