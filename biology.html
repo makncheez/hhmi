@@ -779,6 +779,9 @@
     vertical-align: 0.47em;
     letter-spacing: 0.01em;
   }
+  /* Biology page: Join section on black, white type and frame */
+  .hfs.hfs--dark { --hf-ink: #fff; background: #000; color: #fff; }
+  .hfs.hfs--dark .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23ffffff' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* white crosshairs */
   .hfs-sub { margin: 40px 0 0; font: 400 17px/1.35 var(--font-sans); }   /* "Current AI@HHMI Openings", regular weight */
   .hfs-jobs { display: inline-grid; list-style: none; margin: 4px 0 0; padding: 0; }   /* as wide as the longest job; every row the same width */
   .hfs-jobs .cta { display: flex; width: 100%; }
@@ -1309,7 +1312,7 @@
       </div>
     </div>
   </section>
-  <section class="hfs" aria-label="Join AI@HHMI">
+  <section class="hfs hfs--dark" aria-label="Join Biology">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-7">
@@ -1329,27 +1332,9 @@
         </div>
         <div class="col-12 col-lg-5">
           <div class="hfs-copy">
-            <h2 class="hfs-title">Join AI<span class="unit-tag">@HHMI</span></h2>
-            <p class="hfs-text">We’re hiring a dedicated team of Project Scientists, AI scientists, AI engineers, robotics engineers, and data scientists.</p>
-            <p class="hfs-text">Desired areas of expertise include machine learning, computation, control systems, inverse design, statistical modeling, data integration, scientific simulation, statistical learning theory, dynamical systems, AI agents and evaluation, decision theory, knowledge representation, AI agents, information science, human-computer interaction, user experience design, AI safety and evaluation, and software engineering.</p>
-            <p class="hfs-sub">Current AI@HHMI Openings</p>
-            <ul class="hfs-jobs">
-              <li><a class="cta" href="https://arc.hhmi.org/applicant/application/ais2026/home" target="_blank" rel="noopener">
-                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span><b>AI Scientist</b><br>All Fields<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
-              </a></li>
-              <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Computational%20Chemistry.pdf" target="_blank" rel="noopener">
-                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span><b>AI Scientist</b><br>Computational Chemistry<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
-              </a></li>
-              <li><a class="cta" href="https://www.hhmi.org/sites/default/files/internal/AI_Scientist_Job_Description_Protein_Structure_and_Function.pdf" target="_blank" rel="noopener">
-                <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span><b>AI Scientist</b><br>Protein Structure and Function<span class="visually-hidden"> (opens in a new tab)</span></span>
-                <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="#000D42" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="#000D42"/></svg>
-              </a></li>
-            </ul>
+            <h2 class="hfs-title">Join Biology</h2>
+            <p class="hfs-text">We’re hiring a dedicated team of Principal Scientists and other biologists.</p>
+            <p class="hfs-text">Desired areas of expertise include development, genetics, physiology, behavior, molecular and cellular neuroscience, evolutionary biology, computational neuroscience, theoretical neuroscience, proteomics, biophysics, structural cell biology, and systems neuroscience.</p>
           </div>
         </div>
       </div>
@@ -1665,16 +1650,16 @@ document.querySelectorAll('button.qa-more-btn').forEach(function (btn) {
     drum.style.setProperty("--cfa-size", size.toFixed(2) + "px");
     drum.style.setProperty("--cfa-row", row.toFixed(2) + "px");
   }
-  // Light background: the centre word is black; neighbours ease to light grey,
-  // farther words fade toward the #FBFBFB background.
+  // Black background (Biology page): the centre word is white; neighbours ease to dark grey,
+  // farther words fade toward the black background.
   function colour(d) {
-    var INK = [0, 0, 0], GREY = 178, FAR = 226;
+    var INK = [255, 255, 255], GREY = 77, FAR = 29;
     if (d <= 0.3) return "rgb(" + INK.join(",") + ")";
     if (d < 1) {
       var t = (d - 0.3) / 0.7, k = t * t * (3 - 2 * t);
       return "rgb(" + INK.map(function (c) { return Math.round(c + (GREY - c) * k); }).join(",") + ")";
     }
-    var g = Math.round(Math.min(FAR, GREY + (d - 1) * 12));
+    var g = Math.round(Math.max(FAR, GREY - (d - 1) * 12));
     return "rgb(" + g + "," + g + "," + g + ")";
   }
   function render() {
