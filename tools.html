@@ -31,7 +31,8 @@
   .ai-qa .qa-more-btn:focus-visible { outline-color: #006b2a; }
   .ai-who-cell { --lcell-line: #000d42; width: min(100%, 340px); margin-top: 40px; }   /* one headshot cell, built like the Senior Leadership grid (hhmi.css .lcell) */
   .ai-who-cell .person img { background: #d9d9d9; }
-  .ai-who-cell + .who-cta { margin-top: 32px; }   /* "Meet our biologists" sits under the cell; the standard .cta, like "Learn more" */
+  .ai-who-cell + .who-cta { margin-top: 32px; }
+  @media (max-width: 575.98px) { .who-cta { max-width: 100%; height: auto; white-space: normal; line-height: 1.3; } }   /* phones: "Meet our scientists and engineers" wraps instead of running off the screen */   /* "Meet our biologists" sits under the cell; the standard .cta, like "Learn more" */
 
 </style>
 </head>
@@ -180,76 +181,62 @@
         <div class="col-12 col-lg-6">
           <div class="ai-qa-head">
             <h2 class="hs-title-main" id="aiQaTitle">Open research questions</h2>
-            <p class="hs-lead">Explore the problems open to Biology’s scientists.</p>
+            <p class="hs-lead">Explore the problems open to Tools@HHMI’s scientists and engineers.</p>
           </div>
           <div class="qa">
             <div class="qa-group">
-              <p class="qa-lead">How do neural circuits process information and guide behavior?</p>
+              <p class="qa-lead">What reagents do we need?</p>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ1"><span>What does a circuit actually compute?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ1"><div><p>Knowing which neurons fire during a behavior is not the same as knowing what they compute. For each brain circuit, we want to determine the algorithm it implements, the input-output transformation it performs, and the problem it solves for the animal.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ1"><span>Can we make brighter, longer-lasting fluorescent molecules?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ1"><div><p>Every imaging experiment is limited by the number of photons it can collect, yet improvements to the brightness and photostability of fluorescent proteins and dyes have come largely by trial and error. Can understanding how fluorescent molecules fail help us design better ones? And can we design distinguishable signatures for fluorescent molecules, so that many targets can be imaged at once?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ2"><span>Which neurons contribute to behavior?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ2"><div><p>We want to determine which neurons participate in behaviorally relevant visual computations. We know a lot about how flies detect motion, but we still do not know how hundreds of different cell types in the fly visual system contribute to the detection of color, objects, looming threats, polarized light, and social cues.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ2"><span>How do we attach a label to exactly what we want to see?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ2"><div><p>Even the best fluorescent molecule is useless without a way to attach it to the right target, and current options are limited. Can we optimize current systems or develop new strategies to mark specific molecules and cellular components for light microscopy, electron microscopy, and mass spectrometry?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ3"><span>How does the brain keep internal models aligned with the outside world?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ3"><div><p>The brain keeps an internal sense of heading that must align with what it sees in a changing environment. We want to know which neuromodulators and plasticity rules change synapses in the fly’s internal compass, how cells and synapses implement them, and whether the process holds in vertebrates.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ3"><span>Can we build biosensors faster?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ3"><div><p>Biosensors are usually made by joining a protein that detects a molecule to a fluorescent reporter, finding a version that barely works, and then slowly improving it through inefficient screening. Can protein design and AI shortcut biosensor optimization?</p></div></div>
+              </div>
+              <div class="qa-item">
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ4"><span>How can we change a single synapse?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ4"><div><p>Understanding how a system works requires perturbing it. We need methods that control the activity of cells down to individual synapses. What combination of genetics, chemistry, and light will give the precision needed in space and time? How do we build instruments that can both perturb and image? And are there other ways of modulating neural activity worth exploring?</p></div></div>
               </div>
             </div>
             <div class="qa-group">
-              <p class="qa-lead">How do cells and molecules process and store information?</p>
+              <p class="qa-lead">What instruments do we need?</p>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ4"><span>What changes inside a neuron when a memory forms?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ4"><div><p>We want to trace a memory from behavior to circuit to synaptic molecules. What molecular machinery changes when a memory forms, and how do these changes connect quantitatively to circuit-level learning algorithms?</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ5"><span>Can we map a whole brain at every scale at once?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ5"><div><p>The goal is brain-wide imaging that keeps wiring, gene expression, and molecular positions all intact in the same specimen. That means preserving fine anatomical detail while making tissue robust enough for routine, high-throughput imaging. Which microscopes, imaging techniques, and methods of data production are best suited to the task?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ5"><span>What cellular and synaptic properties underlie the neural compass?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ5"><div><p>We know what the fly’s heading circuit computes, but we don’t yet know how these circuit dynamics link to cellular properties, including ion channels, feedback loops, intracellular calcium dynamics, and synaptic structures.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ6"><span>Can we combine optics with computation to improve imaging?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ6"><div><p>How far can prior knowledge and computation push imaging beyond the limits of the hardware? And how do such systems move from a proof of concept to reliable, routine data production?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ6"><span>How can a single experience create a memory?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ6"><div><p>Most familiar forms of synaptic plasticity work over milliseconds and require repetition. In mammals, behavioral timescale synaptic plasticity (BTSP) allows hippocampal neurons to form place fields in a single experience, over a period of seconds. What are the molecular and signaling mechanisms driving BTSP?</p></div></div>
-              </div>
-            </div>
-            <div class="mj-extra qa-more" id="bioMore"><div>
-            <div class="qa-group">
-              <p class="qa-lead">How does a whole vertebrate brain and body generate behavior?</p>
-              <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ7"><span>How does the brain transform sensory input into movement?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ7"><div><p>In larval zebrafish, we can now produce single-cell-resolution recordings of neural activity during behavior. That makes it possible to observe what happens across the brain during sensorimotor events and how motor learning rewrites brain-wide activity patterns. What can we learn in larval zebrafish that can be applied to adult <i>Danionella</i>, a small fish that stays transparent into adulthood?</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ7"><span>What should we measure in a working brain?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ7"><div><p>Relating neural activity to other biological processes requires several streams of information from the same experiment. Which signals should we record from a working brain, and how many can we record at once?</p></div></div>
               </div>
               <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ8"><span>How do internal states arise from and affect whole-brain activity?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ8"><div><p>The same animal responds differently to the same situation depending on its internal state: anger, arousal, hunger, passivity. Can we use behavioral paradigms, whole-brain recordings, and computational approaches to determine the brain basis for affective states and how they affect the brain and body?</p></div></div>
-              </div>
-              <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ9"><span>How does a brain generate complex social behavior?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ9"><div><p>What brain-wide activity patterns underlie a social decision, and how do environment and internal state affect it? Janelia’s 10-year goal is a mechanistic account of how a vertebrate brain generates a complex behavior.</p></div></div>
-              </div>
-              <div class="qa-item">
-                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="bioQ10"><span>Which circuit principles and molecular mechanisms translate from fly to fish?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
-                <div class="mj-extra qa-a" id="bioQ10"><div><p>What generalizes across the invertebrate–vertebrate divide? We want to determine which circuit principles and molecular mechanisms found in flies also hold in vertebrate brains, and what is uniquely vertebrate.</p></div></div>
+                <h3 class="qa-h"><button class="qa-q" type="button" aria-expanded="false" aria-controls="toolsQ8"><span>How do we measure a brain in motion?</span><svg class="qa-x" viewBox="-10 -10 20 20" fill="none" aria-hidden="true" shape-rendering="crispEdges"><path class="qa-x-v" d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button></h3>
+                <div class="mj-extra qa-a" id="toolsQ8"><div><p>The end goal is imaging active, behaving animals at subcellular resolution, which cannot be done today. What is the most efficient path to get there? One option is to start with freely moving animals and accept lower resolution. The other is to achieve cellular resolution first, learning to image fast and deep, and then extend it to animals that move. Does the problem need a radically different instrumentation design?</p></div></div>
               </div>
             </div>
-            </div></div>
-            <button class="ul-more qa-more-btn" type="button" aria-expanded="false" aria-controls="bioMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> Biology questions</span></button>
           </div>
         </div>
         <div class="col-12 col-lg-6 ai-qa-right">
           <section class="ai-who" aria-labelledby="aiWhoTitle">
             <h2 class="hs-title-main" id="aiWhoTitle">Who we are</h2>
             <div class="lcell ai-who-cell">
-              <a class="person" href="janelia_leadership.html#gerry-rubin">
-                <img src="assets/leadership/gerry-rubin.webp" alt="" width="560" height="560" loading="lazy">
-                <span class="person-name">Gerry Rubin</span>
-                <span class="person-title">Head of Biology</span>
+              <a class="person" href="janelia_leadership.html#luke-lavis">
+                <img src="assets/leadership/luke-lavis.webp" alt="" width="560" height="560" loading="lazy">
+                <span class="person-name">Luke Lavis</span>
+                <span class="person-title">Head of Tools@HHMI</span>
               </a>
             </div>
             <a class="cta who-cta">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span>Meet our biologists</span>
+                <span>Meet our scientists and engineers</span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
             </a>
           </section>
@@ -257,7 +244,7 @@
       </div>
     </div>
   </section>
-  <section class="hfs hfs--dark" aria-label="Join Biology">
+  <section class="hfs hfs--dark" aria-label="Join Tools@HHMI">
     <div class="container">
       <div class="row">
         <div class="col-12 col-lg-7">
@@ -277,9 +264,9 @@
         </div>
         <div class="col-12 col-lg-5">
           <div class="hfs-copy">
-            <h2 class="hfs-title">Join Biology</h2>
-            <p class="hfs-text">We’re hiring a dedicated team of Principal Scientists and other biologists.</p>
-            <p class="hfs-text">Desired areas of expertise include development, genetics, physiology, behavior, molecular and cellular neuroscience, evolutionary biology, computational neuroscience, theoretical neuroscience, proteomics, biophysics, structural cell biology, and systems neuroscience.</p>
+            <h2 class="hfs-title">Join Tools<span class="unit-tag">@HHMI</span></h2>
+            <p class="hfs-text">We’re hiring a dedicated team of Principal Scientists and other scientists and engineers.</p>
+            <p class="hfs-text">Desired areas of expertise include protein engineering, chemical biology, electron microscopy, mass spectrometry, spatial genomics, computational imaging, optical physics, neurophysiology, spectroscopy, and probe and sensor development.</p>
           </div>
         </div>
       </div>
