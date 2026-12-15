@@ -861,7 +861,7 @@
   .ai-qa-right .ai-who { width: min(100%, 340px); margin-left: auto; margin-right: auto; }   /* Who we are: a block as wide as the cell, centred in its column; contents stay left-aligned */
   .ai-who-cell { --lcell-line: #000d42; width: min(100%, 340px); margin-top: 40px; }   /* one headshot cell, built like the Senior Leadership grid (hhmi.css .lcell) */
   .ai-who-cell .person img { background: #d9d9d9; }
-  .ai-who-cell + .ai-who-cta { display: inline-flex; margin-top: 32px; }   /* "Meet our biologists" sits under the cell */
+  .ai-who-cell + .who-cta { margin-top: 32px; }   /* "Meet our biologists" sits under the cell; the standard .cta, like "Learn more" */
   .ai-who-cta, .ai-who-cta:hover, .ai-who-cta:focus-visible { color: #000d42; }
   .ai-who-cta:focus-visible { outline-color: #006b2a; }
   /* "@HHMI" tag (from Build 1's .unit-name): white on a dark blue pill, top aligned with the cap height.
@@ -1099,7 +1099,7 @@
 </head>
 <body class="page-careers">
 
-{% include site-header.html current="AI.html" %}
+{% include site-header.html current="biology.html" %}
 
 <main>
   <!-- Top band (above the fold): black, with the page title; content to come -->
@@ -1129,7 +1129,7 @@
         <span class="deco ai-net-band" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
         <h2 class="ai-net-title" id="aiNetTitle">Biology supports work throughout Janelia. Collaborations include:</h2>
         <ul class="ai-net-list">
-          <li id="aiCollabAI"><span class="ai-net-desc">With AI@HHMI:<br>Automating image segmentation and annotation, and developing automated pipelines for behavioral data collection and analysis.</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about Biology with AI@HHMI</span></a></li>
+          <li id="aiCollabAI"><span class="ai-net-desc">With AI@HHMI:<br>Automating image segmentation and annotation, and developing automated pipelines for behavioral data collection and analysis.</span><a class="mj-inline-more ai-net-more" href="AI.html"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about Biology with AI@HHMI</span></a></li>
           <li id="aiCollabTheory"><span class="ai-net-desc">With Theory@HHMI:<br>Building models of how circuits produce behavior, and testing them against behavior, neural recordings, and connectomes.</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about Biology with Theory@HHMI</span></a></li>
           <li id="aiCollabTools"><span class="ai-net-desc">With Tools@HHMI:<br>Designing probes, sensors, and instruments to further Janelia’s grand challenge.</span><a class="mj-inline-more ai-net-more"><span class="mj-more-label">Learn More</span><span class="visually-hidden"> about Biology with Tools@HHMI</span></a></li>
         </ul>
@@ -1309,7 +1309,7 @@
                 <span class="person-title">Head of Biology</span>
               </a>
             </div>
-            <a class="cta ai-who-cta">
+            <a class="cta who-cta">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
                 <span>Meet our biologists</span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
