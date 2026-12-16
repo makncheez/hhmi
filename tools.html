@@ -17,8 +17,11 @@
   /* Biology page: Join section on black, white type and frame */
   .hfs.hfs--dark { --hf-ink: #fff; background: #000; color: #fff; }
   .hfs.hfs--dark .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23ffffff' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* white crosshairs */
-  .fwimg .fw-video { object-position: 85% 50%; }
-  .fwimg .fw-area::before { opacity: .45; }   /* Biology: crosshairs at 45% (Build 3 stays at 30%) */   /* WHOLISTIC zebrafish: keep the head and eyes in the crop */
+  .fwimg .fw-area::before { opacity: .45; }   /* Research Teaser: crosshairs at 45% (Build 3 stays at 30%) */
+  .fwimg .fw-video { filter: brightness(.35); }   /* Research Teaser: light photo dimmed more than Build 3's .5 */
+  @media (min-width: 768px) {   /* Research Teaser: no crosshairs over the photo (left 6 columns); the one on its edge stays */
+    .fwimg .fw-area::before { clip-path: inset(0 0 0 calc(var(--col) * 6.5 - 11px)); }
+  }
   /* Biology page: Open research questions on light grey, navy type; hover and focus in dark green (lime is unreadable on light) */
   .ai-qa { background: #fbfbfb; color: #000d42; }
   .ai-qa .qa-item { border-bottom-color: #000d42; }
@@ -273,20 +276,19 @@
     </div>
   </section>
 
-  <!-- The model in action: WHOLISTIC. The Video & Grid band from Build 3 (styles in hhmi.css) -->
+  <!-- Research Teaser: The model in action: metabolic sensors. Image & Grid band from Build 3 (styles in hhmi.css) -->
   <section class="fwimg" aria-labelledby="fwTitle">
-    <video class="fw-video" src="assets/video/zebrafish_whole_body-web.mp4" poster="assets/zebrafish_whole_body-poster.jpg"
-           autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <img class="fw-video" src="assets/Tools_Research_Teaser_biosensor.jpg" alt="" loading="lazy" decoding="async">
     <div class="container">
       <div class="fw-area">
         <div class="fw-card">
-          <div class="fw-cell fw-cell--head"><h2 class="fw-title" id="fwTitle">The model in action: WHOLISTIC</h2></div>
+          <div class="fw-cell fw-cell--head"><h2 class="fw-title" id="fwTitle">The model in action: metabolic sensors</h2></div>
           <div class="fw-cell fw-cell--body">
-            <p class="fw-text">Uncovering how the brain and body work together to enable behavior means watching the activity of many biological systems in a living organism simultaneously. Drawing on Janelia’s expertise in sensor development, imaging, and computation, <a class="text-link" href="https://www.hhmi.org/news/wholistic-whole-organism-cellular-imaging-zebrafish" target="_blank" rel="noopener">scientists in the Ahrens Lab developed WHOLISTIC<span class="visually-hidden"> (opens in a new tab)</span></a> — a technique that provides a never-before-seen look at cellular signaling across a behaving vertebrate.</p>
+            <p class="fw-text">Protein biosensors illuminate cellular processes. By pairing Janelia’s biosensor expertise and decades of experimental data with AI, <a class="text-link" href="https://www.hhmi.org/news/ai-hhmi-accelerates-biosensor-development" target="_blank" rel="noopener">researchers are building tools<span class="visually-hidden"> (opens in a new tab)</span></a> that make it faster and easier to design sensors for biological inquiry.</p>
             <div class="fw-cta">
-              <a class="cta cta--light" href="https://www.hhmi.org/news/wholistic-whole-organism-cellular-imaging-zebrafish" target="_blank" rel="noopener">
+              <a class="cta cta--light" href="https://www.hhmi.org/news/ai-hhmi-accelerates-biosensor-development" target="_blank" rel="noopener">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span>Learn more<span class="visually-hidden"> about WHOLISTIC (opens in a new tab)</span></span>
+                <span>Learn more<span class="visually-hidden"> about AI-designed biosensors (opens in a new tab)</span></span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
               </a>
             </div>
@@ -1513,19 +1515,6 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
     lc.classList.remove('is-paused');
     if (opener && opener.getAttribute('tabindex') !== '-1') opener.focus();
   });
-})();
-</script>
-<script>
-// Video & Grid: the video plays only while on screen (reduced motion: still frame).
-(function () {
-  var band = document.querySelector('.fwimg');
-  if (!band) return;
-  var v = band.querySelector('.fw-video');
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
-  if (!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
-  }, { threshold: 0 }).observe(band);
 })();
 </script>
 </body>
