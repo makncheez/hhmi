@@ -954,10 +954,10 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var root = document.getElementById('aiNet');
   if (!root) return;
   var NS = 'http://www.w3.org/2000/svg';
-  // Biology gallery, in order: three looping videos (Danionella eye, zebrafish swimming, zebrafish connectome); each plays only while showing
-  var GALLERY = [{ video: 'assets/video/danionella_eye_crop.mp4', poster: 'assets/danionella_eye_crop-poster.jpg' },
-                 { video: 'assets/video/tools_microscope_imaging_short.mp4', poster: 'assets/tools_microscope_imaging_short-poster.jpg' },
-                 { video: 'assets/video/connectome_zebrafish.mp4', poster: 'assets/connectome_zebrafish-poster.jpg' }];
+  // Tools gallery, in order: iGluSnFR3 glutamate imaging (looping video), a Neuropixels probe, an optics bench
+  var GALLERY = [{ video: 'assets/video/tools_iglusnfr3_minis.mp4', poster: 'assets/tools_iglusnfr3_minis-poster.jpg' },
+                 { img: 'assets/Tools_Area_Tim_Harris_Neuropixel.jpg' },
+                 { img: 'assets/Tools_Hari_Jung_Deepika-16.jpg' }];
   function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); if (parent) parent.appendChild(e); return e; }
 
   // three layers: the shape (back SVG), the gallery (HTML, clipped to the shape), lines and pills (front SVG)
