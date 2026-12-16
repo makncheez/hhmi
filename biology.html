@@ -19,6 +19,15 @@
   .hfs.hfs--dark .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23ffffff' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* white crosshairs */
   .fwimg .fw-video { object-position: 85% 50%; }
   .fwimg .fw-area::before { opacity: .45; }   /* Biology: crosshairs at 45% (Build 3 stays at 30%) */   /* WHOLISTIC zebrafish: keep the head and eyes in the crop */
+  @media (min-width: 768px) {   /* WHOLISTIC: crosshairs as on the Tools Research Teaser: every 2nd column, two rows at 225px and 385px */
+    .fwimg { --step: 2; }
+    .fwimg .fw-area::before {
+      -webkit-mask: var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x, var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x;
+              mask: var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x, var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x;
+      -webkit-mask-position: round(nearest, 50%, 1px) 215px, round(nearest, 50%, 1px) 375px;
+              mask-position: round(nearest, 50%, 1px) 215px, round(nearest, 50%, 1px) 375px;
+    }
+  }
   /* Biology page: Open research questions on light grey, navy type; hover and focus in dark green (lime is unreadable on light) */
   .ai-qa { background: #fbfbfb; color: #000d42; }
   .ai-qa .qa-item { border-bottom-color: #000d42; }
