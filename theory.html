@@ -18,7 +18,7 @@
   .hfs.hfs--dark { --hf-ink: #fff; background: #000; color: #fff; }
   .hfs.hfs--dark .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23ffffff' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* white crosshairs */
   .fwimg .fw-area::before { opacity: .45; }   /* Research Teaser: crosshairs at 45% (Build 3 stays at 30%) */
-  .fwimg .fw-video { filter: brightness(.35); }   /* Research Teaser: light photo dimmed more than Build 3's .5 */
+  .fwimg .fw-video { filter: brightness(.65); object-position: 50% 42%; }   /* Research Teaser: fruit fly on black, so dimmed less than Tools' light photo (.35) */
   @media (min-width: 768px) {   /* Research Teaser: every 2nd column, two rows of crosshairs at 225px (mid-band, below the faces) and 385px */
     .fwimg { --step: 2; }
     .fwimg .fw-area::before {
@@ -244,15 +244,15 @@
           <section class="ai-who" aria-labelledby="aiWhoTitle">
             <h2 class="hs-title-main" id="aiWhoTitle">Who we are</h2>
             <div class="lcell ai-who-cell">
-              <a class="person" href="janelia_leadership.html#luke-lavis">
-                <img src="assets/leadership/luke-lavis.webp" alt="" width="560" height="560" loading="lazy">
-                <span class="person-name">Luke Lavis</span>
-                <span class="person-title">Head of Tools@HHMI</span>
+              <a class="person" href="janelia_leadership.html#ann-hermundstad">
+                <img src="assets/leadership/ann-hermundstad.webp" alt="" width="560" height="560" loading="lazy">
+                <span class="person-name">Ann Hermundstad</span>
+                <span class="person-title">Head of Theory@HHMI</span>
               </a>
             </div>
             <a class="cta who-cta">
                 <span class="deco" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-                <span>Meet our scientists and engineers</span>
+                <span>Meet our theorists</span>
                 <svg class="cta-arrow" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>
             </a>
           </section>
@@ -291,7 +291,7 @@
 
   <!-- Research Teaser: The model in action: fruit fly navigation. Image & Grid band from Build 3 (styles in hhmi.css) -->
   <section class="fwimg" aria-labelledby="fwTitle">
-    <img class="fw-video" src="assets/Tools_Research_Teaser_biosensor.jpg" alt="" loading="lazy" decoding="async">
+    <img class="fw-video" src="assets/Theory_Research_Teaser_fruit_fly.jpg" alt="" loading="lazy" decoding="async">
     <div class="container">
       <div class="fw-area">
         <div class="fw-card">
