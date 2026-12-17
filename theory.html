@@ -17,6 +17,7 @@
   /* Biology page: Join section on black, white type and frame */
   .hfs.hfs--dark { --hf-ink: #fff; background: #000; color: #fff; }
   .hfs.hfs--dark .hf-x { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23ffffff' stroke-width='1' shape-rendering='crispEdges'%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cpath d='M0 -30V-6M0 6V30M-30 0H-6M6 0H30'/%3E%3C/svg%3E%3C/svg%3E"); }   /* white crosshairs */
+  .ai-fig--whole img { object-fit: contain; background: #fff; }   /* The Future: show the whole circuit, uncropped, on its own white */
   .fwimg .fw-area::before { opacity: .45; }   /* Research Teaser: crosshairs at 45% (Build 3 stays at 30%) */
   .fwimg .fw-video { filter: brightness(.65); object-position: 50% 42%; }   /* Research Teaser: fruit fly on black, so dimmed less than Tools' light photo (.35) */
   @media (min-width: 768px) {   /* Research Teaser: every 2nd column, two rows of crosshairs at 225px (mid-band, below the faces) and 385px */
@@ -58,12 +59,12 @@
       <section class="col-lg-6 ai-col" aria-labelledby="aiNow">
         <h2 id="aiNow">Now</h2>
         <p>Janelia theorists work side by side with experimentalists to explain how brains learn. Our models helped show how the hippocampus uses behavioral timescale synaptic plasticity (BTSP) to store and retrieve episodic memories, and how animals make foraging decisions in new environments.</p>
-        <figure class="ai-fig"><img src="assets/Tools_Area_Luke_Lavis.jpg" alt="Luke Lavis pipettes fluorescent dyes that glow yellow, red and green under ultraviolet light at a lab bench" width="1600" height="1066"></figure>
+        <figure class="ai-fig ai-fig--people"><img src="assets/Theory_Area_Now.jpg" alt="Three colleagues smile together beside a microscope at a lab bench, with trees outside the window behind them" width="1600" height="1066"></figure>
       </section>
       <section class="col-lg-6 ai-col" aria-labelledby="aiFuture">
         <h2 id="aiFuture">The Future</h2>
         <p>To address Janelia’s grand challenge, Theory@HHMI is working to push the boundaries of existing theoretical frameworks, moving beyond single spatial and temporal scales to bridge our understanding of the brain and body across levels of biological organization. We want theory to inform experiments, not just explain them after the fact. That means a continual loop: theory rules out competing hypotheses, points to the next experiment, and the results refine the theory.</p>
-        <figure class="ai-fig"><video id="aiFutureVid" src="assets/video/tools_isoview_drosophila_gcamp.mp4" poster="assets/tools_isoview_drosophila_gcamp-poster.jpg" width="800" height="586" muted loop playsinline preload="metadata" aria-label="Whole-nervous-system activity in a fruit fly larva, shown from three angles, lighting up green and yellow as neurons fire"></video></figure>
+        <figure class="ai-fig ai-fig--whole"><img src="assets/Theory_Area_Future.webp" alt="Fruit fly neural circuitry: neurons in blue, orange, pink, green and yellow, their fine branches woven into a ring and a curved band" width="1380" height="1125"></figure>
       </section>
     </div>
   </div>
