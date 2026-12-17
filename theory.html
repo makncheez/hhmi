@@ -84,7 +84,7 @@
         </ul>
       </div>
       <div class="ai-net-col">
-        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Biology, AI and Tools in white outlined pills and Theory@HHMI in a larger pill with a lime outline, joined by thin white lines. Theory@HHMI is fixed at the centre; the others slowly circle around it. Select Theory@HHMI to show a gallery of images inside the shape; select Biology, AI or Tools to highlight its collaboration."></div>
+        <div class="hhmi-net" id="aiNet" role="group" aria-label="Network diagram: the words Biology, AI and Tools in white outlined pills and Theory@HHMI in a larger pill with a lime outline, joined by thin white lines. Theory@HHMI is fixed at the centre; the others slowly circle around it. Select Theory@HHMI to show a video of a turning neural circuit and a photo of colleagues at a whiteboard inside the shape; select Biology, AI or Tools to highlight its collaboration."></div>
       </div>
     </div>
   </div>
@@ -970,10 +970,9 @@ document.querySelectorAll('.qa-q').forEach(function (q) {
   var root = document.getElementById('aiNet');
   if (!root) return;
   var NS = 'http://www.w3.org/2000/svg';
-  // Tools gallery, in order: iGluSnFR3 glutamate imaging (looping video), a Neuropixels probe, an optics bench
-  var GALLERY = [{ video: 'assets/video/tools_iglusnfr3_minis.mp4', poster: 'assets/tools_iglusnfr3_minis-poster.jpg' },
-                 { img: 'assets/Tools_Area_Tim_Harris_Neuropixel.jpg' },
-                 { img: 'assets/Tools_Hari_Jung_Deepika-16.jpg' }];
+  // Theory gallery, in order: the neural circuit video, then theorists at a whiteboard. Video: the neural circuit turning once (0:04 to 0:12 of the source; the loop point is a half-second dissolve)
+  var GALLERY = [{ video: 'assets/video/theory_fly_circuit.mp4', poster: 'assets/theory_fly_circuit-poster.jpg' },
+                 { img: 'assets/Theory_Area_whiteboard.jpg' }];
   function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); if (parent) parent.appendChild(e); return e; }
 
   // three layers: the shape (back SVG), the gallery (HTML, clipped to the shape), lines and pills (front SVG)
