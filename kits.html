@@ -28,6 +28,8 @@
   .kit-type > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (max-width: 991.98px) { .kit-type { grid-template-rows: none; } .kit-type > div { display: block; grid-row: auto; } .kit-type > div + div { margin-top: 88px; } }
 
+  .kit-now { min-height: 1.3em; margin: 28px 0 0; font: 400 16px/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }   /* live font size / line height */
+
   /* Class name and copyable code. The samples use the .type- classes in hhmi.css; the CSS shown
      here is a copy of those rules, so change both together. */
   .kit-spec { margin-top: 56px; }
@@ -35,11 +37,20 @@
   .kit-font { margin: 0 0 16px; font: 400 16px/1.3 var(--font-sans); }
   .kit-code + .kit-code { margin-top: 12px; }
   .kit-code { background: #f4f4f4; }
-  .kit-code-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 0 16px; color: #595959; font: 400 12px/1 var(--font-mono); letter-spacing: .08em; }
-  .kit-copy { min-width: 70px; padding: 8px 10px; border: 0; border-radius: 4px; background: #000; color: #fff; font: inherit; text-transform: uppercase; cursor: pointer; }
-  .kit-copy:hover, .kit-copy.is-done { background: #a5f300; color: #000; }
-  .kit-copy:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-  .kit-code pre { margin: 0; padding: 12px 16px 18px; color: #000; font: 400 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  /* HTML and CSS start closed; the label opens them. The copy icon works either way. */
+  .kit-code-bar { display: flex; align-items: center; }
+  .kit-toggle { flex: 1; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border: 0; background: none; color: #000; font: 400 13px/1 var(--font-mono); letter-spacing: .08em; text-align: left; cursor: pointer; }
+  .kit-toggle::before { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .2s ease; }   /* arrow: right when closed, down when open */
+  .kit-toggle[aria-expanded="true"]::before { transform: translateY(-2px) rotate(45deg); }
+  .kit-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .kit-copy { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #000; cursor: pointer; }
+  .kit-copy svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .kit-copy:hover { color: #006b2a; }
+  .kit-copy .kit-ic-done, .kit-copy.is-done .kit-ic-copy { display: none; }
+  .kit-copy.is-done .kit-ic-done { display: block; }
+  .kit-toggle:focus-visible, .kit-copy:focus-visible { outline: 2px solid #000; outline-offset: -2px; }
+  @media (prefers-reduced-motion: reduce) { .kit-toggle::before { transition: none; } }
+  .kit-code pre { margin: 0; padding: 4px 16px 18px; color: #000; font: 400 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
   .kit-code code { color: inherit; font: inherit; }
 
   /* Not needed on this page: the menu button and Stay Connected (both come with the shared includes) */
@@ -84,6 +95,7 @@
 
 <main>
 <div class="kit">
+  <p class="visually-hidden" id="kitSaid" role="status"></p>
   <h1 class="visually-hidden">HHMI Web Design Kits</h1>
 
   <!-- ============================================================ Typography -->
@@ -92,12 +104,15 @@
     <div class="kit-type">
       <div>
         <h3 class="kit-label">Hero Copy</h3>
-        <p class="type-hero">Understanding how brains generate behavior</p>
+        <div>
+          <p class="type-hero">Understanding how brains generate behavior</p>
+          <p class="kit-now" data-for="type-hero"></p>
+        </div>
         <div class="kit-spec">
           <p class="kit-class">.type-hero</p>
           <p class="kit-font">ABC Diatype Regular (400)</p>
-          <div class="kit-code"><div class="kit-code-bar"><span>HTML</span><button class="kit-copy" type="button" data-copy="hero-html" aria-label="Copy hero HTML">Copy</button></div><pre><code id="hero-html">&lt;h1 class="type-hero"&gt;Hero copy&lt;/h1&gt;</code></pre></div>
-          <div class="kit-code"><div class="kit-code-bar"><span>CSS</span><button class="kit-copy" type="button" data-copy="hero-css" aria-label="Copy hero CSS">Copy</button></div><pre><code id="hero-css">.type-hero {
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="hero-html-box">HTML</button><button class="kit-copy" type="button" data-copy="hero-html" aria-label="Copy hero HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="hero-html-box" hidden><code id="hero-html">&lt;h1 class="type-hero"&gt;Hero copy&lt;/h1&gt;</code></pre></div>
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="hero-css-box">CSS</button><button class="kit-copy" type="button" data-copy="hero-css" aria-label="Copy hero CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="hero-css-box" hidden><code id="hero-css">.type-hero {
   margin: 0;
   font: 400 4.74vw/1.08 var(--font-sans);
   letter-spacing: -0.005em;
@@ -109,12 +124,15 @@
       </div>
       <div>
         <h3 class="kit-label">Header</h3>
-        <p class="type-header">Janelia at a Glance</p>
+        <div>
+          <p class="type-header">Janelia at a Glance</p>
+          <p class="kit-now" data-for="type-header"></p>
+        </div>
         <div class="kit-spec">
           <p class="kit-class">.type-header</p>
           <p class="kit-font">ABC Diatype Regular (400)</p>
-          <div class="kit-code"><div class="kit-code-bar"><span>HTML</span><button class="kit-copy" type="button" data-copy="header-html" aria-label="Copy header HTML">Copy</button></div><pre><code id="header-html">&lt;h2 class="type-header"&gt;Header&lt;/h2&gt;</code></pre></div>
-          <div class="kit-code"><div class="kit-code-bar"><span>CSS</span><button class="kit-copy" type="button" data-copy="header-css" aria-label="Copy header CSS">Copy</button></div><pre><code id="header-css">.type-header {
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="header-html-box">HTML</button><button class="kit-copy" type="button" data-copy="header-html" aria-label="Copy header HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="header-html-box" hidden><code id="header-html">&lt;h2 class="type-header"&gt;Header&lt;/h2&gt;</code></pre></div>
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="header-css-box">CSS</button><button class="kit-copy" type="button" data-copy="header-css" aria-label="Copy header CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="header-css-box" hidden><code id="header-css">.type-header {
   margin: 0;
   font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
   letter-spacing: -0.005em;
@@ -125,12 +143,13 @@
         <h3 class="kit-label">Body Paragraph</h3>
         <div><p class="type-body">Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables. Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
         <p class="type-body">Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
+          <p class="kit-now" data-for="type-body"></p>
         </div>
         <div class="kit-spec">
           <p class="kit-class">.type-body</p>
           <p class="kit-font">ABC Diatype Regular (400)</p>
-          <div class="kit-code"><div class="kit-code-bar"><span>HTML</span><button class="kit-copy" type="button" data-copy="body-html" aria-label="Copy body HTML">Copy</button></div><pre><code id="body-html">&lt;p class="type-body"&gt;Body paragraph&lt;/p&gt;</code></pre></div>
-          <div class="kit-code"><div class="kit-code-bar"><span>CSS</span><button class="kit-copy" type="button" data-copy="body-css" aria-label="Copy body CSS">Copy</button></div><pre><code id="body-css">.type-body {
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="body-html-box">HTML</button><button class="kit-copy" type="button" data-copy="body-html" aria-label="Copy body HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="body-html-box" hidden><code id="body-html">&lt;p class="type-body"&gt;Body paragraph&lt;/p&gt;</code></pre></div>
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="body-css-box">CSS</button><button class="kit-copy" type="button" data-copy="body-css" aria-label="Copy body CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="body-css-box" hidden><code id="body-css">.type-body {
   margin: 0;
   font: 400 17px/1.35 var(--font-sans);
 }
@@ -173,11 +192,34 @@
   })();
 </script>
 <script>
-  /* Copy buttons */
+  /* Font size / line height under each sample: read from the sample itself, again whenever the width changes */
+  (function () {
+    var out = document.querySelectorAll('.kit-now');
+    function px(v) { return Math.round(parseFloat(v)) + 'px'; }
+    function show() {
+      out.forEach(function (o) {
+        var c = getComputedStyle(o.parentNode.querySelector('.' + o.dataset.for));
+        o.textContent = px(c.fontSize) + ' / ' + px(c.lineHeight);
+        o.setAttribute('aria-label', 'Font size ' + px(c.fontSize) + ', line height ' + px(c.lineHeight));
+      });
+    }
+    show(); addEventListener('resize', show);
+  })();
+</script>
+<script>
+  /* HTML / CSS labels: open and close the code */
+  document.querySelectorAll('.kit-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open); document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+    });
+  });
+  /* Copy icons (a tick shows for a moment; screen readers hear "Copied") */
+  var said = document.getElementById('kitSaid');
   document.querySelectorAll('.kit-copy').forEach(function (b) {
     b.addEventListener('click', function () {
       var text = document.getElementById(b.dataset.copy).textContent;
-      function done() { b.textContent = 'Copied'; b.classList.add('is-done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1400); }
+      function done() { b.classList.add('is-done'); said.textContent = 'Copied'; setTimeout(function () { b.classList.remove('is-done'); said.textContent = ''; }, 1400); }
       function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); var ok = document.execCommand('copy'); t.remove(); b.focus(); if (ok) done(); }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
     });
