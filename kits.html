@@ -15,7 +15,8 @@
      White page showing the type and components as they ship. To add a component, copy a
      <section class="kit-sec"> block below; The full spec is in guidelines.html. */
   .kit { padding: calc(var(--bar-h) + 72px) 24px 140px; background: #fff; color: #000; }
-  .kit-sec + .kit-sec { margin-top: 140px; }
+  .kit-sec + .kit-sec { margin-top: 220px; }
+  @media (max-width: 991.98px) { .kit-sec + .kit-sec { margin-top: 140px; } }
   .kit-label { margin: 0 0 32px; font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--font-sans); }   /* Card title size */
 
   /* Typography: the hero column is wide enough for "Understanding how" at its live size */
@@ -54,6 +55,19 @@
   @media (prefers-reduced-motion: reduce) { .kit-toggle::before { transition: none; } }
   .kit-code pre { margin: 0; padding: 4px 16px 18px; color: #000; font: 400 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
   .kit-code code { color: inherit; font: inherit; }
+
+  /* Colorways */
+  .kit-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 72px 2.5vw; margin-top: 88px; }
+  .kit-chip { height: 200px; border: 1px solid transparent; }
+  .kit-chip--line { border-color: #d9d9d9; }   /* white and off-white need an edge */
+  .kit-color-name { margin: 16px 0 10px; font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--font-sans); }
+  .kit-color-info { margin: 0; font: 400 13px/1.4 var(--font-mono); }
+  .kit-color-info div { display: flex; align-items: center; gap: 12px; min-height: 28px; }
+  .kit-color-info dt { flex: none; width: 32px; color: #595959; font-weight: 400; }
+  .kit-color-info dd { display: flex; align-items: center; gap: 4px; min-width: 0; margin: 0; }
+  .kit-color-info .kit-copy { width: 28px; height: 28px; }
+  .kit-color-info .kit-copy svg { width: 15px; height: 15px; }
+  @media (max-width: 991.98px) { .kit-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 16px; margin-top: 56px; } .kit-chip { height: 140px; } }
 
   /* Not needed on this page: the menu button and Stay Connected (both come with the shared includes) */
   .page-kits .explore, .page-kits .nl { display: none; }
@@ -175,6 +189,77 @@
 }
 .type-body-small + .type-body-small { margin-top: 1.35em; }</code></pre></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Colorways (from guidelines.html, Colour) -->
+  <section class="kit-sec" id="color" aria-labelledby="colorTitle">
+    <h2 class="hs-title-main" id="colorTitle">Colorways</h2>
+    <div class="kit-colors">
+      <div>
+        <div class="kit-chip" style="background:#000000"></div>
+        <h3 class="kit-color-name">Black</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-black">#000000</span><button class="kit-copy" type="button" data-copy="hex-black" aria-label="Copy Black HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>0, 0, 0</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kit-chip kit-chip--line" style="background:#FFFFFF"></div>
+        <h3 class="kit-color-name">White</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-white">#FFFFFF</span><button class="kit-copy" type="button" data-copy="hex-white" aria-label="Copy White HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>255, 255, 255</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kit-chip kit-chip--line" style="background:#FBFBFB"></div>
+        <h3 class="kit-color-name">Off-white</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-off-white">#FBFBFB</span><button class="kit-copy" type="button" data-copy="hex-off-white" aria-label="Copy Off-white HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>251, 251, 251</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kit-chip" style="background:#A5F300"></div>
+        <h3 class="kit-color-name">Lime green</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-lime-green">#A5F300</span><button class="kit-copy" type="button" data-copy="hex-lime-green" aria-label="Copy Lime green HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>165, 243, 0</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kit-chip" style="background:#00AC1D"></div>
+        <h3 class="kit-color-name">Green</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-green">#00AC1D</span><button class="kit-copy" type="button" data-copy="hex-green" aria-label="Copy Green HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>0, 172, 29</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kit-chip" style="background:#006B2A"></div>
+        <h3 class="kit-color-name">Dark green</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-dark-green">#006B2A</span><button class="kit-copy" type="button" data-copy="hex-dark-green" aria-label="Copy Dark green HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>0, 107, 42</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kit-chip" style="background:#000D42"></div>
+        <h3 class="kit-color-name">Deep navy</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-deep-navy">#000D42</span><button class="kit-copy" type="button" data-copy="hex-deep-navy" aria-label="Copy Deep navy HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>0, 13, 66</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="kit-chip" style="background:#3FC2CD"></div>
+        <h3 class="kit-color-name">Cyan</h3>
+        <dl class="kit-color-info">
+          <div><dt>HEX</dt><dd><span id="hex-cyan">#3FC2CD</span><button class="kit-copy" type="button" data-copy="hex-cyan" aria-label="Copy Cyan HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
+          <div><dt>RGB</dt><dd>63, 194, 205</dd></div>
+        </dl>
       </div>
     </div>
   </section>
