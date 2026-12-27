@@ -302,7 +302,7 @@
       </div>
       <div class="kit-spec">
         <p class="kit-class">.mj-section</p>
-        <p class="kit-font">Heading 4 columns, text 8 columns. Stacked below 992px</p>
+        <p class="kit-font">Heading 4 columns, text 8 columns. Stacked below 992px<br>Read More: ABC Diatype Regular at weight 700, not ABC Diatype Bold</p>
         <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="schema-html-box">HTML</button><button class="kit-copy" type="button" data-copy="schema-html" aria-label="Copy schema HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="schema-html-box" hidden><code id="schema-html">&lt;section class="mj-section"&gt;
   &lt;div class="container"&gt;
     &lt;div class="row g-0"&gt;
@@ -384,7 +384,7 @@
   border: 0;
   background: none;
   color: #000;
-  font: 700 12px/1 "ABC Diatype Faux Bold", var(--font-sans);
+  font: 700 12px/1 "ABC Diatype Regular", var(--font-sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -405,7 +405,7 @@
 .mj-more:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .mj-more-box svg { transition: none; } }
 @font-face {
-  font-family: "ABC Diatype Faux Bold";
+  font-family: "ABC Diatype Regular";
   src: url("ABCDiatype-Regular.woff2") format("woff2"),
        url("ABCDiatype-Regular.woff") format("woff");
   font-weight: 400;
@@ -538,10 +538,13 @@
         <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
         <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
         <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
       </div></div></div>
       <div class="kit-spec">
         <p class="kit-class">.lcell-grid</p>
-        <p class="kit-font">Senior Leadership grid. 3 across on desktop and iPad, 2 on phone</p>
+        <p class="kit-font">Senior Leadership cells. 4 across on desktop, 3 on iPad, 2 on phone</p>
         <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="grid-html-box">HTML</button><button class="kit-copy" type="button" data-copy="grid-html" aria-label="Copy grid HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="grid-html-box" hidden><code id="grid-html">&lt;div class="container"&gt;
   &lt;div class="lcell-grid" style="--lcell-line: #000"&gt;
     &lt;!-- one per person --&gt;
@@ -596,11 +599,10 @@
 }
 .lcell-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 70%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 1px 0;
 }
-@media (max-width: 991.98px) { .lcell-grid { width: 100%; } }
+@media (max-width: 991.98px) { .lcell-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767.98px) { .lcell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lcell-ph {
   display: block;

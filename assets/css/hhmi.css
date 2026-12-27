@@ -384,9 +384,9 @@ a.brand-tile:hover, a.brand-tile:focus-visible { color: var(--ink); }
   .mj-row1.mj-head::after { top: 0; }
 }
 
-/* Read More in a .mj-body cell: label (faked bold, see fonts.css) and a 50px arrow box in the cell's bottom-right
+/* Read More in a .mj-body cell: label (ABC Diatype Regular at weight 700, see fonts.css) and a 50px arrow box in the cell's bottom-right
    corner; its right and bottom edges are the grid lines. Needs assets/js/read-more.js. Build 3 and the guidelines
-   still have their own copy, with real bold. Shown on kits.html (keep the two in step). */
+   still have their own copy, which uses ABC Diatype Bold. Shown on kits.html (keep the two in step). */
 .mj-body:has(.mj-more) { padding-bottom: 90px; }
 .mj-more {
   position: absolute;
@@ -399,7 +399,7 @@ a.brand-tile:hover, a.brand-tile:focus-visible { color: var(--ink); }
   border: 0;
   background: none;
   color: #000;
-  font: 700 12px/1 "ABC Diatype Faux Bold", var(--font-sans);
+  font: 700 12px/1 "ABC Diatype Regular", var(--font-sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
@@ -948,17 +948,16 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
   text-wrap: balance;
 }
 
-/* The Senior Leadership grid, for any page: same columns, cell sizes and line gaps. On desktop it is 70% of the
-   .container, as there (the heading takes the other 30%). .lcell-row is the same cells in one row
+/* The Senior Leadership cells, for any page: same line gaps and spacing. .lcell-grid is 4 across and fills the
+   .container (3 on tablets, 2 on phones). .lcell-row is the same cells in one row
    that you drag sideways; it needs assets/js/lcell-row.js. .lcell-ph is a grey placeholder for the photo.
    Shown on kits.html with copyable code (keep the two in step). */
 .lcell-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 70%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 1px 0;
 }
-@media (max-width: 991.98px) { .lcell-grid { width: 100%; } }
+@media (max-width: 991.98px) { .lcell-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767.98px) { .lcell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lcell-row {
   --cell-w: calc((100vw - 24px) / 2);

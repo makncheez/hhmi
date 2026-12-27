@@ -39,10 +39,11 @@
   font-display: swap;
 }
 
-/* Faked bold: the Regular file under its own name with no bold, so weight 700 makes the browser thicken it.
-   Used by the global Read More button (.mj-more in hhmi.css). Real bold is "ABC Diatype" at 700. */
+/* "ABC Diatype Regular": the Regular file under its own name, with no Bold file attached. At weight 700 the browser
+   draws a heavier Regular, not ABC Diatype Bold. Used by the global Read More button (.mj-more in hhmi.css).
+   For ABC Diatype Bold, use "ABC Diatype" at 700. */
 @font-face {
-  font-family: "ABC Diatype Faux Bold";
+  font-family: "ABC Diatype Regular";
   src: url("ABCDiatype-Regular.woff2") format("woff2"),
        url("ABCDiatype-Regular.woff") format("woff");
   font-weight: 400;
