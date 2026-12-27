@@ -22,6 +22,26 @@ body {
     font: 400 17px/1.35 var(--font-sans);   /* global body paragraph: ABC Diatype Regular 17px, line-height 1.35em (~23px) */
     -webkit-font-smoothing: antialiased;
   }
+/* Global type classes: use these on new pages. Shown with copyable code on kits.html (keep the two in step). */
+.type-hero {
+  margin: 0;
+  font: 400 4.74vw/1.08 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+@media (max-width: 767.98px) {
+  .type-hero { font-size: clamp(32px, 9vw, 56px); }
+}
+.type-header {
+  margin: 0;
+  font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+.type-body {
+  margin: 0;
+  font: 400 17px/1.35 var(--font-sans);
+}
+.type-body + .type-body { margin-top: 1.35em; }
+
 .site-bar {
     position: fixed;
     inset: 0 0 auto 0;

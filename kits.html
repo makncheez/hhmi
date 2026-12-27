@@ -1,0 +1,183 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Design Kits | HHMI</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/css/hhmi.css">
+<style>
+  /* ---- The design kit page's own layout. Prefix: kit- ----
+     White page showing the type and components as they ship. To add a component, copy a
+     <section class="kit-sec"> block below; The full spec is in guidelines.html. */
+  .kit { padding: calc(var(--bar-h) + 72px) 24px 140px; background: #fff; color: #000; }
+  .kit-sec + .kit-sec { margin-top: 140px; }
+  .kit-label { margin: 0 0 32px; font: 400 clamp(18px, 1.6vw, 22px)/1.25 var(--font-sans); }   /* Card title size */
+
+  /* Typography: the hero column is wide enough for "Understanding how" at its live size */
+  .kit-type { display: grid; grid-template-columns: 45vw 21vw minmax(0, 1fr); gap: 2.5vw; margin-top: 88px; }
+  @media (max-width: 991.98px) { .kit-type { grid-template-columns: minmax(0, 1fr); gap: 72px; margin-top: 56px; } .kit-label { margin-bottom: 20px; } }
+  @media (max-width: 575.98px) { .kit { padding-left: 12px; padding-right: 12px; } }
+
+  /* Each column shares three rows (label, sample, code), so the code lines up across the page */
+  .kit-type { grid-template-rows: auto auto auto; row-gap: 0; }
+  .kit-type > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (max-width: 991.98px) { .kit-type { grid-template-rows: none; } .kit-type > div { display: block; grid-row: auto; } .kit-type > div + div { margin-top: 88px; } }
+
+  /* Class name and copyable code. The samples use the .type- classes in hhmi.css; the CSS shown
+     here is a copy of those rules, so change both together. */
+  .kit-spec { margin-top: 56px; }
+  .kit-class { margin: 0 0 16px; padding-top: 16px; border-top: 1px solid #000; font: 400 18px/1.2 var(--font-mono); letter-spacing: .02em; }
+  .kit-code + .kit-code { margin-top: 12px; }
+  .kit-code { background: #f4f4f4; }
+  .kit-code-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 0 16px; color: #595959; font: 400 12px/1 var(--font-mono); letter-spacing: .08em; }
+  .kit-copy { min-width: 70px; padding: 8px 10px; border: 0; border-radius: 4px; background: #000; color: #fff; font: inherit; text-transform: uppercase; cursor: pointer; }
+  .kit-copy:hover, .kit-copy.is-done { background: #a5f300; color: #000; }
+  .kit-copy:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+  .kit-code pre { margin: 0; padding: 12px 16px 18px; color: #000; font: 400 13px/1.6 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; }
+  .kit-code code { color: inherit; font: inherit; }
+
+  /* Not needed on this page: the menu button and Stay Connected (both come with the shared includes) */
+  .page-kits .explore, .page-kits .nl { display: none; }
+
+  /* Device switch (top right): phone and tablet show this same page in a frame of that width, so the
+     vw sizes and breakpoints are the real ones. Desktop is the normal page. */
+  .kit-devices { position: fixed; top: calc((var(--bar-h) - 32px) / 2); right: 24px; z-index: 1031; display: flex; gap: 8px; }
+  .kit-devices button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid #000; border-radius: 50%; background: #fff; color: #000; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .kit-devices button:hover { background: #a5f300; }
+  .kit-devices button[aria-pressed="true"] { background: #000; color: #fff; box-shadow: 0 0 0 1px #fff; }   /* the white ring only shows over the black footer */
+  .kit-devices button:focus-visible { outline: 2px solid #00ac1d; outline-offset: 2px; }
+  .kit-devices svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 575.98px) { .kit-devices { right: 12px; } }
+  .kit-stage { position: fixed; inset: 0; z-index: 1020; padding: calc(var(--bar-h) + 16px) 12px 24px; overflow: hidden; background: #ececec; color: #000; }
+  .kit-stage[hidden] { display: none; }
+  .kit-stage-label { height: 20px; margin: 0 0 12px; text-align: center; font: 400 13px/20px var(--font-mono); letter-spacing: .02em; }
+  .kit-stage-fit { position: relative; height: calc(100% - 32px); }
+  .kit-stage iframe { position: absolute; top: 0; left: 50%; border: 0; background: #fff; box-shadow: 0 0 0 1px #000; transform-origin: 0 0; }
+  body.is-device { overflow: hidden; }
+  body.is-device main { visibility: hidden; }
+  /* Inside the frame: only the kit itself */
+  .is-embed { scrollbar-width: thin; }
+  .is-embed .site-bar, .is-embed .kit-devices, .is-embed .mfoot, .is-embed .mf-stage, .is-embed .mf-reveal { display: none; }
+  .is-embed .kit { padding-top: 40px; padding-bottom: 64px; }
+</style>
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('is-embed');</script>
+</head>
+<body class="page-kits">
+
+{% include site-header.html current="kits.html" campus="Web Design Kits" campus_href="kits.html" %}
+
+<div class="kit-devices" role="group" aria-label="Preview at screen size">
+  <button type="button" data-device="Phone" data-w="390" data-h="844" aria-pressed="false" aria-label="Phone, 390px" title="Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></button>
+  <button type="button" data-device="iPad" data-w="768" data-h="1024" aria-pressed="false" aria-label="iPad, 768px" title="iPad"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M11 18.5h2"/></svg></button>
+  <button type="button" data-device="Desktop" aria-pressed="true" aria-label="Desktop, full window" title="Desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v3.5M8 20.5h8"/></svg></button>
+</div>
+<div class="kit-stage" id="kitStage" hidden>
+  <p class="kit-stage-label" aria-live="polite"></p>
+  <div class="kit-stage-fit"></div>
+</div>
+
+<main>
+<div class="kit">
+  <h1 class="visually-hidden">HHMI Web Design Kits</h1>
+
+  <!-- ============================================================ Typography -->
+  <section class="kit-sec" id="type" aria-labelledby="typeTitle">
+    <h2 class="hs-title-main" id="typeTitle">Typography</h2>
+    <div class="kit-type">
+      <div>
+        <h3 class="kit-label">Hero Copy</h3>
+        <p class="type-hero">Understanding how brains generate behavior</p>
+        <div class="kit-spec">
+          <p class="kit-class">.type-hero</p>
+          <div class="kit-code"><div class="kit-code-bar"><span>HTML</span><button class="kit-copy" type="button" data-copy="hero-html" aria-label="Copy hero HTML">Copy</button></div><pre><code id="hero-html">&lt;h1 class="type-hero"&gt;Hero copy&lt;/h1&gt;</code></pre></div>
+          <div class="kit-code"><div class="kit-code-bar"><span>CSS</span><button class="kit-copy" type="button" data-copy="hero-css" aria-label="Copy hero CSS">Copy</button></div><pre><code id="hero-css">.type-hero {
+  margin: 0;
+  font: 400 4.74vw/1.08 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+@media (max-width: 767.98px) {
+  .type-hero { font-size: clamp(32px, 9vw, 56px); }
+}</code></pre></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="kit-label">Header</h3>
+        <p class="type-header">Janelia at a Glance</p>
+        <div class="kit-spec">
+          <p class="kit-class">.type-header</p>
+          <div class="kit-code"><div class="kit-code-bar"><span>HTML</span><button class="kit-copy" type="button" data-copy="header-html" aria-label="Copy header HTML">Copy</button></div><pre><code id="header-html">&lt;h2 class="type-header"&gt;Header&lt;/h2&gt;</code></pre></div>
+          <div class="kit-code"><div class="kit-code-bar"><span>CSS</span><button class="kit-copy" type="button" data-copy="header-css" aria-label="Copy header CSS">Copy</button></div><pre><code id="header-css">.type-header {
+  margin: 0;
+  font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+  letter-spacing: -0.005em;
+}</code></pre></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="kit-label">Body Paragraph</h3>
+        <div><p class="type-body">Janelia is a vibrant research campus built to bring people together. Labs, offices, and social spaces sit close to one another, so colleagues often cross paths. “Janelians” grab coffee together in Bob’s Pub and lunch at large, shared tables. Located in Ashburn, Virginia, the campus is about 10 miles north of Washington Dulles International Airport. A campus shuttle connects to the Washington Metro.</p>
+        <p class="type-body">Many scientists and their families choose to live in furnished and unfurnished apartments on campus. Other campus amenities include multiple dining options, nationally accredited childcare for children six weeks to five years old, 24-hour fitness facilities, walking and jogging trails, social clubs, and community groups.</p>
+        </div>
+        <div class="kit-spec">
+          <p class="kit-class">.type-body</p>
+          <div class="kit-code"><div class="kit-code-bar"><span>HTML</span><button class="kit-copy" type="button" data-copy="body-html" aria-label="Copy body HTML">Copy</button></div><pre><code id="body-html">&lt;p class="type-body"&gt;Body paragraph&lt;/p&gt;</code></pre></div>
+          <div class="kit-code"><div class="kit-code-bar"><span>CSS</span><button class="kit-copy" type="button" data-copy="body-css" aria-label="Copy body CSS">Copy</button></div><pre><code id="body-css">.type-body {
+  margin: 0;
+  font: 400 17px/1.35 var(--font-sans);
+}
+.type-body + .type-body { margin-top: 1.35em; }</code></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  {% include site-footer.html %}
+</main>
+{% include site-footer-stage.html %}
+
+<script src="assets/js/site-footer.js"></script>
+<script>
+  /* Device switch */
+  (function () {
+    if (document.documentElement.classList.contains('is-embed')) return;
+    var btns = [].slice.call(document.querySelectorAll('.kit-devices button'));
+    var stage = document.getElementById('kitStage'), fit = stage.querySelector('.kit-stage-fit'), label = stage.querySelector('.kit-stage-label');
+    var frame = null, cur = null;
+    function size() {   // true width always; scaled down only when the window is narrower than the device
+      if (!cur) return;
+      var w = +cur.dataset.w, k = Math.min(1, (fit.clientWidth - 2) / w), h = Math.min(+cur.dataset.h, fit.clientHeight / k);
+      frame.style.width = w + 'px'; frame.style.height = h + 'px';
+      frame.style.transform = 'scale(' + k + ') translateX(-50%)';
+      label.textContent = cur.dataset.device + ' · ' + w + 'px' + (k < 1 ? ' · shown at ' + Math.round(k * 100) + '%' : '');
+    }
+    function pick(b) {
+      btns.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      cur = b.dataset.w ? b : null;
+      stage.hidden = !cur; document.body.classList.toggle('is-device', !!cur);
+      if (!cur) return;
+      if (!frame) { frame = document.createElement('iframe'); frame.title = 'Design kit at the chosen screen size'; frame.src = location.pathname + '?embed'; fit.appendChild(frame); }
+      size();
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+    addEventListener('resize', size);
+  })();
+</script>
+<script>
+  /* Copy buttons */
+  document.querySelectorAll('.kit-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = document.getElementById(b.dataset.copy).textContent;
+      function done() { b.textContent = 'Copied'; b.classList.add('is-done'); setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1400); }
+      function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); var ok = document.execCommand('copy'); t.remove(); b.focus(); if (ok) done(); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    });
+  });
+</script>
+</body>
+</html>
