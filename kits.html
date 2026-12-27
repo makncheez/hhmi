@@ -349,35 +349,39 @@
 
     <div class="kit-cont">
       <h3 class="kit-label">Grid</h3>
-      <p class="kit-sub">One row, moving left to right</p>
-      <div class="kit-bleed lcell-row kit-lines">
+      <p class="kit-sub">One row, draggable</p>
+      <div class="kit-bleed lcell-row kit-lines" tabindex="0" role="region" aria-label="Example of a draggable row">
         <div class="lcell-track">
-          <div class="lcell"><div class="lcell-ph"></div></div>
-          <div class="lcell"><div class="lcell-ph"></div></div>
-          <div class="lcell"><div class="lcell-ph"></div></div>
-          <div class="lcell"><div class="lcell-ph"></div></div>
-          <div class="lcell"><div class="lcell-ph"></div></div>
-          <div class="lcell"><div class="lcell-ph"></div></div>
-          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
-          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
-          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
-          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
-          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
-          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
         </div>
       </div>
       <div class="kit-spec">
         <p class="kit-class">.lcell-row</p>
-        <p class="kit-font">Loops without end. Pauses on hover</p>
-        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="row-html-box">HTML</button><button class="kit-copy" type="button" data-copy="row-html" aria-label="Copy moving row HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="row-html-box" hidden><code id="row-html">&lt;div class="lcell-row" style="--lcell-line: #000"&gt;
+        <p class="kit-font">Drag or swipe sideways. Settles on the nearest cell</p>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="row-html-box">HTML</button><button class="kit-copy" type="button" data-copy="row-html" aria-label="Copy draggable row HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="row-html-box" hidden><code id="row-html">&lt;div class="lcell-row" style="--lcell-line: #000" tabindex="0" role="region" aria-label="People"&gt;
   &lt;div class="lcell-track"&gt;
-    &lt;!-- 6 cells or more --&gt;
-    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;!-- the same cells again, for the loop --&gt;
-    &lt;div class="lcell" aria-hidden="true"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;!-- one per person --&gt;
+    &lt;div class="lcell"&gt;
+      &lt;div class="person person--static"&gt;
+        &lt;span class="lcell-ph"&gt;&lt;/span&gt;
+        &lt;span class="person-name"&gt;Name&lt;/span&gt;
+        &lt;span class="person-title"&gt;Title&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
-&lt;/div&gt;</code></pre></div>
-        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="row-css-box">CSS</button><button class="kit-copy" type="button" data-copy="row-css" aria-label="Copy moving row CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="row-css-box" hidden><code id="row-css">.lcell { position: relative; }
+&lt;/div&gt;
+
+&lt;!-- once, before &lt;/body&gt; --&gt;
+&lt;script src="assets/js/lcell-row.js"&gt;&lt;/script&gt;</code></pre></div>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="row-css-box">CSS</button><button class="kit-copy" type="button" data-copy="row-css" aria-label="Copy draggable row CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="row-css-box" hidden><code id="row-css">.lcell { position: relative; }
 .lcell::before, .lcell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--lcell-line, #fff); }
 .lcell::before {
   top: calc(var(--line-w, 1px) / -2); bottom: calc(var(--line-w, 1px) / -2);
@@ -389,30 +393,67 @@
   left: calc(var(--line-w, 1px) / -2); right: calc(var(--line-w, 1px) / -2);
   border-left-width: var(--line-w, 1px); border-right-width: var(--line-w, 1px);
 }
-.lcell-row {
-  overflow: hidden;
-  padding: 1px 0;
+.lcell .person {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 10% 10% var(--cell-pad, clamp(20px, 2.6vw, 38px));
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
 }
+.lcell .person-name {
+  display: block;
+  min-height: 2.4em;
+  margin: clamp(24px, 3vw, 40px) 0 12px;
+  font: 400 clamp(18px, 1.6vw, 22px)/1.2 var(--font-sans);
+}
+.lcell .person-title {
+  font: 400 clamp(14px, 1.1vw, 16px)/1.4 var(--font-sans);
+  display: block;
+  margin: 0 auto;
+  max-width: 18em;
+  text-wrap: balance;
+}
+.lcell-row {
+  --cell-w: calc((100vw - 24px) / 2);
+  padding: 0 12px;
+  scroll-padding: 0 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.lcell-row::-webkit-scrollbar { display: none; }
+@media (min-width: 576px)  { .lcell-row { --cell-w: 258px; } }
+@media (min-width: 768px)  { .lcell-row { --cell-w: 232px; } }
+@media (min-width: 992px)  { .lcell-row { --cell-w: 218.4px; } }
+@media (min-width: 1200px) { .lcell-row { --cell-w: 260.4px; } }
+@media (min-width: 1400px) { .lcell-row { --cell-w: 302.4px; } }
 .lcell-track {
   display: flex;
   width: max-content;
-  animation: lcell-move 48s linear infinite;
+  padding: 1px 0;
 }
+.lcell-track::after { content: ""; flex: 0 0 12px; }
 .lcell-track &gt; .lcell {
   flex: none;
-  width: max(200px, 23vw);
+  width: var(--cell-w);
+  scroll-snap-align: start;
 }
-.lcell-row:hover .lcell-track { animation-play-state: paused; }
-@keyframes lcell-move {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lcell-row { overflow-x: auto; }
-  .lcell-track { animation: none; }
-}
+.lcell-row.is-dragging, .lcell-row.is-gliding { scroll-snap-type: none; }
+.lcell-row.is-dragging { user-select: none; -webkit-user-select: none; }
+.lcell-row.is-holding, .lcell-row.is-holding * { cursor: grabbing !important; }
+.lcell-row:focus-visible { outline: 2px solid var(--lcell-line, #fff); outline-offset: -2px; }
 .lcell-ph {
-  margin: 10%;
+  display: block;
   aspect-ratio: 1 / 1;
   background: #d9d9d9;
 }</code></pre></div>
@@ -420,28 +461,29 @@
 
       <p class="kit-sub kit-sub--next">Rows and columns</p>
       <div class="kit-bleed"><div class="container"><div class="lcell-grid kit-lines">
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
-        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
       </div></div></div>
       <div class="kit-spec">
         <p class="kit-class">.lcell-grid</p>
-        <p class="kit-font">4 across on desktop, 3 on iPad, 2 on phone</p>
+        <p class="kit-font">Senior Leadership grid. 3 across on desktop and iPad, 2 on phone</p>
         <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="grid-html-box">HTML</button><button class="kit-copy" type="button" data-copy="grid-html" aria-label="Copy grid HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="grid-html-box" hidden><code id="grid-html">&lt;div class="container"&gt;
   &lt;div class="lcell-grid" style="--lcell-line: #000"&gt;
-    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;!-- one per person --&gt;
+    &lt;div class="lcell"&gt;
+      &lt;div class="person person--static"&gt;
+        &lt;span class="lcell-ph"&gt;&lt;/span&gt;
+        &lt;span class="person-name"&gt;Name&lt;/span&gt;
+        &lt;span class="person-title"&gt;Title&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre></div>
         <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="grid-css-box">CSS</button><button class="kit-copy" type="button" data-copy="grid-css" aria-label="Copy grid CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="grid-css-box" hidden><code id="grid-css">.lcell { position: relative; }
@@ -456,15 +498,44 @@
   left: calc(var(--line-w, 1px) / -2); right: calc(var(--line-w, 1px) / -2);
   border-left-width: var(--line-w, 1px); border-right-width: var(--line-w, 1px);
 }
+.lcell .person {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 10% 10% var(--cell-pad, clamp(20px, 2.6vw, 38px));
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+.lcell .person-name {
+  display: block;
+  min-height: 2.4em;
+  margin: clamp(24px, 3vw, 40px) 0 12px;
+  font: 400 clamp(18px, 1.6vw, 22px)/1.2 var(--font-sans);
+}
+.lcell .person-title {
+  font: 400 clamp(14px, 1.1vw, 16px)/1.4 var(--font-sans);
+  display: block;
+  margin: 0 auto;
+  max-width: 18em;
+  text-wrap: balance;
+}
 .lcell-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 70%;
   padding: 1px 0;
 }
-@media (max-width: 991.98px) { .lcell-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 991.98px) { .lcell-grid { width: 100%; } }
 @media (max-width: 767.98px) { .lcell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lcell-ph {
-  margin: 10%;
+  display: block;
   aspect-ratio: 1 / 1;
   background: #d9d9d9;
 }</code></pre></div>
@@ -478,6 +549,7 @@
 {% include site-footer-stage.html %}
 
 <script src="assets/js/site-footer.js"></script>
+<script src="assets/js/lcell-row.js"></script>
 <script>
   /* Device switch */
   (function () {

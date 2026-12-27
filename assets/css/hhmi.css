@@ -912,40 +912,51 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
   text-wrap: balance;
 }
 
-/* Lined cells (.lcell) in a grid, or in one row that moves left to right without end. Shown on kits.html with
-   copyable code (keep the two in step). The row needs its cells twice; the second set is hidden from screen readers.
-   .lcell-ph is a grey placeholder. */
+/* The Senior Leadership grid, for any page: same columns, cell sizes and line gaps. On desktop it is 70% of the
+   .container, as there (the heading takes the other 30%). .lcell-row is the same cells in one row
+   that you drag sideways; it needs assets/js/lcell-row.js. .lcell-ph is a grey placeholder for the photo.
+   Shown on kits.html with copyable code (keep the two in step). */
 .lcell-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 70%;
   padding: 1px 0;
 }
-@media (max-width: 991.98px) { .lcell-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 991.98px) { .lcell-grid { width: 100%; } }
 @media (max-width: 767.98px) { .lcell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lcell-row {
-  overflow: hidden;
-  padding: 1px 0;
+  --cell-w: calc((100vw - 24px) / 2);
+  padding: 0 12px;
+  scroll-padding: 0 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
 }
+.lcell-row::-webkit-scrollbar { display: none; }
+@media (min-width: 576px)  { .lcell-row { --cell-w: 258px; } }
+@media (min-width: 768px)  { .lcell-row { --cell-w: 232px; } }
+@media (min-width: 992px)  { .lcell-row { --cell-w: 218.4px; } }
+@media (min-width: 1200px) { .lcell-row { --cell-w: 260.4px; } }
+@media (min-width: 1400px) { .lcell-row { --cell-w: 302.4px; } }
 .lcell-track {
   display: flex;
   width: max-content;
-  animation: lcell-move 48s linear infinite;
+  padding: 1px 0;
 }
+.lcell-track::after { content: ""; flex: 0 0 12px; }
 .lcell-track > .lcell {
   flex: none;
-  width: max(200px, 23vw);
+  width: var(--cell-w);
+  scroll-snap-align: start;
 }
-.lcell-row:hover .lcell-track { animation-play-state: paused; }
-@keyframes lcell-move {
-  from { transform: translateX(-50%); }
-  to   { transform: translateX(0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .lcell-row { overflow-x: auto; }
-  .lcell-track { animation: none; }
-}
+.lcell-row.is-dragging, .lcell-row.is-gliding { scroll-snap-type: none; }
+.lcell-row.is-dragging { user-select: none; -webkit-user-select: none; }
+.lcell-row.is-holding, .lcell-row.is-holding * { cursor: grabbing !important; }
+.lcell-row:focus-visible { outline: 2px solid var(--lcell-line, #fff); outline-offset: -2px; }
 .lcell-ph {
-  margin: 10%;
+  display: block;
   aspect-ratio: 1 / 1;
   background: #d9d9d9;
 }
