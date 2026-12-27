@@ -184,7 +184,7 @@
       cur = b.dataset.w ? b : null;
       stage.hidden = !cur; document.body.classList.toggle('is-device', !!cur);
       if (!cur) return;
-      if (!frame) { frame = document.createElement('iframe'); frame.title = 'Design kit at the chosen screen size'; frame.src = location.pathname + '?embed'; fit.appendChild(frame); }
+      if (!frame) { frame = document.createElement('iframe'); frame.title = 'Design kit at the chosen screen size'; frame.src = location.pathname + '?embed&v=' + Date.parse(document.lastModified);   /* v: a new address after each update, so the frame never shows an old saved copy */ fit.appendChild(frame); }
       size();
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
