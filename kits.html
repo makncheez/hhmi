@@ -76,6 +76,7 @@
   .kit-sub { margin: 0 0 24px; font: 400 16px/1.3 var(--font-sans); }
   .kit-sub--next { margin-top: 120px; }
   .kit-lines { --lcell-line: #000; }               /* black cell lines on the white page */
+  .kit-lines .person-title { min-height: 2.8em; }  /* room for two lines, so the cells are as tall as Senior Leadership's */
   .kit-cont .kit-spec { max-width: 45vw; }
   @media (max-width: 991.98px) { .kit-cont { margin-top: 56px; } .kit-cont + .kit-cont { margin-top: 110px; } .kit-sub--next { margin-top: 88px; } .kit-cont .kit-spec { max-width: none; } }
   @media (max-width: 575.98px) { .kit-bleed { margin: 0 -12px; } }
@@ -288,7 +289,14 @@
             <div class="col-12 col-lg-4 mj-cell mj-head mj-row1"><h4 class="mj-title">Mission</h4></div>
             <div class="col-12 col-lg-8 mj-cell mj-body mj-row1"><p class="mj-text">HHMI’s Janelia Research Campus in Ashburn, Virginia, is undertaking an ambitious, decade-long mission to understand how a complex brain generates behavior, and to develop a new mode of discovery in which biologists and AI work together to drive science forward. Our grand challenge is to build a mechanistic account connecting molecules, neural circuits, brain activity, and complex behavior in a whole animal in motion.</p></div>
             <div class="col-12 col-lg-4 mj-cell mj-head mj-row2"><h4 class="mj-title">Journey</h4></div>
-            <div class="col-12 col-lg-8 mj-cell mj-body mj-row2"><p class="mj-text">After centuries of investigation, scientists still cannot explain how the brain integrates sensory information, internal states, memories, and physiology to produce behaviors. Understanding the fundamental function of the brain is vital not only in its own right, but as the key to making real progress against brain disorders, like Alzheimer’s disease and depression, that impact hundreds of millions of people worldwide.</p></div>
+            <div class="col-12 col-lg-8 mj-cell mj-body mj-row2">
+              <p class="mj-text">After centuries of investigation, scientists still cannot explain how the brain integrates sensory information, internal states, memories, and physiology to produce behaviors. Understanding the fundamental function of the brain is vital not only in its own right, but as the key to making real progress against brain disorders, like Alzheimer’s disease and depression, that impact hundreds of millions of people worldwide.</p>
+              <div class="mj-extra" id="kitJourneyMore"><div>
+                <p>Two forces have converged to bring what was previously impossible within reach: a new generation of tools that lets us observe whole biological systems with a completeness that wasn’t possible a decade ago, and AI capable of parsing data at scales no human scientist can manage. The identification of a new experimental model, Danionella — a small fish that stays transparent into adulthood — also now gives researchers a way to see the whole brain at work.</p>
+                <p>Seizing the moment requires exactly what Janelia was built to provide: sustained support, shared infrastructure, interdisciplinary teams, and the long horizons necessary to ask the hard questions.</p>
+              </div></div>
+              <button class="mj-more" type="button" aria-expanded="false" aria-controls="kitJourneyMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about the journey</span><span class="mj-more-box" aria-hidden="true"><svg viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg></span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -301,10 +309,22 @@
       &lt;div class="col-12 col-lg-4 mj-cell mj-head mj-row1"&gt;&lt;h3 class="mj-title"&gt;Mission&lt;/h3&gt;&lt;/div&gt;
       &lt;div class="col-12 col-lg-8 mj-cell mj-body mj-row1"&gt;&lt;p class="mj-text"&gt;Text&lt;/p&gt;&lt;/div&gt;
       &lt;div class="col-12 col-lg-4 mj-cell mj-head mj-row2"&gt;&lt;h3 class="mj-title"&gt;Journey&lt;/h3&gt;&lt;/div&gt;
-      &lt;div class="col-12 col-lg-8 mj-cell mj-body mj-row2"&gt;&lt;p class="mj-text"&gt;Text&lt;/p&gt;&lt;/div&gt;
+      &lt;div class="col-12 col-lg-8 mj-cell mj-body mj-row2"&gt;
+        &lt;p class="mj-text"&gt;Text&lt;/p&gt;
+        &lt;div class="mj-extra" id="journeyMore"&gt;&lt;div&gt;
+          &lt;p&gt;Extra text&lt;/p&gt;
+        &lt;/div&gt;&lt;/div&gt;
+        &lt;button class="mj-more" type="button" aria-expanded="false" aria-controls="journeyMore"&gt;
+          &lt;span class="mj-more-label"&gt;Read More&lt;/span&gt;
+          &lt;span class="mj-more-box" aria-hidden="true"&gt;&lt;svg viewBox="0 0 34 36" fill="none" aria-hidden="true"&gt;&lt;path d="M0.79 18H23" stroke="black" stroke-width="1.58073" stroke-linecap="round"/&gt;&lt;path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round" stroke="black"/&gt;&lt;/svg&gt;&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
-&lt;/section&gt;</code></pre></div>
+&lt;/section&gt;
+
+&lt;!-- once, before &lt;/body&gt; --&gt;
+&lt;script src="assets/js/read-more.js"&gt;&lt;/script&gt;</code></pre></div>
         <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="schema-css-box">CSS</button><button class="kit-copy" type="button" data-copy="schema-css" aria-label="Copy schema CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="schema-css-box" hidden><code id="schema-css">.mj-section {
   --grid-line: #000;
   --line-w: 1px;
@@ -343,24 +363,72 @@
   .mj-body { padding-top: 0; padding-bottom: 40px; }
   .mj-body::after { top: 0; }
   .mj-row1.mj-head::after { top: 0; }
+}
+.mj-extra { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+.mj-extra &gt; div { overflow: hidden; }
+.mj-extra.is-open { grid-template-rows: 1fr; }
+.mj-extra p { margin: 1.35em 0 0; }
+.mj-extra--cont p:first-child { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .mj-extra { transition: none; }
+}
+.mj-body:has(.mj-more) { padding-bottom: 90px; }
+.mj-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  font: 700 12px/1 "ABC Diatype Faux Bold", var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mj-more-box {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-top: 1px solid #000;
+  border-left: 1px solid #000;
+}
+.mj-row2 .mj-more-box { border-bottom: 1px solid #000; }
+.mj-more-box svg { width: 24px; height: 25px; transform: rotate(90deg); transition: transform .35s ease; }
+.mj-more[aria-expanded="true"] .mj-more-box svg { transform: rotate(-90deg); }
+.mj-more:hover, .mj-more:focus-visible { color: #006b2a; }
+.mj-more:hover .mj-more-box svg path, .mj-more:focus-visible .mj-more-box svg path { stroke: #006b2a; }
+.mj-more:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .mj-more-box svg { transition: none; } }
+@font-face {
+  font-family: "ABC Diatype Faux Bold";
+  src: url("ABCDiatype-Regular.woff2") format("woff2"),
+       url("ABCDiatype-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }</code></pre></div>
       </div>
     </div>
 
     <div class="kit-cont">
-      <h3 class="kit-label">Grid</h3>
+      <h3 class="kit-label">Schema Grid</h3>
       <p class="kit-sub">One row, draggable</p>
       <div class="kit-bleed lcell-row kit-lines" tabindex="0" role="region" aria-label="Example of a draggable row">
         <div class="lcell-track">
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+          <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
         </div>
       </div>
       <div class="kit-spec">
@@ -372,8 +440,8 @@
     &lt;div class="lcell"&gt;
       &lt;div class="person person--static"&gt;
         &lt;span class="lcell-ph"&gt;&lt;/span&gt;
-        &lt;span class="person-name"&gt;Name&lt;/span&gt;
-        &lt;span class="person-title"&gt;Title&lt;/span&gt;
+        &lt;span class="person-name"&gt;Label&lt;/span&gt;
+        &lt;span class="person-title"&gt;Sentence&lt;/span&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -461,15 +529,15 @@
 
       <p class="kit-sub kit-sub--next">Rows and columns</p>
       <div class="kit-bleed"><div class="container"><div class="lcell-grid kit-lines">
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
-        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Name</span><span class="person-title">Title, line one<br>Line two</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
+        <div class="lcell"><div class="person person--static"><span class="lcell-ph"></span><span class="person-name">Label</span><span class="person-title">Sentence</span></div></div>
       </div></div></div>
       <div class="kit-spec">
         <p class="kit-class">.lcell-grid</p>
@@ -480,8 +548,8 @@
     &lt;div class="lcell"&gt;
       &lt;div class="person person--static"&gt;
         &lt;span class="lcell-ph"&gt;&lt;/span&gt;
-        &lt;span class="person-name"&gt;Name&lt;/span&gt;
-        &lt;span class="person-title"&gt;Title&lt;/span&gt;
+        &lt;span class="person-name"&gt;Label&lt;/span&gt;
+        &lt;span class="person-title"&gt;Sentence&lt;/span&gt;
       &lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
@@ -550,6 +618,7 @@
 
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/lcell-row.js"></script>
+<script src="assets/js/read-more.js"></script>
 <script>
   /* Device switch */
   (function () {

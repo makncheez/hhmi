@@ -384,6 +384,42 @@ a.brand-tile:hover, a.brand-tile:focus-visible { color: var(--ink); }
   .mj-row1.mj-head::after { top: 0; }
 }
 
+/* Read More in a .mj-body cell: label (faked bold, see fonts.css) and a 50px arrow box in the cell's bottom-right
+   corner; its right and bottom edges are the grid lines. Needs assets/js/read-more.js. Build 3 and the guidelines
+   still have their own copy, with real bold. Shown on kits.html (keep the two in step). */
+.mj-body:has(.mj-more) { padding-bottom: 90px; }
+.mj-more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  font: 700 12px/1 "ABC Diatype Faux Bold", var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mj-more-box {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-top: 1px solid #000;
+  border-left: 1px solid #000;
+}
+.mj-row2 .mj-more-box { border-bottom: 1px solid #000; }
+.mj-more-box svg { width: 24px; height: 25px; transform: rotate(90deg); transition: transform .35s ease; }
+.mj-more[aria-expanded="true"] .mj-more-box svg { transform: rotate(-90deg); }
+.mj-more:hover, .mj-more:focus-visible { color: #006b2a; }
+.mj-more:hover .mj-more-box svg path, .mj-more:focus-visible .mj-more-box svg path { stroke: #006b2a; }
+.mj-more:focus-visible { outline: 2px solid #006b2a; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .mj-more-box svg { transition: none; } }
+
 main { position: relative; z-index: 1; background: var(--page-bg); }
 .mfoot { --dim: #9a9a9a; --soft: #cfcfcf; --rule: #2b2b2b; background: #000; color: #fff; font: 400 15px/1.4 var(--font-sans); }
 .mfoot a { color: inherit; text-decoration: none; cursor: pointer; }
