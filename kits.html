@@ -28,6 +28,8 @@
   .kit-type > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (max-width: 991.98px) { .kit-type { grid-template-rows: none; } .kit-type > div { display: block; grid-row: auto; } .kit-type > div + div { margin-top: 88px; } }
 
+  .kit-measure { max-width: 520px; }   /* about the line length on Careers */
+  @media (min-width: 992px) { .kit-type > div:nth-child(n+4) { margin-top: 120px; } }   /* second row of styles */
   .kit-now { min-height: 1.3em; margin: 28px 0 0; font: 400 16px/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }   /* live font size / line height */
 
   /* Class name and copyable code. The samples use the .type- classes in hhmi.css; the CSS shown
@@ -154,6 +156,24 @@
   font: 400 17px/1.35 var(--font-sans);
 }
 .type-body + .type-body { margin-top: 1.35em; }</code></pre></div>
+        </div>
+      </div>
+      <div>
+        <h3 class="kit-label">Small Paragraph</h3>
+        <div class="kit-measure">
+          <p class="type-body-small">Over the next decade, we want to create a mechanistic account of how a vertebrate brain generates complex behavior, from molecules, neurons, and circuits to the whole animal in motion. To get there, we will work in three experimental models: the fruit fly, larval zebrafish, and Danionella, a small fish that stays transparent into adulthood.</p>
+          <p class="type-body-small">Our open questions include: How do neural circuits process information and guide behavior? How do cells and molecules process and store information? How does a whole vertebrate brain and body generate behavior?</p>
+          <p class="kit-now" data-for="type-body-small"></p>
+        </div>
+        <div class="kit-spec">
+          <p class="kit-class">.type-body-small</p>
+          <p class="kit-font">ABC Diatype Regular (400)</p>
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="small-html-box">HTML</button><button class="kit-copy" type="button" data-copy="small-html" aria-label="Copy small paragraph HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="small-html-box" hidden><code id="small-html">&lt;p class="type-body-small"&gt;Small paragraph&lt;/p&gt;</code></pre></div>
+          <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="small-css-box">CSS</button><button class="kit-copy" type="button" data-copy="small-css" aria-label="Copy small paragraph CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="small-css-box" hidden><code id="small-css">.type-body-small {
+  margin: 0;
+  font: 400 14px/1.35 var(--font-sans);
+}
+.type-body-small + .type-body-small { margin-top: 1.35em; }</code></pre></div>
         </div>
       </div>
     </div>
