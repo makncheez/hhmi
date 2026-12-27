@@ -69,6 +69,17 @@
   .kit-color-info .kit-copy svg { width: 15px; height: 15px; }
   @media (max-width: 991.98px) { .kit-colors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 16px; margin-top: 56px; } .kit-chip { height: 140px; } }
 
+  /* Containers: the examples use the global classes in hhmi.css */
+  .kit-cont { margin-top: 88px; }
+  .kit-cont + .kit-cont { margin-top: 160px; }
+  .kit-bleed { margin: 0 -24px; }                  /* examples run the full window width, as on a real page */
+  .kit-sub { margin: 0 0 24px; font: 400 16px/1.3 var(--font-sans); }
+  .kit-sub--next { margin-top: 120px; }
+  .kit-lines { --lcell-line: #000; }               /* black cell lines on the white page */
+  .kit-cont .kit-spec { max-width: 45vw; }
+  @media (max-width: 991.98px) { .kit-cont { margin-top: 56px; } .kit-cont + .kit-cont { margin-top: 110px; } .kit-sub--next { margin-top: 88px; } .kit-cont .kit-spec { max-width: none; } }
+  @media (max-width: 575.98px) { .kit-bleed { margin: 0 -12px; } }
+
   /* Not needed on this page: the menu button and Stay Connected (both come with the shared includes) */
   .page-kits .explore, .page-kits .nl { display: none; }
 
@@ -89,7 +100,8 @@
   body.is-device { overflow: hidden; }
   body.is-device main { visibility: hidden; }
   /* Inside the frame: only the kit itself */
-  .is-embed { scrollbar-width: thin; }
+  .is-embed { scrollbar-width: none; }   /* phones and iPads have no scrollbar taking up width; the frame still scrolls */
+  .is-embed::-webkit-scrollbar { display: none; }
   .is-embed .site-bar, .is-embed .kit-devices, .is-embed .mfoot, .is-embed .mf-stage, .is-embed .mf-reveal { display: none; }
   .is-embed .kit { padding-top: 40px; padding-bottom: 64px; }
 </style>
@@ -260,6 +272,202 @@
           <div><dt>HEX</dt><dd><span id="hex-cyan">#3FC2CD</span><button class="kit-copy" type="button" data-copy="hex-cyan" aria-label="Copy Cyan HEX" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></dd></div>
           <div><dt>RGB</dt><dd>63, 194, 205</dd></div>
         </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Containers -->
+  <section class="kit-sec" id="containers" aria-labelledby="contTitle">
+    <h2 class="hs-title-main" id="contTitle">Containers</h2>
+
+    <div class="kit-cont">
+      <h3 class="kit-label">Schema</h3>
+      <div class="kit-bleed mj-section">
+        <div class="container">
+          <div class="row g-0">
+            <div class="col-12 col-lg-4 mj-cell mj-head mj-row1"><h4 class="mj-title">Mission</h4></div>
+            <div class="col-12 col-lg-8 mj-cell mj-body mj-row1"><p class="mj-text">HHMI’s Janelia Research Campus in Ashburn, Virginia, is undertaking an ambitious, decade-long mission to understand how a complex brain generates behavior, and to develop a new mode of discovery in which biologists and AI work together to drive science forward. Our grand challenge is to build a mechanistic account connecting molecules, neural circuits, brain activity, and complex behavior in a whole animal in motion.</p></div>
+            <div class="col-12 col-lg-4 mj-cell mj-head mj-row2"><h4 class="mj-title">Journey</h4></div>
+            <div class="col-12 col-lg-8 mj-cell mj-body mj-row2"><p class="mj-text">After centuries of investigation, scientists still cannot explain how the brain integrates sensory information, internal states, memories, and physiology to produce behaviors. Understanding the fundamental function of the brain is vital not only in its own right, but as the key to making real progress against brain disorders, like Alzheimer’s disease and depression, that impact hundreds of millions of people worldwide.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-spec">
+        <p class="kit-class">.mj-section</p>
+        <p class="kit-font">Heading 4 columns, text 8 columns. Stacked below 992px</p>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="schema-html-box">HTML</button><button class="kit-copy" type="button" data-copy="schema-html" aria-label="Copy schema HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="schema-html-box" hidden><code id="schema-html">&lt;section class="mj-section"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="row g-0"&gt;
+      &lt;div class="col-12 col-lg-4 mj-cell mj-head mj-row1"&gt;&lt;h3 class="mj-title"&gt;Mission&lt;/h3&gt;&lt;/div&gt;
+      &lt;div class="col-12 col-lg-8 mj-cell mj-body mj-row1"&gt;&lt;p class="mj-text"&gt;Text&lt;/p&gt;&lt;/div&gt;
+      &lt;div class="col-12 col-lg-4 mj-cell mj-head mj-row2"&gt;&lt;h3 class="mj-title"&gt;Journey&lt;/h3&gt;&lt;/div&gt;
+      &lt;div class="col-12 col-lg-8 mj-cell mj-body mj-row2"&gt;&lt;p class="mj-text"&gt;Text&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="schema-css-box">CSS</button><button class="kit-copy" type="button" data-copy="schema-css" aria-label="Copy schema CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="schema-css-box" hidden><code id="schema-css">.mj-section {
+  --grid-line: #000;
+  --line-w: 1px;
+  --gap-h: 12px;
+  --cell-pad: clamp(20px, 2.6vw, 38px);
+  padding: 56px 0;
+  background: #fbfbfb;
+  color: #000;
+}
+.mj-cell { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 40px var(--cell-pad); }
+.mj-cell::before, .mj-cell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--grid-line); }
+.mj-cell::before {
+  left: var(--gap-h); right: var(--gap-h); bottom: calc(var(--line-w) / -2);
+  border-bottom-width: var(--line-w);
+}
+.mj-cell::after {
+  top: 10px; bottom: 10px;
+  left: calc(var(--line-w) / -2); right: calc(var(--line-w) / -2);
+  border-left-width: var(--line-w); border-right-width: var(--line-w);
+}
+.mj-row1::after { top: 0; }
+.mj-row2::after { bottom: 0; }
+.mj-row2::before { content: none; }
+.mj-head { align-items: center; text-align: center; }
+.mj-title {
+  margin: 0;
+  font: 400 clamp(25px, 2.35vw, 40px)/1.15 var(--font-sans);
+  letter-spacing: -0.005em;
+}
+.mj-text { margin: 0; }
+.mj-text + .mj-text { margin-top: 1.35em; }
+@media (max-width: 991.98px) {
+  .mj-head { align-items: flex-start; text-align: left; padding-bottom: 16px; }
+  .mj-head::before { content: none; }
+  .mj-head::after { bottom: 0; }
+  .mj-body { padding-top: 0; padding-bottom: 40px; }
+  .mj-body::after { top: 0; }
+  .mj-row1.mj-head::after { top: 0; }
+}</code></pre></div>
+      </div>
+    </div>
+
+    <div class="kit-cont">
+      <h3 class="kit-label">Grid</h3>
+      <p class="kit-sub">One row, moving left to right</p>
+      <div class="kit-bleed lcell-row kit-lines">
+        <div class="lcell-track">
+          <div class="lcell"><div class="lcell-ph"></div></div>
+          <div class="lcell"><div class="lcell-ph"></div></div>
+          <div class="lcell"><div class="lcell-ph"></div></div>
+          <div class="lcell"><div class="lcell-ph"></div></div>
+          <div class="lcell"><div class="lcell-ph"></div></div>
+          <div class="lcell"><div class="lcell-ph"></div></div>
+          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
+          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
+          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
+          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
+          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
+          <div class="lcell" aria-hidden="true"><div class="lcell-ph"></div></div>
+        </div>
+      </div>
+      <div class="kit-spec">
+        <p class="kit-class">.lcell-row</p>
+        <p class="kit-font">Loops without end. Pauses on hover</p>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="row-html-box">HTML</button><button class="kit-copy" type="button" data-copy="row-html" aria-label="Copy moving row HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="row-html-box" hidden><code id="row-html">&lt;div class="lcell-row" style="--lcell-line: #000"&gt;
+  &lt;div class="lcell-track"&gt;
+    &lt;!-- 6 cells or more --&gt;
+    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;!-- the same cells again, for the loop --&gt;
+    &lt;div class="lcell" aria-hidden="true"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="row-css-box">CSS</button><button class="kit-copy" type="button" data-copy="row-css" aria-label="Copy moving row CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="row-css-box" hidden><code id="row-css">.lcell { position: relative; }
+.lcell::before, .lcell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--lcell-line, #fff); }
+.lcell::before {
+  top: calc(var(--line-w, 1px) / -2); bottom: calc(var(--line-w, 1px) / -2);
+  left: var(--gap-h, 12px); right: var(--gap-h, 12px);
+  border-top-width: var(--line-w, 1px); border-bottom-width: var(--line-w, 1px);
+}
+.lcell::after {
+  top: var(--gap-v-top, 24px); bottom: var(--gap-v-bottom, 12px);
+  left: calc(var(--line-w, 1px) / -2); right: calc(var(--line-w, 1px) / -2);
+  border-left-width: var(--line-w, 1px); border-right-width: var(--line-w, 1px);
+}
+.lcell-row {
+  overflow: hidden;
+  padding: 1px 0;
+}
+.lcell-track {
+  display: flex;
+  width: max-content;
+  animation: lcell-move 48s linear infinite;
+}
+.lcell-track &gt; .lcell {
+  flex: none;
+  width: max(200px, 23vw);
+}
+.lcell-row:hover .lcell-track { animation-play-state: paused; }
+@keyframes lcell-move {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lcell-row { overflow-x: auto; }
+  .lcell-track { animation: none; }
+}
+.lcell-ph {
+  margin: 10%;
+  aspect-ratio: 1 / 1;
+  background: #d9d9d9;
+}</code></pre></div>
+      </div>
+
+      <p class="kit-sub kit-sub--next">Rows and columns</p>
+      <div class="kit-bleed"><div class="container"><div class="lcell-grid kit-lines">
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+        <div class="lcell"><div class="lcell-ph"></div></div>
+      </div></div></div>
+      <div class="kit-spec">
+        <p class="kit-class">.lcell-grid</p>
+        <p class="kit-font">4 across on desktop, 3 on iPad, 2 on phone</p>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="grid-html-box">HTML</button><button class="kit-copy" type="button" data-copy="grid-html" aria-label="Copy grid HTML" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="grid-html-box" hidden><code id="grid-html">&lt;div class="container"&gt;
+  &lt;div class="lcell-grid" style="--lcell-line: #000"&gt;
+    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class="lcell"&gt;&lt;div class="lcell-ph"&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+        <div class="kit-code"><div class="kit-code-bar"><button class="kit-toggle" type="button" aria-expanded="false" aria-controls="grid-css-box">CSS</button><button class="kit-copy" type="button" data-copy="grid-css" aria-label="Copy grid CSS" title="Copy"><svg class="kit-ic-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="1.5"/><path d="M15.5 8.5V5A1.5 1.5 0 0 0 14 3.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></svg><svg class="kit-ic-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg></button></div><pre id="grid-css-box" hidden><code id="grid-css">.lcell { position: relative; }
+.lcell::before, .lcell::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--lcell-line, #fff); }
+.lcell::before {
+  top: calc(var(--line-w, 1px) / -2); bottom: calc(var(--line-w, 1px) / -2);
+  left: var(--gap-h, 12px); right: var(--gap-h, 12px);
+  border-top-width: var(--line-w, 1px); border-bottom-width: var(--line-w, 1px);
+}
+.lcell::after {
+  top: var(--gap-v-top, 24px); bottom: var(--gap-v-bottom, 12px);
+  left: calc(var(--line-w, 1px) / -2); right: calc(var(--line-w, 1px) / -2);
+  border-left-width: var(--line-w, 1px); border-right-width: var(--line-w, 1px);
+}
+.lcell-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 1px 0;
+}
+@media (max-width: 991.98px) { .lcell-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767.98px) { .lcell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lcell-ph {
+  margin: 10%;
+  aspect-ratio: 1 / 1;
+  background: #d9d9d9;
+}</code></pre></div>
       </div>
     </div>
   </section>

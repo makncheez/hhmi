@@ -912,6 +912,44 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
   text-wrap: balance;
 }
 
+/* Lined cells (.lcell) in a grid, or in one row that moves left to right without end. Shown on kits.html with
+   copyable code (keep the two in step). The row needs its cells twice; the second set is hidden from screen readers.
+   .lcell-ph is a grey placeholder. */
+.lcell-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 1px 0;
+}
+@media (max-width: 991.98px) { .lcell-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 767.98px) { .lcell-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lcell-row {
+  overflow: hidden;
+  padding: 1px 0;
+}
+.lcell-track {
+  display: flex;
+  width: max-content;
+  animation: lcell-move 48s linear infinite;
+}
+.lcell-track > .lcell {
+  flex: none;
+  width: max(200px, 23vw);
+}
+.lcell-row:hover .lcell-track { animation-play-state: paused; }
+@keyframes lcell-move {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lcell-row { overflow-x: auto; }
+  .lcell-track { animation: none; }
+}
+.lcell-ph {
+  margin: 10%;
+  aspect-ratio: 1 / 1;
+  background: #d9d9d9;
+}
+
 /* ---------- Video & Grid band: Project Teams (Build 3, Biology) ---------- */
 /* Video & Grid, Content mode (from studies/grid.html).
    Full-width black band, 450px tall. The danionella skin-cells calcium
