@@ -22,13 +22,12 @@
     .ai-top { padding-bottom: 136px; }
     .ai-cols { margin-top: 120px; }
     .ai-cols > .row { grid-template-rows: auto; }
-    .ai-col { grid-area: 1 / 1 / auto / span 2; grid-template-columns: subgrid; grid-template-rows: auto; align-items: center; }   /* heading centred against the copy */
+    .ai-col { grid-area: 1 / 1 / auto / span 2; grid-template-columns: subgrid; grid-template-rows: auto; align-items: start; }   /* heading level with the first line of the copy */
     .ai-col h2 { margin: 0; }
   }
   /* The same block below the highlights. Space above matches the top block's space below it (the grid's own bottom padding is part of it) */
   .tr-outro { padding-bottom: 120px; background: #000; color: #fff; }
   .tr-outro .ai-cols { margin-top: 0; padding-top: 48px; }
-  @media (min-width: 992px) { .tr-outro .ai-col { align-items: start; } }   /* heading level with the first line of the copy */
   /* Careers' photo carousel, edge to edge on black */
   .tr-lc { padding-bottom: 120px; background: #000; }
   @media (max-width: 575.98px) { .tr-lc { padding-bottom: 88px; } }
