@@ -35,7 +35,8 @@
   .oh > .container { position: relative; }
   .oh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
   .oh:has(#dyesCard[aria-expanded="true"]) .oh-bg--dyes { opacity: .8; }
-  /* An open card, and a hovered one, are black with lime text. The other cards' text fades out (the lines stay) */
+  /* Hover: the card's own text turns lime. While a card is open it stays black with lime text, and the other cards' text
+     fades out so the photo shows (the lines stay); hovering one brings its text back */
   .oh .card-more { color: #fff; }
   .oh-card { transition: background-color .35s ease; }
   .oh .fw-title, .oh .fw-text, .oh .mj-more { transition: color .2s ease, opacity .2s ease; }
@@ -44,9 +45,9 @@
   @media (hover: hover) {
     .oh-card:hover { background-color: #000; }
     .oh-card:hover :is(.fw-title, .fw-text, .mj-more) { color: #A5F300; }
-    .oh-grid:has(.oh-card:hover, [aria-expanded="true"]) .oh-card:not(:hover, :has([aria-expanded="true"])) :is(.fw-title, .fw-text, .mj-more) { opacity: 0; }
+    .oh-grid:has([aria-expanded="true"]) .oh-card:not(:hover, :has([aria-expanded="true"])) :is(.fw-title, .fw-text, .mj-more) { opacity: 0; }
   }
-  @media (hover: none) {   /* touch: nothing to hover, so every card stays readable on black, and the photo stays screen-sized behind the tall column */
+  @media (hover: none) {   /* touch: every card stays readable on black, and the photo stays screen-sized behind the tall column */
     .oh:has([aria-expanded="true"]) .oh-card { background-color: #000; }
     .oh > picture { position: absolute; inset: 0; pointer-events: none; }
     .oh-bg { position: sticky; inset: 0 auto auto; display: block; height: 100svh; max-height: 100%; }
