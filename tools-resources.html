@@ -13,12 +13,14 @@
 <link rel="stylesheet" href="assets/css/hhmi.css">
 <link rel="stylesheet" href="assets/css/research-area.css">
 <style>
-  /* Top section: as tall as its text, not a full screen as on Biology; 64px from the copy to Output Highlights */
-  .ai-top { height: auto; min-height: 0; padding-bottom: 16px; }
+  /* Top section: as tall as its text, not a full screen as on Biology; 144px from the copy to Output Highlights (112px on phones) */
+  .ai-top { height: auto; min-height: 0; padding-bottom: 96px; }
+  @media (max-width: 575.98px) { .ai-top { padding-bottom: 64px; } }
   @media (min-width: 992px) {
-    .ai-cols > .row { grid-template-rows: auto auto auto; }   /* title (left), then heading and copy (right), starting below the title */
-    .ai-col { grid-row: 1; }
-    .ai-col + .ai-col { grid-area: 2 / 2 / span 2; }
+    .ai-cols > .row { grid-template-rows: auto auto; }   /* title, then heading (left) and copy (right) */
+    .ai-col { grid-row: 1; margin-bottom: 80px; }   /* space under the title (stacked layouts have the row gap) */
+    .ai-col + .ai-col { grid-area: 2 / 1 / auto / span 2; margin-bottom: 0; grid-template-columns: subgrid; grid-template-rows: auto; align-items: center; }   /* heading centred against the copy */
+    .ai-col + .ai-col h2 { margin: 0; }
   }
   /* Output Highlights: heading, then cards 4 x 2 across the container (2 across below 1200px, 1 on phones).
      Card cells: .fw-cell in hhmi.css, so the line gaps are the Schema's: 12px at the ends of row lines, 10px above and below them */
@@ -57,7 +59,7 @@
 <main>
   <!-- Top band (above the fold): black, same as the Biology page. -->
 <div class="ch-top ai-top">
-  <div class="container ai-cols mt-0">   <!-- left: page title; right: heading and copy -->
+  <div class="container ai-cols mt-0">   <!-- page title; then heading (left) and copy (right) -->
     <div class="row gx-5 align-content-start">
       <div class="col-lg-6 ai-col"><h1 class="ai-title" id="chTitle">Tools &amp; Resources</h1></div>
       <section class="col-lg-6 ai-col" aria-labelledby="trIntro">
