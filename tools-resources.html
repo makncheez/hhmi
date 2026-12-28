@@ -20,21 +20,25 @@
     .ai-col { grid-row: 1; }
     .ai-col + .ai-col { grid-area: 2 / 2 / span 2; }
   }
-  /* Video & Grid band: same settings as the Biology page (base styles in hhmi.css) */
-  .fwimg .fw-video { object-position: 85% 50%; }   /* zebrafish: keep the head and eyes in the crop */
-  .fwimg .fw-area::before { content: none; }   /* no background crosshairs on this page */
-  @media (min-width: 768px) {   /* the band is 450px and grows when its copy needs more (tablets, Read More open) */
-    .fwimg, .fwimg > .container, .fw-area { height: auto; }
-    .fw-area { display: grid; align-items: center; min-height: 450px; padding-block: 32px; }
-    .fw-card { position: relative; top: 0; left: 0; margin-left: calc(100% * 5 / 12); transform: none; }
+  /* Output Highlights: heading, then cards 4 x 2 across the container (2 across below 1200px, 1 on phones).
+     Card cells: .fw-cell in hhmi.css, so the line gaps are the Schema's: 12px at the ends of row lines, 10px above and below them */
+  .oh { --grid-line: #fff; --line-w: 1px; --gap-h: 12px; padding: 48px 0 120px; background: #000; color: #fff; }
+  .oh-head { margin-bottom: 40px; }
+  .oh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 64px; }
+  .oh-card { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }   /* title rows line up across a row */
+  .oh .fw-cell { padding-inline: 24px; }
+  .oh .fw-cell--body { padding-block: 32px 48px; }
+  .oh .panel-open { color: #fff; }
+  /* Hover: the card's title and copy turn lime, and the other cards' text fades out (the lines stay) */
+  .oh .fw-title, .oh .fw-text { transition: color .2s ease, opacity .2s ease; }
+  .oh-card:has(.panel-open:focus-visible) :is(.fw-title, .fw-text) { color: #A5F300; }
+  @media (hover: hover) {
+    .oh-card:hover :is(.fw-title, .fw-text) { color: #A5F300; }
+    .oh-grid:has(.oh-card:hover) .oh-card:not(:hover) :is(.fw-title, .fw-text) { opacity: 0; }
   }
-  /* Read More in the band: the shared button (hhmi.css .mj-more) as white text under the paragraph, without the arrow box */
-  .fwimg .mj-more { position: static; margin-top: 20px; color: #fff; }
-  .fwimg .mj-more:hover, .fwimg .mj-more:focus-visible { color: #A5F300; }
-  .fwimg .mj-more:focus-visible { outline-color: #A5F300; }
-  .fwimg .fw-text strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* ABC Diatype Regular at weight 700, as Read More; not ABC Diatype Bold */
-  .fw-ph { position: absolute; top: 24px; left: 0; right: 0; z-index: 1; pointer-events: none; }   /* temporary label on the video, lined up with the page title */
-  .fw-ph span { display: inline-block; padding: 6px 10px; background: #fff; color: #000; font: 400 14px/1.2 var(--font-mono); }
+  .oh .fw-title { font-size: 25px; }   /* fits one line in a quarter-width card */
+  @media (max-width: 1199.98px) { .oh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 575.98px) { .oh { padding-bottom: 80px; } .oh-head { margin-bottom: 32px; } .oh-grid { grid-template-columns: minmax(0, 1fr); row-gap: 48px; } }
 </style>
 </head>
 <body class="page-careers">
@@ -61,30 +65,70 @@
 
 <!-- Middle of the page: sections go here -->
 <div class="ai-mid">
-  <div class="bg-black text-white pt-5 pb-4">   <!-- section label, on black like the band below -->
-    <div class="container"><h2 class="hs-title-main mb-0" id="ohTitle">Output Highlights</h2></div>
-  </div>
-  <!-- Video & Grid band (.fw-area), from the Biology page -->
-  <section class="fwimg" aria-labelledby="fwTitle">
-    <video class="fw-video" src="assets/video/zebrafish_whole_body-web.mp4" poster="assets/zebrafish_whole_body-poster.jpg"
-           autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    <div class="fw-ph"><div class="container"><span>Placeholder</span></div></div>   <!-- remove once the final video is in -->
+  <section class="oh" aria-labelledby="ohTitle">
     <div class="container">
-      <div class="fw-area">
-        <div class="fw-card">
-          <div class="fw-cell fw-cell--head"><h3 class="fw-title" id="fwTitle">Visualizing active neurons</h3></div>
-          <div class="fw-cell fw-cell--body">
-            <p class="fw-text">The <strong>Genetically-ENcoded Indicator and Effector (GENIE) project</strong> built calcium indicators sensitive enough to allow scientists to visually identify active neurons, on timescales relevant to neural computation.</p>
-            <div class="mj-extra" id="genieMore"><div>
-              <p class="fw-text">With a team of neurophysiologists, biophysicists, microscopists, protein biochemists, genetic engineers, and virologists, GENIE drew on Janelia’s shared expertise to advance the capability of tools that can survey large parts of the brain, while still keeping track of individual neurons.</p>
-            </div></div>
-            <button class="mj-more" type="button" aria-expanded="false" aria-controls="genieMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about the GENIE project</span></button>
-          </div>
-        </div>
+      <h2 class="hs-title-main oh-head" id="ohTitle">Output Highlights</h2>
+      <div class="oh-grid">   <!-- 8 cards; all repeat the same copy, and open the same panel, until the rest arrives -->
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
+        <article class="oh-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p></div>
+          <button class="panel-open" type="button" data-panel="janelia-fluor-dyes" aria-haspopup="dialog" aria-label="Janelia Fluor® Dyes: open details"></button>
+        </article>
       </div>
     </div>
   </section>
 </div>
+
+<!-- Side panels: one <template id="panel-SLUG"> per card, opened by data-panel="SLUG" (see assets/js/side-panel.js) -->
+<template id="panel-janelia-fluor-dyes">
+  <div class="lm-head">
+    <figure class="lm-photo m-0"><img src="assets/ai-projects/novotag-dye-bottles.webp" alt="Neon-colored dye samples glow under laboratory lighting on a lab bench lined with cuvettes and bottles." width="1400" height="805"><figcaption class="lm-credit">Credit: Toby Hayman / HHMI</figcaption></figure>
+    <div><h2 class="lm-name">Janelia Fluor® Dyes</h2><div class="lm-actions"></div></div>
+  </div>
+  <div class="lm-bio">
+    <p>Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p>
+  </div>
+  <p class="lm-media">For any media inquiries, please contact <a href="mailto:pressroom@hhmi.org">pressroom@hhmi.org</a>.</p>
+  <section class="lm-sec"><h3 class="lm-label">Related Stories</h3><div class="lm-stories">
+    <article class="lm-story"><span class="lm-story-img" aria-hidden="true"></span><span class="lm-story-date">September 4, 2017</span><span class="lm-story-title">New Fluorescent Dyes Could Advance Biological Imaging</span></article>
+  </div></section>
+</template>
+{% include side-panel.html %}
 
 {% include site-footer.html %}
 </main>
@@ -144,22 +188,9 @@
   }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);   // gone once the hero's bottom passes under the header
 })();
 </script>
-<script src="assets/js/read-more.js"></script>
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
-<script>
-// Video & Grid: the video plays only while on screen (reduced motion: still frame).
-(function () {
-  var band = document.querySelector('.fwimg');
-  if (!band) return;
-  var v = band.querySelector('.fw-video');
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
-  if (!('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
-  }, { threshold: 0 }).observe(band);
-})();
-</script>
+<script src="assets/js/side-panel.js"></script>
 </body>
 </html>
