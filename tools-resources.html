@@ -37,7 +37,13 @@
   .oh > .container { position: relative; }
   .oh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
   .oh:has(#dyesCard[aria-expanded="true"]) .oh-bg--dyes,
-  .oh:has(#sensorsCard[aria-expanded="true"]) .oh-bg--sensors { opacity: .8; }
+  .oh:has(#sensorsCard[aria-expanded="true"]) .oh-bg--sensors,
+  .oh:has(#voltageCard[aria-expanded="true"]) .oh-bg--voltage,
+  .oh:has(#modelsCard[aria-expanded="true"]) .oh-bg--models,
+  .oh:has(#softwareCard[aria-expanded="true"]) .oh-bg--software,
+  .oh:has(#datasetsCard[aria-expanded="true"]) .oh-bg--datasets,
+  .oh:has(#imagingCard[aria-expanded="true"]) .oh-bg--imaging,
+  .oh:has(#labCard[aria-expanded="true"]) .oh-bg--lab { opacity: .8; }
   /* Grid lines: 60% white while a photo is on. Each shared line is drawn once (every card its left one, the last in a row also its right),
      so none comes out brighter */
   @media (min-width: 1000px) { .oh:has(.card-photo[aria-expanded="true"]) { --grid-line: rgba(255, 255, 255, .6); } }
@@ -132,8 +138,14 @@
 <div class="ai-mid">
   <section class="oh" aria-labelledby="ohTitle">
     <!-- Background photo or video: each shows while its card is open -->
-    <picture class="oh-media"><img class="oh-bg oh-bg--dyes" src="assets/tools-resources/janelia-fluor-dyes.jpg" alt="" width="2200" height="1466" loading="lazy" decoding="async"></picture>
+    <picture class="oh-media"><img class="oh-bg oh-bg--dyes" data-card="dyesCard" data-src="assets/tools-resources/janelia-fluor-dyes.jpg" alt="" width="2200" height="1466" decoding="async"></picture>
     <div class="oh-media"><video class="oh-bg oh-bg--sensors" data-card="sensorsCard" src="assets/video/tools_isoview_drosophila_gcamp.mp4" poster="assets/tools_isoview_drosophila_gcamp-poster.jpg" width="800" height="624" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <div class="oh-media"><img class="oh-bg oh-bg--voltage" data-card="voltageCard" data-src="assets/tools-resources/voltage-indicators.jpg" alt="" width="1123" height="714" decoding="async"></div>
+    <div class="oh-media"><img class="oh-bg oh-bg--models" data-card="modelsCard" data-src="assets/tools-resources/genetic-models.jpg" alt="" width="2200" height="1466" decoding="async"></div>
+    <div class="oh-media"><img class="oh-bg oh-bg--software" data-card="softwareCard" data-src="assets/tools-resources/open-source-software.jpg" alt="" width="2200" height="1466" decoding="async"></div>
+    <div class="oh-media"><img class="oh-bg oh-bg--datasets" data-card="datasetsCard" data-src="assets/tools-resources/datasets.jpg" alt="" width="2200" height="1063" decoding="async"></div>
+    <div class="oh-media"><img class="oh-bg oh-bg--imaging" data-card="imagingCard" data-src="assets/tools-resources/imaging-instrumentation.jpg" alt="" width="2200" height="1466" decoding="async"></div>
+    <div class="oh-media"><img class="oh-bg oh-bg--lab" data-card="labCard" data-src="assets/tools-resources/laboratory-tools.jpg" alt="" width="2200" height="1466" decoding="async"></div>
     <div class="container">
       <h2 class="hs-title-main oh-head" id="ohTitle">Output Highlights</h2>
       <div class="oh-grid drag-row" data-dots="ohDots">
@@ -171,10 +183,11 @@
                 <li><a class="text-link" href="https://www.addgene.org/browse/article/28203791/" target="_blank" rel="noopener">Positron<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 <li><a class="text-link" href="https://janelia.figshare.com/articles/dataset/jASAP_voltage_indicator_optimization/19709398" target="_blank" rel="noopener">jASAP<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
+              <img class="oh-shot" src="assets/tools-resources/voltage-indicators-small.jpg" alt="Neurons glowing yellow under a microscope, with a voltage recording drawn across them as a spiking line." width="1000" height="636" loading="lazy">
             </div></div>
             <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
           </div>
-          <button class="card-more" id="voltageCard" type="button" aria-expanded="false" aria-controls="voltageMore" aria-label="Voltage Indicators: more text"></button>
+          <button class="card-more card-photo" id="voltageCard" type="button" aria-expanded="false" aria-controls="voltageMore" aria-label="Voltage Indicators: more text"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Genetic Models</h3></div>
@@ -187,10 +200,11 @@
                 <li><a class="text-link" href="https://www.jax.org/" target="_blank" rel="noopener">Mouse<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 <li><a class="text-link" href="https://zebrafish.org/home/guide.php" target="_blank" rel="noopener">Zebrafish<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
+              <img class="oh-shot" src="assets/tools-resources/genetic-models-small.jpg" alt="Small, see-through fish swimming in a tank against a blue background." width="1000" height="667" loading="lazy">
             </div></div>
             <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
           </div>
-          <button class="card-more" id="modelsCard" type="button" aria-expanded="false" aria-controls="modelsMore" aria-label="Genetic Models: more links"></button>
+          <button class="card-more card-photo" id="modelsCard" type="button" aria-expanded="false" aria-controls="modelsMore" aria-label="Genetic Models: more links"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Open-Source Software</h3></div>
@@ -198,10 +212,11 @@
             <div class="mj-extra" id="softwareMore"><div>
               <p class="fw-text">The Open Science Software Initiative aims to make the code and software well documented, easy to modify, and approachable for scientists who aren’t experts in the underlying algorithms, while also providing maintenance, user support, and bug fixes.</p>
               <p class="fw-text"><a class="text-link" href="https://ossi.janelia.org/" target="_blank" rel="noopener">Learn more<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <img class="oh-shot" src="assets/tools-resources/open-source-software-small.jpg" alt="Two people at a desk look over microscope images and controls on several monitors." width="1000" height="667" loading="lazy">
             </div></div>
             <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
           </div>
-          <button class="card-more" id="softwareCard" type="button" aria-expanded="false" aria-controls="softwareMore" aria-label="Open-Source Software: read more"></button>
+          <button class="card-more card-photo" id="softwareCard" type="button" aria-expanded="false" aria-controls="softwareMore" aria-label="Open-Source Software: read more"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Datasets</h3></div>
@@ -218,10 +233,11 @@
                 <li><a class="text-link" href="https://hipposeq.janelia.org/" target="_blank" rel="noopener">Hippocampus RNA-seq atlas<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 <li><a class="text-link" href="https://neuroseq.janelia.org/" target="_blank" rel="noopener">NeuroSeq<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
+              <img class="oh-shot" src="assets/tools-resources/datasets-small.jpg" alt="A fruit fly brain with individual neurons traced in pink, green, blue and red." width="1000" height="483" loading="lazy">
             </div></div>
             <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
           </div>
-          <button class="card-more" id="datasetsCard" type="button" aria-expanded="false" aria-controls="datasetsMore" aria-label="Datasets: read more"></button>
+          <button class="card-more card-photo" id="datasetsCard" type="button" aria-expanded="false" aria-controls="datasetsMore" aria-label="Datasets: read more"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Imaging Instrumentation</h3></div>
@@ -236,10 +252,11 @@
                 <li>Enhanced Focused Ion Beam Scanning Electron Microscopy. For more information, contact <a class="text-link" href="mailto:innovation@janelia.hhmi.org">innovation@janelia.hhmi.org</a>.</li>
                 <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Zeiss-Lightsheet-Z_1-Sample-Holder/32582463" target="_blank" rel="noopener">Zeiss Lightsheet Z.1 Sample Holder<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
+              <img class="oh-shot" src="assets/tools-resources/imaging-instrumentation-small.jpg" alt="A person adjusts the lenses around the sample chamber of a microscope, seen from above." width="1000" height="667" loading="lazy">
             </div></div>
             <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
           </div>
-          <button class="card-more" id="imagingCard" type="button" aria-expanded="false" aria-controls="imagingMore" aria-label="Imaging Instrumentation: read more"></button>
+          <button class="card-more card-photo" id="imagingCard" type="button" aria-expanded="false" aria-controls="imagingMore" aria-label="Imaging Instrumentation: read more"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Laboratory Tools</h3></div>
@@ -256,10 +273,11 @@
                 <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Headplates_and_holders_for_Imaging_and_Electrophysiology_Item/31945893?file=63496026" target="_blank" rel="noopener">Mouse Headplates and Holder for Imaging and Electrophysiology<span class="visually-hidden"> (opens in a new tab)</span></a></li>
                 <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Grin_Lens_Holders/31943751?file=63491859" target="_blank" rel="noopener">GRIN Lens Holder<span class="visually-hidden"> (opens in a new tab)</span></a></li>
               </ul>
+              <img class="oh-shot" src="assets/tools-resources/laboratory-tools-small.jpg" alt="A person holds up a thin, needle-like neural probe on its flexible cable with tweezers." width="1000" height="667" loading="lazy">
             </div></div>
             <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
           </div>
-          <button class="card-more" id="labCard" type="button" aria-expanded="false" aria-controls="labMore" aria-label="Laboratory Tools: read more"></button>
+          <button class="card-more card-photo" id="labCard" type="button" aria-expanded="false" aria-controls="labMore" aria-label="Laboratory Tools: read more"></button>
         </article>
       </div>
       <div class="hs-dots" id="ohDots" role="group" aria-label="Choose highlight"></div>   <!-- shown while the grid is a sideways row -->
@@ -334,6 +352,12 @@
 <script src="assets/js/read-more.js"></script>
 <script src="assets/js/lcell-row.js"></script>
 <script>
+// Output Highlights photos: each large background photo loads when its card is first pointed at, focused or opened.
+document.querySelectorAll('.oh-bg[data-src]').forEach(function (img) {
+  var card = document.getElementById(img.dataset.card).parentNode;
+  function load() { if (img.dataset.src && matchMedia('(min-width: 1000px)').matches) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }
+  ['pointerenter', 'focusin', 'click'].forEach(function (t) { card.addEventListener(t, load); });
+});
 // Output Highlights videos: play only while their card is open, and only the copy on show (behind the grid, or inside the card
 // below 1000px). preload="none": nothing downloads until then. Reduced motion: the still poster.
 (function () {
