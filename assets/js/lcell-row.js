@@ -1,10 +1,11 @@
 /* Draggable row (.lcell-row in hhmi.css): drag with the mouse; on release the row keeps the throw's speed and
    glides to the nearest cell. Same feel as Highlighted Stories. Touch uses the native swipe, and the arrow keys
-   scroll it when it has focus. Works for every .lcell-row on the page. */
+   scroll it when it has focus. Works for every .lcell-row on the page, and for any other sideways-scrolling row
+   with class="drag-row" (its direct children are the cells). A row that fits its width is left alone. */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.lcell-row').forEach(function (row) {
-    var cells = [].slice.call(row.querySelectorAll('.lcell'));
+  document.querySelectorAll('.lcell-row, .drag-row').forEach(function (row) {
+    var cells = [].slice.call(row.classList.contains('drag-row') ? row.children : row.querySelectorAll('.lcell'));
     if (!cells.length) return;
     var raf = 0, down = false, moved = false, x0 = 0, s0 = 0, samples = [];
     function max() { return row.scrollWidth - row.clientWidth; }
@@ -25,7 +26,7 @@
       })(t0);
     }
     row.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || max() < 1 || !/auto|scroll/.test(getComputedStyle(row).overflowX)) return;
       stop();
       down = true; moved = false; x0 = e.clientX; s0 = row.scrollLeft;
       samples = [{ x: e.clientX, t: e.timeStamp }];
@@ -45,6 +46,7 @@
       down = false;
       row.classList.remove('is-holding');
       if (!moved) { row.classList.remove('is-gliding'); return; }
+      setTimeout(function () { moved = false; }, 50);                  // the click that ends this drag comes before then
       var last = samples[samples.length - 1], first = samples[0];      // throw speed over the last 100ms
       for (var i = samples.length - 1; i >= 0; i--) { if (last.t - samples[i].t > 100) break; first = samples[i]; }
       var v = last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0;
@@ -56,6 +58,6 @@
     window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
     row.addEventListener('dragstart', function (e) { e.preventDefault(); });      // links and photos don't drag off
-    row.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    window.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);   // a drag isn't a click, wherever it ends
   });
 })();

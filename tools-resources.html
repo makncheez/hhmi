@@ -16,11 +16,13 @@
   /* Top section: as tall as its text, not a full screen as on Biology; 144px from the copy to Output Highlights (112px on phones) */
   .ai-top { height: auto; min-height: 0; padding-bottom: 96px; }
   @media (max-width: 575.98px) { .ai-top { padding-bottom: 64px; } }
+  .ai-top .ch-title { display: block; margin-left: 0; padding-inline: 0; }
+  .ai-cols { margin-top: 56px; }   /* space under the title */
   @media (min-width: 992px) {
-    .ai-cols > .row { grid-template-rows: auto auto; }   /* title, then heading (left) and copy (right) */
-    .ai-col { grid-row: 1; margin-bottom: 80px; }   /* space under the title (stacked layouts have the row gap) */
-    .ai-col + .ai-col { grid-area: 2 / 1 / auto / span 2; margin-bottom: 0; grid-template-columns: subgrid; grid-template-rows: auto; align-items: center; }   /* heading centred against the copy */
-    .ai-col + .ai-col h2 { margin: 0; }
+    .ai-cols { margin-top: 80px; }
+    .ai-cols > .row { grid-template-rows: auto; }
+    .ai-col { grid-area: 1 / 1 / auto / span 2; grid-template-columns: subgrid; grid-template-rows: auto; align-items: center; }   /* heading centred against the copy */
+    .ai-col h2 { margin: 0; }
   }
   /* Output Highlights: heading, then cards 4 x 2 across the container (3 across below 1200px, one sideways-scrolling row below 1000px).
      Card cells: .fw-cell in hhmi.css, so the line gaps are the Schema's: 12px at the ends of row lines, 10px above and below them */
@@ -78,11 +80,12 @@
       padding-inline: var(--edge);
       overflow-x: auto;
       overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
       scroll-padding-inline: var(--edge);
       scrollbar-width: none;
     }
+    .oh-grid:not(.is-dragging, .is-gliding) { scroll-snap-type: x mandatory; }
     .oh-grid::-webkit-scrollbar { display: none; }
+    .oh-grid, .oh-grid .card-more { cursor: grab; }   /* mouse: grab and drag (lcell-row.js); touch swipes by itself */
     .oh-card { scroll-snap-align: start; }
     .oh-card:not(:last-child) .fw-cell::after { border-right-width: 0; }
     .oh-shot { display: block; width: 100%; height: auto; margin-top: 24px; }
@@ -100,9 +103,9 @@
 <main>
   <!-- Top band (above the fold): black, same as the Biology page. -->
 <div class="ch-top ai-top">
-  <div class="container ai-cols mt-0">   <!-- page title; then heading (left) and copy (right) -->
+  <div class="container"><h1 class="ch-title" id="chTitle">Tools &amp; Resources</h1></div>   <!-- size as on Careers; lined up with the content, not the logo -->
+  <div class="container ai-cols">   <!-- heading (left) and copy (right) -->
     <div class="row gx-5 align-content-start">
-      <div class="col-lg-6 ai-col"><h1 class="ai-title" id="chTitle">Tools &amp; Resources</h1></div>
       <section class="col-lg-6 ai-col" aria-labelledby="trIntro">
         <h2 id="trIntro">Resources for the Global Scientific Community</h2>
         <div>
@@ -122,7 +125,7 @@
     <picture><img class="oh-bg oh-bg--dyes" src="assets/tools-resources/janelia-fluor-dyes.jpg" alt="" width="2200" height="1466" loading="lazy" decoding="async"></picture>
     <div class="container">
       <h2 class="hs-title-main oh-head" id="ohTitle">Output Highlights</h2>
-      <div class="oh-grid">
+      <div class="oh-grid drag-row">
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
           <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p>
@@ -230,5 +233,6 @@
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
 <script src="assets/js/read-more.js"></script>
+<script src="assets/js/lcell-row.js"></script>
 </body>
 </html>

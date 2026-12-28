@@ -990,9 +990,10 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
   width: var(--cell-w);
   scroll-snap-align: start;
 }
-.lcell-row.is-dragging, .lcell-row.is-gliding { scroll-snap-type: none; }
-.lcell-row.is-dragging { user-select: none; -webkit-user-select: none; }
-.lcell-row.is-holding, .lcell-row.is-holding * { cursor: grabbing !important; }
+:is(.lcell-row, .drag-row):is(.is-dragging, .is-gliding) { scroll-snap-type: none; }
+/* .drag-row: any other row that lcell-row.js makes draggable */
+:is(.lcell-row, .drag-row).is-dragging { user-select: none; -webkit-user-select: none; }
+:is(.lcell-row, .drag-row).is-holding, :is(.lcell-row, .drag-row).is-holding * { cursor: grabbing !important; }
 .lcell-row:focus-visible { outline: 2px solid var(--lcell-line, #fff); outline-offset: -2px; }
 .lcell-ph {
   display: block;
