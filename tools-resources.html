@@ -25,19 +25,19 @@
     .ai-col { grid-area: 1 / 1 / auto / span 2; grid-template-columns: subgrid; grid-template-rows: auto; align-items: start; }   /* heading level with the first line of the copy */
     .ai-col h2 { margin: 0; }
   }
-  /* The same block below the highlights. Space above matches the top block's space below it (the grid's own bottom padding is part of it) */
-  .tr-outro { padding-bottom: 120px; background: #000; color: #fff; }
-  .tr-outro .ai-cols { margin-top: 0; padding-top: 48px; }
-  /* Careers' photo carousel, edge to edge on black */
-  .tr-lc { padding-bottom: 120px; background: #000; }
+  /* HHMI community section below the highlights (AIC copy, carousel, jET copy, carousel): #FBFBFB with black text, 120px between everything (88px on phones) */
+  .tr-outro { padding-bottom: 120px; background: #fbfbfb; color: #000; }
+  .tr-outro .ai-cols { margin-top: 0; padding-top: 120px; }
+  /* Careers' photo carousel, edge to edge */
+  .tr-lc { padding-bottom: 120px; background: #fbfbfb; }
   @media (max-width: 575.98px) { .tr-lc { padding-bottom: 88px; } }
-  .tr-lc .lc { width: 100%; margin: 0; }
-  .tr-lc .lc-open:focus-visible { outline-color: #A5F300; outline-offset: -2px; }   /* lime, inside the photo: the row clips anything outside it */
+  .tr-lc .lc { width: 100%; margin: 0 0 -1px; padding-bottom: 1px; }   /* 1px so the bottom line of .lc-light is never rounded away */
+  .tr-lc .lc-open:focus-visible { outline-offset: -2px; }   /* inside the photo: the row clips anything outside it */
+  .tr-lc .lc-light .lc-open { border: 1px solid #000; }   /* white image on the light background: a thin edge */
   .tr-outro.tr-jet .ai-cols { padding-top: 0; }   /* the carousel's own space below is the gap */
   @media (min-width: 992px) { .tr-jet .ai-col > div { grid-column: 2; } }
   .tr-outro strong { font-family: "ABC Diatype Regular", sans-serif; font-weight: 700; }   /* same bold as the rest of the site */
-  @media (max-width: 575.98px) { .tr-outro { padding-bottom: 88px; } .tr-outro .ai-cols { padding-top: 56px; } }
-  @media (min-width: 992px) { .tr-outro .ai-cols { padding-top: 64px; } }
+  @media (max-width: 575.98px) { .tr-outro { padding-bottom: 88px; } .tr-outro .ai-cols { padding-top: 88px; } }
   /* Output Highlights: heading, then cards 4 x 2 across the container (3 across below 1200px, one sideways-scrolling row below 1000px).
      Card cells: .fw-cell in hhmi.css, so the line gaps are the Schema's: 12px at the ends of row lines, 10px above and below them */
   .oh { --grid-line: #fff; --line-w: 1px; --gap-h: 12px; padding: 48px 0 120px; background: #000; color: #fff; }
@@ -364,13 +364,13 @@
         <li class="lc-item" style="--ar:1.506; --gap:99"><button class="lc-open" type="button" data-alt="Round domes lit white, green and orange, each in a reflective dish, on a lab table." data-cap="Captions go here" data-i="2" aria-label="Open image 3 of 6"><img src="assets/tools-resources/jet/jet-3.webp" alt="" loading="lazy" decoding="async" width="1200" height="797"></button></li>
         <li class="lc-item" style="--ar:1.977; --gap:70"><button class="lc-open" type="button" data-alt="A 3D computer model of optical and electronic equipment on a large table." data-cap="Captions go here" data-i="3" aria-label="Open image 4 of 6"><img src="assets/tools-resources/jet/jet-4.webp" alt="" loading="lazy" decoding="async" width="1200" height="607"></button></li>
         <li class="lc-item" style="--ar:1.324; --gap:86"><button class="lc-open" type="button" data-alt="Close-up of a flat surface etched with straight channels that link round wells." data-cap="Captions go here" data-i="4" aria-label="Open image 5 of 6"><img src="assets/tools-resources/jet/jet-5.webp" alt="" loading="lazy" decoding="async" width="1059" height="800"></button></li>
-        <li class="lc-item" style="--ar:1.571; --gap:64"><button class="lc-open" type="button" data-alt="A cutaway engineering drawing of a projector aimed into a dome on a stand." data-cap="Captions go here" data-i="5" aria-label="Open image 6 of 6"><img src="assets/tools-resources/jet/jet-6.webp" alt="" loading="lazy" decoding="async" width="1200" height="764"></button></li>
+        <li class="lc-item lc-light" style="--ar:1.571; --gap:64"><button class="lc-open" type="button" data-alt="A cutaway engineering drawing of a projector aimed into a dome on a stand." data-cap="Captions go here" data-i="5" aria-label="Open image 6 of 6"><img src="assets/tools-resources/jet/jet-6.webp" alt="" loading="lazy" decoding="async" width="1200" height="764"></button></li>
         <li class="lc-item" style="--ar:1.500; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-1.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
         <li class="lc-item" style="--ar:1.500; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-2.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
         <li class="lc-item" style="--ar:1.506; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-3.webp" alt="" loading="lazy" decoding="async" width="1200" height="797"></button></li>
         <li class="lc-item" style="--ar:1.977; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-4.webp" alt="" loading="lazy" decoding="async" width="1200" height="607"></button></li>
         <li class="lc-item" style="--ar:1.324; --gap:86"><button class="lc-open" type="button" data-i="4" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-5.webp" alt="" loading="lazy" decoding="async" width="1059" height="800"></button></li>
-        <li class="lc-item" style="--ar:1.571; --gap:64"><button class="lc-open" type="button" data-i="5" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-6.webp" alt="" loading="lazy" decoding="async" width="1200" height="764"></button></li>
+        <li class="lc-item lc-light" style="--ar:1.571; --gap:64"><button class="lc-open" type="button" data-i="5" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-6.webp" alt="" loading="lazy" decoding="async" width="1200" height="764"></button></li>
       </ul>
     </div>
   </div>
