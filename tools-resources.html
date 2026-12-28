@@ -36,14 +36,16 @@
   .oh { position: relative; }
   .oh > .container { position: relative; }
   .oh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
-  .oh:has(#dyesCard[aria-expanded="true"]) .oh-bg--dyes { opacity: .8; }
+  .oh:has(#dyesCard[aria-expanded="true"]) .oh-bg--dyes,
+  .oh:has(#sensorsCard[aria-expanded="true"]) .oh-bg--sensors { opacity: .8; }
   /* Grid lines: 60% white while a photo is on. Each shared line is drawn once (every card its left one, the last in a row also its right),
      so none comes out brighter */
-  @media (min-width: 1000px) { .oh:has([aria-expanded="true"]) { --grid-line: rgba(255, 255, 255, .6); } }
+  @media (min-width: 1000px) { .oh:has(.card-photo[aria-expanded="true"]) { --grid-line: rgba(255, 255, 255, .6); } }
   .oh .fw-cell::before, .oh .fw-cell::after { transition: border-color .35s ease; }
   @media (min-width: 1200px) { .oh-card:not(:nth-child(4n)) .fw-cell::after { border-right-width: 0; } }
   @media (min-width: 1000px) and (max-width: 1199.98px) { .oh-card:not(:nth-child(3n), :last-child) .fw-cell::after { border-right-width: 0; } }
-  /* Lime text is for hover only. An open card stays black behind its text, and the other cards' text
+  /* .card-photo marks a card that has a background photo or video; cards without one just expand.
+     Lime text is for hover only. An open card stays black behind its text, and the other cards' text
      fades out and stays hidden, hovered or not, so the photo shows (the lines stay) */
   .oh .card-more { color: #fff; }
   .oh-card { transition: background-color .35s ease; }
@@ -53,11 +55,11 @@
     .oh-card:hover :is(.fw-title, .fw-text, .mj-more) { color: #A5F300; }
   }
   @media (hover: hover) and (min-width: 1000px) {
-    .oh-grid:has([aria-expanded="true"]) .oh-card:not(:has([aria-expanded="true"])) :is(.fw-title, .fw-text, .mj-more) { opacity: 0; }
+    .oh-grid:has(.card-photo[aria-expanded="true"]) .oh-card:not(:has([aria-expanded="true"])) :is(.fw-title, .fw-text, .mj-more) { opacity: 0; }
   }
   @media (hover: none) and (min-width: 1000px) {   /* tablets: every card stays readable on black, and the photo stays screen-sized behind the tall column */
-    .oh:has([aria-expanded="true"]) .oh-card { background-color: #000; }
-    .oh > picture { position: absolute; inset: 0; pointer-events: none; }
+    .oh:has(.card-photo[aria-expanded="true"]) .oh-card { background-color: #000; }
+    .oh > .oh-media { position: absolute; inset: 0; pointer-events: none; }
     .oh-bg { position: sticky; inset: 0 auto auto; display: block; height: 100svh; max-height: 100%; }
   }
   .oh .mj-more { position: static; margin-top: 20px; color: #fff; }   /* the label only: the whole card is the button */
@@ -68,7 +70,7 @@
   .oh-shot { display: none; }   /* the card's photo: under 1000px only, under the expanded copy */
   @media (max-width: 999.98px) {   /* phones and small tablets: one row that scrolls sideways, 1.2 cards in view, running to both screen edges; no background photo */
     .oh { overflow-x: clip; }
-    .oh > picture { display: none; }
+    .oh > .oh-media { display: none; }
     .oh .fw-cell { padding-inline: 20px; }
     .oh .fw-title { font-size: 22px; }
     .oh-grid {
@@ -89,11 +91,17 @@
     .oh-card { scroll-snap-align: start; }
     .oh-card:not(:last-child) .fw-cell::after { border-right-width: 0; }
     .oh-shot { display: block; width: 100%; height: auto; margin-top: 24px; }
+    video.oh-shot { aspect-ratio: 1701 / 1328; object-fit: cover; }   /* the clip's own shape, so the poster doesn't shift */
   }
   /* --edge follows Bootstrap's container (540, 720 and 960px wide) */
   @media (min-width: 576px) and (max-width: 767.98px) { .oh-grid { --edge: calc((100vw - 516px) / 2); } }
   @media (min-width: 768px) and (max-width: 991.98px) { .oh-grid { --edge: calc((100vw - 696px) / 2); } }
   @media (min-width: 992px) and (max-width: 999.98px) { .oh-grid { --edge: calc((100vw - 936px) / 2); } }
+  /* Dots under the sideways row: Highlighted Stories' (hhmi.css), in its colours for black */
+  .oh .hs-goo i { background: #00AC1D; }
+  .oh .hs-goo b { background: #A5F300; }
+  .oh .hs-dots button:focus-visible { outline-color: #fff; }
+  @media (min-width: 1000px) { .oh .hs-dots { display: none; } }
 </style>
 </head>
 <body class="page-careers">
@@ -121,11 +129,12 @@
 <!-- Middle of the page: sections go here -->
 <div class="ai-mid">
   <section class="oh" aria-labelledby="ohTitle">
-    <!-- Background photos: each shows while its card is open -->
-    <picture><img class="oh-bg oh-bg--dyes" src="assets/tools-resources/janelia-fluor-dyes.jpg" alt="" width="2200" height="1466" loading="lazy" decoding="async"></picture>
+    <!-- Background photo or video: each shows while its card is open -->
+    <picture class="oh-media"><img class="oh-bg oh-bg--dyes" src="assets/tools-resources/janelia-fluor-dyes.jpg" alt="" width="2200" height="1466" loading="lazy" decoding="async"></picture>
+    <div class="oh-media"><video class="oh-bg oh-bg--sensors" data-card="sensorsCard" src="assets/video/tools_isoview_drosophila_gcamp.mp4" poster="assets/tools_isoview_drosophila_gcamp-poster.jpg" width="800" height="624" muted loop playsinline preload="none" aria-hidden="true"></video></div>
     <div class="container">
       <h2 class="hs-title-main oh-head" id="ohTitle">Output Highlights</h2>
-      <div class="oh-grid drag-row">
+      <div class="oh-grid drag-row" data-dots="ohDots">
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Janelia Fluor® Dyes</h3></div>
           <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia Fluor® dyes are bright, photostable, cell-permeable dyes that let researchers track individual molecules inside living cells. They can be tuned for different experiments, from super-resolution microscopy to in vivo imaging.</p>
@@ -136,11 +145,19 @@
             </div></div>
             <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
           </div>
-          <button class="card-more" id="dyesCard" type="button" aria-expanded="false" aria-controls="dyesMore" aria-label="Janelia Fluor® Dyes: more text"></button>
+          <button class="card-more card-photo" id="dyesCard" type="button" aria-expanded="false" aria-controls="dyesMore" aria-label="Janelia Fluor® Dyes: more text"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Genetically Encoded Sensors</h3></div>
-          <div class="fw-cell fw-cell--body"><p class="fw-text">Genetically encoded sensors are engineered to light up when they detect a signal of interest, allowing scientists to watch activity in living cells as it happens.</p></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Genetically encoded sensors are engineered to light up when they detect a signal of interest, allowing scientists to watch activity in living cells as it happens.</p>
+            <div class="mj-extra" id="sensorsMore"><div>
+              <p class="fw-text">Janelia has developed several different sensors for tracking calcium, as well as indicators for glucose, glutamate, GABA, acetylcholine, and ATP.</p>
+              <p class="fw-text"><a class="text-link" href="https://www.janelia.org/sites/default/files/Open%20Science/2025%20Janelia%20GECI%20Reagents%20Catalog.pdf" target="_blank" rel="noopener">Learn more<span class="visually-hidden"> (PDF, opens in a new tab)</span></a> about Janelia’s genetically encoded sensors.</p>
+              <video class="oh-shot" data-card="sensorsCard" src="assets/video/tools_isoview_drosophila_gcamp.mp4" poster="assets/tools_isoview_drosophila_gcamp-poster.jpg" width="800" height="624" muted loop playsinline preload="none" aria-label="Whole-nervous-system activity in a fruit fly larva, shown from three angles, lighting up green and yellow as neurons fire"></video>
+            </div></div>
+            <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
+          </div>
+          <button class="card-more card-photo" id="sensorsCard" type="button" aria-expanded="false" aria-controls="sensorsMore" aria-label="Genetically Encoded Sensors: more text"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Voltage Indicators</h3></div>
@@ -167,6 +184,10 @@
           <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia develops practical tools for the lab bench and shares them with researchers everywhere through public repositories and open-source licenses.</p></div>
         </article>
       </div>
+      <div class="hs-dots" id="ohDots" role="group" aria-label="Choose highlight"></div>   <!-- shown while the grid is a sideways row -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <filter id="hsGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+      </svg>
     </div>
   </section>
 </div>
@@ -234,5 +255,21 @@
 <script src="assets/js/stay-connected.js"></script>
 <script src="assets/js/read-more.js"></script>
 <script src="assets/js/lcell-row.js"></script>
+<script>
+// Output Highlights videos: play only while their card is open, and only the copy on show (behind the grid, or inside the card
+// below 1000px). preload="none": nothing downloads until then. Reduced motion: the still poster.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var vids = document.querySelectorAll('.oh video[data-card]');
+  function sync() {
+    vids.forEach(function (v) {
+      var open = document.getElementById(v.dataset.card).getAttribute('aria-expanded') === 'true';
+      if (open && v.offsetWidth) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause();
+    });
+  }
+  vids.forEach(function (v) { new MutationObserver(sync).observe(document.getElementById(v.dataset.card), { attributeFilter: ['aria-expanded'] }); });
+  matchMedia('(min-width: 1000px)').addEventListener('change', sync);
+})();
+</script>
 </body>
 </html>

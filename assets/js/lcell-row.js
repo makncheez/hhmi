@@ -1,7 +1,9 @@
 /* Draggable row (.lcell-row in hhmi.css): drag with the mouse; on release the row keeps the throw's speed and
    glides to the nearest cell. Same feel as Highlighted Stories. Touch uses the native swipe, and the arrow keys
    scroll it when it has focus. Works for every .lcell-row on the page, and for any other sideways-scrolling row
-   with class="drag-row" (its direct children are the cells). A row that fits its width is left alone. */
+   with class="drag-row" (its direct children are the cells). A row that fits its width is left alone.
+   Dots: data-dots="ID" on the row fills <div class="hs-dots" id="ID"> with one dot per cell and a marker that follows the
+   scroll (the Highlighted Stories dots; the page needs their #hsGoo filter). */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.lcell-row, .drag-row').forEach(function (row) {
@@ -54,6 +56,33 @@
       var target = row.scrollLeft - v * 260, best = 0, d = Infinity;
       cells.map(pos).concat(max()).forEach(function (x) { var k = Math.abs(x - target); if (k < d) { d = k; best = x; } });
       go(best);
+    }
+    var dots = document.getElementById(row.dataset.dots || ''), btns = [], blob;
+    if (dots) {
+      var goo = document.createElement('div'); goo.className = 'hs-goo'; goo.setAttribute('aria-hidden', 'true');
+      dots.appendChild(goo);
+      btns = cells.map(function (c, k) {
+        goo.appendChild(document.createElement('i'));
+        var b = document.createElement('button'); b.type = 'button';
+        b.setAttribute('aria-label', 'Show ' + (k + 1) + ' of ' + cells.length);
+        b.addEventListener('click', function (e) { e.stopPropagation(); go(pos(c)); });   // not a click outside an open card
+        dots.appendChild(b);
+        return b;
+      });
+      blob = document.createElement('b'); goo.appendChild(blob);
+      var rq = 0, sync = function () {
+        rq = 0;
+        if (!dots.offsetWidth) return;                                 // dots hidden: the row isn't scrolling at this width
+        var x = row.scrollLeft, m = max(), stops = cells.map(function (c) { return Math.min(pos(c), m); }), f = stops.length - 1;
+        for (var k = 0; k < stops.length - 1; k++) if (x < stops[k + 1] - 1) { f = k + Math.max(0, x - stops[k]) / (stops[k + 1] - stops[k]); break; }
+        btns.forEach(function (b, k) { b.setAttribute('aria-current', String(k === Math.round(f))); });
+        var i = Math.floor(f), t = f - i, mid = function (b) { return b.offsetLeft + b.offsetWidth / 2; }, a = mid(btns[i]);
+        blob.style.setProperty('--bx', a + (mid(btns[Math.min(i + 1, btns.length - 1)]) - a) * t + 'px');
+        blob.style.setProperty('--blob', 9.5 - 3 * Math.sin(Math.PI * t) + 'px');
+      }, queue = function () { if (!rq) rq = requestAnimationFrame(sync); };
+      row.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      sync();
     }
     window.addEventListener('pointerup', release);
     window.addEventListener('pointercancel', release);
