@@ -63,6 +63,8 @@
     .oh-bg { position: sticky; inset: 0 auto auto; display: block; height: 100svh; max-height: 100%; }
   }
   .oh .mj-more { position: static; margin-top: 20px; color: #fff; }   /* the label only: the whole card is the button */
+  .oh-links { list-style: none; margin: 1.35em 0 0; padding: 0; }
+  .oh-links li + li { margin-top: 8px; }
   .oh .fw-text a { position: relative; z-index: 2; }   /* links stay clickable above the card button */
   .oh .fw-title { font-size: 25px; }   /* fits one line in a quarter-width card */
   @media (max-width: 1199.98px) { .oh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -161,27 +163,103 @@
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Voltage Indicators</h3></div>
-          <div class="fw-cell fw-cell--body"><p class="fw-text">Genetically encoded voltage indicators report a neuron’s electrical signal directly, allowing researchers to precisely track when and how neurons fire in living cells. Janelia has developed advanced voltage indicators with large signal drops and increases, and improved sensors for action potentials.</p></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Genetically encoded voltage indicators report a neuron’s electrical signal directly, allowing researchers to precisely track when and how neurons fire in living cells.</p>
+            <div class="mj-extra" id="voltageMore"><div>
+              <p class="fw-text">Janelia has developed advanced voltage indicators with large signal drops and increases, and improved sensors for action potentials.</p>
+              <ul class="fw-text oh-links">
+                <li><a class="text-link" href="https://www.addgene.org/browse/article/28223253/" target="_blank" rel="noopener">Voltron<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://www.addgene.org/browse/article/28203791/" target="_blank" rel="noopener">Positron<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/dataset/jASAP_voltage_indicator_optimization/19709398" target="_blank" rel="noopener">jASAP<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              </ul>
+            </div></div>
+            <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
+          </div>
+          <button class="card-more" id="voltageCard" type="button" aria-expanded="false" aria-controls="voltageMore" aria-label="Voltage Indicators: more text"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Genetic Models</h3></div>
-          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia researchers develop genetic models and share them with researchers around the world through public stock centers, including the Bloomington Drosophila Stock Center, Vienna Drosophila Resource Center, the Zebrafish International Resource Center, and The Jackson Laboratory.</p></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia researchers develop genetic models and share them with researchers around the world through public stock centers, including the Bloomington Drosophila Stock Center, Vienna Drosophila Resource Center, the Zebrafish International Resource Center, and The Jackson Laboratory.</p>
+            <div class="mj-extra" id="modelsMore"><div>
+              <ul class="fw-text oh-links">
+                <li><a class="text-link" href="https://splitgal4.janelia.org/cgi-bin/splitgal4.cgi" target="_blank" rel="noopener">Split-GAL4 Driver Collection<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://bdsc.indiana.edu/stocks/gal4/gal4_janelia.html" target="_blank" rel="noopener">GAL4 Fly Lines<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://shop.vbc.ac.at/vdrc_store/" target="_blank" rel="noopener">GAL4, LexA, and split-GAL4 driver line collections for targeted expression<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://www.jax.org/" target="_blank" rel="noopener">Mouse<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://zebrafish.org/home/guide.php" target="_blank" rel="noopener">Zebrafish<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              </ul>
+            </div></div>
+            <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
+          </div>
+          <button class="card-more" id="modelsCard" type="button" aria-expanded="false" aria-controls="modelsMore" aria-label="Genetic Models: more links"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Open-Source Software</h3></div>
-          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia scientists have developed code and software for everything from image analysis to connectome exploration and share it with the scientific community through open-source licenses and public repositories such as GitHub.</p></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia scientists have developed code and software for everything from image analysis to connectome exploration and share it with the scientific community through open-source licenses and public repositories such as GitHub.</p>
+            <div class="mj-extra" id="softwareMore"><div>
+              <p class="fw-text">The Open Science Software Initiative aims to make the code and software well documented, easy to modify, and approachable for scientists who aren’t experts in the underlying algorithms, while also providing maintenance, user support, and bug fixes.</p>
+              <p class="fw-text"><a class="text-link" href="https://ossi.janelia.org/" target="_blank" rel="noopener">Learn more<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </div></div>
+            <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
+          </div>
+          <button class="card-more" id="softwareCard" type="button" aria-expanded="false" aria-controls="softwareMore" aria-label="Open-Source Software: read more"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Datasets</h3></div>
-          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia generates large, high-quality datasets and shares them under open licenses and public repositories so researchers everywhere can explore, analyze, and build upon them. The research campus also develops tools like neuPrint and NeuronBridge that make the data easy to search and explore.</p></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia generates large, high-quality datasets and shares them under open licenses and public repositories so researchers everywhere can explore, analyze, and build upon them. The research campus also develops tools like neuPrint and NeuronBridge that make the data easy to search and explore.</p>
+            <div class="mj-extra" id="datasetsMore"><div>
+              <ul class="fw-text oh-links">
+                <li><a class="text-link" href="https://neuronbridge.janelia.org/" target="_blank" rel="noopener">NeuronBridge<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://neuprint.janelia.org/" target="_blank" rel="noopener">neuPrint<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://ml-neuronbrowser.janelia.org/" target="_blank" rel="noopener">NeuronBrowser<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://openorganelle.janelia.org/" target="_blank" rel="noopener">OpenOrganelle<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://male-cns.janelia.org/" target="_blank" rel="noopener">Male CNS Connectome<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://github.com/saalfeldlab/template-building" target="_blank" rel="noopener">Unbiased templates of the Drosophila brain and ventral nerve cord<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://flweb.janelia.org/cgi-bin/flew.cgi" target="_blank" rel="noopener">Expression Patterns of GAL4 and LexA Driver Lines<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://hipposeq.janelia.org/" target="_blank" rel="noopener">Hippocampus RNA-seq atlas<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://neuroseq.janelia.org/" target="_blank" rel="noopener">NeuroSeq<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              </ul>
+            </div></div>
+            <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
+          </div>
+          <button class="card-more" id="datasetsCard" type="button" aria-expanded="false" aria-controls="datasetsMore" aria-label="Datasets: read more"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Imaging Instrumentation</h3></div>
-          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia builds new microscopes and imaging tools, from super-resolution and lattice light-sheet systems to the parts and components that make them work. Hardware designs and instrument information are shared under open-source licenses, so other labs can build, adapt, and improve them.</p></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia builds new microscopes and imaging tools, from super-resolution and lattice light-sheet systems to the parts and components that make them work.</p>
+            <div class="mj-extra" id="imagingMore"><div>
+              <p class="fw-text">Hardware designs and instrument information are shared under open-source licenses, so other labs can build, adapt, and improve them.</p>
+              <ul class="fw-text oh-links">
+                <li><a class="text-link" href="https://hhmi.atlassian.net/wiki/spaces/mesoscopy/pages/156044852/Mesoscopy+Home" target="_blank" rel="noopener">2-photon random access mesoscope<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li>Lattice Light Microscopy. For more information, contact <a class="text-link" href="mailto:innovation@janelia.hhmi.org">innovation@janelia.hhmi.org</a>.</li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Modular_In_Vivo_Multi-photon_Microscope_2_2_MIMMS_2_2_/34544964" target="_blank" rel="noopener">Modular In Vivo Multi-photon Microscope 2.2<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li>Quantitative high-speed imaging with Simultaneous Multiview Light-Sheet Microscopy. For more information, contact <a class="text-link" href="mailto:innovation@janelia.hhmi.org">innovation@janelia.hhmi.org</a>.</li>
+                <li>Enhanced Focused Ion Beam Scanning Electron Microscopy. For more information, contact <a class="text-link" href="mailto:innovation@janelia.hhmi.org">innovation@janelia.hhmi.org</a>.</li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Zeiss-Lightsheet-Z_1-Sample-Holder/32582463" target="_blank" rel="noopener">Zeiss Lightsheet Z.1 Sample Holder<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              </ul>
+            </div></div>
+            <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
+          </div>
+          <button class="card-more" id="imagingCard" type="button" aria-expanded="false" aria-controls="imagingMore" aria-label="Imaging Instrumentation: read more"></button>
         </article>
         <article class="oh-card">
           <div class="fw-cell fw-cell--head"><h3 class="fw-title">Laboratory Tools</h3></div>
-          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia develops practical tools for the lab bench and shares them with researchers everywhere through public repositories and open-source licenses.</p></div>
+          <div class="fw-cell fw-cell--body"><p class="fw-text">Janelia develops practical tools for the lab bench and shares them with researchers everywhere through public repositories and open-source licenses.</p>
+            <div class="mj-extra" id="labMore"><div>
+              <ul class="fw-text oh-links">
+                <li><a class="text-link" href="https://www.neuropixels.org/" target="_blank" rel="noopener">Neuropixels<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Neuropixels_Probe_Mounts/28810037?file=53711609" target="_blank" rel="noopener">Neuropixels Probe Mounts<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Drosophila_Mounting_T-Dish/30601730?file=59511938" target="_blank" rel="noopener">Drosophila Mounting T-Dish<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="mailto:innovation@janelia.hhmi.org">Drosophila on a Ball<span class="visually-hidden"> (email innovation@janelia.hhmi.org)</span></a></li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Comparator_Dual_Lick_Port/29685659" target="_blank" rel="noopener">Comparator Dual Lick Port Detector<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://github.com/janelia-experimental-technology/Treadmill-Interface" target="_blank" rel="noopener">Encoder Interface for Mouse Treadmill<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Rodent_Belt_Treadmill/24691311" target="_blank" rel="noopener">Low-Friction Rodent-Driven Belt Treadmill<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Headplates_and_holders_for_Imaging_and_Electrophysiology_Item/31945893?file=63496026" target="_blank" rel="noopener">Mouse Headplates and Holder for Imaging and Electrophysiology<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                <li><a class="text-link" href="https://janelia.figshare.com/articles/physical_object/Grin_Lens_Holders/31943751?file=63491859" target="_blank" rel="noopener">GRIN Lens Holder<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              </ul>
+            </div></div>
+            <span class="mj-more" aria-hidden="true"><span class="mj-more-label">Read More</span></span>
+          </div>
+          <button class="card-more" id="labCard" type="button" aria-expanded="false" aria-controls="labMore" aria-label="Laboratory Tools: read more"></button>
         </article>
       </div>
       <div class="hs-dots" id="ohDots" role="group" aria-label="Choose highlight"></div>   <!-- shown while the grid is a sideways row -->
