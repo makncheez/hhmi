@@ -885,9 +885,9 @@ html.lm-open { overflow: hidden; }   /* page doesn't scroll behind it */
 }
 @media (prefers-reduced-motion: reduce) { .lmodal { transition: none; } }
 
-/* Side panel trigger for a whole card: a clear button over the card, last inside a position: relative box. data-panel names the panel (side-panel.js) */
-.panel-open { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; }
-.panel-open:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+/* Read More for a whole card: a clear button over the card, last inside a position: relative box (see read-more.js) */
+.card-more { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+.card-more:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
 
 /* Person title: a person's role under their name (Senior Leadership grid, project panel authors) */
 .person-title { font: 400 clamp(14px, 1.1vw, 16px)/1.4 var(--font-sans); }
