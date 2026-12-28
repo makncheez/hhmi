@@ -12,6 +12,23 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/css/hhmi.css">
 <link rel="stylesheet" href="assets/css/research-area.css">
+<style>
+  /* Video & Grid band: same settings as the Biology page (base styles in hhmi.css) */
+  .fwimg .fw-video { object-position: 85% 50%; }   /* zebrafish: keep the head and eyes in the crop */
+  .fwimg .fw-area::before { content: none; }   /* no background crosshairs on this page */
+  @media (min-width: 768px) {   /* the band is 450px and grows when its copy needs more (tablets, Read More open) */
+    .fwimg, .fwimg > .container, .fw-area { height: auto; }
+    .fw-area { display: grid; align-items: center; min-height: 450px; padding-block: 32px; }
+    .fw-card { position: relative; top: 0; left: 0; margin-left: calc(100% * 5 / 12); transform: none; }
+  }
+  /* Read More in the band: the shared button (hhmi.css .mj-more) as white text under the paragraph, without the arrow box */
+  .fwimg .mj-more { position: static; margin-top: 20px; color: #fff; }
+  .fwimg .mj-more:hover, .fwimg .mj-more:focus-visible { color: #A5F300; }
+  .fwimg .mj-more:focus-visible { outline-color: #A5F300; }
+  .fwimg .fw-text strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* ABC Diatype Regular at weight 700, as Read More; not ABC Diatype Bold */
+  .fw-ph { position: absolute; top: 24px; left: 0; right: 0; z-index: 1; pointer-events: none; }   /* temporary label on the video, lined up with the page title */
+  .fw-ph span { display: inline-block; padding: 6px 10px; background: #fff; color: #000; font: 400 14px/1.2 var(--font-mono); }
+</style>
 </head>
 <body class="page-careers">
 
@@ -36,6 +53,31 @@
 </div>
 
 <!-- Middle of the page: sections go here -->
+<div class="ai-mid">
+  <div class="bg-black text-white pt-5 pb-4">   <!-- section label, on black like the band below -->
+    <div class="container"><h2 class="hs-title-main mb-0" id="ohTitle">Output Highlights</h2></div>
+  </div>
+  <!-- Video & Grid band (.fw-area), from the Biology page -->
+  <section class="fwimg" aria-labelledby="fwTitle">
+    <video class="fw-video" src="assets/video/zebrafish_whole_body-web.mp4" poster="assets/zebrafish_whole_body-poster.jpg"
+           autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="fw-ph"><div class="container"><span>Placeholder</span></div></div>   <!-- remove once the final video is in -->
+    <div class="container">
+      <div class="fw-area">
+        <div class="fw-card">
+          <div class="fw-cell fw-cell--head"><h3 class="fw-title" id="fwTitle">Visualizing active neurons</h3></div>
+          <div class="fw-cell fw-cell--body">
+            <p class="fw-text">The <strong>Genetically-ENcoded Indicator and Effector (GENIE) project</strong> built calcium indicators sensitive enough to allow scientists to visually identify active neurons, on timescales relevant to neural computation.</p>
+            <div class="mj-extra" id="genieMore"><div>
+              <p class="fw-text">With a team of neurophysiologists, biophysicists, microscopists, protein biochemists, genetic engineers, and virologists, GENIE drew on Janelia’s shared expertise to advance the capability of tools that can survey large parts of the brain, while still keeping track of individual neurons.</p>
+            </div></div>
+            <button class="mj-more" type="button" aria-expanded="false" aria-controls="genieMore"><span class="mj-more-label">Read More</span><span class="visually-hidden"> about the GENIE project</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
 {% include site-footer.html %}
 </main>
@@ -95,8 +137,22 @@
   }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);   // gone once the hero's bottom passes under the header
 })();
 </script>
+<script src="assets/js/read-more.js"></script>
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
+<script>
+// Video & Grid: the video plays only while on screen (reduced motion: still frame).
+(function () {
+  var band = document.querySelector('.fwimg');
+  if (!band) return;
+  var v = band.querySelector('.fw-video');
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
+  }, { threshold: 0 }).observe(band);
+})();
+</script>
 </body>
 </html>
