@@ -13,13 +13,14 @@
 <link rel="stylesheet" href="assets/css/hhmi.css">
 <link rel="stylesheet" href="assets/css/research-area.css">
 <style>
-  /* Top section: as tall as its text, not a full screen as on Biology; 144px from the copy to Output Highlights (112px on phones) */
-  .ai-top { height: auto; min-height: 0; padding-bottom: 96px; }
-  @media (max-width: 575.98px) { .ai-top { padding-bottom: 64px; } }
+  /* Top section: as tall as its text, not a full screen as on Biology; from the copy to Output Highlights: 184px, 168px on tablets, 136px on phones */
+  .ai-top { height: auto; min-height: 0; padding-bottom: 120px; }
+  @media (max-width: 575.98px) { .ai-top { padding-bottom: 88px; } }
   .ai-top .ch-title { display: block; margin-left: 0; padding-inline: 0; }
-  .ai-cols { margin-top: 56px; }   /* space under the title */
+  .ai-cols { margin-top: 80px; }   /* space under the title */
   @media (min-width: 992px) {
-    .ai-cols { margin-top: 80px; }
+    .ai-top { padding-bottom: 136px; }
+    .ai-cols { margin-top: 120px; }
     .ai-cols > .row { grid-template-rows: auto; }
     .ai-col { grid-area: 1 / 1 / auto / span 2; grid-template-columns: subgrid; grid-template-rows: auto; align-items: center; }   /* heading centred against the copy */
     .ai-col h2 { margin: 0; }
