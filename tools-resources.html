@@ -25,6 +25,20 @@
     .ai-col { grid-area: 1 / 1 / auto / span 2; grid-template-columns: subgrid; grid-template-rows: auto; align-items: center; }   /* heading centred against the copy */
     .ai-col h2 { margin: 0; }
   }
+  /* The same block below the highlights. Space above matches the top block's space below it (the grid's own bottom padding is part of it) */
+  .tr-outro { padding-bottom: 120px; background: #000; color: #fff; }
+  .tr-outro .ai-cols { margin-top: 0; padding-top: 48px; }
+  @media (min-width: 992px) { .tr-outro .ai-col { align-items: start; } }   /* heading level with the first line of the copy */
+  /* Careers' photo carousel, edge to edge on black */
+  .tr-lc { padding-bottom: 120px; background: #000; }
+  @media (max-width: 575.98px) { .tr-lc { padding-bottom: 88px; } }
+  .tr-lc .lc { width: 100%; margin: 0; }
+  .tr-lc .lc-open:focus-visible { outline-color: #A5F300; outline-offset: -2px; }   /* lime, inside the photo: the row clips anything outside it */
+  .tr-outro.tr-jet .ai-cols { padding-top: 0; }   /* the carousel's own space below is the gap */
+  @media (min-width: 992px) { .tr-jet .ai-col > div { grid-column: 2; } }
+  .tr-outro strong { font-family: "ABC Diatype Regular", sans-serif; font-weight: 700; }   /* same bold as the rest of the site */
+  @media (max-width: 575.98px) { .tr-outro { padding-bottom: 88px; } .tr-outro .ai-cols { padding-top: 56px; } }
+  @media (min-width: 992px) { .tr-outro .ai-cols { padding-top: 64px; } }
   /* Output Highlights: heading, then cards 4 x 2 across the container (3 across below 1200px, one sideways-scrolling row below 1000px).
      Card cells: .fw-cell in hhmi.css, so the line gaps are the Schema's: 12px at the ends of row lines, 10px above and below them */
   .oh { --grid-line: #fff; --line-w: 1px; --gap-h: 12px; padding: 48px 0 120px; background: #000; color: #fff; }
@@ -287,9 +301,94 @@
       </svg>
     </div>
   </section>
+
+  <!-- Second heading and copy, below the highlights: same layout as the top, about the HHMI community and the AIC -->
+  <div class="tr-outro">
+  <div class="container ai-cols">   <!-- heading (left) and copy (right) -->
+    <div class="row gx-5 align-content-start">
+      <section class="col-lg-6 ai-col" aria-labelledby="trOutro">
+        <h2 id="trOutro">Resources for the HHMI Scientific Community</h2>
+        <div>
+          <p class="mb-3">The <strong>Advanced Imaging Center (AIC)</strong> gives HHMI scientists access to cutting-edge microscopy technologies and provides the expertise to use them, working alongside researchers from the first sketch of an experiment through sample preparation, imaging, and analysis. AIC helps turn ambitious, high-risk concepts into real imaging experiments, creating new instruments, methods, probes, and quantitative approaches that enable discoveries.</p>
+          <p><em>AIC in action:</em> The VIPS system enables researchers to image large tissue samples in fine detail. The technique uses light to slice away thin layers of a sample and image each one automatically, capturing millimeter-sized samples in nanometer detail even when the samples have been enlarged up to 30 times.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  </div>
+
+  <!-- Image carousel, as on Careers (Life at Janelia): full window width, loops slowly; drag it, or click an image
+       for a larger view. The four images are listed four times so the loop has no seam or gap, even on very wide
+       screens; the copies are hidden from screen readers. Captions: data-cap on the first four. -->
+  <div class="tr-lc">
+    <div class="lc" data-loop="104" role="region" aria-label="Images from the Advanced Imaging Center">
+      <ul class="lc-track">
+        <li class="lc-item" style="--ar:1.500; --gap:74"><button class="lc-open" type="button" data-alt="A scientist looks into a microscope in a darkened lab, her face lit blue-green." data-cap="Captions go here" data-i="0" aria-label="Open image 1 of 4"><img src="assets/tools-resources/aic/aic-1.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.100; --gap:61"><button class="lc-open" type="button" data-alt="Grayscale microscopy image of a cell, with some structures outlined in magenta." data-cap="Captions go here" data-i="1" aria-label="Open image 2 of 4"><img src="assets/tools-resources/aic/aic-2.webp" alt="" loading="lazy" decoding="async" width="1023" height="930"></button></li>
+        <li class="lc-item" style="--ar:1.837; --gap:99"><button class="lc-open" type="button" data-alt="A cell-shaped map of small polygons colored from purple to yellow on a dark background, with a 250 nanometer scale bar." data-cap="Captions go here" data-i="2" aria-label="Open image 3 of 4"><img src="assets/tools-resources/aic/aic-3.webp" alt="" loading="lazy" decoding="async" width="1628" height="886"></button></li>
+        <li class="lc-item" style="--ar:0.607; --gap:70"><button class="lc-open" type="button" data-alt="Cells outlined in pink with orange lines tracing paths across teal tissue, with a 50 micrometer scale bar." data-cap="Captions go here" data-i="3" aria-label="Open image 4 of 4"><img src="assets/tools-resources/aic/aic-4.webp" alt="" loading="lazy" decoding="async" width="911" height="1500"></button></li>
+        <li class="lc-item" style="--ar:1.500; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-1.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.100; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-2.webp" alt="" loading="lazy" decoding="async" width="1023" height="930"></button></li>
+        <li class="lc-item" style="--ar:1.837; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-3.webp" alt="" loading="lazy" decoding="async" width="1628" height="886"></button></li>
+        <li class="lc-item" style="--ar:0.607; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-4.webp" alt="" loading="lazy" decoding="async" width="911" height="1500"></button></li>
+        <li class="lc-item" style="--ar:1.500; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-1.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.100; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-2.webp" alt="" loading="lazy" decoding="async" width="1023" height="930"></button></li>
+        <li class="lc-item" style="--ar:1.837; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-3.webp" alt="" loading="lazy" decoding="async" width="1628" height="886"></button></li>
+        <li class="lc-item" style="--ar:0.607; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-4.webp" alt="" loading="lazy" decoding="async" width="911" height="1500"></button></li>
+        <li class="lc-item" style="--ar:1.500; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-1.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.100; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-2.webp" alt="" loading="lazy" decoding="async" width="1023" height="930"></button></li>
+        <li class="lc-item" style="--ar:1.837; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-3.webp" alt="" loading="lazy" decoding="async" width="1628" height="886"></button></li>
+        <li class="lc-item" style="--ar:0.607; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/aic/aic-4.webp" alt="" loading="lazy" decoding="async" width="911" height="1500"></button></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- jET copy, below the carousel: right column, in line with the AIC copy above it -->
+  <div class="tr-outro tr-jet">
+    <div class="container ai-cols">
+      <div class="row gx-5 align-content-start">
+        <div class="col-lg-6 ai-col"><div>
+          <p class="mb-3"><strong>Janelia Experimental Technology (jET)</strong> collaborates with Janelia researchers to design, build, and test instruments, tools, and technology that aren’t commercially available, creating custom solutions to accelerate scientific research.</p>
+          <p class="mb-3">jET’s engineers and machinists work alongside scientists from concept to completion, listening to Janelia researchers to understand their needs, share ideas, and then execute on a technical plan. They leverage their wide range of mechanical, electrical, optical, and software expertise, plus an in-house machine shop for precision parts and rapid prototyping.</p>
+          <p><em>jET in action:</em> Working with Janelia researchers, jET built a system for studying how individual flies respond to images projected onto a dome around them. The team designed an automatic dispenser to deliver one fly at a time, the optics to project the images, and the electronics and software to run it, then worked with the researchers through assembly, testing, and refinement.</p>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jET image carousel: same as the AIC one above -->
+  <div class="tr-lc">
+    <div class="lc" data-loop="93" role="region" aria-label="Images from Janelia Experimental Technology">
+      <ul class="lc-track">
+        <li class="lc-item" style="--ar:1.500; --gap:74"><button class="lc-open" type="button" data-alt="An electronics workbench with a microscope, magnifier lamp, oscilloscope and shelves of labeled parts." data-cap="Captions go here" data-i="0" aria-label="Open image 1 of 6"><img src="assets/tools-resources/jet/jet-1.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.500; --gap:61"><button class="lc-open" type="button" data-alt="A person adjusts a fume extraction arm over a machine on a bench of electronics equipment." data-cap="Captions go here" data-i="1" aria-label="Open image 2 of 6"><img src="assets/tools-resources/jet/jet-2.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.506; --gap:99"><button class="lc-open" type="button" data-alt="Round domes lit white, green and orange, each in a reflective dish, on a lab table." data-cap="Captions go here" data-i="2" aria-label="Open image 3 of 6"><img src="assets/tools-resources/jet/jet-3.webp" alt="" loading="lazy" decoding="async" width="1200" height="797"></button></li>
+        <li class="lc-item" style="--ar:1.977; --gap:70"><button class="lc-open" type="button" data-alt="A 3D computer model of optical and electronic equipment on a large table." data-cap="Captions go here" data-i="3" aria-label="Open image 4 of 6"><img src="assets/tools-resources/jet/jet-4.webp" alt="" loading="lazy" decoding="async" width="1200" height="607"></button></li>
+        <li class="lc-item" style="--ar:1.324; --gap:86"><button class="lc-open" type="button" data-alt="Close-up of a flat surface etched with straight channels that link round wells." data-cap="Captions go here" data-i="4" aria-label="Open image 5 of 6"><img src="assets/tools-resources/jet/jet-5.webp" alt="" loading="lazy" decoding="async" width="1059" height="800"></button></li>
+        <li class="lc-item" style="--ar:1.571; --gap:64"><button class="lc-open" type="button" data-alt="A cutaway engineering drawing of a projector aimed into a dome on a stand." data-cap="Captions go here" data-i="5" aria-label="Open image 6 of 6"><img src="assets/tools-resources/jet/jet-6.webp" alt="" loading="lazy" decoding="async" width="1200" height="764"></button></li>
+        <li class="lc-item" style="--ar:1.500; --gap:74"><button class="lc-open" type="button" data-i="0" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-1.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.500; --gap:61"><button class="lc-open" type="button" data-i="1" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-2.webp" alt="" loading="lazy" decoding="async" width="2000" height="1333"></button></li>
+        <li class="lc-item" style="--ar:1.506; --gap:99"><button class="lc-open" type="button" data-i="2" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-3.webp" alt="" loading="lazy" decoding="async" width="1200" height="797"></button></li>
+        <li class="lc-item" style="--ar:1.977; --gap:70"><button class="lc-open" type="button" data-i="3" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-4.webp" alt="" loading="lazy" decoding="async" width="1200" height="607"></button></li>
+        <li class="lc-item" style="--ar:1.324; --gap:86"><button class="lc-open" type="button" data-i="4" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-5.webp" alt="" loading="lazy" decoding="async" width="1059" height="800"></button></li>
+        <li class="lc-item" style="--ar:1.571; --gap:64"><button class="lc-open" type="button" data-i="5" aria-hidden="true" tabindex="-1"><img src="assets/tools-resources/jet/jet-6.webp" alt="" loading="lazy" decoding="async" width="1200" height="764"></button></li>
+      </ul>
+    </div>
+  </div>
 </div>
 
-<!-- Side panels: one {% include site-footer.html %}
+  <!-- Photo viewer for both carousels -->
+  <dialog class="lc-modal" id="lcModal" aria-label="Photo viewer">
+    <figure class="lc-fig" tabindex="-1" autofocus>   <!-- initial focus: the photo, no ring; Tab reaches the buttons -->
+      <img class="lc-big" src="" alt="">
+      <figcaption class="lc-cap"><span class="lc-count"></span><span class="lc-text"></span></figcaption>
+    </figure>
+    <button class="lc-nav lc-prev" type="button" aria-label="Previous photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-nav lc-next" type="button" aria-label="Next photo"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="lc-close" type="button" aria-label="Close"><svg class="lc-ico" viewBox="-10 -10 20 20" fill="none" aria-hidden="true"><path d="M0 -10V-2.25M0 2.25V10"/><path d="M-10 0H-2.25M2.25 0H10"/></svg></button>
+  </dialog>
+
+{% include site-footer.html %}
 </main>
 {% include site-footer-stage.html %}
 
@@ -352,6 +451,7 @@
 <script src="assets/js/stay-connected.js"></script>
 <script src="assets/js/read-more.js"></script>
 <script src="assets/js/lcell-row.js"></script>
+<script src="assets/js/photo-carousel.js"></script>
 <script>
 // Output Highlights photos: each large background photo loads when its card is first pointed at, focused or opened.
 document.querySelectorAll('.oh-bg[data-src]').forEach(function (img) {
