@@ -157,7 +157,9 @@
 @media (min-width: 768px) { .fwimg + .fwimg { border-top: 10px solid #000; } }   /* black gap between two bands; on phones the text between the photos does it */
 /* Project Teams: Current Project Teams. Heading pinned in the left half; each project's name sits right-aligned beside its copy */
 .pt-teams { padding-block: 120px; background: #000; color: #fff; }
-.pt-team + .pt-team { margin-top: 88px; }
+.pt-team { position: relative; padding-top: 32px; }
+.pt-team::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid #fff; }   /* divider above each project */
+.pt-team + .pt-team { margin-top: 64px; }
 .pt-list { margin-top: 48px; }
 .pt-name { margin: 0 0 12px; font: 700 16px/1.45 "ABC Diatype Regular", var(--font-sans); }
 .pt-body p { margin: 0; max-width: 46em; font-size: 16px; line-height: 1.45; }
@@ -168,8 +170,9 @@
   .pt-split { display: grid; }
   .pt-split > * { grid-area: 1 / 1; }                                   /* heading and projects share the space, so the names can sit beside the heading */
   .pt-pin { position: sticky; top: calc(var(--bar-h) + 64px); align-self: start; justify-self: start; }
-  .pt-list { margin-top: 0; padding-top: 160px; }
-  .pt-team { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
-  .pt-team + .pt-team { margin-top: 160px; }
+  .pt-list { margin-top: 0; padding-top: 96px; }
+  .pt-team { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; padding-top: 64px; }
+  .pt-team::before { left: calc(50% + 24px - 176px); }                  /* from just left of the project's name to the right edge, clear of the pinned heading */
+  .pt-team + .pt-team { margin-top: 104px; }
   .pt-name { margin: 0; text-align: right; }
 }
