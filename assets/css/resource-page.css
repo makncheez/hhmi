@@ -144,23 +144,14 @@
 .oh-label { padding-top: 48px; background: #000; color: #fff; }
 .oh-label .oh-head { margin-bottom: 0; padding-bottom: 40px; }
 @media (max-width: 575.98px) { .oh-label .oh-head { padding-bottom: 32px; } }
-/* Image & Grid band on Project Teams: as on Theory */
-.fwimg .fw-area::before { opacity: .45; }   /* Research Teaser: crosshairs at 45% (Build 3 stays at 30%) */
-.fwimg .fw-video { filter: brightness(.65); object-position: 50% 50%; }   /* dimmed so the card text reads */
-@media (min-width: 768px) {   /* Research Teaser: every 2nd column, two rows of crosshairs at 225px (mid-band, below the faces) and 385px */
-  .fwimg { --step: 2; }
-  .fwimg .fw-area::before {
-    -webkit-mask: var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x, var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x;
-            mask: var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x, var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x;
-    -webkit-mask-position: round(nearest, 50%, 1px) 215px, round(nearest, 50%, 1px) 375px;
-            mask-position: round(nearest, 50%, 1px) 215px, round(nearest, 50%, 1px) 375px;
-  }
-}
+/* Image & Grid bands on Project Teams (base styles in hhmi.css): no crosshairs, and the card overlaps the photo by 24px only,
+   so its border crosses the photo but the text starts clear of it */
+.fwimg .fw-area::before { content: none; }
+.fwimg .fw-video { filter: brightness(.65); object-position: 50% 50%; }   /* a little darker, as on the other pages */
 @media (min-width: 768px) {   /* the band is 450px and grows when its copy needs more (tablets) */
   .fwimg, .fwimg > .container, .fw-area { height: auto; }
   .fw-area { display: grid; align-items: center; min-height: 450px; padding-block: 18px; }
-  .fw-card { position: relative; top: 0; left: 0; margin-left: calc(100% * 5 / 12); transform: none; }
+  .fw-card { position: relative; top: 0; left: 0; margin-left: calc(50% - 24px); transform: none; }
 }
 .fwimg .fw-text strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* same bold as the rest of the site */
 @media (min-width: 768px) { .fwimg + .fwimg { border-top: 5px solid #000; } }   /* black gap between two bands; on phones the text between the photos does it */
-@media (min-width: 768px) and (max-width: 1199.98px) { .fwimg .fw-video--right { object-position: 100% 50%; } }   /* FlyEM: keep the bright monitors out from behind the text */
