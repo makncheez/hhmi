@@ -49,7 +49,10 @@
   /* Background photo: takes over the whole section while its card is open (80% over the black) */
   .oh { position: relative; }
   .oh > .container { position: relative; }
-  .oh-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+  /* --bg-h: the section's height once the card is fully open, set by the script below as the card opens. The photo has that size
+     from its first moment to its last, so it never scales; the section just uncovers more of it */
+  @media (min-width: 1000px) { .oh { overflow: clip; } }
+  .oh-bg { position: absolute; inset: 0 auto auto 0; width: 100%; height: var(--bg-h, 100%); object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
   .oh:has(#dyesCard[aria-expanded="true"]) .oh-bg--dyes,
   .oh:has(#sensorsCard[aria-expanded="true"]) .oh-bg--sensors,
   .oh:has(#voltageCard[aria-expanded="true"]) .oh-bg--voltage,
@@ -453,6 +456,25 @@
 <script src="assets/js/photo-carousel.js"></script>
 <script>
 // Output Highlights photos: each large background photo loads when its card is first pointed at, focused or opened.
+// Background photo size: work out the open height before the card starts to grow, and hold the photo at it (see --bg-h above)
+(function () {
+  var sec = document.querySelector('.oh'), wide = innerWidth;
+  document.querySelectorAll('.oh-bg').forEach(function (bg) {
+    var btn = document.getElementById(bg.dataset.card), panel = document.getElementById(btn.getAttribute('aria-controls'));
+    function set() { bg.style.setProperty('--bg-h', Math.ceil(sec.getBoundingClientRect().height) + 'px'); }
+    new MutationObserver(function () {   // runs before the next paint, so none of this shows
+      if (btn.getAttribute('aria-expanded') !== 'true') return;
+      panel.style.transition = 'none'; set();                                  // fully open: measure
+      panel.classList.remove('is-open'); panel.getBoundingClientRect();        // back to closed…
+      panel.style.transition = ''; panel.classList.add('is-open');             // …and open with the usual motion
+    }).observe(btn, { attributes: true, attributeFilter: ['aria-expanded'] });
+    addEventListener('resize', function () {   // new window width: the text reflows, so measure again (fully open, even mid-motion)
+      if (innerWidth === wide || btn.getAttribute('aria-expanded') !== 'true') return;
+      panel.style.transition = 'none'; set(); panel.style.transition = '';
+    });
+  });
+  addEventListener('resize', function () { wide = innerWidth; });
+})();
 document.querySelectorAll('.oh-bg[data-src]').forEach(function (img) {
   var card = document.getElementById(img.dataset.card).parentNode;
   function load() { if (img.dataset.src && matchMedia('(min-width: 1000px)').matches) { img.src = img.dataset.src; img.removeAttribute('data-src'); } }
