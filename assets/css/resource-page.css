@@ -162,3 +162,5 @@
   .fw-card { position: relative; top: 0; left: 0; margin-left: calc(100% * 5 / 12); transform: none; }
 }
 .fwimg .fw-text strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* same bold as the rest of the site */
+@media (min-width: 768px) { .fwimg + .fwimg { border-top: 5px solid #000; } }   /* black gap between two bands; on phones the text between the photos does it */
+@media (min-width: 768px) and (max-width: 1199.98px) { .fwimg .fw-video--right { object-position: 100% 50%; } }   /* FlyEM: keep the bright monitors out from behind the text */
