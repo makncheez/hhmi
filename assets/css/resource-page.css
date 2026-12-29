@@ -1,0 +1,164 @@
+/* Tools & Resources and Project Teams (tools-resources.html, project_teams.html): intro, Output Highlights grid,
+   light section with copy, image carousel and image slider. Linked after hhmi.css and research-area.css. */
+/* Top section: as tall as its text, not a full screen as on Biology; from the copy to Output Highlights: 184px, 168px on tablets, 136px on phones */
+.ai-top { height: auto; min-height: 0; padding-bottom: 120px; }
+@media (max-width: 575.98px) { .ai-top { padding-bottom: 88px; } }
+.ai-top .ch-title { display: block; margin-left: 0; padding-inline: 0; }
+.ai-cols { margin-top: 80px; }   /* space under the title */
+@media (min-width: 992px) {
+  .ai-top { padding-bottom: 136px; }
+  .ai-cols { margin-top: 120px; }
+  .ai-cols > .row { grid-template-rows: auto; }
+  .ai-col { grid-area: 1 / 1 / auto / span 2; grid-template-columns: subgrid; grid-template-rows: auto; align-items: start; }   /* heading level with the first line of the copy */
+  .ai-col h2 { margin: 0; }
+}
+@media (max-width: 991.98px) { .ai-cols > .row { --bs-gutter-x: 1.5rem; } }   /* one column: gx-5's margins would stick out 12px past the screen */
+/* Project Teams: the page title sits beside the copy, in place of a heading */
+.ai-cols.ai-cols--title { margin-top: 0; }
+@media (min-width: 992px) { .ai-cols--title .ai-col > div { padding-top: calc(5px + .2 * clamp(1.75rem, 2.64vw, 3rem)); } }   /* tops of the capitals level, at every title size */
+@media (max-width: 991.98px) { .ai-cols--title .ch-title { margin-bottom: 32px; } }
+/* HHMI community section below the highlights (AIC copy, carousel, jET copy, carousel): #FBFBFB with black text, 120px between everything (88px on phones) */
+.tr-outro { padding-bottom: 120px; background: #fbfbfb; color: #000; }
+.tr-outro .ai-cols { margin-top: 0; padding-top: 120px; }
+/* Careers' photo carousel, edge to edge */
+.tr-lc { padding-bottom: 120px; background: #fbfbfb; }
+@media (max-width: 575.98px) { .tr-lc { padding-bottom: 88px; } }
+.tr-lc .lc { width: 100%; margin: 0 0 -1px; padding-bottom: 1px; }   /* 1px so the bottom line of .lc-light is never rounded away */
+.tr-lc .lc-open:focus-visible { outline-offset: -2px; }   /* inside the photo: the row clips anything outside it */
+/* Image slider (jET): the viewer's layout on the page. The frame is 3:2 and never changes size, so the page doesn't move between images */
+.is { position: relative; width: min(1200px, 100vw - 184px, 114vh); margin-inline: auto; }
+.is-stage { position: relative; aspect-ratio: 3 / 2; touch-action: pan-y; user-select: none; }
+.is-shot { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 100%; max-height: 100%; visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s .25s; }
+.is-shot.is-on { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+.is-shot.is-white { border: 1px solid #000; }   /* white image on the light background: a thin edge */
+.is .lc-nav { position: absolute; top: calc(min(1200px, 100vw - 184px, 114vh) / 3); color: #000; }   /* halfway down the 3:2 frame, in the margins */
+.is .lc-prev { left: max((100% - 100vw) / 2 + 12px, -240px); }   /* by the screen edge, as in the viewer, but never far from the image */
+.is .lc-next { right: max((100% - 100vw) / 2 + 12px, -240px); }
+.is-cap { color: #000; }
+.is .lc-nav:hover { color: #8B8B8B; }
+.is .lc-nav:focus-visible:not(:hover) { color: #000; }
+.is .lc-nav:focus-visible { outline-color: #000; }   /* keyboard focus: black ring */
+@media (max-width: 991.98px) {   /* no room beside the image: the arrows sit under it, right of the caption */
+  .is { width: calc(100% - 24px); max-width: 720px; }
+  .is-cap { min-height: 48px; margin-top: 8px; padding-right: 112px; align-items: center; }
+  .is .lc-nav { top: auto; bottom: 0; width: 48px; height: 48px; transform: none; }
+  .is .lc-prev { left: auto; right: 52px; }
+  .is .lc-next { right: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .is-shot, .is-shot.is-on { transition: none; } }
+.tr-outro.tr-jet .ai-cols { padding-top: 0; }   /* the carousel's own space below is the gap */
+@media (min-width: 992px) { .tr-jet .ai-col > div { grid-column: 2; } }
+.tr-outro strong { font-family: "ABC Diatype Regular", sans-serif; font-weight: 700; }   /* same bold as the rest of the site */
+@media (max-width: 575.98px) { .tr-outro { padding-bottom: 88px; } .tr-outro .ai-cols { padding-top: 88px; } }
+/* Output Highlights: heading, then cards 4 x 2 across the container (3 across below 1200px, one sideways-scrolling row below 1000px).
+   Card cells: .fw-cell in hhmi.css, so the line gaps are the Schema's: 12px at the ends of row lines, 10px above and below them */
+.oh { --grid-line: #fff; --line-w: 1px; --gap-h: 12px; padding: 48px 0 120px; background: #000; color: #fff; }
+.oh-head { margin-bottom: 40px; }
+.oh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 64px; }
+.oh-card { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; }   /* title rows line up across a row */
+.oh .fw-cell { padding-inline: 24px; }
+.oh .fw-cell--body { padding-block: 32px 48px; }
+/* Background photo: takes over the whole section while its card is open (80% over the black) */
+.oh { position: relative; }
+.oh > .container { position: relative; }
+/* --bg-h: the section's height once the card is fully open, set by the script below as the card opens. The photo has that size
+   from its first moment to its last, so it never scales; the section just uncovers more of it */
+@media (min-width: 1000px) { .oh { overflow: clip; } }
+.oh-bg { position: absolute; inset: 0 auto auto 0; width: 100%; height: var(--bg-h, 100%); object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+/* the nth .oh-media belongs to the nth card */
+.oh:has(.oh-card:nth-child(1) > [aria-expanded="true"]) > .oh-media:nth-child(1) > .oh-bg,
+.oh:has(.oh-card:nth-child(2) > [aria-expanded="true"]) > .oh-media:nth-child(2) > .oh-bg,
+.oh:has(.oh-card:nth-child(3) > [aria-expanded="true"]) > .oh-media:nth-child(3) > .oh-bg,
+.oh:has(.oh-card:nth-child(4) > [aria-expanded="true"]) > .oh-media:nth-child(4) > .oh-bg,
+.oh:has(.oh-card:nth-child(5) > [aria-expanded="true"]) > .oh-media:nth-child(5) > .oh-bg,
+.oh:has(.oh-card:nth-child(6) > [aria-expanded="true"]) > .oh-media:nth-child(6) > .oh-bg,
+.oh:has(.oh-card:nth-child(7) > [aria-expanded="true"]) > .oh-media:nth-child(7) > .oh-bg,
+.oh:has(.oh-card:nth-child(8) > [aria-expanded="true"]) > .oh-media:nth-child(8) > .oh-bg { opacity: .8; }
+/* Grid lines: 60% white while a photo is on. Each shared line is drawn once (every card its left one, the last in a row also its right),
+   so none comes out brighter */
+@media (min-width: 1000px) { .oh:has(.card-photo[aria-expanded="true"]) { --grid-line: rgba(255, 255, 255, .6); } }
+.oh .fw-cell::before, .oh .fw-cell::after { transition: border-color .35s ease; }
+@media (min-width: 1200px) { .oh-card:not(:nth-child(4n)) .fw-cell::after { border-right-width: 0; } }
+@media (min-width: 1000px) and (max-width: 1199.98px) { .oh-card:not(:nth-child(3n), :last-child) .fw-cell::after { border-right-width: 0; } }
+/* .card-photo marks a card that has a background photo or video; cards without one just expand.
+   Lime text is for hover only. An open card stays black behind its text, and the other cards' text
+   fades out and stays hidden, hovered or not, so the photo shows (the lines stay) */
+.oh .card-more { color: #fff; }
+.oh-card { transition: background-color .35s ease; }
+.oh .fw-title, .oh .fw-text, .oh .mj-more { transition: color .2s ease, opacity .2s ease; }
+.oh-card:has([aria-expanded="true"]) { background-color: #000; }
+@media (hover: hover) {
+  .oh-card:hover :is(.fw-title, .fw-text, .mj-more) { color: #A5F300; }
+}
+@media (hover: hover) and (min-width: 1000px) {
+  .oh-grid:has(.card-photo[aria-expanded="true"]) .oh-card:not(:has([aria-expanded="true"])) :is(.fw-title, .fw-text, .mj-more) { opacity: 0; }
+}
+@media (hover: none) and (min-width: 1000px) {   /* tablets: every card stays readable on black, and the photo stays screen-sized behind the tall column */
+  .oh:has(.card-photo[aria-expanded="true"]) .oh-card { background-color: #000; }
+  .oh > .oh-media { position: absolute; inset: 0; pointer-events: none; }
+  .oh-bg { position: sticky; inset: 0 auto auto; display: block; height: 100svh; max-height: 100%; }
+}
+.oh .mj-more { position: static; margin-top: 20px; color: #fff; }   /* the label only: the whole card is the button */
+.oh-links { list-style: none; margin: 1.35em 0 0; padding: 0; }
+.oh-links li + li { margin-top: 8px; }
+.oh .fw-text a { position: relative; z-index: 2; }   /* links stay clickable above the card button */
+.oh .fw-title { font-size: 25px; }   /* fits one line in a quarter-width card */
+@media (max-width: 1199.98px) { .oh-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .oh { padding-bottom: 80px; } .oh-head { margin-bottom: 32px; } }
+.oh-shot { display: none; }   /* the card's photo: under 1000px only, under the expanded copy */
+@media (max-width: 999.98px) {   /* phones and small tablets: one row that scrolls sideways, 1.2 cards in view, running to both screen edges; no background photo */
+  .oh { overflow-x: clip; }
+  .oh > .oh-media { display: none; }
+  .oh .fw-cell { padding-inline: 20px; }
+  .oh .fw-title { font-size: 22px; }
+  .oh-grid {
+    grid-template: auto auto / none;
+    grid-auto-flow: column;
+    --edge: 12px;                /* screen edge to the page text */
+    grid-auto-columns: calc((100vw - var(--edge)) / 1.2);
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .oh-grid:not(.is-dragging, .is-gliding) { scroll-snap-type: x mandatory; }
+  .oh-grid::-webkit-scrollbar { display: none; }
+  .oh-grid, .oh-grid .card-more { cursor: grab; }   /* mouse: grab and drag (lcell-row.js); touch swipes by itself */
+  .oh-card { scroll-snap-align: start; }
+  .oh-card:not(:last-child) .fw-cell::after { border-right-width: 0; }
+  .oh-shot { display: block; width: 100%; height: auto; margin-top: 24px; }
+  video.oh-shot { aspect-ratio: 1701 / 1328; object-fit: cover; }   /* the clip's own shape, so the poster doesn't shift */
+}
+/* --edge follows Bootstrap's container (540, 720 and 960px wide) */
+@media (min-width: 576px) and (max-width: 767.98px) { .oh-grid { --edge: calc((100vw - 516px) / 2); } }
+@media (min-width: 768px) and (max-width: 991.98px) { .oh-grid { --edge: calc((100vw - 696px) / 2); } }
+@media (min-width: 992px) and (max-width: 999.98px) { .oh-grid { --edge: calc((100vw - 936px) / 2); } }
+/* Dots under the sideways row: Highlighted Stories' (hhmi.css), in its colours for black */
+.oh .hs-goo i { background: #00AC1D; }
+.oh .hs-goo b { background: #A5F300; }
+.oh .hs-dots button:focus-visible { outline-color: #fff; }
+@media (min-width: 1000px) { .oh .hs-dots { display: none; } }
+/* Project Teams: "Output Highlights" on its own above the band; same type and spacing as in the Tools & Resources grid */
+.oh-label { padding-top: 48px; background: #000; color: #fff; }
+.oh-label .oh-head { margin-bottom: 0; padding-bottom: 40px; }
+@media (max-width: 575.98px) { .oh-label .oh-head { padding-bottom: 32px; } }
+/* Image & Grid band on Project Teams: as on Theory */
+.fwimg .fw-area::before { opacity: .45; }   /* Research Teaser: crosshairs at 45% (Build 3 stays at 30%) */
+.fwimg .fw-video { filter: brightness(.65); object-position: 50% 50%; }   /* dimmed so the card text reads */
+@media (min-width: 768px) {   /* Research Teaser: every 2nd column, two rows of crosshairs at 225px (mid-band, below the faces) and 385px */
+  .fwimg { --step: 2; }
+  .fwimg .fw-area::before {
+    -webkit-mask: var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x, var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x;
+            mask: var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x, var(--xhair) 0 0 / calc(var(--col) * var(--step)) 20px repeat-x;
+    -webkit-mask-position: round(nearest, 50%, 1px) 215px, round(nearest, 50%, 1px) 375px;
+            mask-position: round(nearest, 50%, 1px) 215px, round(nearest, 50%, 1px) 375px;
+  }
+}
+@media (min-width: 768px) {   /* the band is 450px and grows when its copy needs more (tablets) */
+  .fwimg, .fwimg > .container, .fw-area { height: auto; }
+  .fw-area { display: grid; align-items: center; min-height: 450px; padding-block: 18px; }
+  .fw-card { position: relative; top: 0; left: 0; margin-left: calc(100% * 5 / 12); transform: none; }
+}
+.fwimg .fw-text strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* same bold as the rest of the site */
