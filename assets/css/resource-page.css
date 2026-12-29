@@ -49,6 +49,7 @@
 .tr-outro.tr-jet .ai-cols { padding-top: 0; }   /* the carousel's own space below is the gap */
 @media (min-width: 992px) { .tr-jet .ai-col > div { grid-column: 2; } }
 .tr-outro strong { font-family: "ABC Diatype Regular", sans-serif; font-weight: 700; }   /* same bold as the rest of the site */
+.tr-name { margin: 0 0 6px; font: 700 16px/1.45 "ABC Diatype Regular", var(--font-sans); }   /* a team's name on its own line above its copy: the same bold, at the size of the copy */
 @media (max-width: 575.98px) { .tr-outro { padding-bottom: 88px; } .tr-outro .ai-cols { padding-top: 88px; } }
 /* Output Highlights: heading, then cards 4 x 2 across the container (3 across below 1200px, one sideways-scrolling row below 1000px).
    Card cells: .fw-cell in hhmi.css, so the line gaps are the Schema's: 12px at the ends of row lines, 10px above and below them */
@@ -154,4 +155,4 @@
   .fw-card { position: relative; top: 0; left: 0; margin-left: calc(50% - 24px); transform: none; }
 }
 .fwimg .fw-text strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* same bold as the rest of the site */
-@media (min-width: 768px) { .fwimg + .fwimg { border-top: 5px solid #000; } }   /* black gap between two bands; on phones the text between the photos does it */
+@media (min-width: 768px) { .fwimg + .fwimg { border-top: 10px solid #000; } }   /* black gap between two bands; on phones the text between the photos does it */
