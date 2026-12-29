@@ -69,21 +69,32 @@
     </div>
   </section>
 
-  <!-- Second heading and copy, below the intro: same layout as the top -->
-  <div class="tr-outro">
-  <div class="container ai-cols">   <!-- heading (left) and copy (right) -->
-    <div class="row gx-5 align-content-start">
-      <section class="col-lg-6 ai-col" aria-labelledby="trOutro">
-        <h2 id="trOutro">Current Project Teams</h2>
-        <div>
-          <h3 class="tr-name">Fish Fire &amp; Wire</h3>
-          <p class="mb-3">Fish Fire &amp; Wire is a collaboration between researchers at Janelia, Google Research, and Harvard University. Its goal is to link a brain’s activity to its wiring. The team recorded neural activity across the whole brain of a behaving larval zebrafish, then imaged the same animal’s brain with electron microscopy. Automated tools traced the neurons and found the synapses, and expert annotators are now proofreading the results.</p>
-          <p>The project is building the first whole-brain connectome of a vertebrate, covering ~140,000 neurons and their synaptic connections. The resulting resource could help answer how brain structure shapes brain-wide activity, how information flows from sensory input to motor output, and whether anatomy can predict activity, or vice versa.</p>
+  <!-- Current Project Teams: the heading is pinned on the left while the projects scroll past on the right (one column below 992px). -->
+  <section class="pt-teams" aria-labelledby="ptTeams">
+    <div class="container">
+      <div class="pt-split">
+        <h2 class="hs-title-main pt-pin" id="ptTeams">Current Project Teams</h2>
+        <div class="pt-list">
+          <article class="pt-team">
+            <h3 class="pt-name">Fish Fire &amp; Wire</h3>
+            <div class="pt-body">
+              <p>Fish Fire &amp; Wire is a collaboration between researchers at Janelia, Google Research, and Harvard University. Its goal is to link a brain’s activity to its wiring. The team recorded neural activity across the whole brain of a behaving larval zebrafish, then imaged the same animal’s brain with electron microscopy. Automated tools traced the neurons and found the synapses, and expert annotators are now proofreading the results.</p>
+              <p>The project is building the first whole-brain connectome of a vertebrate, covering ~140,000 neurons and their synaptic connections. The resulting resource could help answer how brain structure shapes brain-wide activity, how information flows from sensory input to motor output, and whether anatomy can predict activity, or vice versa.</p>
+              <video class="pt-img" src="assets/video/fish_fire_wire.mp4" poster="assets/project-teams/fish-fire-wire.webp" width="1920" height="1080" muted loop playsinline preload="none" role="img" aria-label="Colorful neurons lighting up in groups inside a transparent, slowly turning model of a larval zebrafish brain. Credits: HHMI Janelia, Harvard University and Google; fish exterior model by Igor Siwanowicz; video by Alice (Qingyang) Wang and Philip Hubbard, June 2026."></video>
+            </div>
+          </article>
+          <article class="pt-team">
+            <h3 class="pt-name">ANIBODY</h3>
+            <div class="pt-body">
+              <p>The Animal Body (ANIBODY) model Project Team builds comprehensive, whole-body, digital models of a model organism’s musculoskeletal structure. These models allow scientists to carry out physics-based simulations of animal behavior.</p>
+              <p>Focusing on three model organisms — the adult fruit fly, larval zebrafish, and adult mouse — the ANIBODY team plans to release these digital models publicly so they can be used by the broader scientific community, potentially supporting further research into questions spanning biomechanics, motor control, skill learning, and locomotion.</p>
+              <video class="pt-img" src="assets/video/anibody.mp4" poster="assets/project-teams/anibody.webp" width="1280" height="780" muted loop playsinline preload="none" role="img" aria-label="Two views of a larval zebrafish swimming: a microscope video above, and a digital model making the same movements below."></video>
+            </div>
+          </article>
         </div>
-      </section>
+      </div>
     </div>
-  </div>
-  </div>
+  </section>
 </div>
 
 {% include site-footer.html %}
@@ -147,5 +158,15 @@
 <script src="assets/js/site-footer.js"></script>
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
+<script>
+// Project videos: play only while on screen (nothing downloads before that); reduced motion keeps the still poster.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); } else e.target.pause(); });
+  }, { threshold: .25 });
+  document.querySelectorAll('.pt-teams video').forEach(function (v) { io.observe(v); });
+})();
+</script>
 </body>
 </html>
