@@ -84,6 +84,46 @@
     .j20-hero-copy { padding: 0 32px; }
     .j20-hero .hero-deco { top: 50%; }
   }
+  /* ---------- Timeline: pinned while the page scrolls; one step of scroll per year ----------
+     12 columns: heading 3-6, copy 7-11, one year per column 2-11 (first year level with the images' left edge).
+     The section is one screen plus --tl-step for each year. Below 768px the years become a strip that slides along. */
+  .j20-tl { --tl-step: 55vh; position: relative; height: calc(100vh + 10 * var(--tl-step)); height: calc(100svh + 10 * var(--tl-step)); }
+  .j20-tl-stage {
+    position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+    display: flex; flex-direction: column; padding: 56px 0 12vh;
+  }
+  .j20-tl-main { flex: 1; display: flex; align-items: center; }
+  .j20-tl-main > .container { width: 100%; }
+  .j20-tl-panels { display: grid; margin: 0; padding: 0; list-style: none; }   /* all years share one cell, so the heading never moves */
+  .j20-tl-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; user-select: none; }
+  .j20-tl-panel.is-on { opacity: 1; transform: none; transition-delay: .15s; pointer-events: auto; user-select: auto; }
+  .j20-tl-panel h3 { margin: 0 0 14px; font: 400 25px/1.15 var(--font-sans); letter-spacing: -0.005em; }
+  .j20-tl-panel p { margin: 0; font: 400 20px/1.3 var(--font-sans); }
+  .j20-tl-panel strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* same bold as the rest of the site */
+  .j20-tl-years { margin-top: 0; margin-bottom: 0; padding: 0; list-style: none; }
+  .j20-tl-year {
+    padding: 0 0 6px; border: 0; border-bottom: 3px solid transparent; background: none; color: #fff;
+    font: 400 clamp(24px, 2.35vw, 34px)/1.15 var(--font-sans); letter-spacing: -0.005em; white-space: nowrap;
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .j20-tl-year[aria-current] { color: var(--green-1); border-color: var(--green-1); }
+  @media (hover: hover) { .j20-tl-year:hover { color: var(--green-1); } }
+  .j20-tl-year:focus-visible { outline: 2px solid var(--green-1); outline-offset: 4px; }
+  @media (max-width: 991.98px) {
+    .j20-tl-years { display: flex; flex-wrap: nowrap; justify-content: space-between; margin-inline: 0; }
+    .j20-tl-years > li { flex: none; width: auto; margin: 0; padding: 0; }
+  }
+  @media (max-width: 767.98px) {
+    .j20-tl-title { margin-bottom: 32px; }
+    .j20-tl-years { width: max-content; gap: 32px; transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
+  }
+  @media (max-height: 520px) {           /* phones on their side */
+    .j20-tl-stage { padding-bottom: 24px; }
+    .j20-tl-title { margin-bottom: 16px; }
+    .j20-tl-panel h3 { margin-bottom: 6px; font-size: 20px; }
+    .j20-tl-panel p { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .j20-tl-panel, .j20-tl-panel.is-on, .j20-tl-years, .j20-tl-year { transition: none; } }
 </style>
 </head>
 <body>
@@ -192,6 +232,47 @@
     </div>
   </div>
 
+  <!-- Timeline: copy per year in .j20-tl-panels, same order as the years below -->
+  <section class="j20-tl" id="j20Timeline" aria-labelledby="j20TlTitle">
+    <div class="j20-tl-stage">
+      <div class="j20-tl-main">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-12 col-md-5 col-lg-4 offset-lg-2"><h2 class="type-header j20-tl-title" id="j20TlTitle">Janelia’s First 20 Years</h2></div>
+            <div class="col-12 col-md-7 col-lg-5">
+              <ol class="j20-tl-panels">
+              <li class="j20-tl-panel is-on"><h3><span class="visually-hidden">2006: </span>The campus opens</h3><p>The first scientists move in. Eric Betzig, Harald Hess, and collaborators develop <strong>PALM microscopy</strong>, a method that locates fluorescent molecules one at a time, revealing structures that blur together under a conventional light microscope.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2008: </span>Project Teams take shape</h3><p>Early teams focus on the fruit fly, bringing people with different skills together to study its brain and behavior. Gerry Rubin sets the goal of mapping the connections between every neuron in the fruit fly brain.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2013: </span>Watching neurons at work</h3><p>The GENIE project team introduces GCaMP6 calcium indicators, giving labs new ways to monitor brain activity. The indicators are sensitive enough to pick up activity that earlier versions missed, helping researchers study how groups of neurons work together.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2014: </span>Seeing single molecules</h3><p>Eric Betzig shares the 2014 Nobel Prize in Chemistry for the development of super-resolved fluorescence microscopy.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2015: </span>Making the invisible easier to see</h3><p>Luke Lavis, Jon Grimm, and colleagues develop Janelia Fluor dyes – brighter, more durable fluorescent dyes for labeling molecules inside cells. Janelia freely shares the dyes with labs around the world so researchers can put them to work in their own experiments.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2018: </span>Monitoring many neurons at once</h3><p>Janelia scientist Tim Harris and partners develop Neuropixel probes, thin silicon probes that can record electrical activity from hundreds of neurons at the same time. Instead of monitoring cells one by one, scientists can ask how activity changes across brain regions in behaving animals.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2020: </span>A wiring map of part of a fly brain</h3><p>Janelia and Google publish the fruit fly hemibrain connectome, showing how neurons link up across a large part of the brain.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2024: </span>2024 headline goes here</h3><p>Copy for 2024 goes here.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2025: </span>2025 headline goes here</h3><p>Copy for 2025 goes here.</p></li>
+              <li class="j20-tl-panel"><h3><span class="visually-hidden">2026: </span>2026 headline goes here</h3><p>Copy for 2026 goes here.</p></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="container" aria-label="Timeline years">
+        <ol class="row j20-tl-years">
+          <li class="col-lg-1 offset-lg-1"><button class="j20-tl-year" type="button" aria-current="step">2006</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2008</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2013</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2014</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2015</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2018</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2020</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2024</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2025</button></li>
+          <li class="col-lg-1"><button class="j20-tl-year" type="button">2026</button></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
 {% include site-footer.html %}
 </main>
 {% include site-footer-stage.html %}
@@ -253,5 +334,42 @@
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
 <script src="assets/js/image-slider.js"></script>
+<script>
+/* Timeline: scroll position inside .j20-tl picks the year; clicking a year scrolls to it.
+   On phones the strip of years slides to keep the current one in view. */
+(function () {
+  var tl = document.getElementById('j20Timeline'); if (!tl) return;
+  var stage = tl.querySelector('.j20-tl-stage'), strip = tl.querySelector('.j20-tl-years');
+  var panels = tl.querySelectorAll('.j20-tl-panel'), years = tl.querySelectorAll('.j20-tl-year');
+  var n = years.length, cur = 0, ticking = false;
+  function step() { return (tl.offsetHeight - stage.offsetHeight) / n; }
+  function slide() {
+    var box = strip.parentNode, cs = getComputedStyle(box), room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var extra = strip.offsetWidth - room, li = years[cur].parentNode;
+    if (innerWidth >= 768 || extra <= 0) { strip.style.transform = ''; return; }
+    var x = li.offsetLeft - years[0].parentNode.offsetLeft + li.offsetWidth / 2 - room / 2;   // centre the current year
+    strip.style.transform = 'translateX(' + -Math.max(0, Math.min(x, extra)) + 'px)';
+  }
+  function update() {
+    ticking = false;
+    var i = Math.max(0, Math.min(n - 1, Math.floor(-tl.getBoundingClientRect().top / step())));
+    if (i === cur) return;
+    panels[cur].classList.remove('is-on'); years[cur].removeAttribute('aria-current');
+    cur = i;
+    panels[cur].classList.add('is-on'); years[cur].setAttribute('aria-current', 'step');
+    slide();
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', request, { passive: true });
+  addEventListener('resize', function () { request(); slide(); });
+  years.forEach(function (b, i) {
+    b.addEventListener('click', function () {
+      scrollTo({ top: tl.getBoundingClientRect().top + scrollY + (i + 0.5) * step(),
+                 behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+  update(); slide();
+})();
+</script>
 </body>
 </html>
