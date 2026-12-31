@@ -100,11 +100,11 @@
   .j20-tl-bg::before { top: 0; height: calc(.6 * var(--up)); background: linear-gradient(#000, transparent); }
   .j20-tl-bg::after { bottom: 0; background: linear-gradient(transparent, #000); }
   .j20-tl-panels { display: grid; margin: 0; padding: 0; list-style: none; }   /* all years share one cell, so the heading never moves */
-  .j20-tl-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; user-select: none; }
-  .j20-tl-panel.is-on { opacity: 1; transform: none; transition-delay: .15s; pointer-events: auto; user-select: auto; }
+  .j20-tl-panel { grid-area: 1 / 1; opacity: 0; transition: opacity .3s ease; pointer-events: none; user-select: none; }
+  .j20-tl-panel.is-on { opacity: 1; transition-delay: .15s; pointer-events: auto; user-select: auto; }
   .j20-tl-panel h3 { margin: 0 0 14px; font: 400 25px/1.15 var(--font-sans); letter-spacing: -0.005em; }
-  .j20-tl-date { display: block; margin-bottom: 4px; }   /* year on its own line above the headline */
-  .j20-tl-panel p { margin: 0; font: 400 20px/1.3 var(--font-sans); }
+  .j20-tl-date { display: block; margin-bottom: 4px; color: #8B8B8B; }   /* year on its own line above the headline: HHMI Dark grey */
+  .j20-tl-panel p { margin: 0; }                      /* text size: .type-body, as in the sections above */
   .j20-tl-panel strong { font-family: "ABC Diatype Regular", var(--font-sans); font-weight: 700; }   /* same bold as the rest of the site */
   .j20-tl-years { margin-top: var(--tl-gap); margin-bottom: 0; padding: 0; list-style: none; }
   .j20-tl-year {
@@ -113,6 +113,16 @@
     transition: color .25s ease, border-color .25s ease;
   }
   .j20-tl-year[aria-current] { color: var(--green-1); border-color: var(--green-1); }
+  /* Underline: one flat bar that stretches to the next year, then shortens. The end facing the new year moves first, the
+     other follows (.to-left: going back). Without the script, or with reduced motion, the border above is used. */
+  .j20-tl-years { position: relative; }
+  .j20-tl-years > .j20-tl-bar {
+    position: absolute; bottom: 0; width: auto; height: 3px; margin: 0; padding: 0; background: var(--green-1); pointer-events: none;
+    transition: left .55s cubic-bezier(.65, 0, .25, 1), right .3s cubic-bezier(.3, 0, .2, 1);
+  }
+  .j20-tl-years > .j20-tl-bar.to-left { transition: left .3s cubic-bezier(.3, 0, .2, 1), right .55s cubic-bezier(.65, 0, .25, 1); }
+  .j20-tl-years > .j20-tl-bar.no-move { transition: none; }
+  .j20-tl.has-bar .j20-tl-year[aria-current] { border-color: transparent; }
   @media (hover: hover) { .j20-tl-year:hover { color: var(--green-1); } }
   .j20-tl-year:focus-visible { outline: 2px solid var(--green-1); outline-offset: 4px; }
   @media (max-width: 991.98px) {
@@ -130,14 +140,12 @@
     .j20-tl-stage { padding-bottom: 32px; }
     .j20-tl-title { margin-bottom: 20px; }
     .j20-tl-panel h3 { margin-bottom: 10px; font-size: 21px; }
-    .j20-tl-panel p { font-size: 17px; }
   }
   @media (max-height: 520px) {           /* phones on their side */
     .j20-tl { --tl-gap: 32px; }
     .j20-tl-stage { padding-bottom: 24px; }
     .j20-tl-title { margin-bottom: 16px; }
     .j20-tl-panel h3 { margin-bottom: 6px; font-size: 20px; }
-    .j20-tl-panel p { font-size: 17px; }
   }
   @media (prefers-reduced-motion: reduce) { .j20-tl-panel, .j20-tl-panel.is-on, .j20-tl-years, .j20-tl-year { transition: none; } }
 </style>
@@ -258,16 +266,16 @@
             <div class="col-12 col-md-5 col-lg-4 offset-lg-2"><h2 class="type-header j20-tl-title" id="j20TlTitle">Janelia’s First 20 Years</h2></div>
             <div class="col-12 col-md-7 col-lg-5">
               <ol class="j20-tl-panels">
-              <li class="j20-tl-panel is-on"><h3><span class="j20-tl-date">2006</span> The campus opens</h3><p>The first scientists move in. Eric Betzig, Harald Hess, and collaborators develop <strong>PALM microscopy</strong>, a method that locates fluorescent molecules one at a time, revealing structures that blur together under a conventional light microscope.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2008</span> Project Teams take shape</h3><p>Early teams focus on the fruit fly, bringing people with different skills together to study its brain and behavior. Gerry Rubin sets the goal of mapping the connections between every neuron in the fruit fly brain.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2013</span> Watching neurons at work</h3><p>The GENIE project team introduces GCaMP6 calcium indicators, giving labs new ways to monitor brain activity. The indicators are sensitive enough to pick up activity that earlier versions missed, helping researchers study how groups of neurons work together.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2014</span> Seeing single molecules</h3><p>Eric Betzig shares the 2014 Nobel Prize in Chemistry for the development of super-resolved fluorescence microscopy.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2015</span> Making the invisible easier to see</h3><p>Luke Lavis, Jon Grimm, and colleagues develop Janelia Fluor dyes – brighter, more durable fluorescent dyes for labeling molecules inside cells. Janelia freely shares the dyes with labs around the world so researchers can put them to work in their own experiments.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2018</span> Monitoring many neurons at once</h3><p>Janelia scientist Tim Harris and partners develop Neuropixel probes, thin silicon probes that can record electrical activity from hundreds of neurons at the same time. Instead of monitoring cells one by one, scientists can ask how activity changes across brain regions in behaving animals.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2020</span> A wiring map of part of a fly brain</h3><p>Janelia and Google publish the fruit fly hemibrain connectome, showing how neurons link up across a large part of the brain.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2024</span> AI@HHMI launches</h3><p>HHMI launches a research initiative anchored at Janelia to drive AI-in-the-Loop — a new mode of research in which scientists’ expertise and AI’s analytical power operate in a continuous loop, accelerating scientific discovery.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2025</span> Expanding the fruit fly map</h3><p>Janelia and collaborators unveil a wiring map of a male fruit fly’s central nervous system, including the brain and ventral nerve cord.</p></li>
-              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2026</span> A grand challenge for the next decade</h3><p>Janelia announces a new, decade-long effort to understand how the brain generates behavior, pursuing a mechanistic account that links molecules, neurons, circuits, physiology, computation, and action in a living vertebrate.</p></li>
+              <li class="j20-tl-panel is-on"><h3><span class="j20-tl-date">2006</span> The campus opens</h3><p class="type-body">The first scientists move in. Eric Betzig, Harald Hess, and collaborators develop <strong>PALM microscopy</strong>, a method that locates fluorescent molecules one at a time, revealing structures that blur together under a conventional light microscope.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2008</span> Project Teams take shape</h3><p class="type-body">Early teams focus on the fruit fly, bringing people with different skills together to study its brain and behavior. Gerry Rubin sets the goal of mapping the connections between every neuron in the fruit fly brain.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2013</span> Watching neurons at work</h3><p class="type-body">The GENIE project team introduces GCaMP6 calcium indicators, giving labs new ways to monitor brain activity. The indicators are sensitive enough to pick up activity that earlier versions missed, helping researchers study how groups of neurons work together.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2014</span> Seeing single molecules</h3><p class="type-body">Eric Betzig shares the 2014 Nobel Prize in Chemistry for the development of super-resolved fluorescence microscopy.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2015</span> Making the invisible easier to see</h3><p class="type-body">Luke Lavis, Jon Grimm, and colleagues develop Janelia Fluor dyes – brighter, more durable fluorescent dyes for labeling molecules inside cells. Janelia freely shares the dyes with labs around the world so researchers can put them to work in their own experiments.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2018</span> Monitoring many neurons at once</h3><p class="type-body">Janelia scientist Tim Harris and partners develop Neuropixel probes, thin silicon probes that can record electrical activity from hundreds of neurons at the same time. Instead of monitoring cells one by one, scientists can ask how activity changes across brain regions in behaving animals.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2020</span> A wiring map of part of a fly brain</h3><p class="type-body">Janelia and Google publish the fruit fly hemibrain connectome, showing how neurons link up across a large part of the brain.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2024</span> AI@HHMI launches</h3><p class="type-body">HHMI launches a research initiative anchored at Janelia to drive AI-in-the-Loop — a new mode of research in which scientists’ expertise and AI’s analytical power operate in a continuous loop, accelerating scientific discovery.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2025</span> Expanding the fruit fly map</h3><p class="type-body">Janelia and collaborators unveil a wiring map of a male fruit fly’s central nervous system, including the brain and ventral nerve cord.</p></li>
+              <li class="j20-tl-panel"><h3><span class="j20-tl-date">2026</span> A grand challenge for the next decade</h3><p class="type-body">Janelia announces a new, decade-long effort to understand how the brain generates behavior, pursuing a mechanistic account that links molecules, neurons, circuits, physiology, computation, and action in a living vertebrate.</p></li>
               </ol>
             </div>
           </div>
@@ -285,6 +293,7 @@
           <li class="col-lg-1"><button class="j20-tl-year" type="button">2024</button></li>
           <li class="col-lg-1"><button class="j20-tl-year" type="button">2025</button></li>
           <li class="col-lg-1"><button class="j20-tl-year" type="button">2026</button></li>
+          <li class="j20-tl-bar" aria-hidden="true" hidden></li>
         </ol>
       </nav>
     </div>
@@ -377,19 +386,27 @@
     panels[cur].classList.remove('is-on'); years[cur].removeAttribute('aria-current');
     cur = i;
     panels[cur].classList.add('is-on'); years[cur].setAttribute('aria-current', 'step');
-    slide();
+    slide(); moveBar();
   }
+  var bar = tl.querySelector('.j20-tl-bar'), barOn = !matchMedia('(prefers-reduced-motion: reduce)').matches, barX = 0;
+  function moveBar(jump) {   // CSS does the stretching; jump: place it without moving (first load, resize)
+    if (!barOn) return;
+    var y = years[cur], l = y.offsetLeft;
+    bar.classList.toggle('to-left', l < barX); bar.classList.toggle('no-move', jump === true); barX = l;
+    bar.style.left = l + 'px'; bar.style.right = strip.offsetWidth - l - y.offsetWidth + 'px';
+  }
+  if (barOn) { bar.hidden = false; tl.classList.add('has-bar'); }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', function () { measure(); request(); slide(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); request(); slide(); });
+  addEventListener('resize', function () { measure(); request(); slide(); moveBar(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); request(); slide(); moveBar(true); });
   years.forEach(function (b, i) {
     b.addEventListener('click', function () {
       scrollTo({ top: tl.getBoundingClientRect().top + scrollY - pin() + (i + 0.5) * step(),
                  behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
   });
-  measure(); update(); slide();
+  measure(); update(); slide(); moveBar(true);
 })();
 </script>
 </body>
