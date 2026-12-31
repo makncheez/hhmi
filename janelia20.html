@@ -85,7 +85,7 @@
   /* ---------- Timeline: pinned while the page scrolls; one step of scroll per year ----------
      12 columns: heading 3-6, copy 7-11, one year per column 2-11 (first year level with the images' left edge).
      The section is its own height plus --tl-step for each year. Below 768px the years become a strip that slides along. */
-  .j20-tl { --tl-step: 55vh; --tl-pad: max(72px, 18vh); --tl-gap: 72px; --tl-h: 0px; position: relative; }   /* --tl-h: height of copy + years, set by the script */
+  .j20-tl { --tl-step: 30vh; --tl-pad: max(72px, 18vh); --tl-gap: 72px; --tl-h: 0px; position: relative; }   /* --tl-h: height of copy + years, set by the script */
   .j20-tl::after { content: ""; display: block; height: calc(10 * var(--tl-step)); }   /* the scroll distance */
   .j20-tl-stage {
     position: sticky; top: 0; z-index: 1; overflow: hidden;
