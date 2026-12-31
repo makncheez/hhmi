@@ -10,7 +10,9 @@ const LIME  = '#3A3A3A';    // slightly lighter grey: plus signs where the "2" a
 const WHITE = '#252525';    // near-black grey: the "0" (rings from the centre out to the height of the "2")
 const ZERO_BAND = 0.07;     // how gradually the 0's colour turns to the rings' colour (share of the layout unit)
 const CELL  = 16;           // grid spacing in screen px
-const CELL_SMALL = 12;      // tighter grid on phones (shorter side under 600px), so the "2" keeps its shape
+const CELL_SMALL = 8;       // tighter grid on phones (shorter side under 600px), so the small "20" keeps its shape
+// Phones also get a steady "0" with softer rings round it, and a lighter "20".
+const PHONE_20 = '#3A3A3A', PHONE_LAP = '#4D4D4D';
 const WAVE  = 0.42;         // ring spacing, as a share of the screen's shorter side
 const PULSE = 3.5;          // seconds for a ring to travel one ring spacing outward
 // The "2": ABC Diatype Regular outline (HHMI repo, assets/ABCDiatype-Regular.woff), font units, y up.
@@ -36,6 +38,7 @@ precision mediump float;
 #endif
 uniform float uPx;               // one css px in device px
 uniform vec2 uMouse;             // cursor, device px, y up
+uniform float uSteady;           // 1 on phones: the "0" holds still, like the "2", and the other rings are softer
 uniform float uTurn, uTurnR;     // how strongly it turns the slashes (0-1), and how far it reaches
 uniform sampler2D uTwo;          // the "2" mask, drawn at canvas resolution
 uniform float uDotMax;           // largest dot diameter, as a share of a cell
@@ -60,6 +63,9 @@ void main(){
   ring = pow(ring, mix(2.6, 2.1, smoothstep(0., uReach, r)));   // bands widen just a little as rings travel outward
   float env = 1. - smoothstep(uReach*.35, uReach, r);
   float I = ring * env;
+  float zero = smoothstep(.295, .325, r) * (1. - smoothstep(.41, .44, r));
+  float soft = mix(1., .45, smoothstep(.42, .47, r)) * mix(.35, 1., smoothstep(.27, .31, r));
+  I = mix(I, max(I * soft, zero), uSteady);
   // The "2": the same half-circle grid, full size and still, wherever the cell centre is inside the glyph.
   float two = texture2D(uTwo, ctr / uRes).a;
   float in2 = smoothstep(.3, .7, two);
@@ -101,17 +107,23 @@ gl.uniform1f(U('uWave'), WAVE); gl.uniform1f(U('uPulse'), PULSE); gl.uniform1f(U
 
 // A canvas with a negative sticky top (top: -300px) is that much taller than the screen: only rings are drawn
 // in the extra part above, and the "20" is centred in the screen-tall part below it.
-let W = 0, H = 0, UP = 0;       // canvas size and the extra part above, css px
+// data-pulse-above="selector": on phones the "20" sits in that element's top padding, above its content, instead of behind it.
+const above = cv.dataset.pulseAbove && document.querySelector(cv.dataset.pulseAbove);
+let W = 0, H = 0, UP = 0, PAD = 0;   // canvas size, the extra part above, and that top padding, css px
 function resize(){
   const up = Math.max(0, -parseFloat(getComputedStyle(cv).top) || 0);
-  if(cv.clientWidth === W && cv.clientHeight === H && up === UP) return;
-  W = cv.clientWidth; H = cv.clientHeight; UP = up; if(!W || !H) return;
+  const pad = above ? parseFloat(getComputedStyle(above).paddingTop) : 0;
+  if(cv.clientWidth === W && cv.clientHeight === H && up === UP && pad === PAD) return;
+  W = cv.clientWidth; H = cv.clientHeight; UP = up; PAD = pad; if(!W || !H) return;
   const d = Math.min(devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
   cv.width = Math.round(W*d); cv.height = Math.round(H*d);
   gl.viewport(0, 0, cv.width, cv.height);
   gl.uniform2f(U('uRes'), cv.width, cv.height);
+  const small = Math.min(W, H - UP) < 600;
+  gl.uniform1f(U('uSteady'), small ? 1 : 0);
+  gl.uniform3fv(U('uBlue'), hex(small ? PHONE_20 : BLUE)); gl.uniform3fv(U('uWhite'), hex(small ? PHONE_20 : WHITE)); gl.uniform3fv(U('uLime'), hex(small ? PHONE_LAP : LIME));
   gl.uniform1f(U('uPx'), d); gl.uniform1f(U('uTurnR'), TURN_R*d);
-  gl.uniform1f(U('uCell'), (Math.min(W, H - UP) < 600 ? CELL_SMALL : CELL)*d);
+  gl.uniform1f(U('uCell'), (small ? CELL_SMALL : CELL)*d);
   layout(d);
 }
 // Centre the "2" + ring pair as "20"; the layout unit shrinks on narrow screens so the pair always fits.
@@ -123,9 +135,12 @@ gl.uniform1f(U('uDotMax'), DOT_MAX);
 function layout(d){
   const w = W, h = H - UP;
   const k0 = (RING_D * TWO.adv / TWO.cap);                    // width of the "2" per unit
-  const S = Math.min(w, h, w / (k0 + GAP_2 + RING_D + .12));  // layout unit, css px
+  let S = Math.min(w, h, w / (k0 + GAP_2 + RING_D + .12));  // layout unit, css px
+  // Phones: fit it between the menu bar (56px) and the content, 20px above the content. No room (under 70px): stay centred behind.
+  const room = above && w < 768 ? PAD - 56 - 12 - 20 : 0, over = room >= 70;
+  if(over) S = Math.min(S, room / RING_D);
   const D = RING_D * S, w2 = k0 * S, gap = GAP_2 * S;
-  const cx = w/2 + (w2 + gap)/2, cy = UP + h/2;                     // ring centre (css px, y down)
+  const cx = w/2 + (w2 + gap)/2, cy = UP + (over ? PAD - 20 - D/2 : h/2);                     // ring centre (css px, y down)
   gl.uniform2f(U('uCenter'), cx*d, (H - cy)*d);
   gl.uniform1f(U('uS'), S*d);
   gl.uniform1f(U('uReach'), Math.max(REACH, UP ? cy / S * 1.15 : 0));   // rings carry on to the top of the extra part
@@ -162,6 +177,7 @@ function frame(now){ draw(now); raf = visible && !still ? requestAnimationFrame(
 function start(){ if(!raf) raf = requestAnimationFrame(frame); }
 addEventListener('resize', () => { resize(); start(); });
 resize();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(() => { resize(); start(); }, 0));
 new IntersectionObserver(e => { visible = e[e.length-1].isIntersecting; if(visible){ resize(); start(); } }).observe(cv);
 });
 })();
