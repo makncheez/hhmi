@@ -1,0 +1,256 @@
+---
+# Built by Jekyll on GitHub Pages: the {% include %} tags pull in _includes/.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Janelia 20 · HHMI Janelia</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="preload" href="assets/ABCDiatype-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/css/hhmi.css">
+<link rel="stylesheet" href="assets/css/resource-page.css">   <!-- image carousel (.is) -->
+<style>
+  /* Janelia 20: black page on the Bootstrap 12-column grid.
+     Text: 6 + 6 columns from 992px, stacked below. Images: 10 columns, centred; 12 below 992px. */
+
+  /* ---------- Top: page title, then the still hero (photo at 30%, headline over it) ---------- */
+  .j20-top { padding-top: 42px; }
+  .j20-title { text-align: center; }
+  .j20-hero { position: relative; margin-top: 40px; }
+  .j20-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 6px; background: #000; }
+  .j20-hero-copy {                   /* over the photo, wider than the frame */
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 24px 6%;
+    pointer-events: none;
+  }
+  .j20-headline {
+    margin: 0; max-width: 25.5em;
+    font: 400 clamp(28px, 3.3vw, 64px)/1.5 var(--font-sans);
+    letter-spacing: -0.005em;
+    text-align: center;
+  }
+
+  /* ---------- Text sections ---------- */
+  .j20-sec { padding-top: 100px; }
+  .j20-sec .type-header { margin-bottom: 34px; }
+  .j20-copy { max-width: 580px; }    /* line length as in the design */
+  .j20-fig { margin: 0; padding-top: 80px; }
+  .j20-figrow + .j20-sec { padding-top: 160px; }
+  .j20-end { padding-bottom: 160px; }
+
+  /* ---------- Images ---------- */
+  .j20-img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+  .j20-frame .j20-img { height: 100%; aspect-ratio: auto; opacity: .3; }   /* photo at 30% over black, so the headline reads */
+
+  /* ---------- Image carousel: fills its 10 columns; white controls on black, lime on hover ---------- */
+  .j20-is { width: 100%; max-width: none; }
+  .j20-is .is-stage { aspect-ratio: 8 / 5; cursor: grab; }
+  .j20-is .is-shot { width: 100%; height: 100%; object-fit: cover; }
+  .j20-is .is-cap, .j20-is .lc-nav, .j20-is .lc-nav:focus-visible:not(:hover) { color: #fff; }
+  .j20-is .lc-nav { position: absolute; top: calc((100% - 34px) / 2); }   /* level with the middle of the image */
+  .j20-is .lc-ico path { stroke: currentColor; }
+  .j20-is .lc-prev { left: -80px; }     /* in the free column each side */
+  .j20-is .lc-next { right: -80px; }
+  .j20-is .lc-nav:hover { color: #A5F300; }
+  .j20-is .lc-nav:focus-visible { outline-color: #A5F300; }
+
+  @media (max-width: 991.98px) {         /* no free column: arrows sit under the image, right */
+    .j20-is .is-cap { min-height: 48px; margin-top: 8px; padding-right: 112px; align-items: center; }
+    .j20-is .lc-nav { top: auto; bottom: 0; width: 48px; height: 48px; transform: none; }
+    .j20-is .lc-prev { left: auto; right: 52px; }
+    .j20-is .lc-next { right: 0; }
+  }
+
+  @media (max-width: 991.98px) {
+    .j20-top { padding-top: 88px; }  /* clear of the menu bar */
+    .j20-sec { padding-top: 72px; }
+    .j20-sec .type-header { margin-bottom: 24px; }
+    .j20-copy { max-width: none; }
+    .j20-col + .j20-col .j20-copy--cont { margin-top: 1.35em; }
+    .j20-col + .j20-col .type-header { margin-top: 64px; }
+    .j20-fig { padding-top: 56px; }
+    .j20-figrow + .j20-sec { padding-top: 88px; }
+    .j20-end { padding-bottom: 88px; }
+  }
+  @media (max-width: 575.98px) {
+    .j20-hero { margin-top: 28px; }
+    .j20-frame { aspect-ratio: 4 / 5; }   /* portrait on phones, as on Build 3 */
+    .j20-headline { line-height: 1.25; }
+    .j20-hero-copy { padding: 0 32px; }
+    .j20-hero .hero-deco { top: 50%; }
+  }
+</style>
+</head>
+<body>
+
+{% include site-header.html current="janelia20.html" %}
+
+<main>
+  <div class="j20-top">
+    <div class="container"><div class="row"><div class="col-12"><h1 class="type-header j20-title">Janelia 20</h1></div></div></div>
+    <section class="j20-hero" aria-label="Janelia 20">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <div class="j20-frame">
+              <img class="j20-img" src="assets/janelia20/site-model.webp" alt="" width="2200" height="1465" fetchpriority="high">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="j20-hero-copy"><p class="j20-headline">Honoring the individuals and breakthroughs that laid the groundwork for what comes next.</p></div>
+      <div class="deco hero-deco hero-deco--left" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+      <div class="deco hero-deco hero-deco--right" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    </section>
+  </div>
+
+  <section class="j20-sec" aria-labelledby="j20Begin">
+    <div class="container">
+      <div class="row">
+        <div class="col-12"><h2 class="type-header" id="j20Begin">Janelia’s Beginnings</h2></div>
+        <div class="col-12 col-lg-6 j20-col">
+          <div class="j20-copy">
+            <p class="type-body">In 1999, Tom Cech, David Clayton, and Gerry Rubin sketched an idea on a napkin: an entirely new kind of scientific research campus.</p>
+            <p class="type-body">What if biologists, physicists, chemists, and engineers could come together to tackle fundamental scientific questions? What if they could spend years on questions no university lab or company could? What if there was a place that embraced intellectual freedom, long-term thinking, and scientific risk in a way that allowed for a different approach to discovery?</p>
+            <p class="type-body">This sketch became the starting point for HHMI’s Janelia Research Campus.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 j20-col">
+          <div class="j20-copy j20-copy--cont">
+            <p class="type-body">Soon after Cech became HHMI president in 2000, HHMI acquired Janelia Farm in Ashburn, Virginia. Rubin and HHMI architect Bob McGhee set out to design a campus that would bring to life this different way of doing science, and recruited famed architect Rafael Viñoly. Viñoly envisioned a long, glass-fronted building embedded in the hillside with corridors connecting labs and offices to shared spaces — a design that would allow for serendipitous encounters between a biologist who needed a better instrument, and a tool maker who could build it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container j20-figrow">
+    <div class="row justify-content-center">
+      <figure class="col-12 col-lg-10 j20-fig">
+        <!-- Image carousel: the slider from Tools & Resources (assets/js/image-slider.js, styles in resource-page.css), 8:5.
+             Captions: data-cap on each image (placeholder text for now); the first one is also in .lc-text. -->
+        <div class="is j20-is" role="group" aria-roledescription="carousel" aria-label="Sketches, plans and models of the Janelia campus">
+          <div class="is-stage">
+            <img class="is-shot is-on" src="assets/janelia20/sketch-lab.webp" alt="Architect’s color sketch of an open lab with long ceiling beams and a curved glass wall looking out to trees." width="885" height="553" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/sketch-corridor.webp" alt="Architect’s color sketch of a person in yellow walking down a glass-walled corridor between labs and offices." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/sketch-office.webp" alt="Architect’s color sketch of a person at a desk in a glass-walled office, with labs and trees outside." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/floor-plan.webp" alt="Close-up of a printed floor plan showing rooms, doors and rows of benches." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/model-campus.webp" alt="White architectural model of the campus: a long terraced building and a curved building beside a pond." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/model-stair.webp" alt="Architectural model of a staircase under a curved glass roof, with small figures on the steps." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/model-roof.webp" alt="Side view of an architectural model with a curved glass roof sloping down the terraces." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/model-terraces.webp" alt="Architectural model of the terraced building set into the hillside, seen from one end." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+          </div>
+          <div class="lc-cap is-cap" aria-live="polite"><span class="lc-count">1 / 8</span><span class="lc-text">Captions go here</span></div>
+          <button class="lc-nav lc-prev" type="button" aria-label="Previous image"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lc-nav lc-next" type="button" aria-label="Next image"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="j20-sec">
+    <div class="container">
+      <div class="row">
+        <section class="col-12 col-lg-6 j20-col" aria-labelledby="j20Doors">
+          <h2 class="type-header" id="j20Doors">The Doors Open</h2>
+          <div class="j20-copy">
+            <p class="type-body">The campus opened in October 2006, with Rubin as executive director. Scientists worked in small labs, building new tools and pursuing cross-disciplinary projects that no single lab could do alone. To gain a better understanding of the brain, one early goal was to map the neurons in a fruit fly brain and trace how they’re connected. But the tools necessary to accomplish that task didn’t exist yet — so Janelia scientists built them.</p>
+            <p class="type-body">The tools and methods developed to accelerate that project in turn drove many others. New kinds of microscopes were developed to see individual molecules inside cells. Better fluorescent dyes and indicators made it easier to follow what was happening in living tissue. Neuropixels probes let researchers monitor hundreds of neurons at once.</p>
+            <p class="type-body">These advances helped scientists far beyond Ashburn: Janelia Fluor dyes and GCaMP calcium sensors are now used in labs worldwide, and in 2025, Janelia produced the first finished connectome of a male fruit fly’s entire central nervous system, allowing scientists to develop hypotheses and approaches to their research that were previously out of reach.</p>
+          </div>
+        </section>
+        <section class="col-12 col-lg-6 j20-col" aria-labelledby="j20Next">
+          <h2 class="type-header" id="j20Next">Janelia’s New Grand Challenge</h2>
+          <div class="j20-copy">
+            <p class="type-body">In 2026, Janelia announced its next decade would focus on two big bets: understanding how the brain generates complex behavior, and developing a new mode of scientific discovery in which biologists and AI work together as partners in discovery.</p>
+            <p class="type-body">Twenty years after Janelia opened its doors, the scientific questions are different, but HHMI’s approach is the same: Give people with different skills the time and resources to tackle questions no single lab could answer, and see how the discoveries that follow change our understanding of the living world.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="container j20-figrow j20-end">
+    <div class="row justify-content-center">
+      <figure class="col-12 col-lg-10 j20-fig">
+        <!-- Image carousel, same as above -->
+        <div class="is j20-is" role="group" aria-roledescription="carousel" aria-label="The finished Janelia campus">
+          <div class="is-stage">
+            <img class="is-shot is-on" src="assets/janelia20/glass-corridor.webp" alt="Glass-walled corridor at Janelia under a glass roof, with offices on the left and people walking at the far end." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+            <img class="is-shot" src="assets/janelia20/campus-entrance.webp" alt="Stone entrance wall with the sign “HHMI Janelia Farm Research Campus, 19700 Helix Drive”, beside a glass facade reflecting trees." width="2200" height="1375" data-cap="Captions go here" loading="lazy" decoding="async">
+          </div>
+          <div class="lc-cap is-cap" aria-live="polite"><span class="lc-count">1 / 2</span><span class="lc-text">Captions go here</span></div>
+          <button class="lc-nav lc-prev" type="button" aria-label="Previous image"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lc-nav lc-next" type="button" aria-label="Next image"><svg class="lc-ico" viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M0.79 18H23" stroke-width="1.58073" stroke-linecap="round"/><path transform="translate(15 0.18)" d="M0.790405 0.790186L17.8133 17.8131L0.790405 34.8359" stroke-width="1.58073" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+{% include site-footer.html %}
+</main>
+{% include site-footer-stage.html %}
+
+<script>
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var DECO_STEP = 800;   // ms between colour changes
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  // Stay Connected's side bars
+  document.querySelectorAll('.cta, .nlx').forEach(function (cta) {
+    var decos = Array.prototype.slice.call(cta.querySelectorAll('.deco')).map(function (d) {
+      return { el: d, cells: Array.prototype.slice.call(d.children), last: '' };
+    }).filter(function (d) { return d.cells.length === 4; });
+    if (!decos.length) return;
+    var timer = null;
+    function step() {
+      decos.forEach(function (d) {
+        var cs = getComputedStyle(d.el);
+        var colours = [1, 2, 3, 4].map(function (n) { return cs.getPropertyValue('--deco-' + n).trim(); });
+        var order;
+        do { order = shuffle(colours.slice()); } while (order.join() === d.last || order.join() === colours.join());
+        d.last = order.join();
+        d.cells.forEach(function (c, i) { c.style.backgroundColor = order[i]; });
+      });
+    }
+    function start() { if (!timer) { step(); timer = setInterval(step, DECO_STEP); } }
+    function stop() {
+      clearInterval(timer); timer = null;
+      decos.forEach(function (d) { d.last = ''; d.cells.forEach(function (c) { c.style.backgroundColor = ''; }); });
+    }
+    if (cta.classList.contains('nlx') || cta.classList.contains('unit-explore')) {   // Stay Connected / Explore: shuffle while open (click to open)
+      cta.addEventListener('deco:start', start);
+      cta.addEventListener('deco:stop', stop);
+      return;
+    }
+    cta.addEventListener('mouseenter', start);
+    cta.addEventListener('mouseleave', stop);
+    cta.addEventListener('focus', function () { if (cta.matches(':focus-visible')) start(); });
+    cta.addEventListener('blur', stop);
+  });
+})();
+
+// Menu button: compact once the top band has scrolled away.
+(function () {
+  var btn = document.querySelector('.explore'), hero = document.querySelector('.j20-top');
+  if (!btn || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) {
+    btn.classList.toggle('is-compact', !e[0].isIntersecting);
+  }, { rootMargin: '-80px 0px 0px 0px' }).observe(hero);   // gone once the hero's bottom passes under the header
+})();
+</script>
+<script src="assets/js/site-footer.js"></script>
+<script src="assets/js/site-menu.js"></script>
+<script src="assets/js/stay-connected.js"></script>
+<script src="assets/js/image-slider.js"></script>
+</body>
+</html>
