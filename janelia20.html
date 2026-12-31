@@ -17,8 +17,9 @@
      Text: 6 + 6 columns from 992px, stacked below. Images: 10 columns, centred; 12 below 992px. */
 
   /* ---------- Top: page title, then the still hero (photo at 30%, headline over it) ---------- */
-  .j20-top { padding-top: 42px; }
+  .j20-top { padding-top: 110px; }   /* title sits clear below the menu bar */
   .j20-title { text-align: center; }
+  .j20-title span { display: inline-block; padding-bottom: 6px; border-bottom: 2px solid #fff; }
   .j20-hero { position: relative; margin-top: 40px; }
   .j20-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 6px; background: #000; }
   .j20-hero-copy {                   /* over the photo, wider than the frame */
@@ -66,7 +67,7 @@
   }
 
   @media (max-width: 991.98px) {
-    .j20-top { padding-top: 88px; }  /* clear of the menu bar */
+    .j20-top { padding-top: 112px; }
     .j20-sec { padding-top: 72px; }
     .j20-sec .type-header { margin-bottom: 24px; }
     .j20-copy { max-width: none; }
@@ -91,7 +92,7 @@
 
 <main>
   <div class="j20-top">
-    <div class="container"><div class="row"><div class="col-12"><h1 class="type-header j20-title">Janelia 20</h1></div></div></div>
+    <div class="container"><div class="row"><div class="col-12"><h1 class="type-header j20-title"><span>Janelia 20</span></h1></div></div></div>
     <section class="j20-hero" aria-label="Janelia 20">
       <div class="container">
         <div class="row justify-content-center">
