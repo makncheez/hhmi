@@ -88,10 +88,17 @@
   .j20-tl { --tl-step: 55vh; --tl-pad: max(72px, 18vh); --tl-gap: 72px; --tl-h: 0px; position: relative; }   /* --tl-h: height of copy + years, set by the script */
   .j20-tl::after { content: ""; display: block; height: calc(10 * var(--tl-step)); }   /* the scroll distance */
   .j20-tl-stage {
-    position: sticky; top: 0; overflow: hidden;
+    position: sticky; top: 0; z-index: 1; overflow: hidden;
     top: max(0px, calc(50svh + 28px - var(--tl-h) / 2 - var(--tl-pad)));   /* copy + years centred below the menu bar while pinned */
     padding: var(--tl-pad) 0 100px;                                        /* top padding is also the gap below the carousel */
   }
+  /* Pulse Aura artwork behind the timeline: one screen tall, stays put while the years go by */
+  .j20-tl-bg { --up: min(45vh, 40vw); position: absolute; inset: calc(-1 * var(--up)) 0 0; z-index: 0; pointer-events: none; }   /* --up: how far it reaches up behind the carousel */
+  .j20-figrow { position: relative; z-index: 1; }   /* the carousels stay in front of it */
+  .j20-tl-bg canvas { position: sticky; top: calc(-1 * var(--up)); display: block; width: 100%; height: calc(100vh + var(--up)); height: calc(100svh + var(--up)); }   /* rings only in the part behind the carousel; the "20" starts below it */
+  .j20-tl-bg::before, .j20-tl-bg::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; height: 30vh; }   /* fades in beside the carousel image, full strength by its bottom edge; fades out to Stay Connected */
+  .j20-tl-bg::before { top: 0; height: calc(.6 * var(--up)); background: linear-gradient(#000, transparent); }
+  .j20-tl-bg::after { bottom: 0; background: linear-gradient(transparent, #000); }
   .j20-tl-panels { display: grid; margin: 0; padding: 0; list-style: none; }   /* all years share one cell, so the heading never moves */
   .j20-tl-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(12px); transition: opacity .3s ease, transform .3s ease; pointer-events: none; user-select: none; }
   .j20-tl-panel.is-on { opacity: 1; transform: none; transition-delay: .15s; pointer-events: auto; user-select: auto; }
@@ -243,6 +250,7 @@
 
   <!-- Timeline: copy per year in .j20-tl-panels, same order as the years below -->
   <section class="j20-tl" id="j20Timeline" aria-labelledby="j20TlTitle">
+    <div class="j20-tl-bg" aria-hidden="true"><canvas data-pulse-aura></canvas></div>
     <div class="j20-tl-stage">
       <div class="j20-tl-main">
         <div class="container">
@@ -343,6 +351,7 @@
 <script src="assets/js/site-menu.js"></script>
 <script src="assets/js/stay-connected.js"></script>
 <script src="assets/js/image-slider.js"></script>
+<script src="assets/js/pulse-aura.js"></script>
 <script>
 /* Timeline: scroll position inside .j20-tl picks the year; clicking a year scrolls to it.
    On phones the strip of years slides to keep the current one in view. */
