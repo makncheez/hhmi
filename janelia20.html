@@ -83,7 +83,7 @@
     .j20-hero .hero-deco { top: 50%; }
   }
   /* ---------- Timeline: pinned while the page scrolls; one step of scroll per year ----------
-     12 columns: heading 3-6, copy 7-11, one year per column 2-11 (first year level with the images' left edge).
+     12 columns: heading 2-6 (top left, level with the copy), copy 7-11, one year per column 2-11 (first year level with the images' left edge).
      The section is its own height plus --tl-step for each year. Below 768px the years become a strip that slides along. */
   .j20-tl { --tl-step: 30vh; --tl-pad: max(72px, 18vh); --tl-gap: 72px; --tl-h: 0px; position: relative; }   /* --tl-h: height of copy + years, set by the script */
   .j20-tl::after { content: ""; display: block; height: calc(10 * var(--tl-step)); }   /* the scroll distance */
@@ -262,8 +262,8 @@
     <div class="j20-tl-stage">
       <div class="j20-tl-main">
         <div class="container">
-          <div class="row align-items-center">
-            <div class="col-12 col-md-5 col-lg-4 offset-lg-2"><h2 class="type-header j20-tl-title" id="j20TlTitle">Janelia’s First 20 Years</h2></div>
+          <div class="row">
+            <div class="col-12 col-md-5 offset-lg-1"><h2 class="type-header j20-tl-title" id="j20TlTitle">Janelia’s First 20 Years</h2></div>
             <div class="col-12 col-md-7 col-lg-5">
               <ol class="j20-tl-panels">
               <li class="j20-tl-panel is-on"><h3><span class="j20-tl-date">2006</span> The campus opens</h3><p class="type-body">The first scientists move in. Eric Betzig, Harald Hess, and collaborators develop <strong>PALM microscopy</strong>, a method that locates fluorescent molecules one at a time, revealing structures that blur together under a conventional light microscope.</p></li>

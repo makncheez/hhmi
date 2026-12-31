@@ -1,5 +1,6 @@
 /* Pulse Aura as a background: the "20" of studies/webgl-pulse.html (greyscale), drawn into every
-   <canvas data-pulse-aura>. The canvas is sized by CSS; everything else is the study's own code and settings. */
+   <canvas data-pulse-aura>. The canvas is sized by CSS. The marks are the site's crosshairs (as in .nl, Stay Connected:
+   1px lines, open in the middle) instead of the study's solid plus signs; the rest is the study's own code and settings. */
 (function () {
 document.querySelectorAll('canvas[data-pulse-aura]').forEach(function (cv) {
 const BG    = '#000000';    // black ground
@@ -16,8 +17,9 @@ const PULSE = 3.5;          // seconds for a ring to travel one ring spacing out
 const TWO = {d: 'M192 232 287 305Q346 351 382.5 398.0Q419 445 419 504Q419 566 383.5 605.0Q348 644 286 644Q221 644 182.0 598.5Q143 553 143 469V456H53V479Q53 552 83.5 605.5Q114 659 167.0 687.5Q220 716 286 716Q351 716 402.0 690.0Q453 664 481.5 616.5Q510 569 510 505Q510 429 464.5 366.5Q419 304 315 225L266 188Q212 148 186.0 123.0Q160 98 155 80H522V0H46Q46 68 78.0 119.0Q110 170 192 232Z', adv: 567, cap: 716};
 const RING_D = 0.84;        // the "2" is as tall as the main ring's diameter (share of the layout unit)
 const GAP_2  = 0.03;        // space between the "2" and the ring (share of the layout unit)
-// The grid's elements are plus signs, at most DOT_MAX of a cell across, so gaps always show.
-const DOT_MAX = 0.5435;     // full-size plus on the 16px grid: 10px long, 1.5px thick, 6px apart
+// The grid's elements are crosshairs, drawn like .nl's: 1px lines with an open centre (GAP of each arm is empty).
+const DOT_MAX = 0.5435;     // full-size crosshair on the 16px grid: 10px across, 6px apart
+const GAP = 0.27;           // about .nl's 2.25px of a 10px arm; a touch wider so it stays open at this size
 const REACH = 1.6;          // the aura fades out by about this far (share of the shorter side) from the centre
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -26,7 +28,12 @@ if(!gl){ cv.style.display = 'none'; return; }   // no WebGL: the page's black sh
 
 const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
+uniform float uPx, uGap;         // one css px in device px; empty share of each arm
 uniform sampler2D uTwo;          // the "2" mask, drawn at canvas resolution
 uniform float uDotMax;           // largest dot diameter, as a share of a cell
 uniform vec2 uRes, uCenter;
@@ -39,7 +46,7 @@ void main(){
   // Which grid cell this pixel is in, and where in it.
   vec2 cell = floor(gl_FragCoord.xy / uCell);
   vec2 ctr  = (cell + .5) * uCell;                        // cell centre, px
-  vec2 local = gl_FragCoord.xy - ctr;                     // px from the cell centre
+  vec2 local = gl_FragCoord.xy - floor(ctr) - .5;                     // px from the cell centre
 
   // Aura strength at the cell centre: perfect circular O rings travelling outward from the screen centre,
   // under an envelope that fades toward the edges, plus a soft core.
@@ -56,10 +63,11 @@ void main(){
   float hit = in2 * smoothstep(.25, .6, I);               // a ring passing through the "2"
   I = max(I, in2);
 
-  // Element: a plus sign, its size following the strength.
+  // Element: a crosshair, its size following the strength.
   float rad = uCell * .5 * uDotMax * smoothstep(.06, 1., I);
-  vec2 q = abs(local); float arm = rad*1.15, w = max(rad*.1725, .6);
-  float a = 1. - smoothstep(-.6, .6, min(max(q.x - arm, q.y - w), max(q.y - arm, q.x - w)));
+  vec2 q = abs(local); float arm = rad*1.15, w = .5*uPx, open = arm*uGap;
+  float dx = max(max(q.x - arm, open - q.x), q.y - w), dy = max(max(q.y - arm, open - q.y), q.x - w);
+  float a = 1. - smoothstep(-.5, .5, min(dx, dy));
 
   // Each ring takes the 0's colour out to the 0's size, then the ring colour as it travels on (both #252525 here).
   float inZero = 1. - smoothstep(uZeroR + uZeroBand*.3, uZeroR + uZeroBand*1.6, r);
@@ -93,6 +101,7 @@ function resize(){
   cv.width = Math.round(W*d); cv.height = Math.round(H*d);
   gl.viewport(0, 0, cv.width, cv.height);
   gl.uniform2f(U('uRes'), cv.width, cv.height);
+  gl.uniform1f(U('uPx'), d); gl.uniform1f(U('uGap'), GAP);
   gl.uniform1f(U('uCell'), (Math.min(W, H - UP) < 600 ? CELL_SMALL : CELL)*d);
   layout(d);
 }
